@@ -1,0 +1,114 @@
+{
+  "type": "efc-inferens-resultat",
+  "kilde": ".14 bestilling (send-til-14.py → koe.py → selvplan.py, ADR-124 del d) — hermes-opus/efc-arbeid/",
+  "trace_id": "9d52e60c59e2",
+  "slag": "efc_n1_rd",
+  "plattform": "arm64 Darwin 25.5.0",
+  "sekunder": 27.2,
+  "argv": [
+    "--variant",
+    "n1",
+    "--varm",
+    "300",
+    "--proev",
+    "1000",
+    "--kjeder",
+    "2",
+    "--seed",
+    "42"
+  ],
+  "data_sha256": "b3e68bbd5495e090192176a6351488a0c4c2f672e502bb8ffb5dc6ed3f8432b2",
+  "maalt": {
+    "r_hat_maks": 1.001465987351194,
+    "min_ess": 1268.8053384051716,
+    "divergenser": 0.0
+  },
+  "terskler": {
+    "r_hat": 1.01,
+    "min_ess": 400,
+    "divergenser": 0
+  },
+  "dom": "konvergert",
+  "begrunnelse": "R-hat 1.001465987351194, ESS 1269, 0 divergenser",
+  "utdrag": "WARNING: Could not load chi table for VariantG: No module named 'efc_inference'\n  BAO: 14 pts with diagonal errors\n=== N1: rd DIAGNOSTIC (NUTS) ===\n-- N1a: rd=147.09 fixed --\n  N1a: alpha = -0.688 ± 0.401 (1.72σ), ΔAIC=1.08\n-- N1b: rd prior N(147.1, 4.0) --\n  N1b: alpha = -0.675 ± 0.402 (1.68σ), ΔAIC=1.08\n  N1b: rd = 145.4 ± 3.5 CI=[138.8, 152.5] width=13.6\n  N1 VERDICT: COLLAPSED\nRESULTAT_JSON {\"n1a\": {\"alpha\": {\"mean\": -0.6875921092337128, \"std\": 0.4007224339779484, \"significance\": 1.715881245799058, \"p_negative\": 0.954, \"median\": -0.6893681190168561, \"ci95_lo\": -1.4439234104457495, \"ci95_hi\": 0.13708647787955353}, \"daic\": 1.0768457233382378, \"dbic\": 3.3253409653875963}, \"n1b\": {\"alpha\": {\"mean\": -0.6746990745932183, \"std\": 0.4018375102358036, \"significance\": 1.6790345784227458, \"p_negative\": 0.952, \"median\": -0.6844767486000924, \"ci95_lo\": -1.4344962162770043, \"ci95_hi\": 0.153043715555937}, \"daic\": 1.0778598046640298, \"dbic\": 3.326355046713388, \"rd_mean\": 145.44949204986216, \"rd_std\": 3.527038551969348, \"rd_ci_width_95\": 13.621314440445246}, \"verdict\": \"COLLAPSED\", \"alpha_survives_n1a\": false, \"alpha_survives_n1b\": false, \"total_time_seconds\": 19.156816005706787, \"divergenser\": 0, \"variant\": \"n1\", \"funksjon\": \"run_n1_nuts\", \"mcmc_instanser\": 4, \"kjeder\": 2, \"varm\": 300, \"proev\": 1000, \"seed\": 42}\n==========================================================\nvariant          n1 (run_n1_nuts)\nR-hat maks       1.001465987351194\nmin ESS          1268.8053384051716\ndivergenser      0\nmodeller maalt   4\n==========================================================\n",
+  "skrevet": "2026-11-29T18:30:05Z",
+  "_lesemeg": "Landet av ruter.py på en gren. Ingen merge er gjort. Inn i validation-ledger gjennom den ENE skriveren der, ikke herfra (ADR-039 beslutning 1).",
+  "proveniens": {
+    "efc_repo": "supertedai/EFC",
+    "efc_commit": "bbe78fc0a9b66538b0df1bc006ec0e21371c0ab6",
+    "efc_commit_tid": 1795906990,
+    "paa_main": true,
+    "min_alder_s": 21600,
+    "godkjent_tid": 1795906990,
+    "main_venter": false,
+    "kode_blob_sha1": {
+      "efc_inference/runs/jax_efc_nuts.py": "d92e587df059241155886e8e9700d11f06186f69",
+      "efc_inference/data/bao/bao_starter.csv": "150e6f3707606ddf146e2708809bb93273c70329",
+      "efc_inference/data/growth/fs8_extended.csv": "7905c5a4b88930e8c5731b3735f3b4175988221c",
+      "efc_inference/data/hubble/hz_cosmic_chronometers.csv": "2f0b1d27acd886259cc5c203ce9503e786c51b31",
+      "efc_inference/data/snia/pantheon_binned.csv": "66d3c7de167eaa2f032e8f31f91dfc901d3ba523",
+      "efc_inference/data/snia/pantheon_binned_covtotal.npy": "04a1bf1f75c0f35a01670558c12696f5fdf4b32a"
+    },
+    "fingeravtrykk": "d4671e7e545ab140044820caba5fe852d3073b6fc441582bef5b13acb23c0e47",
+    "selvplan_versjon": "7d02995c388e51f5",
+    "variant": "n1",
+    "underlag": {
+      "nats": {
+        "sha256": "f1e65ae397d74b60805dc68b6d2f8f38eac8edc4d2383107ce720a18d53004e4",
+        "laget_unix": 1795975620
+      },
+      "minne": {
+        "sha256": "ee6d8e05c53295fe1c8189cbde72c212791e5b8d77c378a7a40d2744903f7635",
+        "laget_unix": 1795975625
+      }
+    }
+  },
+  "resultat": {
+    "n1a": {
+      "alpha": {
+        "mean": -0.6875921092337128,
+        "std": 0.4007224339779484,
+        "significance": 1.715881245799058,
+        "p_negative": 0.954,
+        "median": -0.6893681190168561,
+        "ci95_lo": -1.4439234104457495,
+        "ci95_hi": 0.13708647787955353
+      },
+      "daic": 1.0768457233382378,
+      "dbic": 3.3253409653875963
+    },
+    "n1b": {
+      "alpha": {
+        "mean": -0.6746990745932183,
+        "std": 0.4018375102358036,
+        "significance": 1.6790345784227458,
+        "p_negative": 0.952,
+        "median": -0.6844767486000924,
+        "ci95_lo": -1.4344962162770043,
+        "ci95_hi": 0.153043715555937
+      },
+      "daic": 1.0778598046640298,
+      "dbic": 3.326355046713388,
+      "rd_mean": 145.44949204986216,
+      "rd_std": 3.527038551969348,
+      "rd_ci_width_95": 13.621314440445246
+    },
+    "verdict": "COLLAPSED",
+    "alpha_survives_n1a": false,
+    "alpha_survives_n1b": false,
+    "total_time_seconds": 19.156816005706787,
+    "divergenser": 0,
+    "variant": "n1",
+    "funksjon": "run_n1_nuts",
+    "mcmc_instanser": 4,
+    "kjeder": 2,
+    "varm": 300,
+    "proev": 1000,
+    "seed": 42
+  },
+  "bestilling": {
+    "bestilt_av": "morten",
+    "profil": "researcher",
+    "lagt_ut": 1795975762
+  }
+}
