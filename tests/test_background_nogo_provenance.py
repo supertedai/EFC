@@ -126,3 +126,36 @@ def test_reproducibility_flag_matches_disk():
         assert "background_gate_test.py" in rep["missing_artifacts"]
         assert rep["status"] != "full"
     assert (PKG / "REPRODUCIBILITY.md").exists()
+
+
+def _scholarly_articles(obj, out):
+    if isinstance(obj, dict):
+        if obj.get("@type") == "ScholarlyArticle":
+            out.append(obj)
+        for v in obj.values():
+            _scholarly_articles(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _scholarly_articles(v, out)
+
+
+def test_repo_level_metadata_names_the_two_results_separately():
+    """ecosystem.jsonld and the root CITATION.cff are metadata surfaces an
+    agent reads; both carried the composite claim after the package fix."""
+    eco_text = (REPO / "ecosystem.jsonld").read_text(encoding="utf-8")
+    cff_text = (REPO / "CITATION.cff").read_text(encoding="utf-8")
+
+    for blob, label in ((eco_text, "ecosystem.jsonld"), (cff_text, "CITATION.cff")):
+        assert "three-pillar" not in blob.lower(), f"{label} still says three-pillar"
+
+    articles = []
+    _scholarly_articles(json.loads(eco_text), articles)
+    by_id = {a.get("identifier"): a for a in articles}
+
+    lemma = by_id.get("figshare:31333414")
+    nogo = by_id.get("figshare:31985163")
+    assert lemma is not None and nogo is not None
+    assert "Sign structure" in lemma["name"], lemma["name"]
+    assert "No-Go for Observable" in nogo["name"], nogo["name"]
+    assert "cannot suppress" not in lemma["description"].lower()
+
