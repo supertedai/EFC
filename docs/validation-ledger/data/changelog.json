@@ -6,6 +6,15 @@
   "changes": [
     {
       "date": "2026-12-02",
+      "sha": "2d0f7040ac1b",
+      "summary": "Regenerate the artefacts the sync gates own",
+      "categories": {
+        "papers": 2
+      },
+      "id": "2d0f7040ac1b"
+    },
+    {
+      "date": "2026-12-02",
       "sha": "2961327424ff",
       "summary": "Separate the BAO-CMB no-go from the conditional sign lemma",
       "categories": {
@@ -560,7 +569,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "7b09dc5cdd1a2361a87a0a4404327f1e2c079983",
+    "last_processed_sha": "2d0f7040ac1b2baf485fadf98d083e2e31f1f298",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
