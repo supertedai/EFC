@@ -1,18 +1,24 @@
 """
-Background No-Go Theorem for Energy-Flow Cosmology.
+Conditional sign lemma for an additive background gate.
 
 Implements the sign lemma and growth enhancement computation demonstrating
 that additive background gate modifications to the Friedmann equation cannot
 suppress σ₈.
 
-Reference: Magnusson (2026), doi:10.6084/m9.figshare.31985163
+Reference: Magnusson (2026), EFCgate Technical Note I,
+doi:10.6084/m9.figshare.31333414
+
+Scope: the lemma is conditional — additive gate, monotone g(a), A > 0 and
+closure normalisation E(0)=1. It says nothing about BAO–CMB distance
+constraints; the structural background closure is a separate evidence object
+declared in this package's index.json.
 """
 
 import math
 
 
 class BackgroundNoGo:
-    """Verify the background no-go theorem numerically.
+    """Verify the sign lemma and the resulting growth enhancement numerically.
 
     Parameters
     ----------
@@ -151,6 +157,6 @@ class BackgroundNoGo:
             "growth_enhancement": growth_results,
             "all_signs_ok": all_signs_ok,
             "all_growth_enhanced": all_growth_enhanced,
-            "verdict": "NO-GO CONFIRMED" if (all_signs_ok and all_growth_enhanced)
+            "verdict": "SIGN LEMMA CONFIRMED" if (all_signs_ok and all_growth_enhanced)
                        else "UNEXPECTED — check inputs"
         }

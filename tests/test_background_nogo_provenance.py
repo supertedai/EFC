@@ -1,0 +1,102 @@
+"""Regression test: the background no-go package must not conflate two evidence objects.
+
+Measurement that motivated this test (2026-12-02, repo commit bbe78fc0a):
+
+* DOI 10.6084/m9.figshare.31985163 is the *structural* BAO-CMB no-go:
+  any observable background H(z) modification is excluded at current
+  precision (DataCite title: "No-Go for Observable EFC Background
+  Modifications from BAO-CMB Joint Constraints").
+* DOI 10.6084/m9.figshare.31333414 is the *conditional* sign lemma:
+  ΔE²(z) = A[g(z) - g(0)] ≤ 0 under E(0)=1 closure, additive monotone
+  gate, A > 0 (DataCite title: "EFCgate Technical Note I: Sign structure
+  of an additive gate-function modification to the Friedmann equation
+  in CLASS").
+
+The package carried the 31985163 DOI with the 31333414 title, listed
+neither DOI as its own source, advertised an undocumented "three-pillar
+proof", and its module cited 31985163 while implementing the sign lemma.
+An agent reading the metadata would inherit the wrong premise: the sign
+lemma permits A > 0 background modifications, the BAO-CMB no-go forbids
+observable ones.
+
+These assertions pin the split so it cannot silently re-merge.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+PKG = REPO / "docs" / "papers" / "efc" / "EFC_Background_NoGo_Theorem"
+
+# Authoritative titles read from DataCite on 2026-12-02.
+#   https://api.datacite.org/dois/10.6084/m9.figshare.31985163
+#   https://api.datacite.org/dois/10.6084/m9.figshare.31333414
+AUTHORITATIVE_TITLE = (
+    "No-Go for Observable EFC Background Modifications from BAO–CMB Joint Constraints"
+)
+SIGN_LEMMA_DOI = "10.6084/m9.figshare.31333414"
+NOGO_DOI = "10.6084/m9.figshare.31985163"
+
+
+def _load(name: str) -> dict:
+    return json.loads((PKG / name).read_text(encoding="utf-8"))
+
+
+def test_one_authoritative_title_across_package_metadata():
+    """index.json, metadata.json and CITATION.cff must agree on the title."""
+    index_title = _load("index.json")["title"]
+    metadata_title = _load("metadata.json")["title"]
+    cff = (PKG / "CITATION.cff").read_text(encoding="utf-8")
+    match = re.search(r'^title:\s*"(.*)"\s*$', cff, re.MULTILINE)
+    assert match is not None, "CITATION.cff has no quoted top-level title"
+    cff_title = match.group(1)
+
+    assert index_title == AUTHORITATIVE_TITLE
+    assert metadata_title == AUTHORITATIVE_TITLE
+    assert cff_title == AUTHORITATIVE_TITLE
+
+
+def test_package_lists_its_own_doi_as_a_source():
+    """A package whose DOI is X must name X among its sources."""
+    index = _load("index.json")
+    assert index["doi"] == NOGO_DOI
+    assert NOGO_DOI in index["source_dois"]
+
+
+def test_evidence_objects_keep_separate_provenance():
+    """Each evidence object names a DOI declared in source_dois, and the
+    conditional lemma is not presented as structural."""
+    index = _load("index.json")
+    sources = set(index["source_dois"])
+    objects = index["evidence_objects"]
+    assert objects, "package must declare its evidence objects"
+
+    by_doi = {obj["doi"]: obj for obj in objects}
+    assert NOGO_DOI in by_doi
+    assert SIGN_LEMMA_DOI in by_doi
+
+    for obj in objects:
+        assert obj["doi"] in sources, f'{obj["doi"]} not in source_dois'
+        assert obj.get("scope"), f'{obj["doi"]} has no declared scope'
+
+    assert by_doi[NOGO_DOI]["status"] == "structural"
+    assert by_doi[SIGN_LEMMA_DOI]["status"] == "conditional"
+
+
+def test_no_undocumented_three_pillar_composite():
+    """The 'three-pillar proof' claim asserted a composite demonstration that
+    no single paper performs; it must not come back."""
+    index = _load("index.json")
+    assert "three_pillars" not in index
+    blob = json.dumps(index, ensure_ascii=False).lower()
+    assert "three-pillar" not in blob
+    assert "three_pillar" not in blob
+
+
+def test_module_cites_the_lemma_it_implements():
+    """background_nogo.py implements the sign lemma, so it cites 31333414."""
+    src = (PKG / "src" / "background_nogo.py").read_text(encoding="utf-8")
+    assert SIGN_LEMMA_DOI in src
+    assert NOGO_DOI not in src

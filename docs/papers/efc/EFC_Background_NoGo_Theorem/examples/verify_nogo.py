@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Verify the EFC Background No-Go Theorem.
+Verify the conditional sign lemma and the growth enhancement it implies.
 
 Reproduces the sign lemma verification and growth enhancement computation.
 No external dependencies required (pure stdlib).
@@ -19,7 +19,7 @@ from src.background_nogo import BackgroundNoGo
 
 def main():
     print("=" * 65)
-    print("EFC Background No-Go Theorem — Verification")
+    print("EFC Background Sign Lemma — Verification")
     print("=" * 65)
 
     # Create instance with CLASS-verified parameters

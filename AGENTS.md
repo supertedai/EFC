@@ -404,7 +404,8 @@ All 171 active papers have full AI-friendly packages (10/10 standard: `src/`, `d
 | Covariant EFT | `covariant_eft.py` | 31878334 |
 | EFC Relativistic Action | `efc_relativistic_action.py` | 31876324 |
 | CMB Localization / Lensing Barrier | `cmb_localization.py` | 31368433 |
-| **Background No-Go Theorem** | `background_nogo.py` | 31333414 |
+| **EFCLASS Sign Lemma (conditional)** | `background_nogo.py` | 31333414 |
+| **Background No-Go (BAO–CMB, structural)** | — (no module) | 31985163 |
 | **Scale-Localised Modified Gravity** | `scale_localised_gravity.py` | 31985313 |
 | Discrete Entropic Gravity (Graph-AQUAL) | `discrete_gravity.py` | 31348411 |
 | Double-Slit Grid Resolution | `double_slit_grid.py` | — |

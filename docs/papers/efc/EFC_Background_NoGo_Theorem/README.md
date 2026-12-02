@@ -1,4 +1,4 @@
-# EFC Background No-Go Theorem: Why Background-Level Modification Cannot Suppress Structure Growth
+# No-Go for Observable EFC Background Modifications from BAO–CMB Joint Constraints
 
 ## AI-Friendly Package
 
