@@ -12,6 +12,15 @@
 6. **Additive only.** Does `git diff origin/main` touch anything outside this ADR directory? Does any existing label, number or public page change?
 7. **Extension.** Is the path for other domains stated without inventing new vocabulary, and is the "new class requires a new ADR" rule explicit?
 
-## Round 1
+## Round 1 — 2026-12-02, exact head `c5d81455`
 
-_(to be recorded)_
+**Verdict: BLOCK.** Separate read-only reviewer (delegation `deleg_fafd8cee`, gpt-6-luna); no files modified. Reviewer confirmed the dimensions are genuinely orthogonal, `UNRESOLVED` is not used as a ladder rung, all four axes are present, the diff touches only this directory, and the fixed-`h=1`/growing-box wording is supported by `kt2_C_convergence.py`.
+
+Two blocking findings, both accepted:
+
+1. **`03-decision.md` C-3 — unsupported class.** `2.2895` was labelled `NUMERICALLY VERIFIED "as a recorded value"`, but the admission criterion requires an executable implementation with model and run details. `docs/validation-ledger/index.md:393` supplies none. **Disposition:** C-3 is now `PROPOSED`, with the absence of run/provenance stated as the finding.
+2. **`03-decision.md` E-1 — unverified join.** The λCDM note records `KT2: PASS` but does not identify run `20260216_173103`, its N values or `h=1`; "inherits the legacy KT2 run" and the attached domain were an unverified join. **Disposition:** E-1 is now `PROPOSED`, the run is stated as unidentified, and the text says explicitly that this ADR does not claim the join.
+
+Non-blocking note, also addressed: provenance and the status-entry date are now stated per record rather than inferred from the ADR date.
+
+Re-review of the amended head is pending.
