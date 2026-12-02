@@ -100,3 +100,29 @@ def test_module_cites_the_lemma_it_implements():
     src = (PKG / "src" / "background_nogo.py").read_text(encoding="utf-8")
     assert SIGN_LEMMA_DOI in src
     assert NOGO_DOI not in src
+
+
+def test_package_name_note_survives():
+    """The directory name is historical; metadata must say so and name the
+    contents' own DOI separately from the structural no-go."""
+    for name in ("index.json", "metadata.json"):
+        note = _load(name)["package_note"]
+        assert note["package_name"] == "EFC_Background_NoGo_Theorem"
+        assert note["contents_doi"] == SIGN_LEMMA_DOI
+        assert note["structural_no_go_doi"] == NOGO_DOI
+        assert "historical" in note["package_name_status"]
+    readme = (PKG / "README.md").read_text(encoding="utf-8")
+    assert "Package name note" in readme
+
+
+def test_reproducibility_flag_matches_disk():
+    """The reproducibility flag must not claim more than the tree can show.
+    Absent script -> listed as missing and status is not 'full'."""
+    rep = _load("index.json")["reproducibility"]
+    script_present = (PKG / "background_gate_test.py").exists()
+    if script_present:
+        assert "background_gate_test.py" not in rep["missing_artifacts"]
+    else:
+        assert "background_gate_test.py" in rep["missing_artifacts"]
+        assert rep["status"] != "full"
+    assert (PKG / "REPRODUCIBILITY.md").exists()

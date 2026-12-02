@@ -1,5 +1,5 @@
 {
-  "description": "Observational constraints establishing that the EFC background gate is empty",
+  "description": "Observational constraints on the linear background coupling. The alpha-collapse constrains the coupling but is not the BAO-CMB no-go; see index.json evidence_objects for the separation.",
   "alpha_collapse": {
     "dataset": "Planck 2018 TT/TE/EE + BOSS/eBOSS BAO",
     "result": "α collapses to ≈ 0 under all Planck+BAO combinations",

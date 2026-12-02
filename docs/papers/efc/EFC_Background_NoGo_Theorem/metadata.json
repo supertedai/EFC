@@ -33,5 +33,14 @@
   "paper": {
     "doi": "10.6084/m9.figshare.31985163",
     "figshare_url": "https://doi.org/10.6084/m9.figshare.31985163"
+  },
+  "package_note": {
+    "package_name": "EFC_Background_NoGo_Theorem",
+    "package_name_status": "historical — retained to keep public URLs stable (decision 2026-12-02)",
+    "contents": "conditional sign lemma for an additive background gate (EFCLASS Technical Note I)",
+    "contents_doi": "10.6084/m9.figshare.31333414",
+    "structural_no_go": "BAO–CMB no-go for observable background H(z) modifications",
+    "structural_no_go_doi": "10.6084/m9.figshare.31985163",
+    "warning": "The directory name does not describe the package's primary code. Do not cite the package name as evidence that a structural no-go theorem is implemented here."
   }
 }
