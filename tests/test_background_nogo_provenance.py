@@ -213,6 +213,3 @@ def test_doi_title_status_covers_citation_cff():
     for e in status["entries"]:
         if e["status"] == "working-label":
             assert e["datacite_title"] and e["cff_description"].lower() != e["datacite_title"].lower()
-
-
-
