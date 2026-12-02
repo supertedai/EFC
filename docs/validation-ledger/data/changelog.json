@@ -5,6 +5,35 @@
   "period_days": 7,
   "changes": [
     {
+      "date": "2026-12-02",
+      "sha": "2961327424ff",
+      "summary": "Separate the BAO-CMB no-go from the conditional sign lemma",
+      "categories": {
+        "papers": 10,
+        "public_pages": 2,
+        "ledger_data": 4
+      },
+      "id": "2961327424ff"
+    },
+    {
+      "date": "2026-12-02",
+      "sha": "30caffd541ab",
+      "summary": "Document the historical package name and bound the reproducibility gap",
+      "categories": {
+        "papers": 5
+      },
+      "id": "30caffd541ab"
+    },
+    {
+      "date": "2026-12-02",
+      "sha": "7b09dc5cdd1a",
+      "summary": "Close the four round-2 findings",
+      "categories": {
+        "papers": 2
+      },
+      "id": "7b09dc5cdd1a"
+    },
+    {
       "date": "2026-11-16",
       "sha": "461662149e46",
       "summary": "fix(public): anchor model-comparison perturbation-sector derivation to its DOI (32037990)",
@@ -531,7 +560,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "461662149e46c2417483ff89959f98bd617f0e74",
+    "last_processed_sha": "7b09dc5cdd1a2361a87a0a4404327f1e2c079983",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }

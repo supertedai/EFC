@@ -8,8 +8,8 @@
   "license": "CC-BY-4.0",
   "package_type": "ai-friendly-paper",
   "schema_version": "1.0",
-  "generated": "2026-09-06",
-  "track": "Spor general",
+  "generated": "2026-12-02",
+  "track": "Spor 1 — Galactic/Cosmological",
   "regimes": [],
   "primary_pdf": "EFC_Background_NoGo_Theorem.pdf",
   "all_pdfs": [
@@ -18,7 +18,7 @@
   "files": [
     {
       "path": "CITATION.cff",
-      "bytes": 506
+      "bytes": 492
     },
     {
       "path": "EFC_Background_NoGo_Theorem.pdf",
@@ -30,7 +30,11 @@
     },
     {
       "path": "README.md",
-      "bytes": 1647
+      "bytes": 2761
+    },
+    {
+      "path": "REPRODUCIBILITY.md",
+      "bytes": 3288
     },
     {
       "path": "citations.bib",
@@ -38,7 +42,7 @@
     },
     {
       "path": "data/observational_constraints.json",
-      "bytes": 1989
+      "bytes": 2098
     },
     {
       "path": "data/sign_lemma_verification.json",
@@ -46,33 +50,33 @@
     },
     {
       "path": "efc-background-nogo-theorem.jsonld",
-      "bytes": 637
+      "bytes": 623
     },
     {
       "path": "examples/verify_nogo.py",
-      "bytes": 2723
+      "bytes": 2752
     },
     {
       "path": "index.json",
-      "bytes": 20922
+      "bytes": 24169
     },
     {
       "path": "metadata.json",
-      "bytes": 1356
+      "bytes": 1992
     },
     {
       "path": "schema.json",
-      "bytes": 3070
+      "bytes": 4831
     },
     {
       "path": "src/__init__.py",
-      "bytes": 578
+      "bytes": 813
     },
     {
       "path": "src/background_nogo.py",
-      "bytes": 5099
+      "bytes": 5421
     }
   ],
-  "n_files": 15,
+  "n_files": 16,
   "n_pdfs": 1
 }
