@@ -20,6 +20,21 @@
 
 The two dimensions are orthogonal. `NUMERICALLY VERIFIED / UNRESOLVED` is a normal, meaningful state: a number is reproduced inside a model while the physical claim it is attached to remains open.
 
+### Transition criteria
+
+A class or resolution may only move when the stated evidence exists. Every move appends a `status_history` entry (date, from, to, reason, author); nothing is edited in place.
+
+| Transition | Required evidence | Who may record it |
+|---|---|---|
+| `PROPOSED` → `NUMERICALLY VERIFIED` | Executable run reproducing the value, with manifest: model, discretization, units, parameters, box, binning, boundary, iterations | Any worker; reviewer confirms |
+| `PROPOSED` → `STRUCTURALLY DERIVED` | The derivation written out and checked line by line against stated axioms, operator and normalization; independent of any single run | Author + independent reviewer |
+| `NUMERICALLY VERIFIED` → `STRUCTURALLY DERIVED` | The same, plus an explicit statement of how the numerical result follows from the derivation (not merely agrees with it) | Author + independent reviewer |
+| `NUMERICALLY VERIFIED` / `STRUCTURALLY DERIVED` → `PHYSICALLY VALIDATED` | Pre-registered observational test, independent data, named falsifier, no post-hoc tuning, and the model scope stated | **Owner only** |
+| `UNRESOLVED` → `RESOLVED` | The claim *as posed* is settled within a stated validity domain by evidence of the stated class; the record names what settled it. A claim may become `RESOLVED` by being refuted — resolution is not confirmation | Author + reviewer |
+| `RESOLVED` → `UNRESOLVED` | New conflicting evidence, a provenance gap, or a scope the evidence does not reach; reason and date recorded | Any worker; reviewer confirms |
+
+Class and resolution move independently: a promotion in class does not resolve a claim, and resolving a claim does not promote its class.
+
 ## 2. Four mandatory axes per claim record
 
 Every record carries all four, even when the answer is "none":
@@ -30,6 +45,25 @@ Every record carries all four, even when the answer is "none":
 4. **Validity domain** — model, operator, discretization, box, resolution, binning, boundary treatment, regime.
 
 Plus provenance: source path(s), commit and/or DOI, and the date of the status entry. A record without provenance is not a record.
+
+### Record schema (normative)
+
+| Field | Required | Content |
+|---|---|---|
+| `id` | yes | Stable identifier (`C-1`, `C-2`, …). Never reused, never renumbered. |
+| `statement` | yes | The claim verbatim, in the form it was made. |
+| `historical_result` | yes | Label, date, and where it was recorded. |
+| `evidence_class` | yes | One of the four classes. |
+| `class_basis` | yes | What establishes the class: run, derivation, or explicit absence. |
+| `resolution` | yes | `RESOLVED` or `UNRESOLVED`, with the reason. |
+| `parameter_value` | yes | Value(s), units, precision, and whether rounded or computed. |
+| `validity_domain` | yes | Model, operator, discretization, box, resolution, binning, boundary, regime. |
+| `model_version` | yes | Code path + commit that defines the operator, or `none` when no implementation exists. |
+| `run_manifest` | when applicable | Run id and output file(s) with hashes; `none` when the claim has no run. |
+| `provenance` | yes | Paths, commit(s), DOI(s). |
+| `status_history` | yes | Append-only: `{date, from, to, reason, author}` per change. |
+
+An empty field is written as `none`; it is never omitted. The distinction between "not applicable" and "not established" must stay visible.
 
 ## 3. Rules
 
@@ -53,11 +87,37 @@ Applied to records only inside this ADR; **no existing surface is edited**.
 
 | ID | Claim as posed | Historical result | Current class | Resolution | Parameter value | Validity domain |
 |---|---|---|---|---|---|---|
-| C-1 | The legacy KT2 run yields this prefactor at N=21/31/41 | `kt2_C_convergence.json` (run `20260216_173103`), committed output | `NUMERICALLY VERIFIED` | `UNRESOLVED` — not yet independently re-run | cubic `2.443115 / 2.354499 / 2.319828`; spherical `2.443115 / 2.366418 / 2.320906`; `M=50`, `G_eff=1`, `a0=2` | legacy edge-`μ` graph operator, **fixed h=1 with box growing with N** (domain-size trend, not a fixed-box convergence), `R_sphere = 8/12/16` |
+| C-1 | The legacy KT2 run yields this prefactor at N=21/31/41 | `kt2_C_convergence.json` (run `20260216_173103`), committed output; head `63ce0de8` | `NUMERICALLY VERIFIED` | `UNRESOLVED` — not yet independently re-run, and the averaging window differs per N (see §5.1) | cubic `2.443115 / 2.354499 / 2.319828`; spherical `2.443115 / 2.366418 / 2.320906`; `M=50`, `G_eff=1`, `a0=2` | legacy edge-`μ` graph operator, **fixed h=1 with box growing with N** (domain-size trend, not a fixed-box convergence), `R_sphere = 8/12/16` |
 | C-2 | `C ≈ 2.32` is EFC's structural constant | DOI `10.6084/m9.figshare.31348411`; public ledger `PASS (structural)`; *"structural constant; not a free parameter"* | `PROPOSED` — derivation asserted in the publication, not re-established here | `UNRESOLVED` — **pending re-derivation** | `2.32` (rounded from the run above); published `a0,eff ≈ 5.4 a0` | Λ-locked cubic graph, edge-`μ`, deep-MOND, N=21/31/41 at h=1 |
 | C-3 | The KT2 registry value is `2.2895` with a PASS label | `docs/validation-ledger/index.md:393` (`✅ PASSED`, `C = 2.2895`) | `PROPOSED` — a registry entry with no run, executable output or provenance attached, so the `NUMERICALLY VERIFIED` criterion is not met | `UNRESOLVED` — conflicts with C-1 and with C-2; provenance of `2.2895` not established | `2.2895` | legacy KT2 as labelled; binning and run not identified in the record |
 | C-4 | The KT6 discretization yields this prefactor | `kt6_fixed_box_20261116/manifest.json` + three raw files | `NUMERICALLY VERIFIED` | `RESOLVED` **as that calibration** (artifact exists; its focused regression suite was re-run 2026-12-02, 23 passed) | `1.161688 / 1.152630 / 1.158414` (N=21/31/41) | generic standard AQUAL, full-vector face `μ`, `h³` node measure, fixed 20-unit box, `h=20/(N−1)`, window [5,9], code units; **not** Λ-locked DGS |
 | C-5 | `C` is EFC's physical constant | implicit in C-2 | `PROPOSED` | `UNRESOLVED` — KT6 does not measure it and neither confirms nor falsifies `2.32` | none established | — |
+
+### 5.1 Estimator, normalisation and effective volumes of C-1
+
+Read from `pipelines/efc/native_v2_graph` at `63ce0de8` — the code that produced the committed run — not inferred from the JSON summary.
+
+| Element | Measured definition |
+|---|---|
+| Grid | cubic lattice, positions `x·h − (N−1)h/2`; box side `(N−1)h`. With `h = 1` the box is 20 / 30 / 40 for N=21/31/41 |
+| Source | `ρ = M / ((4/3)π r_s³)` on every node with `r < r_s = 2`, **without** renormalisation to `Σρh³ = M`. At h=1 the same 27 nodes lie inside r<2 at every N, so the represented mass is `27ρ = 40.2860949701` for a declared `M = 50` — constant across N, 19.4 % below the declared mass |
+| Estimator | `C(r) = g_AQUAL(r) / sqrt(a0 · g_N(r))`, with `g_N = G M / r²` using the **declared** M. `C_mean` is the mean of `C(r)` over the window; `C_std` is the node spread within each shell |
+| Binning | shells of width 1.0 starting at 2.5. Within a shell the mean is inverse-area weighted (`w ∝ 1/(4πr²)`, normalised to 1); `C_std` is the unweighted node spread — **it is not an uncertainty on C** |
+| Cubic window | `(max(r_mond, 5), N//2 − 3)` with `r_mond = sqrt(GM/a0) = 5` → bins at 5.5…: **2, 7 and 12 bins** for N=21/31/41 |
+| Spherical window | nodes with `r < R = 0.4(N−1)` kept (the rest are added to the Dirichlet mask); window `(5, 0.85R)` → **2, 5 and 8 bins** |
+| Boundary | Dirichlet on `r > r_max − 1.5h`; the shell moves outward as N grows |
+
+Two properties must travel with C-1: the numerator is driven by 40.286 units of source while the denominator uses the declared 50, and the mean is taken over windows of different width. Neither makes the number wrong; both are reasons it cannot be compared with KT6's mass-normalised, fixed-window result without the 2×2 control.
+
+This section is descriptive. Which of the effects dominates the value is precisely what `t_d73cba46` must measure; this ADR assigns no weights.
+
+### 5.2 Domain-size trend is not continuum convergence
+
+At fixed `h = 1`, growing N changes four things at once: box side, node count, distance to the Dirichlet shell, and averaging-window width. The lattice spacing — the only knob that probes a continuum limit — does not change. The series therefore measures **domain dependence at fixed resolution**.
+
+The committed JSON's own verdict field says `converging_slowly`. That describes the trend inside the domain-size family; it is not evidence of a continuum limit, and C-1 cannot reach `RESOLVED` on this series alone. A continuum claim needs a fixed physical box with `h → 0` (the KT6 design) and/or an explicit `h`-extrapolation; neither exists here.
+
+This is also why the legacy numbers cannot substitute for the 2×2 run.
 
 **Provenance per record** (all status entries in this pilot are dated 2026-12-02, the date of this proposal):
 
