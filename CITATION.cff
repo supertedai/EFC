@@ -33,6 +33,10 @@ license: CC-BY-4.0
 version: "3.16"
 date-released: "2026-04-09"
 identifiers:
+  # Descriptions below are short working labels, not the registered DataCite
+  # titles. Measured 2026-12-02: 2 of 30 match (31985163, 31333414, corrected);
+  # the remaining 28 are tracked in kanban t_bb62f112. Do not read a label here
+  # as the authoritative title of the DOI.
   - type: doi
     value: "10.6084/m9.figshare.30656828"
     description: "AUTH Layer - Origin and Provenance"

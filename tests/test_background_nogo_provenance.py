@@ -164,9 +164,10 @@ def test_repo_level_metadata_names_the_two_results_separately():
     assert "cannot suppress" not in lemma["description"].lower()
 
 
-def test_citation_cff_descriptions_are_the_authoritative_titles():
-    """The root CITATION.cff describes both DOIs; each description must be the
-    DataCite title verbatim, not a paraphrase."""
+def test_citation_cff_descriptions_for_the_two_background_dois():
+    """Scope: the two DOIs in this change. Repo-wide, 28 of 30 descriptions in
+    CITATION.cff are working labels, not DataCite titles (kanban t_bb62f112);
+    this test deliberately does not claim otherwise."""
     cff = (REPO / "CITATION.cff").read_text(encoding="utf-8")
     pairs = dict(
         (value, desc)
