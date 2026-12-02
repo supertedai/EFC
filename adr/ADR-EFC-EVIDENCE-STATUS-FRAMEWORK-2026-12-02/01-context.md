@@ -22,7 +22,7 @@ From the word `PASS` alone a reader cannot tell whether a number was computed, d
 
 ## Two statements of different type (the owner's example)
 
-- `KT2: PASS` is a **historical validation status**: a label attached at a point in time, with a scope and a run behind it, and it can be re-examined.
+- `KT2: PASS` is a **historical validation status**: a label attached at a point in time, with a scope; the working note does not identify the run behind it, so the label can be re-examined but not yet traced.
 - `P1: C = 2.32 ± 0.02` is a **falsifiable prediction**: it names what would refute it (`a limit C ≠ 2.32`) and it has not been tested against independent evidence.
 
 Collapsing these two into "2.32 is established" is the error the framework must make impossible. P1 keeps its falsifiable form; it is not rewritten as a validated quantity.

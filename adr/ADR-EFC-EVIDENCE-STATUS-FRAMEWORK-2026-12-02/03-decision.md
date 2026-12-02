@@ -77,9 +77,9 @@ An empty field is written as `none`; it is never omitted. The distinction betwee
 
 ## 4. Worked examples from the λCDM working note (not applied to surfaces)
 
-**E-1 — `KT2: PASS` (`data/lcdm_special_case_data.json:91–93`).** This is a *historical validation status*: a label attached to a legacy kill-test, not a measurement. The file records KT2, `ξ ∼ 1`, `PASS` and `C = 2.32`; it does **not** identify a run, a resolution or an `h`. Record: historical result `PASS, C = 2.32 (structural; not fitted)`; current evidence class `PROPOSED` — no run is identified for the label, so the numerical-verification criterion is not met; resolution `UNRESOLVED`; parameter `2.32` (rounded); validity domain: as stated in the working note, with the run behind the label unidentified. The separate legacy KT2 output C-1 may or may not be that run; **this ADR does not claim the join**.
+**E-1 — `KT2: PASS` (`data/lcdm_special_case_data.json:91–93`).** This is a *historical validation status*: a label attached to a legacy kill-test, not a measurement. The file records KT2, `ξ ∼ 1`, `PASS` and `C = 2.32`; it does **not** identify a run, a resolution or an `h`. Record: historical result `PASS, C = 2.32 (structural; not fitted)`; current evidence class `PROPOSED` — no run is identified for the label, so the numerical-verification criterion is not met; resolution `UNRESOLVED`; parameter `2.32` (rounded); validity domain: as stated in the working note, with the run behind the label unidentified. The separate legacy KT2 output C-1 may or may not be that run; **this ADR does not claim the join**. `status_history`: 2026-12-02 — `NUMERICALLY VERIFIED` → `PROPOSED` (round-1 review: the note identifies no run; the join to C-1 was withdrawn), Opus.
 
-**E-2 — `P1: C = 2.32 ± 0.02` (`README.md:25`, `index.json:91`).** This is a *falsifiable prediction*, and it keeps that form. Record: current class `PROPOSED`; resolution `UNRESOLVED` (untested); parameter `2.32 ± 0.02`; domain: deep-MOND on refined cubic lattices. The paper's own falsifier is preserved verbatim: *"Resolution-refinement studies on larger lattices (N > 41) showing non-convergence or a limit C ≠ 2.32."* It must not be rewritten as a validated quantity.
+**E-2 — `P1: C = 2.32 ± 0.02` (`README.md:25`, `index.json:91`).** This is a *falsifiable prediction*, and it keeps that form. Record: current class `PROPOSED`; resolution `UNRESOLVED` (untested); parameter `2.32 ± 0.02`; domain: deep-MOND on refined cubic lattices. The paper's own falsifier is preserved verbatim: *"Resolution-refinement studies on larger lattices (N > 41) showing non-convergence or a limit C ≠ 2.32."* It must not be rewritten as a validated quantity. `status_history`: 2026-12-02 — assigned `PROPOSED / UNRESOLVED` (initial entry, Opus).
 
 ## 5. Pilot mapping — the C track
 
@@ -101,10 +101,10 @@ Read from `pipelines/efc/native_v2_graph` at `63ce0de8` — the code that produc
 |---|---|
 | Grid | cubic lattice, positions `x·h − (N−1)h/2`; box side `(N−1)h`. With `h = 1` the box is 20 / 30 / 40 for N=21/31/41 |
 | Source | `ρ = M / ((4/3)π r_s³)` on every node with `r < r_s = 2`, **without** renormalisation to `Σρh³ = M`. At h=1 the same 27 nodes lie inside r<2 at every N, so the represented mass is `27ρ = 40.2860949701` for a declared `M = 50` — constant across N, 19.4 % below the declared mass |
-| Estimator | `C(r) = g_AQUAL(r) / sqrt(a0 · g_N(r))`, with `g_N = G M / r²` using the **declared** M. `C_mean` is the mean of `C(r)` over the window; `C_std` is the node spread within each shell |
-| Binning | shells of width 1.0 starting at 2.5. Within a shell the mean is inverse-area weighted (`w ∝ 1/(4πr²)`, normalised to 1); `C_std` is the unweighted node spread — **it is not an uncertainty on C** |
+| Estimator | `C(r) = g_AQUAL(r) / sqrt(a0 · g_N(r))`, with `g_N = G M / r²` using the **declared** M. `C_mean` is the mean of `C(r)` over the window; `C_std` is the `np.std` of those binned `C` values |
+| Binning | shells of width 1.0 starting at 2.5. Within a shell the mean is inverse-area weighted (`w ∝ 1/(4πr²)`, normalised to 1). `C_std` is the **bin-to-bin** spread of `C(r)` across the bins in the window (`np.std` of the binned `C` values) — not a node spread, and not an uncertainty on C |
 | Cubic window | `(max(r_mond, 5), N//2 − 3)` with `r_mond = sqrt(GM/a0) = 5` → bins at 5.5…: **2, 7 and 12 bins** for N=21/31/41 |
-| Spherical window | nodes with `r < R = 0.4(N−1)` kept (the rest are added to the Dirichlet mask); window `(5, 0.85R)` → **2, 5 and 8 bins** |
+| Spherical window | nodes with `r < R = 0.4(N−1)` kept (the rest are added to the Dirichlet mask); window `(5, 0.85R)` → **2, 5 and 9 bins** (N=41: 5.5 … 13.5, since 13.5 < 13.6) |
 | Boundary | Dirichlet on `r > r_max − 1.5h`; the shell moves outward as N grows |
 
 Two properties must travel with C-1: the numerator is driven by 40.286 units of source while the denominator uses the declared 50, and the mean is taken over windows of different width. Neither makes the number wrong; both are reasons it cannot be compared with KT6's mass-normalised, fixed-window result without the 2×2 control.
@@ -119,13 +119,65 @@ The committed JSON's own verdict field says `converging_slowly`. That describes 
 
 This is also why the legacy numbers cannot substitute for the 2×2 run.
 
-**Provenance per record** (all status entries in this pilot are dated 2026-12-02, the date of this proposal):
+### 5.3 Record instances (schema applied)
 
-- **C-1** — `pipelines/efc/native_v2_graph/outputs/runs/20260216_173103/kt2_C_convergence.json` (committed output; `M`, `G_eff`, `a0`, per-N values and `R_sphere` read from the file).
-- **C-2** — DOI `10.6084/m9.figshare.31348411`; `docs/public/EFC_Validation_Ledger.html` (KT2 row); `docs/papers/efc/Discrete_Entropic_Gravity_on_a_Cubic_Graph…/README.md:25` and `index.json:91`.
-- **C-3** — `docs/validation-ledger/index.md:393`. The record names no run, no binning and no output file; that absence is the finding.
-- **C-4** — `pipelines/efc/native_v2_graph/outputs/runs/kt6_fixed_box_20261116/manifest.json` plus `kt6_N21_raw.json`, `kt6_N31_raw.json`, `kt6_N41_raw.json`; self-description quoted from the manifest; scope clarification from `adr/ADR-EFC-GRAPHAQUAL-NORMALIZATION-2026-11-16/08-closeout.md:14`.
-- **C-5** — no source establishes it; recorded as the implicit claim behind C-2.
+Each pilot record instantiates the schema in §2. `status_history` is append-only; the entries shown are the initial assignment plus any change a review forced. Date of all entries: 2026-12-02.
+
+**C-1**
+- `statement`: "The legacy KT2 run yields `C = 2.443115 / 2.354499 / 2.319828` (cubic) and `2.443115 / 2.366418 / 2.320906` (spherical) at N = 21/31/41."
+- `historical_result`: KT2 executed 2026-02-16; output committed.
+- `evidence_class` / `class_basis`: `NUMERICALLY VERIFIED` — committed run output with its parameters in-file.
+- `resolution`: `UNRESOLVED` — not independently re-run in the current tree; averaging windows differ per N (§5.1).
+- `parameter_value`: values above; dimensionless code units; computed, not rounded.
+- `validity_domain`: legacy edge-`μ` operator; `h=1` fixed; box 20/30/40; `r_s=2`; Dirichlet `r > r_max − 1.5h`; windows 2/7/12 (cubic) and 2/5/9 (spherical) bins.
+- `model_version`: `pipelines/efc/native_v2_graph` @ `63ce0de8`.
+- `run_manifest`: `outputs/runs/20260216_173103/kt2_C_convergence.json`, sha256 `25371681844bf12769012327d2fa1ded7c18f032d4aad916a6c766edebdc2a5e`.
+- `provenance`: path and commit above.
+- `status_history`: 2026-12-02 — assigned `NUMERICALLY VERIFIED / UNRESOLVED` (initial entry, Opus).
+
+**C-2**
+- `statement`: "`C ≈ 2.32` is EFC's structural constant."
+- `historical_result`: published, DOI `10.6084/m9.figshare.31348411`; the public ledger records KT2 as `PASS (structural)` with *"structural constant; not a free parameter"*.
+- `evidence_class` / `class_basis`: `PROPOSED` — the derivation is asserted in the publication and not re-established in this repository.
+- `resolution`: `UNRESOLVED` — pending re-derivation.
+- `parameter_value`: `2.32` (rounded); published `a0,eff ≈ 5.4 a0`.
+- `validity_domain`: Λ-locked cubic graph, edge-`μ`, deep-MOND, N=21/31/41 at h=1.
+- `model_version`: `none` — the paper package `docs/papers/efc/Discrete_Entropic_Gravity…/src/aqual_operator.py` defines `mu_interpolation`, `aqual_weight`, `discrete_gradient` and prefactor helpers, but no field solver.
+- `run_manifest`: `none`.
+- `provenance`: DOI above; public ledger KT2 row; paper `README.md:25`, `index.json:91`.
+- `status_history`: 2026-12-02 — assigned `PROPOSED / UNRESOLVED` (initial entry, Opus).
+
+**C-3**
+- `statement`: "The KT2 registry value is `C = 2.2895` with a PASS label."
+- `historical_result`: `docs/validation-ledger/index.md:393`, label `✅ PASSED`.
+- `evidence_class` / `class_basis`: `PROPOSED` — the entry carries no run, output or manifest.
+- `resolution`: `UNRESOLVED` — conflicts with C-1 (`2.44/2.35/2.32`) and with C-2 (`2.32`); provenance of `2.2895` unestablished.
+- `parameter_value`: `2.2895`; precision as printed.
+- `validity_domain`: legacy KT2 as labelled; binning and run unidentified.
+- `model_version`: `none` established. `run_manifest`: `none`.
+- `provenance`: `docs/validation-ledger/index.md:393`.
+- `status_history`: 2026-12-02 — `NUMERICALLY VERIFIED` → `PROPOSED` (round-1 review: a ledger entry is not a numerical verification), Opus.
+
+**C-4**
+- `statement`: "The KT6 discretization yields `1.161688 / 1.152630 / 1.158414` at N=21/31/41."
+- `historical_result`: run `kt6_fixed_box_20261116`, merged in PR #657 (`25d29435e`); manifest self-describes as `numerical calibration only; no physical EFC C claim`.
+- `evidence_class` / `class_basis`: `NUMERICALLY VERIFIED` — manifest, three raw profiles, focused suite.
+- `resolution`: `RESOLVED` **as that calibration** — the claim as posed (this discretization yields these numbers) is settled; it does not claim a physical `C`.
+- `parameter_value`: values above; code units; common window [5,9].
+- `validity_domain`: generic standard AQUAL, full-vector face `μ`, `h³` node measure, fixed 20-unit box, `h=20/(N−1)`; not Λ-locked DGS.
+- `model_version`: `pipelines/efc/native_v2_graph` @ `25d29435e`.
+- `run_manifest`: `manifest.json` sha256 `d31047d2334e1f1cb22d0da456f3dbad96eedf7562dc6c7992f425b6b672362f`; `kt6_N21_raw.json` `2bc9852190e3285890f9a74a685ac8ca08f00dccc1cef8c02d71b4a6e6f75a96`; `kt6_N31_raw.json` `354dd1acee27fe1803b4fc9fa9a2fbf47b7f3c472d80af20406f818efc0551f0`; `kt6_N41_raw.json` `da66230cc71cc024c6ced6e194e83ea3beaeb968ce39070d3a83afd25a79895b`.
+- `provenance`: paths above; `adr/ADR-EFC-GRAPHAQUAL-NORMALIZATION-2026-11-16/08-closeout.md:14`.
+- `status_history`: 2026-12-02 — assigned `NUMERICALLY VERIFIED / RESOLVED` (initial entry, Opus).
+
+**C-5**
+- `statement`: "`C` is EFC's physical constant."
+- `historical_result`: implicit in C-2; no separate record exists.
+- `evidence_class` / `class_basis`: `PROPOSED` — no support establishes it.
+- `resolution`: `UNRESOLVED` — KT6 does not measure it and neither confirms nor falsifies `2.32`.
+- `parameter_value`: `none`. `validity_domain`: `none`.
+- `model_version`: `none`. `run_manifest`: `none`. `provenance`: `none`.
+- `status_history`: 2026-12-02 — assigned `PROPOSED / UNRESOLVED` (initial entry, Opus).
 
 The point of the table is visible at C-2 and C-4: `2.32` and `1.16` are not two readings of one quantity, and neither is a step on a curve toward the other.
 

@@ -22,10 +22,10 @@ The owner supported the direction and withheld merge approval pending five check
 
 | # | Condition | Where addressed |
 |---|---|---|
-| 1 | Document estimator, normalisation and effective volumes for C-1 | §5.1, read from the code at `63ce0de8`; represented source mass `40.286` of declared `50`, windows of 2/7/12 (cubic) and 2/5/8 (spherical) bins |
+| 1 | Document estimator, normalisation and effective volumes for C-1 | §5.1, read from the code at `63ce0de8`; represented source mass `40.286` of declared `50`, windows of 2/7/12 (cubic) and 2/5/9 (spherical) bins |
 | 2 | Separate domain-size trend from continuum convergence | §5.2: at fixed `h=1`, box, node count, boundary distance and window all change together; the spacing — the only continuum knob — does not |
 | 3 | Admission criteria for all classes and for `RESOLVED`/`UNRESOLVED`, including transitions | §1 class table, §1 "Transition criteria" table, §3 rules |
-| 4 | Sufficient provenance and history on every record | §2 "Record schema (normative)" with `model_version`, `run_manifest`, `status_history`; per-record provenance block under §5 |
+| 4 | Sufficient provenance and history on every record | §2 normative schema **and** §5.3, which instantiates every field for C-1…C-5 with hashes and append-only `status_history`; E-1/E-2 carry their own history entries |
 | 5 | Keep P1 falsifiable, not validated | E-2 unchanged; falsifier quoted verbatim from the paper |
 
 No ledger, paper metadata or public surface was touched; `t_d73cba46` continues under its frozen protocol and is not affected by this revision.

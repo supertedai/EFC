@@ -10,6 +10,7 @@
 | Diff scope | `git diff --stat origin/main` | Only `adr/ADR-EFC-EVIDENCE-STATUS-FRAMEWORK-2026-12-02/` |
 | Repository gates | `efc_verify.py`, `efc_spraakvakt.py --referanse origin/main`, `git diff --check` | Recorded in the PR body with exit status |
 | Independent review | Separate reviewer on the exact head | See `06-review.md` |
+| KT6 focused suite re-run (source for C-4) | `env -u PYTHONPATH -u PYTHONHOME -u PYTHONUSERBASE /opt/venvs/t_123ed6d9/bin/python -m pytest -q pipelines/efc/native_v2_graph/tests/test_physical_normalization.py` on `main` `bbe78fc0a`, executed 2026-12-02 | **23 passed**, 8 warnings, 76.4 s |
 | C-1 estimator provenance | `git show 63ce0de8:pipelines/efc/native_v2_graph/kernel/{graph,fields,observables,solver}.py` and `tests/kt2_C_convergence.py` | Grid, source, estimator, binning, windows and boundary in §5.1 are read from that code, not inferred from the JSON summary |
 | Represented source mass | `ρ = M/((4/3)πr_s³)` × 27 nodes at h=1 = `40.2860949701` (declared `M=50`) | Matches the manifest value for the same unnormalised-density convention at N=21; constant across N because h is fixed |
 | Domain-size vs continuum | `kt2_C_convergence.py` fixes `spacing=1.0` and sets the box to `(N−1)·h`; `spacing` is never varied | The series varies domain, not resolution; the JSON's `converging_slowly` is a trend within that family |
