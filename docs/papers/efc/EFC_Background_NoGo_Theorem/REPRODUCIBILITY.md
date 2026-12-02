@@ -2,14 +2,14 @@
 
 **Measured:** 2026-12-02 · **Status:** PARTIAL
 
-This package holds two evidence objects with **different reproducibility status**.
+This package holds **three** evidence objects with **different reproducibility status**.
 They must not be described with one word.
 
 ## What is reproducible from this repository
 
 | Object | Artifact | How |
 |---|---|---|
-| `EFC-SIGN-LEMMA` (DOI 31333414) | `src/background_nogo.py`, `examples/verify_nogo.py`, `data/sign_lemma_verification.json` | Pure stdlib. `python examples/verify_nogo.py` reproduces ΔE² ≤ 0 at all five redshifts and fσ₈ +0.50 / +0.65 / +0.76 % at z = 0.38 / 0.51 / 0.61. Verified 2026-12-02: output matches `index.json` `numerical_verification`. |
+| `EFC-SIGN-LEMMA` (DOI 31333414) | `src/background_nogo.py`, `examples/verify_nogo.py`, `data/sign_lemma_verification.json` | Pure stdlib. `python examples/verify_nogo.py` reproduces ΔE² ≤ 0 at all five redshifts and fσ₈ enhancement at z = 0.38 / 0.51 / 0.61. Verified 2026-12-02: the run prints **+0.51 / +0.66 / +0.77 %**, while `index.json` → `evidence_objects` → `EFC-SIGN-LEMMA` → `numerical_verification` stores `change_pct` **0.50 / 0.65 / 0.76** — same quantity, the stored field is rounded down by one hundredth. |
 
 ## What is **not** reproducible from this repository
 

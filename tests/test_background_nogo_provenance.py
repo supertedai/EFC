@@ -37,6 +37,10 @@ AUTHORITATIVE_TITLE = (
     "No-Go for Observable EFC Background Modifications from BAO–CMB Joint Constraints"
 )
 SIGN_LEMMA_DOI = "10.6084/m9.figshare.31333414"
+SIGN_LEMMA_TITLE = (
+    "EFCgate Technical Note I: Sign structure of an additive gate-function "
+    "modification to the Friedmann equation in CLASS"
+)
 NOGO_DOI = "10.6084/m9.figshare.31985163"
 
 
@@ -155,7 +159,33 @@ def test_repo_level_metadata_names_the_two_results_separately():
     lemma = by_id.get("figshare:31333414")
     nogo = by_id.get("figshare:31985163")
     assert lemma is not None and nogo is not None
-    assert "Sign structure" in lemma["name"], lemma["name"]
-    assert "No-Go for Observable" in nogo["name"], nogo["name"]
+    assert lemma["name"] == SIGN_LEMMA_TITLE, lemma["name"]
+    assert nogo["name"] == AUTHORITATIVE_TITLE, nogo["name"]
     assert "cannot suppress" not in lemma["description"].lower()
+
+
+def test_citation_cff_descriptions_are_the_authoritative_titles():
+    """The root CITATION.cff describes both DOIs; each description must be the
+    DataCite title verbatim, not a paraphrase."""
+    cff = (REPO / "CITATION.cff").read_text(encoding="utf-8")
+    pairs = dict(
+        (value, desc)
+        for value, desc in re.findall(
+            r'- type: doi\s*\n\s*value: "([^"]+)"\s*\n\s*description: "([^"]+)"', cff
+        )
+    )
+    assert pairs.get(SIGN_LEMMA_DOI) == SIGN_LEMMA_TITLE, pairs.get(SIGN_LEMMA_DOI)
+    assert pairs.get(NOGO_DOI) == AUTHORITATIVE_TITLE, pairs.get(NOGO_DOI)
+
+
+def test_package_readme_covers_every_declared_evidence_object():
+    """The README must name every DOI in source_dois - it said 'two evidence
+    objects' while index.json declared three."""
+    index = _load("index.json")
+    readme = (PKG / "README.md").read_text(encoding="utf-8")
+    for doi in index["source_dois"]:
+        short = doi.rsplit(".", 1)[-1]
+        assert short in readme, f"{doi} missing from package README"
+    assert len(index["evidence_objects"]) == len(index["source_dois"])
+
 

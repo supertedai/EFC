@@ -57,7 +57,7 @@ Every MCP card carries this block, and every deliverable fills it for its own sc
 
 | Question | L1 this round | L2 cumulative | L3 status now |
 |---|---|---|---|
-| ... | N / D / V / U + revision | pointer or "—" | settled / provisional / open / falsified / inconclusive |
+| ... | N / D / V / U + revision | pointer or "—" | uavklart / forelopig / settled / falsified / inconclusive |
 
 L1 scope: what this round actually covered.
 L2 pointers: where the earlier findings live.
@@ -86,14 +86,14 @@ A round reported the four review axes of Candidate D/D9a. It wrote "not assessed
 
 | Axis | L1 this round | L2 cumulative | L3 status now |
 |---|---|---|---|
-| **ONT** | **N** | earlier partial assessment exists — pointer to be filled | **unchanged** by this round |
-| **MAT** | **N** | earlier partial assessment exists — pointer to be filled | **unchanged** by this round |
-| **REG** | **N** | earlier partial assessment exists — pointer to be filled | **unchanged** by this round |
-| **EMP** | **N** | none — this axis was already unassessed before this round | **not established** |
+| **ONT** | **N** | asserted by the owner to exist; **revision not cited here — unverified** | **forelopig**, unchanged by this round |
+| **MAT** | **N** | asserted by the owner to exist; **revision not cited here — unverified** | **forelopig**, unchanged by this round |
+| **REG** | **N** | asserted by the owner to exist; **revision not cited here — unverified** | **forelopig**, unchanged by this round |
+| **EMP** | **N** | none — this axis was already unassessed before this round | **uavklart** |
 
-The difference between the rows matters: for ONT/MAT/REG, L1 = N is new and L3 is old. For EMP, L1 = N and L3 = "not established" happen to agree — but they agree for different reasons, and collapsing them would hide that EMP was never assessed at all.
+The difference between the rows matters: for ONT/MAT/REG, L1 = N is new and L3 is old. For EMP, L1 = N and L3 = "uavklart" happen to agree — but they agree for different reasons, and collapsing them would hide that EMP was never assessed at all.
 
-**Open in this example:** the L2 pointers are not filled. The earlier ONT/MAT/REG assessments exist (Morten, 2026-12-02: «De tre andre aksene har tidligere arbeid som ikke skal nullstilles»), but this note does not cite their revisions. A pointer that is not filled is the next thing to fix, not something to leave implied.
+**Auditability caveat — this example is PARTIAL.** The L2 pointers are not filled. Morten stated on 2026-12-02 that earlier ONT/MAT/REG work exists («De tre andre aksene har tidligere arbeid som ikke skal nullstilles»), but this document does not cite their revisions, and no such source was found in the repository during the 2026-12-02 review. The claim that earlier assessments exist is therefore **an owner statement, not a verified pointer**. It is written as such above rather than filled in with a plausible-looking reference. Filling it is the next thing to do, and it needs the actual reviews.
 
 ## 7. Placement and adoption
 
@@ -116,6 +116,6 @@ The difference between the rows matters: for ONT/MAT/REG, L1 = N is new and L3 i
 
 ## 10. Application to MCP-05
 
-MCP-05 (`t_16b31076`) carries its own block under this standard. Its two closing criteria are separate questions and get separate rows: the background sector and the perturbation sector. The reproducibility gap is a third row — it is an L1/L2 distinction in its own right (the BAO–CMB numbers are documented but not reproducible), and collapsing it into "verified" is the same error at a different level.
+MCP-05 (`t_16b31076`) carries its own block under this standard, in the card body on the `energy-flow-cosmology` board — **not** in this repository, so this document cannot verify it. Its two closing criteria are separate questions and get separate rows: the background sector and the perturbation sector. The reproducibility gap is a third row — it is an L1/L2 distinction in its own right (the BAO–CMB numbers are documented but not reproducible), and collapsing it into "verified" is the same error at a different level.
 
 See `docs/papers/efc/EFC_Background_NoGo_Theorem/REPRODUCIBILITY.md`.
