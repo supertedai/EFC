@@ -37,6 +37,8 @@ identifiers:
   # titles. Measured 2026-12-02: 2 of 30 match (31985163, 31333414, corrected);
   # the remaining 28 are tracked in kanban t_bb62f112. Do not read a label here
   # as the authoritative title of the DOI.
+  # YAML comments are dropped by every parser, so the same disclosure is
+  # machine-readable in governance/doi-title-status.json (one entry per DOI).
   - type: doi
     value: "10.6084/m9.figshare.30656828"
     description: "AUTH Layer - Origin and Provenance"

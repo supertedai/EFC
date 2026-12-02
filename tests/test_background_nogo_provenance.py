@@ -190,3 +190,29 @@ def test_package_readme_covers_every_declared_evidence_object():
     assert len(index["evidence_objects"]) == len(index["source_dois"])
 
 
+def test_doi_title_status_covers_citation_cff():
+    """A YAML comment is invisible to a parser, so the working-label disclosure
+    must also exist as structured data covering every DOI in CITATION.cff."""
+    status = json.loads((REPO / "governance" / "doi-title-status.json").read_text(encoding="utf-8"))
+    cff = (REPO / "CITATION.cff").read_text(encoding="utf-8")
+    cff_dois = re.findall(r'- type: doi\s*\n\s*value: "([^"]+)"', cff)
+
+    entries = {e["doi"]: e for e in status["entries"]}
+    assert set(cff_dois) == set(entries), (
+        sorted(set(cff_dois) ^ set(entries))
+    )
+    assert len(status["entries"]) == len(cff_dois)
+
+    # the two DOIs this change fixed must be authoritative and must match
+    for doi in (NOGO_DOI, SIGN_LEMMA_DOI):
+        assert entries[doi]["status"] == "authoritative", entries[doi]
+    # and no entry may be flagged as a broken fix
+    assert not [e for e in status["entries"] if e["status"] == "authoritative-but-mismatched"]
+
+    # a working label must differ from the registered title, by definition
+    for e in status["entries"]:
+        if e["status"] == "working-label":
+            assert e["datacite_title"] and e["cff_description"].lower() != e["datacite_title"].lower()
+
+
+
