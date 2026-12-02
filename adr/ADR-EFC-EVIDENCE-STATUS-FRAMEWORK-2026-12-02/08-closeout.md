@@ -4,7 +4,7 @@
 
 ## Gate 1 — independent review
 
-Round 1 verdict on the exact head, with disposition of every finding. Until then, `06-review.md` says `pending` and this ADR may not be merged.
+**Met on `e1622b01`.** Four rounds are recorded in `06-review.md`: rounds 1 and 3 returned BLOCK with six findings in total, all fixed and re-verified; rounds 2 and 4 returned APPROVE. The round-4 verdict applies to `e1622b01`; the commit that records it is the only change after that head. The ADR is therefore ready for the owner's decision, and not before it.
 
 ## Gate 2 — owner decision
 

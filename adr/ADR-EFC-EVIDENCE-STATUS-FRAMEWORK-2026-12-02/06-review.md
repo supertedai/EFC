@@ -40,4 +40,10 @@ Non-blocking carry-forward: C-4 claimed the focused suite was "re-run 2026-12-02
 
 The reviewer independently confirmed the grid spans, the `40.2860949701` source arithmetic (19.4278 % below 50), the declared-M denominator, inverse-area weighting, cubic 2/7/12 and the Dirichlet threshold.
 
-Final re-review of the corrected head is pending.
+## Round 4 — 2026-12-02, exact head `e1622b01`
+
+**Verdict: APPROVE.** Separate read-only reviewer (`deleg_5206ee57`). All four round-3 findings confirmed fixed. The reviewer re-derived the bin counts independently from the code at `63ce0de8` — cubic **2/7/12**, spherical **2/5/9** — and confirmed that at N=41 the spherical upper bound is 13.6, so the 13.5 bin centre is included. All five sha256 digests match the files at their stated commits; C-3 and E-1 carry change entries and the other records initial entries; E-2's falsifier matches the paper verbatim; the diff touches only this directory; `git diff --check` clean and `efc_spraakvakt` reports 0 new findings.
+
+The reviewer did not re-run the pytest suite recorded in `05-verification.md`; that row is a command, so it can be re-executed by anyone.
+
+**Note on scope of this verdict:** it applies to `e1622b01`. The commit that adds this record is the only change after that head.
