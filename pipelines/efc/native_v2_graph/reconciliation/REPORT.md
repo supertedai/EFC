@@ -21,8 +21,10 @@ status, and is not merged. Human landing word is separate.
 ## 0. Answer in one paragraph
 
 Both historical numbers reproduce from their own code and frozen inputs: Gate A (KT2) to
-~1e-15 against the frozen JSON and within the 0.005 tolerance against the published table, and
-Gate B (KT6) to ≤4e-7. The two formulations are **not the same model**: the DOI's
+~1e-15 against the frozen JSON for both masks, and within the 0.005 tolerance against the
+published table for cubic (all N) and sphere N=41 — with a pre-existing code-vs-paper-table
+discrepancy at sphere N=21 (+0.010) and N=31 (+0.017), recorded as an artifact finding, not a
+reproduction failure (§5.5). Gate B (KT6) to ≤4e-7. The two formulations are **not the same model**: the DOI's
 edge-directional weight has an anisotropic per-axis continuum limit, KT6's full-vector face
 weight has the isotropic AQUAL limit, and the two coincide only in the Newtonian limit or on
 axis-degenerate fields. The measured operator gap is 15–18 % depending on which denominator
@@ -302,17 +304,44 @@ published Λ-locked model.**
 
 ### 5.5 Gate A — KT2 reproduction from its own method and inputs
 
-*Rule:* `|C_rerun − C_published| ≤ 0.005` and `|C_rerun − C_frozen_json| ≤ 1e-6`.
+*Rule (frozen §7):* two tolerances, reported **per row, per mask, per `N`** — the byte-level
+check `|C_rerun − C_frozen_json| ≤ 1e-6`, and the vs-published check
+`|C_rerun − C_published| ≤ 0.005`. `PASS` requires both, per row; a failing column is a finding
+about the artifact and is reported as such — not averaged away.
 
-| N | rerun cubic | frozen cubic | Δ frozen | published | Δ published |
+**Byte-level reproduction (both masks, all `N`): `PASS`.** The rerun reproduces the frozen KT2
+output `25371681…` (commit `63ce0de8`) to ~1e-15:
+
+| N | rerun cubic | frozen cubic | Δ frozen | rerun sphere | frozen sphere | Δ frozen |
+|---|---|---|---|---|---|---|
+| 21 | 2.44311536814994 | 2.4431153681499387 | 1.3e-15 | 2.44311536814994 | 2.4431153681499387 | 1.3e-15 |
+| 31 | 2.3544985464922945 | 2.3544985464922923 | 2.2e-15 | 2.366418423298264 | 2.366418423298262 | 1.8e-15 |
+| 41 | 2.3198280825101283 | 2.3198280825101265 | 1.8e-15 | 2.320905658155853 | 2.320905658155851 | 2.2e-15 |
+
+**Vs-published table (`≤0.005`): cubic all-`N` and sphere N=41 `PASS`; sphere N=21 and N=31
+`FAIL`.**
+
+| N | published cubic | Δ published | published sphere | Δ published | vs-published verdict |
 |---|---|---|---|---|---|
-| 21 | 2.44311536814994 | 2.4431153681499387 | ~1e-15 | 2.443 | 0.000115 |
-| 31 | 2.3544985464922945 | 2.3544985464922923 | ~2e-15 | 2.354 | 0.000499 |
-| 41 | 2.3198280825101283 | 2.3198280825101265 | ~2e-15 | 2.320 | 0.000172 |
+| 21 | 2.443 | +0.000115 | 2.433 | **+0.010115** | cubic PASS · sphere **FAIL** |
+| 31 | 2.354 | +0.000499 | 2.349 | **+0.017418** | cubic PASS · sphere **FAIL** |
+| 41 | 2.320 | −0.000172 | 2.321 | −0.000094 | cubic PASS · sphere PASS |
 
-Sphere: 2.443115 / 2.366418 / 2.320906 — the N=41 row agrees with the published 2.321, the
-N=21/31 spherical rows differ from the paper's rounded table by +0.010 / +0.017, as recorded
-before. **Verdict: `PASS`** on both tolerances for both masks; environment and command are in
+**The sphere N=21/N=31 vs-published failure is a pre-existing code-vs-paper-table
+discrepancy, not a reproduction failure of this card.** The frozen, committed KT2 producer
+(`63ce0de8`) outputs `C_sphere = 2.443115… / 2.366418…`, while the published PDF's table
+(p. table `Ccubic/Csphere = 2.443/2.433, 2.354/2.349, 2.320/2.321`; mirrored in the package's
+`data/convergence_table.json`) rounds the same column to `2.433 / 2.349` — two values the frozen
+code does not output (at N=21 the frozen `C_sphere` equals the frozen `C_cubic` to 15 digits,
+because `R_sphere = 8.0` and the cubic mask select the same nodes, whereas the paper lists
+distinct `2.443` vs `2.433`). The rerun reproduces the frozen code exactly, so the discrepancy
+lives between the paper's published table and its own committed producer code, and predates
+this card.
+
+**Verdict: `Gate A` (reproduction from its own method and frozen inputs) = `PASS`** — byte-level,
+both masks, all `N`. **`Gate A` vs-published sub-check = `PASS` for cubic (all `N`) and sphere
+N=41; `FAIL` for sphere N=21 (+0.010115) and N=31 (+0.017418)**, recorded as a pre-existing
+artifact finding, not a reproduction failure. Environment and command are in
 `raw/gateA_kt2_repro/environment.json` (pinned tree, venv `/opt/venvs/t_123ed6d9`, 612.9 s).
 **Gate A stands independently of the arm's N>21 comparability** (§3).
 
@@ -333,7 +362,7 @@ Variant D: 1.1616880176280118 / 1.1526296317203224 / 1.1584137252023492 vs 1.161
 | T2 operator | **PASS** (13.97 % / 14.26 %, ordering correct) |
 | T3 geometry | **PASS 0.00 % — NON-DISCRIMINATING**; geometry dependence **UNRESOLVED** |
 | T4 Λ-locked chain | **UNRESOLVED** |
-| Gate A KT2 reproduction | **PASS** |
+| Gate A KT2 reproduction | **PASS** (byte-level, both masks, ~1e-15); vs-published sub-check **PASS** cubic+sphere N=41, **FAIL** sphere N=21/N=31 (pre-existing code-vs-paper-table discrepancy, not a reproduction failure) |
 | Gate B KT6 reproduction | **PASS** |
 
 ---
@@ -497,7 +526,7 @@ measure, from KT6's generic standard-AQUAL `C≈1.16`.
 
 | # | Question | Answer | Basis |
 |---|---|---|---|
-| 1 | reproducible KT2 | **yes** | Gate A PASS, ~1e-15 vs frozen, ≤0.005 vs published |
+| 1 | reproducible KT2 | **yes (byte-level, both masks)** | Gate A byte-level ~1e-15 vs frozen; vs-published ≤0.005 PASS cubic + sphere N=41, **FAIL** sphere N=21 (+0.010115)/N=31 (+0.017418) — a pre-existing code-vs-paper-table discrepancy, not a reproduction failure (§5.5) |
 | 2 | reproducible KT6 | **yes** | Gate B PASS, ≤4e-7 |
 | 3 | observable convention quantified | **yes** | `g_legacy = −2∇Φ` on the interior; measured `O1/O2 = 2.0000` in every window and every N/operator (per-node median also 2.0000) |
 | 4 | operator difference systematic | **numerically supported, preliminary** | 17.73 % mean over six pairs, range 1.14 pp; definition-dependent; not structural |
@@ -529,7 +558,7 @@ evidence.
 
 | Claim | ONT | MAT | REG | EMP | Status |
 |---|---|---|---|---|---|
-| KT2 number reproducible | — | exact rerun | N=21/31/41 pinned config | — | **PASS** |
+| KT2 number reproducible | — | exact rerun | N=21/31/41 pinned config, both masks | — | **PASS (byte-level); vs-published sphere N=21/N=31 fails — pre-existing code-vs-paper-table** |
 | KT6 number reproducible | — | exact rerun | N=21/31/41 KT6 config | — | **PASS** |
 | observable convention = ×2 | same field, two estimators | exact on interior nodes | all cells, all N | — | **PASS** |
 | operators differ (continuum) | different field laws | derivation `(E)` vs `(F)` | — | — | **established (mathematical)** |
