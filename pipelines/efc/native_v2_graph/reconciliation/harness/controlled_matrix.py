@@ -33,6 +33,7 @@ from scipy.sparse.linalg import spsolve
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
+import lifecycle  # noqa: E402  (same directory: harness/lifecycle.py)
 from kernel.aqual import mu_standard  # noqa: E402
 from kernel.observables import measure_prefactor_C, measure_slope  # noqa: E402
 
@@ -207,8 +208,14 @@ def laplacian_apply(lat: Lattice, boundary: np.ndarray, w: np.ndarray, phi: np.n
 
 def solve_field(lat: Lattice, rho: np.ndarray, boundary: np.ndarray, G_eff: float,
                 a0: float, mode: str, max_iter: int = 500, tol: float = 1e-4,
-                damping: float = 0.3, journal: list | None = None):
-    """Solve div(mu grad Phi) = 4 pi G rho on the graph by damped Picard."""
+                damping: float = 0.3, journal: list | None = None,
+                journal_path: str | None = None, progress: bool = False):
+    """Solve div(mu grad Phi) = 4 pi G rho on the graph by damped Picard.
+
+    ``journal_path`` (addendum A7 / owner decision item 2) receives one JSON
+    line per iteration, flushed immediately: incremental evidence that also
+    serves as the solver heartbeat. The file is write-once (``x`` mode).
+    """
     if mode not in ("edge", "face"):
         raise ValueError("mode must be 'edge' or 'face'")
     h = lat.h
@@ -220,31 +227,49 @@ def solve_field(lat: Lattice, rho: np.ndarray, boundary: np.ndarray, G_eff: floa
     A0 = assemble(lat, boundary, w_lin)
     phi = spsolve(A0, rhs)
 
+    journal_fh = open(journal_path, "x", encoding="utf-8") if journal_path else None
     converged = False
     change = 1.0
     iteration = 0
-    for iteration in range(max_iter):
-        phi_old = phi.copy()
-        if mode == "edge":
-            w, arg = edge_weights(lat, phi, a0)
-        else:
-            grad, _ = gradient_centered(lat, phi)
-            w, arg = face_weights(lat, grad, a0)
-        A = assemble(lat, boundary, w)
-        phi_new = spsolve(A, rhs)
-        phi = (1.0 - damping) * phi_old + damping * phi_new
-        change = float(np.max(np.abs(phi - phi_old)) / (np.max(np.abs(phi)) + 1e-10))
-        if journal is not None:
-            journal.append({
+    t_solve = time.time()
+    try:
+        for iteration in range(max_iter):
+            phi_old = phi.copy()
+            if mode == "edge":
+                w, arg = edge_weights(lat, phi, a0)
+            else:
+                grad, _ = gradient_centered(lat, phi)
+                w, arg = face_weights(lat, grad, a0)
+            A = assemble(lat, boundary, w)
+            phi_new = spsolve(A, rhs)
+            phi = (1.0 - damping) * phi_old + damping * phi_new
+            change = float(np.max(np.abs(phi - phi_old)) / (np.max(np.abs(phi)) + 1e-10))
+            entry = {
                 "iteration": iteration + 1,
                 "change": change,
                 "mu_min": float(w.min()),
                 "mu_max": float(w.max()),
                 "mu_mean": float(w.mean()),
-            })
-        if change < tol:
-            converged = True
-            break
+                "wall_since_start_s": time.time() - t_solve,
+            }
+            if journal is not None:
+                journal.append(entry)
+            if journal_fh is not None:
+                journal_fh.write(json.dumps(entry) + "\n")
+                journal_fh.flush()
+                os.fsync(journal_fh.fileno())
+            if progress:
+                print(
+                    f"    iter={iteration + 1} change={change:.3e} "
+                    f"mu_mean={entry['mu_mean']:.4f} t={entry['wall_since_start_s']:.1f}s",
+                    flush=True,
+                )
+            if change < tol:
+                converged = True
+                break
+    finally:
+        if journal_fh is not None:
+            journal_fh.close()
 
     if mode == "edge":
         w, arg = edge_weights(lat, phi, a0)
@@ -444,7 +469,7 @@ def run(N, mode, M=50.0, G_eff=1.0, a0=2.0, r_source=2.0, box_side=20.0,
         boundary_margin=1.5, max_iter=500, tol=1e-4, damping=0.3,
         source_mode="normalized",
         window=(5.0, 8.0), shells=(5.5, 6.5, 7.5), out_dir=None,
-        dump_field=False):
+        dump_field=False, journal_path=None, progress=False):
     h = box_side / (N - 1)
     lat = Lattice(N, h)
     r_max = float(np.max(lat.r))
@@ -471,7 +496,8 @@ def run(N, mode, M=50.0, G_eff=1.0, a0=2.0, r_source=2.0, box_side=20.0,
     journal = []
     t0 = time.time()
     sol = solve_field(lat, rho, boundary, G_eff, a0, mode, max_iter=max_iter,
-                      tol=tol, damping=damping, journal=journal)
+                      tol=tol, damping=damping, journal=journal,
+                      journal_path=journal_path, progress=progress)
     wall = time.time() - t0
     R_sphere = 0.8 * box_side / 2.0
     obs = measure(lat, sol, boundary, G_eff, a0, M, R_sphere, window, shells)
@@ -541,7 +567,7 @@ def run(N, mode, M=50.0, G_eff=1.0, a0=2.0, r_source=2.0, box_side=20.0,
     return record
 
 
-def main(argv=None):
+def _parser():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--modes", nargs="+", default=["edge", "face"])
@@ -552,42 +578,105 @@ def main(argv=None):
     # half-open [5.0, 8.0) == the frozen bins 5.5 / 6.5 / 7.5 (protocol §6)
     ap.add_argument("--window", nargs=2, type=float, default=[5.0, 8.0])
     ap.add_argument("--shells", nargs="+", type=float, default=[5.5, 6.5, 7.5])
-    args = ap.parse_args(argv)
+    # lifecycle (owner decision 2026-12-03, item 2). Internal flags are passed
+    # by the worker to the solver it owns and never by a human call.
+    ap.add_argument("--label", default=None, help="lifecycle run label")
+    ap.add_argument("--solver", action="store_true", help=argparse.SUPPRESS)
+    ap.add_argument("--watch-parent-pipe", action="store_true", help=argparse.SUPPRESS)
+    return ap
+
+
+def solver_main(argv=None):
+    """Solver body: runs in this process, owned by the worker that launched it."""
+    args = _parser().parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
+    if args.watch_parent_pipe:
+        # abrupt worker death (SIGKILL/crash) closes the pipe -> we take our own
+        # process group down instead of writing orphaned results
+        lifecycle.install_parent_pipe_watchdog()
+    stamp = lifecycle.utc().replace(":", "-")
     manifest = {
-        "argv": sys.argv,
+        "argv": list(sys.argv),
         "numpy": np.__version__,
         "scipy": scipy.__version__,
         "python": sys.version,
         "executable": sys.executable,
-        "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "started_utc": lifecycle.utc(),
+        "solver_pid": os.getpid(),
+        "solver_pgid": os.getpgid(0),
+        "watch_parent_pipe": bool(args.watch_parent_pipe),
         "runs": [],
     }
     for N in args.N:
         for smode in args.source_modes:
-          for mode in args.modes:
-            rec = run(N, mode, window=tuple(args.window),
-                      shells=tuple(args.shells), out_dir=args.out,
-                      source_mode=smode, dump_field=args.dump_field)
-            manifest["runs"].append({
-                "N": N, "mode": mode, "source_mode": smode,
-                "path": rec["path"],
-                "field_sha256": rec["field_sha256"],
-                "iterations": rec["iterations"],
-                "converged": rec["converged"],
-                "wall_time_s": rec["wall_time_s"],
-            })
-            print(
-                f"done N={N} mode={mode} src={smode} it={rec['iterations']} "
-                f"conv={rec['converged']} wall={rec['wall_time_s']:.1f}s",
-                flush=True,
-            )
-    manifest["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            for mode in args.modes:
+                tag = mode if smode == "normalized" else f"{mode}_{smode}"
+                jpath = os.path.join(args.out, f"journal_{stamp}_{tag}_N{N}.jsonl")
+                rec = run(N, mode, window=tuple(args.window),
+                          shells=tuple(args.shells), out_dir=args.out,
+                          source_mode=smode, dump_field=args.dump_field,
+                          journal_path=jpath, progress=True)
+                manifest["runs"].append({
+                    "N": N, "mode": mode, "source_mode": smode,
+                    "path": rec["path"],
+                    "journal": jpath,
+                    "field_sha256": rec["field_sha256"],
+                    "iterations": rec["iterations"],
+                    "converged": rec["converged"],
+                    "wall_time_s": rec["wall_time_s"],
+                })
+                print(
+                    f"done N={N} mode={mode} src={smode} it={rec['iterations']} "
+                    f"conv={rec['converged']} wall={rec['wall_time_s']:.1f}s",
+                    flush=True,
+                )
+    manifest["finished_utc"] = lifecycle.utc()
     # Per-invocation manifest, never overwritten (addendum A7). The old
     # fixed name made earlier invocations untraceable.
-    stamp = manifest["started_utc"].replace(":", "-")
     _write_new(os.path.join(args.out, f"manifest_{stamp}.json"), manifest)
+    return 0
+
+
+def worker_main(argv=None):
+    """Worker body: owns the solver process group for this invocation."""
+    argv = list(argv or [])
+    args = _parser().parse_args(argv)
+    os.makedirs(args.out, exist_ok=True)
+    stamp = lifecycle.utc().replace(":", "-")
+    label = args.label or f"matrix_{stamp}"
+    child_argv = [
+        sys.executable, os.path.abspath(__file__), "--solver", "--watch-parent-pipe",
+        *[str(a) for a in argv],
+    ]
+    with lifecycle.owned_solver(
+        child_argv,
+        run_dir=os.path.join(args.out, ".lifecycle"),
+        label=label,
+        log_path=os.path.join(args.out, f"worker_{stamp}.log"),
+    ) as handle:
+        print(json.dumps({
+            "lifecycle": "worker-owned",
+            "worker_pid": os.getpid(),
+            "worker_pgrp": os.getpgid(0),
+            "solver_pid": handle.pid,
+            "solver_pgid": handle.pgid,
+            "registry": handle.registry_path,
+            "log": handle.log_path,
+        }), flush=True)
+        rc = handle.proc.wait()
+        print(json.dumps({
+            "solver_exit": rc,
+            "group_empty_after": lifecycle.group_empty(handle.pgid),
+        }), flush=True)
+    return rc
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if "--solver" in argv:
+        return solver_main([a for a in argv if a != "--solver"])
+    return worker_main(argv)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
