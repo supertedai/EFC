@@ -72,8 +72,8 @@ def main():
     print("-" * 50)
     result = nogo.full_diagnostic()
     print(f"All signs OK:          {result['all_signs_ok']}")
-    print(f"All growth enhanced:   {result['all_growth_enhanced']}")
-    print(f"Verdict:               {result['verdict']}")
+    print(f"All stored Δfσ₈ > 0:  {result['all_growth_enhanced']}")
+    print(f"Verdict (lemma + stored values): {result['verdict']}")
 
     # --- Architectural Summary ---
     print("\n" + "=" * 65)
@@ -89,6 +89,9 @@ Perturbation channel (Poisson + lensing):
   Σ ≈ 1.05 → ENHANCES lensing (via anisotropic stress)
   η ≈ 1.10 → gravitational slip (most discriminating)
   → ACTIVE channel for all EFC effects
+
+Note: the perturbative values above are stated parameters from the
+referenced work, not computed by this script.
 """)
 
 

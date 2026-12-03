@@ -343,6 +343,9 @@ def test_package_prose_does_not_claim_a_growth_computation():
     assert "Growth is ENHANCED" not in ex
     assert "Stored reference fσ₈" in ex
     assert "no growth equation is solved" in ex
+    assert "All growth enhanced" not in ex
+    assert "All stored Δfσ₈ > 0" in ex
+    assert "not computed by this script" in ex
 
     # the stored conclusions must not restate a computed growth history
     index_blob = (PKG / "index.json").read_text(encoding="utf-8")
