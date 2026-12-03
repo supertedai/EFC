@@ -99,6 +99,7 @@
   "source_dois": [
     "10.6084/m9.figshare.31985163",
     "10.6084/m9.figshare.31333414",
+    "10.6084/m9.figshare.31304980",
     "10.6084/m9.figshare.31368433"
   ],
   "parameters": {
@@ -320,7 +321,12 @@
         "Planck 2018 CMB distance priors (l_a, R)",
         "DESI DR1 BAO (DM/rd, DH/rd; 14 points)",
         "three parametrisations: linear α·T(a), exponential G_eff, regime-aware piecewise H(z)"
-      ]
+      ],
+      "reproduction": {
+        "reproduced_in_this_repository": false,
+        "basis": "background_gate_test.py, named by the preprint, is absent from the repository.",
+        "measured": "2026-12-02"
+      }
     },
     {
       "id": "EFC-SIGN-LEMMA",
@@ -383,7 +389,90 @@
             "change_pct": 0.76
           }
         ],
-        "conclusion": "Growth is enhanced at all redshifts — opposite direction from S₈ tension amelioration"
+        "conclusion": "Growth is enhanced at all redshifts — opposite direction from S₈ tension amelioration",
+        "reference_data": {
+          "source": "CLASS v3.3.4",
+          "what": "the ΔH/H table and the fσ₈ values",
+          "reproduced_by_this_module": "partly",
+          "matches_at_stored_precision": 1,
+          "of_rows": 5,
+          "measured_differences_pp": {
+            "0.3": 0.0001,
+            "0.5": -0.0016,
+            "1.0": -0.0034,
+            "2.0": -0.0027,
+            "5.0": -0.0008
+          },
+          "note": "The Python module reproduces the SIGN (ΔE² ≤ 0 at all five redshifts) but not the CLASS magnitudes. The stored values are CLASS v3.3.4 reference data, not output of src/background_nogo.py. Do not present this table as reproduced by the repository."
+        },
+        "growth_enhancement_note": "fsigma8_lcdm and fsigma8_efc are hardcoded CLASS reference values in src/background_nogo.py (lines 142-143). compute_growth_enhancement() only evaluates the ratio; it does not solve the growth equation. change_pct is reproducible arithmetic, not an independent growth calculation."
+      },
+      "reproduction": {
+        "reproduced_in_this_repository": "partly",
+        "sign_of_delta_E2": "reproduced — ΔE² ≤ 0 at all five redshifts",
+        "class_magnitudes": "NOT reproduced (1 of 5 at stored precision): CLASS v3.3.4 reference data",
+        "growth_values": "hardcoded reference values; only the percentage arithmetic is computed",
+        "measured": "2026-12-02"
+      }
+    },
+    {
+      "id": "EFC-FOUR-CHANNEL",
+      "doi": "10.6084/m9.figshare.31304980",
+      "role": "observational_constraint",
+      "status": "observational",
+      "statement": "A one-parameter four-channel consistency test of the linear background coupling (β·T(a)) prefers β = 0.08 at combined Δχ² = −3.89 (~2σ). The coupling is consistent across BAO distances, growth rate, CMB lensing and SN Ia, but is not sufficient for σ₈ suppression.",
+      "scope": "A consistency test of the background coupling amplitude, not a detection. It is neither the BAO–CMB no-go (31985163) nor the sign lemma (31333414).",
+      "conditions": [
+        "BOSS DR12 BAO distances",
+        "BOSS DR12 fσ₈ growth rate",
+        "ACT+SPT+Planck 2025 CMB lensing",
+        "SN Ia"
+      ],
+      "observational_results": {
+        "parameter": "β = 0.08",
+        "channels": [
+          {
+            "name": "BAO distances",
+            "data": "BOSS DR12",
+            "chi2_efc": 1.93,
+            "chi2_lcdm": 5.58,
+            "delta_chi2": -3.65,
+            "status": "PASS"
+          },
+          {
+            "name": "Growth rate",
+            "data": "BOSS DR12 fσ₈",
+            "chi2_efc": 1.09,
+            "chi2_lcdm": 1.34,
+            "delta_chi2": -0.25,
+            "status": "PASS"
+          },
+          {
+            "name": "CMB lensing",
+            "data": "ACT+SPT+Planck 2025",
+            "S8_efc": 0.815,
+            "S8_lcdm": 0.821,
+            "S8_observed": "0.825 ± 0.014",
+            "pull": "-0.71σ",
+            "status": "PASS"
+          },
+          {
+            "name": "SN Ia",
+            "data": "Pantheon+",
+            "max_delta_mu": 0.032,
+            "status": "PASS"
+          }
+        ],
+        "combined_delta_chi2": -3.89,
+        "significance": "~2σ preference",
+        "reference_doi": "10.6084/m9.figshare.31304980",
+        "beta": 0.08,
+        "note": "Background coupling consistent but not sufficient for σ₈ suppression"
+      },
+      "reproduction": {
+        "reproduced_in_this_repository": false,
+        "basis": "No executable in this repository performs the four-channel test. The values are published (31304980) and documented here; they are not recomputed.",
+        "measured": "2026-12-02"
       }
     },
     {
@@ -408,22 +497,16 @@
           "correlation": 0.975,
           "interpretation": "CMB is blind to α; BAO breaks the degeneracy"
         },
-        "four_channel_test": {
-          "beta": 0.08,
-          "channels": [
-            "BAO distances",
-            "Growth rate",
-            "CMB lensing",
-            "SN Ia"
-          ],
-          "combined_delta_chi2": -3.89,
-          "significance": "~2σ preference",
-          "note": "Background coupling consistent but not sufficient for σ₈ suppression"
-        }
+        "four_channel_reference": "separate evidence object EFC-FOUR-CHANNEL (DOI 31304980) — do not read the α-collapse as covering it"
+      },
+      "reproduction": {
+        "reproduced_in_this_repository": false,
+        "basis": "Published observation (31368433); no executable for it here.",
+        "measured": "2026-12-02"
       }
     }
   ],
-  "evidence_objects_note": "Three separate evidence objects with separate provenance. No single paper demonstrates all three; they must not be cited as one composite theorem.",
+  "evidence_objects_note": "Four separate evidence objects with separate provenance. No single paper demonstrates all of them; they must not be cited as one composite theorem.",
   "package_note": {
     "package_name": "EFC_Background_NoGo_Theorem",
     "package_name_status": "historical — retained to keep public URLs stable (decision 2026-12-02)",
@@ -436,16 +519,27 @@
   "reproducibility": {
     "status": "partial",
     "measured": "2026-12-02",
-    "reproducible": [
-      "sign lemma: src/background_nogo.py + examples/verify_nogo.py",
-      "sign lemma verification table: data/sign_lemma_verification.json"
+    "levels": [
+      "published",
+      "documented",
+      "computationally reproduced",
+      "independently validated"
     ],
-    "not_reproducible": [
-      "BAO–CMB no-go Δχ² values (Δχ²_BAO ≈ −14.6, Δχ²_CMB > +100, Δχ²_total ≈ +98.3)"
+    "reproduced": [
+      "sign of ΔE² (≤ 0 at all five redshifts) — src/background_nogo.py",
+      "percentage arithmetic between two stored fσ₈ values — compute_growth_enhancement()"
     ],
+    "not_reproduced": [
+      "CLASS magnitudes: 1 of 5 rows match at stored precision (CLASS v3.3.4 reference data)",
+      "growth dynamics: fσ₈ values are hardcoded; no growth equation is solved",
+      "BAO–CMB Δχ² values: background_gate_test.py absent",
+      "four-channel β/Δχ² values: no executable",
+      "α-collapse: no executable"
+    ],
+    "independently_validated": "none",
     "missing_artifacts": [
       "background_gate_test.py"
     ],
-    "claim_boundary": "Published and documented, but not reproducible from the repository. See REPRODUCIBILITY.md."
+    "claim_boundary": "Published and documented, but not computationally reproduced. See REPRODUCIBILITY.md."
   }
 }

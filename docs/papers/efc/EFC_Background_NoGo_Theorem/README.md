@@ -1,7 +1,7 @@
 # No-Go for Observable EFC Background Modifications from BAO–CMB Joint Constraints
 
 > **Package name note.** This directory is named `EFC_Background_NoGo_Theorem`
-> for historical reasons and to keep public URLs stable. It holds **three**
+> for historical reasons and to keep public URLs stable. It holds **four**
 > evidence objects, and only one of them is a no-go theorem — kept apart on
 > purpose (2026-12-02):
 >
@@ -9,6 +9,7 @@
 > |---|---|---|
 > | BAO–CMB no-go for observable background H(z) modifications — the paper this package publishes | [31985163](https://doi.org/10.6084/m9.figshare.31985163) | structural |
 > | Conditional sign lemma for an additive background gate (EFCLASS Technical Note I) — what `src/background_nogo.py` implements | [31333414](https://doi.org/10.6084/m9.figshare.31333414) | conditional (additive gate, monotone g(a), A>0, closure E(0)=1) |
+> | One-parameter four-channel consistency test of the background coupling — **not** part of the α-collapse | [31304980](https://doi.org/10.6084/m9.figshare.31304980) | observational |
 > | α-collapse under CMB+BAO — a constraint on the linear background coupling, **not** the no-go | [31368433](https://doi.org/10.6084/m9.figshare.31368433) | observational |
 >
 > `src/background_nogo.py` implements the **conditional sign lemma**, not the

@@ -213,3 +213,106 @@ def test_doi_title_status_covers_citation_cff():
     for e in status["entries"]:
         if e["status"] == "working-label":
             assert e["datacite_title"] and e["cff_description"].lower() != e["datacite_title"].lower()
+
+
+# ---------------------------------------------------------------- round 6
+
+def _all_dois(obj, out):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k.endswith("doi") and isinstance(v, str):
+                out.add(v)
+            else:
+                _all_dois(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _all_dois(v, out)
+
+
+def test_every_doi_inside_evidence_objects_is_declared_as_a_source():
+    """The four-channel result carried DOI 31304980 while sitting inside an
+    object whose DOI was 31368433. Every DOI named anywhere in the objects must
+    be declared in source_dois."""
+    index = _load("index.json")
+    doi_set = set()
+    _all_dois(index["evidence_objects"], doi_set)
+    declared = set(index["source_dois"])
+    assert doi_set <= declared, sorted(doi_set - declared)
+
+
+def test_four_channel_result_has_its_own_evidence_object():
+    """β=0.08 / Δχ²=−3.89 is a separate publication (31304980), not part of the
+    α-collapse."""
+    index = _load("index.json")
+    by_id = {o["id"]: o for o in index["evidence_objects"]}
+    assert "EFC-FOUR-CHANNEL" in by_id
+    four = by_id["EFC-FOUR-CHANNEL"]
+    assert four["doi"] == "10.6084/m9.figshare.31304980"
+    assert four["observational_results"]["parameter"] == "β = 0.08"
+
+    alpha = by_id["EFC-ALPHA-COLLAPSE"]["observational_results"]
+    assert "four_channel_test" not in alpha
+    assert "four_channel_reference" in alpha
+
+
+def test_observational_constraints_has_no_composite_conclusion():
+    """The file must not restate the lemma + α-collapse + no-go as one result."""
+    data = json.loads(
+        (PKG / "data" / "observational_constraints.json").read_text(encoding="utf-8")
+    )
+    assert "conclusion" not in data, data.get("conclusion")
+    conclusions = data["conclusions"]
+    for key in ("alpha_collapse", "four_channel", "scope"):
+        assert key in conclusions, key
+    # no single conclusion may name both the lemma and the α-collapse as one claim
+    for key, text in conclusions.items():
+        low = text.lower()
+        if "sign lemma" in low:
+            assert "α → 0" not in text and "alpha-collapse" not in low, key
+
+
+def test_class_table_is_marked_as_reference_data():
+    """The stored ΔH/H table comes from CLASS v3.3.4 and is NOT reproduced by
+    this module at stored precision. The declaration must match the measurement."""
+    import sys
+
+    sys.path.insert(0, str(PKG))
+    try:
+        from src.background_nogo import BackgroundNoGo
+    finally:
+        sys.path.pop(0)
+
+    index = _load("index.json")
+    by_id = {o["id"]: o for o in index["evidence_objects"]}
+    nv = by_id["EFC-SIGN-LEMMA"]["numerical_verification"]
+
+    ref = nv["reference_data"]
+    assert "CLASS" in ref["source"]
+    assert ref["reproduced_by_this_module"] == "partly"
+
+    runner = BackgroundNoGo()
+    measured = sum(
+        1
+        for row in nv["results"]
+        if abs(round(runner.delta_H_over_H(row["z"]), 3) - row["delta_H_over_H_pct"]) < 1e-9
+    )
+    assert measured == ref["matches_at_stored_precision"], (
+        f"declared {ref['matches_at_stored_precision']}, measured {measured}"
+    )
+    assert measured < len(nv["results"]), "if all rows match, the reference-data label is obsolete"
+
+
+def test_growth_values_are_declared_as_stored_reference_values():
+    """fσ₈ is hardcoded; only the ratio is computed. The declaration and the
+    code must agree."""
+    src = (PKG / "src" / "background_nogo.py").read_text(encoding="utf-8")
+    assert "lcdm_fsigma8 = {" in src and "efc_fsigma8 = {" in src
+
+    index = _load("index.json")
+    by_id = {o["id"]: o for o in index["evidence_objects"]}
+    nv = by_id["EFC-SIGN-LEMMA"]["numerical_verification"]
+    note = nv["growth_enhancement_note"].lower()
+    assert "hardcoded" in note
+    assert "ratio" in note
+    assert "does not solve the growth equation" in note
+
