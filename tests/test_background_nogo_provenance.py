@@ -331,3 +331,17 @@ def test_growth_values_are_declared_as_stored_reference_values():
     assert "not compute_growth_enhancement()" in reproduced
 
 
+def test_package_prose_does_not_claim_a_growth_computation():
+    """Round 8: the module and class docstrings still said they computed growth,
+    and the example printed an unqualified 'Growth is ENHANCED'."""
+    src = (PKG / "src" / "background_nogo.py").read_text(encoding="utf-8")
+    ex = (PKG / "examples" / "verify_nogo.py").read_text(encoding="utf-8")
+
+    assert "growth enhancement computation" not in src.lower()
+    assert "the resulting growth enhancement numerically" not in src.lower()
+
+    assert "Growth is ENHANCED" not in ex
+    assert "Stored reference fσ₈" in ex
+    assert "no growth equation is solved" in ex
+
+

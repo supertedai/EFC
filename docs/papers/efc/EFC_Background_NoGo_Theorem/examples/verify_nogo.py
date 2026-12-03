@@ -48,7 +48,7 @@ def main():
     print(f"All signs correct: {'YES' if all_ok else 'NO — CHECK!'}")
 
     # --- Growth Enhancement ---
-    print("\n2. Growth Enhancement at BOSS DR12 Redshifts")
+    print("\n2. Stored reference fσ₈ at BOSS DR12 (CLASS values; ratio only)")
     print("-" * 60)
     print(f"{'z':>6}  {'fσ₈(ΛCDM)':>10}  {'fσ₈(EFC)':>10}  {'Change':>8}")
     print("-" * 60)
@@ -64,7 +64,8 @@ def main():
         print(f"{z:6.2f}  {fl:10.4f}  {fe:10.4f}  +{pct:.2f}%")
 
     print("-" * 60)
-    print("Growth is ENHANCED — opposite direction from σ₈ suppression.")
+    print("Stored reference values give Δfσ₈ > 0 — opposite direction from σ₈ suppression.")
+    print("(Ratio of two stored CLASS values; no growth equation is solved here.)")
 
     # --- Full Diagnostic ---
     print("\n3. Full Diagnostic")

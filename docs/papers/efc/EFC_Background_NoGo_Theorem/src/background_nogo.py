@@ -1,9 +1,9 @@
 """
 Conditional sign lemma for an additive background gate.
 
-Implements the sign lemma and growth enhancement computation demonstrating
-that additive background gate modifications to the Friedmann equation cannot
-suppress σ₈.
+Implements the sign lemma (analytic: ΔE² ≤ 0) and reports the direction of
+ΔH/H. The fσ₈ values it prints are stored CLASS reference values, not a growth
+computation — see REPRODUCIBILITY.md.
 
 Reference: Magnusson (2026), EFCgate Technical Note I,
 doi:10.6084/m9.figshare.31333414
@@ -18,7 +18,7 @@ import math
 
 
 class BackgroundNoGo:
-    """Verify the sign lemma and the resulting growth enhancement numerically.
+    """Verify the sign lemma numerically and report ΔH/H at BOSS DR12 redshifts.
 
     Parameters
     ----------
@@ -116,7 +116,7 @@ class BackgroundNoGo:
         return {z: self.delta_H_over_H(z) for z in boss_redshifts}
 
     def full_diagnostic(self, redshifts=None):
-        """Run complete diagnostic: sign lemma + growth enhancement.
+        """Run the complete diagnostic: sign lemma plus the stored reference fσ₈ comparison.
 
         Returns
         -------
