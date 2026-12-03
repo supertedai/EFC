@@ -136,23 +136,41 @@ non-cell-normalised source do **not** cancel: the discrete source represents
 
 ### 2.1 Continuum limits (`h → 0`)
 
-Expanding along the ±edge of axis `a`, both neighbours share `|ΔΦ|/h → |∂_aΦ|` at leading
-order, so
+The leading-order edge argument is a flux difference, so the nonlinear edge weight must be
+expanded together with the edge difference. Writing `s_a = |∂_aΦ|/a0` and assuming
+`∂_aΦ ≠ 0` for the expanded form,
 
 ```
-edge:  Σ_{j~i} w_ij (Φ_j − Φ_i) = h² Σ_a μ(|∂_aΦ|/a0) ∂_a²Φ + O(h⁴)      (E)
-face:  Σ_{j~i} w_ij (Φ_j − Φ_i) = h² ∇·( μ(|∇Φ|/a0) ∇Φ ) + O(h⁴)          (F)
+edge:  Σ_{j~i} w_ij (Φ_j − Φ_i)
+    = h² Σ_a ∂_a[ μ(s_a) ∂_aΦ ] + O(h⁴)
+    = h² Σ_a [ μ(s_a) + s_a μ'(s_a) ] ∂_a²Φ + O(h⁴)       (E)
+face:  Σ_{j~i} w_ij (Φ_j − Φ_i)
+    = h² ∇·[ μ(|∇Φ|/a0) ∇Φ ] + O(h⁴)                       (F)
 ```
 
-`(E)` applies `μ` **per axis** to the corresponding second derivative; it is anisotropic and
-its cubic symmetry survives the continuum limit. `(F)` is exactly Bekenstein–Milgrom AQUAL.
-They are equal for all admissible `Φ` **iff** `μ` is constant (Newtonian limit) or
-`|∂_xΦ| = |∂_yΦ| = |∂_zΦ|` everywhere (1-D fields, body diagonals) — a measure-zero set for a
-spherically symmetric field. In the deep-MOND limit `(E)` becomes the anisotropic
-`Σ_a |∂_aΦ| ∂_a²Φ = 4πG a0 ρ`, not `∇·(|∇Φ|∇Φ) = 4πG a0 ρ`.
+The first equality in `(E)` is the general form; the second is its local scalar expansion
+away from zero-gradient points. Thus `(E)` is anisotropic in generic multi-axis fields: each
+axis differentiates its own nonlinear flux, whereas `(F)` differentiates an isotropic
+full-vector flux. In the deep-MOND limit, `(E)` has the edge-law form
+`Σ_a ∂_a(|∂_aΦ|∂_aΦ) = 4πG a0 ρ` (up to the sign convention below), not
+`∇·(|∇Φ|∇Φ) = 4πG a0 ρ`.
 
-**Consequence:** the two constitutive laws do **not** share a continuum limit. This is a
-derivation, not a fit, and it is the basis of the classification in §9.
+The equality claim is deliberately weaker than an `iff`: the two operators generally differ
+for multi-axis fields, including a spherical field, but coincide in the Newtonian constant-`μ`
+limit and for a 1-D/plane-symmetric field `Φ=f(x)` (where only one flux component is nonzero).
+Special additional fields may also coincide; no exhaustive equality classification is asserted.
+
+**Sign and `h²` convention.** Throughout this section, `S_i = Σ_{j~i}w_ij(Φ_j−Φ_i)`
+is the negative of `LΦ` for `L=D−A`. With the solver's convention, `S_i = −4πGρ_i h²`
+(and hence the continuum equation is `∇·(...) = −4πGρ`); reversing the potential sign
+`Φ→−Φ` gives the equivalent `+4πGρ` convention used in the displayed deep-MOND shorthand
+above. The paper prints `S_i = +4πGρ_i` without an `h²` factor, while its legacy code uses
+`LΦ=+4πGρ`; the consistent finite-volume scaling is the solver form with `h²`. This
+sign choice does not affect the magnitude-based `C`, but the `h²` factor and source measure do.
+
+**Consequence:** the corrected edge law and `(F)` are different nonlinear continuum operators
+for generic multi-axis fields; they therefore do **not** establish a shared continuum limit.
+This is a derivation, not a fit, and it is the basis of the classification in §9.
 
 ---
 
@@ -233,7 +251,7 @@ cubic mask keeps. **The headline 2×2 collapses to 2 operators × 1 geometry.**
 |---|---|---|---|
 | `C_GA,edge` | `mean_W[g_legacy/√(a0 G M/r²)]`, edge-μ, legacy source, O1 | published table + frozen run `20260216_173103` (reproduced, Gate A) | 2.443 / 2.354 / 2.320 (published, growing domain). Arm at N=21 (same config): **2.443115**. Arm N=31/41 (fixed domain, *different experiment*): 2.648995 / 2.681638 |
 | `C_KT6,face` | `mean_W[g_center/√(a0 G M/r²)]`, face-μ, normalized source, variant D | KT6 frozen raw `outputs/runs/kt6_fixed_box_20261116` (reproduced, Gate B) | 1.161688 / 1.152630 / 1.158414. Arm over KT6's own window `(5,9)`: identical to 1e-6; over `(5,8)`: 1.178308 / 1.171553 / 1.175781 |
-| `C_screen` | `mean_W[g_r/√(a0 G M/r²)]`, `g_r = −g_vec·r̂` (O2 vectors) | this card's matrix | 0.978–0.995 × the magnitude `C` (table §5.4); edge lower than face |
+| `C_screen` | `mean_W[g_r/√(a0 G M/r²)]`, `g_r = −g_vec·r̂` (O2 vectors) | this card's matrix | 0.978–0.995 × the magnitude `C` (profile tables §6.1–§6.3); edge lower than face |
 | `C_closure` | `mean_W[(F(r)/4πr²)/√(a0 G M/r²)]`, `F` = Gauss flux through the shell | this card's matrix | `= f_h·(r_mond/r)` measured: **0.7816** normalized; 0.6298 / 0.7257 / 0.7318 legacy — **identical for edge and face** |
 
 `C_closure` is a flux/mass bookkeeping check, not a constitutive-law probe: because the shell
