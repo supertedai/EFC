@@ -1,6 +1,6 @@
 # Reconciliation — Addendum 01
 
-**Cited by** ADR `ADR-EFC-EVIDENCE-STATUS-FRAMEWORK-2026-12-02`, record **C-6** (`09-records-addendum-01.md` on `main`). That citation points here; this file was not on `main` at the time C-6 was merged, so C-6's provenance reference resolves only once this package lands. Recorded because review `deleg_28474fdd` flagged it as a non-blocking citation gap.
+**Cited by** ADR `ADR-EFC-EVIDENCE-STATUS-FRAMEWORK-2026-12-02`, record **C-6** (`09-records-addendum-01.md` on `main`). C-6's provenance reference resolves once this package lands. For a permanent, branch-independent pointer this file was first committed as **`881a0d0f`** on `wt/t_d73cba46`; later revisions on the same branch supersede it, and the merged `main` copy is canonical. Recorded because review `deleg_28474fdd` flagged the citation as a non-blocking gap.
 
 **Written 2026-12-03, after partial results existed. This is NOT part of the ex-ante protocol.**
 
