@@ -405,7 +405,7 @@
           },
           "note": "The Python module reproduces the SIGN (ΔE² ≤ 0 at all five redshifts) but not the CLASS magnitudes. The stored values are CLASS v3.3.4 reference data, not output of src/background_nogo.py. Do not present this table as reproduced by the repository."
         },
-        "growth_enhancement_note": "fsigma8_lcdm and fsigma8_efc are hardcoded CLASS reference values in src/background_nogo.py (lines 142-143). compute_growth_enhancement() only evaluates the ratio; it does not solve the growth equation. change_pct is reproducible arithmetic, not an independent growth calculation."
+        "growth_enhancement_note": "fsigma8_lcdm and fsigma8_efc are hardcoded CLASS reference values inside full_diagnostic() (src/background_nogo.py lines 142-143); that method evaluates the ratio efc/lcdm - 1 and never solves the growth equation. compute_growth_enhancement() does NOT compute this ratio - it returns Delta-H/H at the BOSS DR12 redshifts. change_pct is reproducible arithmetic, not an independent growth calculation."
       },
       "reproduction": {
         "reproduced_in_this_repository": "partly",
@@ -527,7 +527,7 @@
     ],
     "reproduced": [
       "sign of ΔE² (≤ 0 at all five redshifts) — src/background_nogo.py",
-      "percentage arithmetic between two stored fσ₈ values — compute_growth_enhancement()"
+      "percentage arithmetic between two stored fσ₈ values — full_diagnostic() (not compute_growth_enhancement(), which returns ΔH/H)"
     ],
     "not_reproduced": [
       "CLASS magnitudes: 1 of 5 rows match at stored precision (CLASS v3.3.4 reference data)",

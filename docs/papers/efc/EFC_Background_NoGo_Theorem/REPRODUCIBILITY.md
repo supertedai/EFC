@@ -36,7 +36,9 @@ Published is not documented; documented is not reproduced; reproduced is not val
 
    Agreeing in sign and in order of magnitude is not reproducing the value.
 
-2. **The growth dynamics.** `fsigma8_lcdm` and `fsigma8_efc` are **hardcoded** in `src/background_nogo.py` (lines 142–143). `compute_growth_enhancement()` evaluates the ratio `efc/lcdm − 1`; it does not solve the growth equation and does not call CLASS. `change_pct` is reproducible arithmetic, not a numerical growth calculation.
+2. **The growth dynamics.** `fsigma8_lcdm` and `fsigma8_efc` are **hardcoded** inside `full_diagnostic()` in `src/background_nogo.py` (lines 142–143). That method evaluates the ratio `efc/lcdm − 1`; it does not solve the growth equation and does not call CLASS. `change_pct` is reproducible arithmetic, not a numerical growth calculation.
+
+   Note on naming: `compute_growth_enhancement()` does **not** compute this ratio — it returns ΔH/H at the BOSS DR12 redshifts. The fσ₈ ratio lives in `full_diagnostic()`. The method name is broader than its body; that is a naming defect, not a claim about growth.
 
 ## What is **not** reproducible from this repository
 

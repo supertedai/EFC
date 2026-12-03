@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """
-Verify the conditional sign lemma and the growth enhancement it implies.
+Verify the conditional sign lemma and print the stored reference growth values.
 
-Reproduces the sign lemma verification and growth enhancement computation.
+The sign lemma is computed. The fσ₈ values printed under "growth enhancement"
+are stored CLASS reference values (hardcoded in full_diagnostic); this script
+only evaluates the percentage ratio between them. It does not solve the growth
+equation.
 No external dependencies required (pure stdlib).
 
 Usage:

@@ -303,16 +303,31 @@ def test_class_table_is_marked_as_reference_data():
 
 
 def test_growth_values_are_declared_as_stored_reference_values():
-    """fσ₈ is hardcoded; only the ratio is computed. The declaration and the
-    code must agree."""
+    """fσ₈ is hardcoded; only the ratio is computed — and by full_diagnostic(),
+    not by compute_growth_enhance(), which returns ΔH/H."""
     src = (PKG / "src" / "background_nogo.py").read_text(encoding="utf-8")
-    assert "lcdm_fsigma8 = {" in src and "efc_fsigma8 = {" in src
+
+    def body(name: str) -> str:
+        start = src.index(f"    def {name}(")
+        rest = src[start:]
+        nxt = rest.find("\n    def ", 1)
+        return rest if nxt == -1 else rest[:nxt]
+
+    assert "lcdm_fsigma8" in body("full_diagnostic")
+    assert "lcdm_fsigma8" not in body("compute_growth_enhancement")
+    assert "delta_H_over_H" in body("compute_growth_enhancement")
 
     index = _load("index.json")
     by_id = {o["id"]: o for o in index["evidence_objects"]}
-    nv = by_id["EFC-SIGN-LEMMA"]["numerical_verification"]
-    note = nv["growth_enhancement_note"].lower()
+    note = by_id["EFC-SIGN-LEMMA"]["numerical_verification"]["growth_enhancement_note"].lower()
     assert "hardcoded" in note
-    assert "ratio" in note
-    assert "does not solve the growth equation" in note
+    assert "full_diagnostic()" in note
+    assert "does not compute this ratio" in note or "does not compute" in note
+    assert "solves the growth equation" in note
+    assert "never solves" in note or "does not solve" in note
+
+    reproduced = " ".join(index["reproducibility"]["reproduced"]).lower()
+    assert "full_diagnostic()" in reproduced
+    assert "not compute_growth_enhancement()" in reproduced
+
 
