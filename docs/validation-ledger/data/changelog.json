@@ -5,6 +5,15 @@
   "period_days": 7,
   "changes": [
     {
+      "date": "2026-12-03",
+      "sha": "1010878013d0",
+      "summary": "Close the four owner findings on PR #704",
+      "categories": {
+        "papers": 5
+      },
+      "id": "1010878013d0"
+    },
+    {
       "date": "2026-12-02",
       "sha": "2d0f7040ac1b",
       "summary": "Regenerate the artefacts the sync gates own",
@@ -569,7 +578,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "2d0f7040ac1b2baf485fadf98d083e2e31f1f298",
+    "last_processed_sha": "1010878013d042fd8f20ca9e472e2fa397f4d6e7",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
