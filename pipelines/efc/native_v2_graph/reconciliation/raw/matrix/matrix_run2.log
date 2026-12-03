@@ -1,0 +1,5 @@
+/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py:318: RuntimeWarning: divide by zero encountered in divide
+  g_newton = G_eff * M / lat.r ** 2
+done N=21 mode=edge src=normalized it=13 conv=True wall=6.7s
+done N=21 mode=face src=normalized it=14 conv=True wall=7.5s
+exit=143
