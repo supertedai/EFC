@@ -13,7 +13,8 @@ object (BAO–CMB no-go, alpha-collapse) declared in this package's index.json.
 Exports
 -------
 BackgroundNoGo : class
-    Sign lemma verification and growth enhancement computation.
+    Sign lemma verification and ΔH/H report. The fσ₈ values it returns are
+    stored CLASS reference values, not a growth computation.
 
 Version: 1.0
 DOI: 10.6084/m9.figshare.31333414

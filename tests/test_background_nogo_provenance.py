@@ -344,4 +344,12 @@ def test_package_prose_does_not_claim_a_growth_computation():
     assert "Stored reference fσ₈" in ex
     assert "no growth equation is solved" in ex
 
+    # the stored conclusions must not restate a computed growth history
+    index_blob = (PKG / "index.json").read_text(encoding="utf-8")
+    assert "Growth is enhanced at all redshifts" not in index_blob
+    data = json.loads((PKG / "data" / "sign_lemma_verification.json").read_text(encoding="utf-8"))
+    assert "not a growth calculation" in data["conclusion"]
+    init = (PKG / "src" / "__init__.py").read_text(encoding="utf-8")
+    assert "growth enhancement computation" not in init.lower()
+
 
