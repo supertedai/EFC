@@ -6,6 +6,15 @@
   "changes": [
     {
       "date": "2026-12-03",
+      "sha": "d75cda1eae83",
+      "summary": "Remove the last unqualified growth line from the example output",
+      "categories": {
+        "papers": 2
+      },
+      "id": "d75cda1eae83"
+    },
+    {
+      "date": "2026-12-03",
       "sha": "52f48ae14a2b",
       "summary": "Qualify the two stored conclusions and the package export line",
       "categories": {
@@ -605,7 +614,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "52f48ae14a2ba81f778e899c0ac15ac7dcc5d6cb",
+    "last_processed_sha": "d75cda1eae8340461aa51f97208ca11698601df3",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
