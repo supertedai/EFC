@@ -6,6 +6,15 @@
   "changes": [
     {
       "date": "2026-12-03",
+      "sha": "52f48ae14a2b",
+      "summary": "Qualify the two stored conclusions and the package export line",
+      "categories": {
+        "papers": 4
+      },
+      "id": "52f48ae14a2b"
+    },
+    {
+      "date": "2026-12-03",
       "sha": "db075766e008",
       "summary": "Stop the package prose from claiming a growth computation",
       "categories": {
@@ -596,7 +605,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "db075766e008a0079d1e3d68196a225e555a04c3",
+    "last_processed_sha": "52f48ae14a2ba81f778e899c0ac15ac7dcc5d6cb",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
