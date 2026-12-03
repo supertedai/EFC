@@ -6,6 +6,15 @@
   "changes": [
     {
       "date": "2026-12-03",
+      "sha": "c6ecdf8fbbc1",
+      "summary": "Attribute the fsigma8 ratio to the method that computes it",
+      "categories": {
+        "papers": 4
+      },
+      "id": "c6ecdf8fbbc1"
+    },
+    {
+      "date": "2026-12-03",
       "sha": "1010878013d0",
       "summary": "Close the four owner findings on PR #704",
       "categories": {
@@ -578,7 +587,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "1010878013d042fd8f20ca9e472e2fa397f4d6e7",
+    "last_processed_sha": "c6ecdf8fbbc123bbff736c2ce7e6ea3b3cc474ec",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
