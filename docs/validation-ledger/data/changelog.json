@@ -6,6 +6,15 @@
   "changes": [
     {
       "date": "2026-12-03",
+      "sha": "db075766e008",
+      "summary": "Stop the package prose from claiming a growth computation",
+      "categories": {
+        "papers": 3
+      },
+      "id": "db075766e008"
+    },
+    {
+      "date": "2026-12-03",
       "sha": "c6ecdf8fbbc1",
       "summary": "Attribute the fsigma8 ratio to the method that computes it",
       "categories": {
@@ -587,7 +596,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "c6ecdf8fbbc123bbff736c2ce7e6ea3b3cc474ec",
+    "last_processed_sha": "db075766e008a0079d1e3d68196a225e555a04c3",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
