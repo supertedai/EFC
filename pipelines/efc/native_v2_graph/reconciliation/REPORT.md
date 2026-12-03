@@ -79,7 +79,7 @@ All **12** matrix cells exist, parse, carry 13 radial bins and 22–23 KB, and r
 | normalized | face | `fbe982c59e42` | `3c1b31ab426c` | `7a94fddc6598` |
 | legacy | face | `c4ee05e54804` | `cc2cc59deb5c` | `4ce551d74dfe` |
 
-Full list: `raw/SHA256SUMS`. Independent review must repeat this check rather than inherit it.
+Full list: `raw/SHA256SUMS`. It contains 34 payload entries and deliberately excludes the manifest itself (a self-entry cannot remain valid after the manifest is written). From `reconciliation/raw/`, `sha256sum -c SHA256SUMS` exits 0; independent review must repeat this check rather than inherit it.
 
 ### 1.3 Process exit status — a separate technical failure
 
@@ -638,7 +638,7 @@ env -u PYTHONPATH /opt/venvs/t_123ed6d9/bin/python \
   pipelines/efc/native_v2_graph/reconciliation/harness/final_analysis.py <raw>/matrix
 ```
 
-`analysis_final.json` holds every number in §§4–8. `raw/SHA256SUMS` covers the 35 raw files.
+`analysis_final.json` holds every number in §§4–8. `raw/SHA256SUMS` covers the 34 payload files; the manifest intentionally excludes itself so `sha256sum -c raw/SHA256SUMS` is mechanically exit-0.
 
 ---
 
