@@ -1,5 +1,7 @@
 # Reconciliation — Addendum 01
 
+**Cited by** ADR `ADR-EFC-EVIDENCE-STATUS-FRAMEWORK-2026-12-02`, record **C-6** (`09-records-addendum-01.md` on `main`). That citation points here; this file was not on `main` at the time C-6 was merged, so C-6's provenance reference resolves only once this package lands. Recorded because review `deleg_28474fdd` flagged it as a non-blocking citation gap.
+
 **Written 2026-12-03, after partial results existed. This is NOT part of the ex-ante protocol.**
 
 Frozen protocol: `00-PROTOCOL-FROZEN.md`, commit `9af091e4`, sha256
