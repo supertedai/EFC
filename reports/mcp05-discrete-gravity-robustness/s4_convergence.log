@@ -1,0 +1,29 @@
+
+S4  N=21 h=1.000  (paper box side 20, r_M = 5)
+  stopping rule                 iters  max|dPhi|   residual  C_centred    C_six     s
+  ||dPhi||_inf < 1e-4 (paper)      22   9.24e-05   6.91e-07     1.1476   2.2953   0.2
+  ||dPhi||_inf < 0.01              11   8.38e-03   3.56e-05     1.1474   2.2948   0.1
+  ||dPhi||_inf < 0.001             17   6.69e-04   4.15e-06     1.1476   2.2953   0.2
+  ||dPhi||_inf < 1e-05             28   9.26e-06   8.05e-08     1.1476   2.2953   0.2
+  ||dPhi||_inf < 1e-06             34   9.70e-07   9.38e-09     1.1476   2.2953   0.3
+  fixed 2 iterations                2          -   8.96e-04     1.0721   2.1443   0.0
+  fixed 4 iterations                4          -   4.38e-04     1.1271   2.2543   0.1
+  fixed 8 iterations                8          -   1.04e-04     1.1460   2.2919   0.1
+  fixed 16 iterations              16          -   5.93e-06     1.1476   2.2953   0.2
+  converged (AA, resid<1e-9)       11          -   6.21e-11     1.1476   2.2953   0.1
+
+S4  N=41 h=0.500  (paper box side 20, r_M = 5)
+  stopping rule                 iters  max|dPhi|   residual  C_centred    C_six     s
+  ||dPhi||_inf < 1e-4 (paper)      21   9.92e-05   6.41e-08     1.1406   2.2812  12.8
+  ||dPhi||_inf < 0.01              11   7.03e-03   2.27e-06     1.1404   2.2807   6.7
+  ||dPhi||_inf < 0.001             16   7.81e-04   3.82e-07     1.1406   2.2812   6.7
+  ||dPhi||_inf < 1e-05             27   9.20e-06   7.54e-09     1.1406   2.2812  10.7
+  ||dPhi||_inf < 1e-06             33   9.06e-07   8.86e-10     1.1406   2.2812   8.1
+  fixed 2 iterations                2          -   5.64e-05     1.0656   2.1312   1.2
+  fixed 4 iterations                4          -   2.76e-05     1.1205   2.2410   1.5
+  fixed 8 iterations                8          -   6.63e-06     1.1390   2.2780   3.1
+  fixed 16 iterations              16          -   3.82e-07     1.1406   2.2812   6.7
+  converged (AA, resid<1e-9)       11          -   1.38e-10     1.1406   2.2812   3.7
+-> results_s4_convergence.json
+
+total 63s
