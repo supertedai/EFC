@@ -259,12 +259,24 @@ class BackgroundSolution:
         """Max |E_solver/E_LCDM - 1| — only defined when the solution IS
         the LCDM limit: alpha = gamma0 = 0 AND phi_dot = lambda_dot = 0 at
         z = 0 (otherwise the stiff kinetic energy is not zero and the
-        background is not LCDM). Otherwise None — not 0."""
+        background is not LCDM). Otherwise None — not 0.
+
+        A solution without coverage has no defined limit: None, never the
+        previous run's measured number.
+        """
+        if not _has_coverage(self.status):
+            return None
         return self.diagnostics.get("lcdm_max_rel_error")
 
     @property
     def h_consistency_max_rel(self) -> float:
-        """Max |E_integrated - E_from_eq12|/E along the solution."""
+        """Max |E_integrated - E_from_eq12|/E along the solution.
+
+        NaN when the solution has no coverage — a failed status never presents
+        the previous run's measured number as valid.
+        """
+        if not _has_coverage(self.status):
+            return float("nan")
         return self.diagnostics["h_consistency_max_rel"]
 
     def mu_kz_inputs(self, z: float) -> dict:

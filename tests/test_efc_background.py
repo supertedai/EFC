@@ -575,9 +575,17 @@ def test_gyldighetsporten_er_status_ikke_endelige_tall(monkeypatch):
     assert np.any(np.isfinite(forgiftet.E))
     assert all(np.isnan(v) for v in forgiftet.mu_kz_inputs(z=0.5).values())
 
+    # The measured diagnostics are public reads too: a failed status must not
+    # present the previous run's numbers as valid.
+    assert np.isfinite(forgiftet.diagnostics["h_consistency_max_rel"])
+    assert np.isnan(forgiftet.h_consistency_max_rel)
+    lcdm = EFCBackgroundSolver(LCDM).solve(z_max=1.0, n_points=51)
+    forgiftet_lcdm = replace(lcdm, status="integration_failed: synthetic")
+    assert np.isfinite(forgiftet_lcdm.diagnostics["lcdm_max_rel_error"])
+    assert forgiftet_lcdm.lcdm_max_rel_error is None
+
     monkeypatch.setattr(EFCBackgroundSolver, "solve",
                         lambda self, **kw: forgiftet)
     H = EFCBackgroundEngine().compute({**EFC, "H0": 70.0},
                                       np.array([0.0, 0.5, 1.0]))
     assert not np.any(np.isfinite(H)), H
-
