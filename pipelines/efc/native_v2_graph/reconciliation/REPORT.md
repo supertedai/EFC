@@ -606,7 +606,7 @@ ontology**, not a proof of it.
 | Object | Status in v1.3 | Consequence for this report |
 |---|---|---|
 | Pre-geometric potential | postulated; stands before EF and S | nothing here tests it |
-| `E_f` and `S` | **co-primary** — "Neither is primary" (`QUICKSTART.md:9`) | the phrase "entropy-first" is not used and must not be |
+| `E_f` and `S` | **co-primary** — "Neither is primary" (`QUICKSTART.md:9`) | no framing that privileges one over the other is used, and none should be |
 | Grid | model primitive, not ontologically primary; v1.3's own word is "modell-primitiv" | "first emergent structure" is owner/task shorthand, not a v1.3 quotation |
 | Continuum limit → effective metric | **`ukjent`** — link 3, the weakest link | precisely the requirement MCP-02 could not meet |
 | Metric / gravity | `UTL` with chain `A`; the action presupposes `√−g R` | the operator cannot be called emergent |
