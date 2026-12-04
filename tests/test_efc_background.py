@@ -563,9 +563,10 @@ def test_ode_feil_gir_all_nan_og_ingen_H(monkeypatch, gamma_form, gamma0):
 def test_gyldighetsporten_er_status_og_dekning(monkeypatch):
     """The gate is ``status`` AND real coverage — not ``np.isfinite`` alone.
 
-    A failed solution that happens to carry finite numbers (the old bug) must
-    be rejected by every public read surface. The opposite mismatch — status
-    says ``ok`` but the grid has no coverage — must fail closed too.
+    A solution constructed with a failed status carries no numbers (the
+    dataclass invariant), and every public read fails closed. A caller that
+    forcibly breaks the invariant is still refused by the status gate, in
+    both mismatch directions.
     """
     from dataclasses import replace
 
@@ -573,9 +574,10 @@ def test_gyldighetsporten_er_status_og_dekning(monkeypatch):
     assert sol.status == "ok"
     assert sol.diagnostics, "a valid run must carry its measured diagnostics"
 
-    # 1. Finite grid + failed status: every read surface refuses it.
+    # 1. Construction with a failed status carries no numbers at all.
     forgiftet = replace(sol, status="integration_failed: synthetic")
-    assert np.any(np.isfinite(forgiftet.E))     # the grid alone would pass
+    assert np.all(np.isnan(forgiftet.E))
+    assert np.all(np.isnan(forgiftet.rho_m))
     assert forgiftet.diagnostics == {}
     assert all(np.isnan(v) for v in forgiftet.mu_kz_inputs(z=0.5).values())
     assert np.isnan(forgiftet.h_consistency_max_rel)
@@ -595,9 +597,19 @@ def test_gyldighetsporten_er_status_og_dekning(monkeypatch):
     assert np.isnan(tom.h_consistency_max_rel)
     assert all(np.isnan(v) for v in tom.mu_kz_inputs(z=0.5).values())
 
-    # 3. Engine surface: a poisoned solve gives NaN, not finite H(z).
+    # 3. Force the inconsistent state the invariant forbids — finite grid with
+    # a failed status — and check that every gate still refuses it.
+    tampered = replace(sol)
+    object.__setattr__(tampered, "E", sol.E.copy())
+    object.__setattr__(tampered, "status", "integration_failed: synthetic")
+    assert np.any(np.isfinite(tampered.E))
+    assert not tampered.has_coverage
+    assert tampered.diagnostics == {}
+    assert all(np.isnan(v) for v in tampered.mu_kz_inputs(z=0.5).values())
+
+    # 4. Engine surface: a poisoned solve gives NaN, not finite H(z).
     monkeypatch.setattr(EFCBackgroundSolver, "solve",
-                        lambda self, **kw: forgiftet)
+                        lambda self, **kw: tampered)
     H = EFCBackgroundEngine().compute({**EFC, "H0": 70.0},
                                       np.array([0.0, 0.5, 1.0]))
     assert np.all(np.isnan(H)), H

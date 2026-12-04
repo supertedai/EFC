@@ -233,9 +233,22 @@ def _V0_fra_lukning(params: dict, nonminimal_sign: float,
 # The solution
 # ---------------------------------------------------------------------------
 
-@dataclass
+@dataclass(frozen=True)
 class BackgroundSolution:
-    """The background on a z-grid. NaN where the solver has no coverage."""
+    """The background on a z-grid. NaN where the solver has no coverage.
+
+    Invariant: a solution constructed with a non-coverage status carries no
+    numbers — the state arrays are replaced by fresh all-NaN arrays and the
+    diagnostics are dropped (``__post_init__``). The arrays are the raw
+    measurement record; every derived read (``diagnostics``, the diagnostic
+    properties, ``mu_kz_inputs``, ``EFCBackgroundEngine.compute``) goes
+    through ``has_coverage``. The record is frozen so the invariant cannot be
+    broken by ordinary attribute assignment.
+    """
+
+    #: ndarray fields have no useful field hash: keep the record unhashable,
+    #: as it was before freezing.
+    __hash__ = None  # type: ignore[assignment]
 
     z: np.ndarray
     a: np.ndarray
@@ -253,6 +266,23 @@ class BackgroundSolution:
     honesty: dict
     params: dict
     nonminimal_sign: float
+
+    def __post_init__(self) -> None:
+        """Enforce the coverage invariant at construction (t_6fdf2f77).
+
+        ``solve()`` already returns all-NaN for a failed integration; this also
+        makes ``replace(solution, status=<failed>)`` carry no stale numbers,
+        and keeps the diagnostics from travelling with a failed status. New
+        arrays are used so a shared reference (``replace`` passes the same
+        objects) can never null the source solution.
+        """
+        if not _has_coverage(self.status):
+            for navn in ("a", "E", "rho_m", "phi", "phi_dot", "lam",
+                         "lam_dot"):
+                arr = np.full_like(
+                    np.asarray(getattr(self, navn), dtype=float), np.nan)
+                object.__setattr__(self, navn, arr)
+            object.__setattr__(self, "_diagnostics_raw", {})
 
     # -- derived, named measures -------------------------------------------
 
@@ -285,10 +315,9 @@ class BackgroundSolution:
         background is not LCDM). Otherwise None — not 0.
 
         A solution without coverage has no defined limit: None, never the
-        previous run's measured number.
+        previous run's measured number. The single gate is the ``diagnostics``
+        property, which is empty without coverage.
         """
-        if not self.has_coverage:
-            return None
         return self.diagnostics.get("lcdm_max_rel_error")
 
     @property
@@ -296,11 +325,10 @@ class BackgroundSolution:
         """Max |E_integrated - E_from_eq12|/E along the solution.
 
         NaN when the solution has no coverage — a failed status never presents
-        the previous run's measured number as valid.
+        the previous run's measured number as valid. The single gate is the
+        ``diagnostics`` property, which is empty without coverage.
         """
-        if not self.has_coverage:
-            return float("nan")
-        return self.diagnostics["h_consistency_max_rel"]
+        return self.diagnostics.get("h_consistency_max_rel", float("nan"))
 
     def mu_kz_inputs(self, z: float) -> dict:
         """The background inputs the mu(k,z) module needs, at redshift z.
@@ -554,7 +582,7 @@ class EFCBackgroundSolver:
             out.lam[valid] = Y[5]
             out.lam_dot[valid] = Y[6]
 
-        out._diagnostics_raw = self._diagnostics(out)
+        object.__setattr__(out, "_diagnostics_raw", self._diagnostics(out))
         return out
 
     def _empty_grid(self, z_grid, honesty, status, z_rho_crit
