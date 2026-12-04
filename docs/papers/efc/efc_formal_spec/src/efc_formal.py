@@ -217,6 +217,23 @@ class GridFieldSpec:
     signature: Tuple[int, ...] = (-1, 1, 1, 1)
 
     def emergent_metric_condition(self) -> str:
+        """Declared condition — NOT a derived result.
+
+        The sentence below states an assumption about a coarse-graining
+        procedure. It is not implemented anywhere in this package or in the
+        inspected corpus: there is no averaging operator, no ``l_grid`` field
+        or parameter in any computation, no construction ``state -> g_{mu nu}``,
+        no limit variable and no error control. The string is kept verbatim so
+        the history stands; only its epistemic status is recorded here.
+
+        Cross-reference: E4.2 (``MCP05-E4-1-2-RAPPORT-20261204.md``,
+        sha256 076f3f5a…d107d3884): §2.3 shows that the continuum limit of the
+        printed grid dispersion yields a scalar wave equation for xi, not a
+        metric; §2.4 localises this method as the only place the condition
+        appears. The published specification PDF
+        (DOI 10.6084/m9.figshare.30630500) does not state this condition at
+        all — the sentence is a derived surface, not a primary claim.
+        """
         return "Averaging over grid cells on scales >> l_grid yields smooth g_{mu nu}"
 
     def degrees_of_freedom(self) -> int:
@@ -259,5 +276,5 @@ class EFCFormalSpec:
             lines.append(f"  {k}: {v}")
         lines.append("")
         lines.append(f"Grid: {self.grid.topology}")
-        lines.append(f"  Emergent metric: {self.grid.emergent_metric_condition()}")
+        lines.append(f"  Emergent metric (declared condition, not derived): {self.grid.emergent_metric_condition()}")
         return "\n".join(lines)

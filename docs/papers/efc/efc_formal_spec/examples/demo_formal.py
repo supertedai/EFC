@@ -95,7 +95,7 @@ def demo_grid_field():
     print(f"  Signature: {grid.signature}")
     print(f"  Topology: {grid.topology}")
     print(f"  Metric DOF: {grid.degrees_of_freedom()}")
-    print(f"  Emergent condition: {grid.emergent_metric_condition()}")
+    print(f"  Emergent condition (declared, not derived): {grid.emergent_metric_condition()}")
     assert grid.dimensionality == 4
     assert grid.signature == (-1, 1, 1, 1)
     assert grid.degrees_of_freedom() == 10
