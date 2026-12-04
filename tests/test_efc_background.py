@@ -497,3 +497,125 @@ def test_mu_kz_inngangene_utenfor_domenet_er_nan():
     sol = EFCBackgroundSolver(params).solve(z_max=1.0, n_points=101)
     innganger = sol.mu_kz_inputs(z=1.0)
     assert all(np.isnan(v) for v in innganger.values())
+
+
+# ---------------------------------------------------------------------------
+# 8. A failed integration is not coverage (t_6fdf2f77)
+# ---------------------------------------------------------------------------
+
+#: The two measured failure cases from t_223c16c5 §1.5, with their own
+#: Gamma forms. Both make solve_ivp return success = False (not raise), which
+#: used to leave the raw dense-output values in the grid — finite numbers for
+#: z the solver never covered, including an absurd negative H(z).
+_BROKEN = {
+    "alpha": 0.01,
+    "k0": 1.0,
+    "omega_crit": 1.0e3,
+    "Omega_m": 0.3,
+    "V0": None,
+    "phi0": 0.0,
+    "phi_dot0": 0.0,
+    "lam0": 0.0,
+    "lam_dot0": 0.0,
+}
+
+
+def _gamma_x1_rho(gamma0, x):
+    """X1_rho: Gamma = gamma0 * rho/rho_crit (the card's first case)."""
+    return gamma0 * np.asarray(x, float)
+
+
+def _gamma_x3_rho32(gamma0, x):
+    """X3_rho32: Gamma = gamma0 * |x|^{3/2}/(1+|x|) (the card's second case)."""
+    x = np.abs(np.asarray(x, float))
+    return gamma0 * x ** 1.5 / (1.0 + x)
+
+
+@pytest.mark.parametrize("gamma_form,gamma0", [
+    (_gamma_x1_rho, 316.0),        # X1: last admissible / first broken gamma0
+    (_gamma_x3_rho32, 1.0e4),      # X3: first broken gamma0
+])
+def test_ode_feil_gir_all_nan_og_ingen_H(monkeypatch, gamma_form, gamma0):
+    """success = False must leave NO numbers in the grid.
+
+    The solver's contract is «NaN where the solver has no coverage»; that must
+    hold whether the failure arrives as a raised exception or as
+    ``res.success == False``. The public engine surface must say NaN too, not
+    a plausible low-z value followed by an absurd negative H(z).
+    """
+    import efc_inference.engine.efc_background as bg_module
+
+    monkeypatch.setattr(bg_module, "gamma_of_rho", gamma_form)
+    params = {**_BROKEN, "gamma0": gamma0, "H0": 70.0}
+
+    sol = EFCBackgroundSolver(params).solve(z_max=3.0, n_points=601)
+    assert sol.status.startswith("integration_failed:"), sol.status
+    # The contract is NaN — an inf would also pass an isfinite() check.
+    assert np.all(np.isnan(sol.E))
+    assert np.all(np.isnan(sol.rho_m))
+    assert np.all(np.isnan(sol.phi))
+    assert all(np.isnan(v) for v in sol.mu_kz_inputs(z=1.0).values())
+
+    H = EFCBackgroundEngine().compute(params, np.array([0.5, 1.0, 2.0, 3.0]))
+    assert np.all(np.isnan(H)), H
+
+
+def test_gyldighetsporten_er_status_og_dekning(monkeypatch):
+    """The gate is ``status`` AND real coverage — not ``np.isfinite`` alone.
+
+    A solution constructed with a failed status carries no numbers (the
+    dataclass invariant), and every public read fails closed. A caller that
+    forcibly breaks the invariant is still refused by the status gate, in
+    both mismatch directions.
+    """
+    from dataclasses import FrozenInstanceError, replace
+
+    sol = EFCBackgroundSolver(EFC).solve(z_max=1.0, n_points=51)
+    assert sol.status == "ok"
+    assert sol.diagnostics, "a valid run must carry its measured diagnostics"
+
+    # The record is frozen: ordinary assignment cannot break the invariant.
+    uforanderlig = replace(sol)
+    with pytest.raises(FrozenInstanceError):
+        setattr(uforanderlig, "status", "integration_failed: synthetic")
+    assert uforanderlig.status == "ok"
+
+    # 1. Construction with a failed status carries no numbers at all.
+    forgiftet = replace(sol, status="integration_failed: synthetic")
+    assert np.all(np.isnan(forgiftet.E))
+    assert np.all(np.isnan(forgiftet.rho_m))
+    assert forgiftet.diagnostics == {}
+    assert all(np.isnan(v) for v in forgiftet.mu_kz_inputs(z=0.5).values())
+    assert np.isnan(forgiftet.h_consistency_max_rel)
+
+    # ... including the LCDM limit, where the diagnostic property has a value.
+    lcdm = EFCBackgroundSolver(LCDM).solve(z_max=1.0, n_points=51)
+    assert lcdm.lcdm_max_rel_error is not None
+    assert np.isfinite(lcdm.lcdm_max_rel_error)
+    forgiftet_lcdm = replace(lcdm, status="integration_failed: synthetic")
+    assert forgiftet_lcdm.diagnostics == {}
+    assert forgiftet_lcdm.lcdm_max_rel_error is None
+
+    # 2. The opposite mismatch: status says ok, the grid has no coverage.
+    tom = replace(sol, E=np.full_like(sol.E, np.nan))
+    assert not tom.has_coverage
+    assert tom.diagnostics == {}
+    assert np.isnan(tom.h_consistency_max_rel)
+    assert all(np.isnan(v) for v in tom.mu_kz_inputs(z=0.5).values())
+
+    # 3. Force the inconsistent state the invariant forbids — finite grid with
+    # a failed status — and check that every gate still refuses it.
+    tampered = replace(sol)
+    object.__setattr__(tampered, "E", sol.E.copy())
+    object.__setattr__(tampered, "status", "integration_failed: synthetic")
+    assert np.any(np.isfinite(tampered.E))
+    assert not tampered.has_coverage
+    assert tampered.diagnostics == {}
+    assert all(np.isnan(v) for v in tampered.mu_kz_inputs(z=0.5).values())
+
+    # 4. Engine surface: a poisoned solve gives NaN, not finite H(z).
+    monkeypatch.setattr(EFCBackgroundSolver, "solve",
+                        lambda self, **kw: tampered)
+    H = EFCBackgroundEngine().compute({**EFC, "H0": 70.0},
+                                      np.array([0.0, 0.5, 1.0]))
+    assert np.all(np.isnan(H)), H
