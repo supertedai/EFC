@@ -247,12 +247,35 @@ class BackgroundSolution:
     lam_dot: np.ndarray        # d lam/d tau
     status: str
     z_rho_crit: float | None
-    diagnostics: dict
+    #: Raw measurement record. Read through the ``diagnostics`` property: a
+    #: failed status or an all-NaN grid must never present these as valid.
+    _diagnostics_raw: dict
     honesty: dict
     params: dict
     nonminimal_sign: float
 
     # -- derived, named measures -------------------------------------------
+
+    @property
+    def has_coverage(self) -> bool:
+        """True only when status says coverage AND the grid carries finite E.
+
+        The two can disagree only when a caller constructs or mutates the
+        dataclass by hand; every read surface then fails closed instead of
+        trusting either half alone (t_6fdf2f77).
+        """
+        return _has_coverage(self.status) and bool(np.any(np.isfinite(self.E)))
+
+    @property
+    def diagnostics(self) -> dict:
+        """The measured diagnostics — empty when the solution has no coverage.
+
+        ``_diagnostics_raw`` is the measurement record; this read never
+        presents it as valid for a failed status or an all-NaN grid.
+        """
+        if not self.has_coverage:
+            return {}
+        return self._diagnostics_raw
 
     @property
     def lcdm_max_rel_error(self) -> float | None:
@@ -264,7 +287,7 @@ class BackgroundSolution:
         A solution without coverage has no defined limit: None, never the
         previous run's measured number.
         """
-        if not _has_coverage(self.status):
+        if not self.has_coverage:
             return None
         return self.diagnostics.get("lcdm_max_rel_error")
 
@@ -275,7 +298,7 @@ class BackgroundSolution:
         NaN when the solution has no coverage — a failed status never presents
         the previous run's measured number as valid.
         """
-        if not _has_coverage(self.status):
+        if not self.has_coverage:
             return float("nan")
         return self.diagnostics["h_consistency_max_rel"]
 
@@ -293,7 +316,7 @@ class BackgroundSolution:
             return float(np.interp(z, self.z, arr))
 
         keys = ("phi_bar", "phi_dot_bar", "rho_bar", "lambda_dot_bar")
-        if not _has_coverage(self.status):
+        if not self.has_coverage:
             return {k: float("nan") for k in keys}
         valid = np.isfinite(self.E)
         if not np.any(valid) or z > float(np.nanmax(self.z[valid])):
@@ -531,7 +554,7 @@ class EFCBackgroundSolver:
             out.lam[valid] = Y[5]
             out.lam_dot[valid] = Y[6]
 
-        out.diagnostics = self._diagnostics(out)
+        out._diagnostics_raw = self._diagnostics(out)
         return out
 
     def _empty_grid(self, z_grid, honesty, status, z_rho_crit
@@ -541,7 +564,7 @@ class EFCBackgroundSolver:
             z=z_grid.copy(), a=nan.copy(), E=nan.copy(), rho_m=nan.copy(),
             phi=nan.copy(), phi_dot=nan.copy(), lam=nan.copy(),
             lam_dot=nan.copy(), status=status, z_rho_crit=z_rho_crit,
-            diagnostics={}, honesty=honesty, params=dict(self.params),
+            _diagnostics_raw={}, honesty=honesty, params=dict(self.params),
             nonminimal_sign=self.nonminimal_sign)
 
     # -- the measurements --------------------------------------------------
@@ -639,7 +662,7 @@ class EFCBackgroundEngine(EFCEngine):
             params_dict, nonminimal_sign=params_dict.get(
                 "nonminimal_sign", NONMINIMAL_SIGN_DEFAULT))
         sol = solver.solve(z_max=float(np.max(z)), n_points=2001)
-        if not _has_coverage(sol.status):
+        if not sol.has_coverage:
             return np.full_like(z, np.nan)
         ok = np.isfinite(sol.E)
         if not np.any(ok):

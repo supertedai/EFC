@@ -550,42 +550,54 @@ def test_ode_feil_gir_all_nan_og_ingen_H(monkeypatch, gamma_form, gamma0):
 
     sol = EFCBackgroundSolver(params).solve(z_max=3.0, n_points=601)
     assert sol.status.startswith("integration_failed:"), sol.status
-    assert not np.any(np.isfinite(sol.E))
-    assert not np.any(np.isfinite(sol.rho_m))
-    assert not np.any(np.isfinite(sol.phi))
+    # The contract is NaN — an inf would also pass an isfinite() check.
+    assert np.all(np.isnan(sol.E))
+    assert np.all(np.isnan(sol.rho_m))
+    assert np.all(np.isnan(sol.phi))
     assert all(np.isnan(v) for v in sol.mu_kz_inputs(z=1.0).values())
 
     H = EFCBackgroundEngine().compute(params, np.array([0.5, 1.0, 2.0, 3.0]))
-    assert not np.any(np.isfinite(H)), H
+    assert np.all(np.isnan(H)), H
 
 
-def test_gyldighetsporten_er_status_ikke_endelige_tall(monkeypatch):
-    """The gate is ``status`` — not ``np.isfinite``.
+def test_gyldighetsporten_er_status_og_dekning(monkeypatch):
+    """The gate is ``status`` AND real coverage — not ``np.isfinite`` alone.
 
     A failed solution that happens to carry finite numbers (the old bug) must
-    still be rejected by both public surfaces. This pins the status gate
-    itself, independently of what solve() writes into the grid.
+    be rejected by every public read surface. The opposite mismatch — status
+    says ``ok`` but the grid has no coverage — must fail closed too.
     """
     from dataclasses import replace
 
     sol = EFCBackgroundSolver(EFC).solve(z_max=1.0, n_points=51)
     assert sol.status == "ok"
-    forgiftet = replace(sol, status="integration_failed: synthetic")
-    # The grid alone would pass an isfinite gate:
-    assert np.any(np.isfinite(forgiftet.E))
-    assert all(np.isnan(v) for v in forgiftet.mu_kz_inputs(z=0.5).values())
+    assert sol.diagnostics, "a valid run must carry its measured diagnostics"
 
-    # The measured diagnostics are public reads too: a failed status must not
-    # present the previous run's numbers as valid.
-    assert np.isfinite(forgiftet.diagnostics["h_consistency_max_rel"])
+    # 1. Finite grid + failed status: every read surface refuses it.
+    forgiftet = replace(sol, status="integration_failed: synthetic")
+    assert np.any(np.isfinite(forgiftet.E))     # the grid alone would pass
+    assert forgiftet.diagnostics == {}
+    assert all(np.isnan(v) for v in forgiftet.mu_kz_inputs(z=0.5).values())
     assert np.isnan(forgiftet.h_consistency_max_rel)
+
+    # ... including the LCDM limit, where the diagnostic property has a value.
     lcdm = EFCBackgroundSolver(LCDM).solve(z_max=1.0, n_points=51)
+    assert lcdm.lcdm_max_rel_error is not None
+    assert np.isfinite(lcdm.lcdm_max_rel_error)
     forgiftet_lcdm = replace(lcdm, status="integration_failed: synthetic")
-    assert np.isfinite(forgiftet_lcdm.diagnostics["lcdm_max_rel_error"])
+    assert forgiftet_lcdm.diagnostics == {}
     assert forgiftet_lcdm.lcdm_max_rel_error is None
 
+    # 2. The opposite mismatch: status says ok, the grid has no coverage.
+    tom = replace(sol, E=np.full_like(sol.E, np.nan))
+    assert not tom.has_coverage
+    assert tom.diagnostics == {}
+    assert np.isnan(tom.h_consistency_max_rel)
+    assert all(np.isnan(v) for v in tom.mu_kz_inputs(z=0.5).values())
+
+    # 3. Engine surface: a poisoned solve gives NaN, not finite H(z).
     monkeypatch.setattr(EFCBackgroundSolver, "solve",
                         lambda self, **kw: forgiftet)
     H = EFCBackgroundEngine().compute({**EFC, "H0": 70.0},
                                       np.array([0.0, 0.5, 1.0]))
-    assert not np.any(np.isfinite(H)), H
+    assert np.all(np.isnan(H)), H
