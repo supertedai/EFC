@@ -1,0 +1,12 @@
+/opt/venvs/t_123ed6d9/lib/python3.12/site-packages/scipy/sparse/_index.py:216: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil and dok are more efficient.
+  self._set_arrayXarray(i, j, x)
+KT6 N=21 h=1.00000000 f_h=0.805722 source_solves=2 complete; D_C=1.161688
+KT6 output: /opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/gateB_kt6/kt6_physical_normalization.json
+GATE_B N=21 done in 69.4s
+KT6 N=31 h=0.66666667 f_h=0.928404 source_solves=2 complete; D_C=1.152630
+KT6 output: /opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/gateB_kt6/kt6_physical_normalization.json
+GATE_B N=31 done in 378.7s
+KT6 N=41 h=0.50000000 f_h=0.936279 source_solves=2 complete; D_C=1.158414
+KT6 output: /opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/gateB_kt6/kt6_physical_normalization.json
+GATE_B N=41 done in 1419.5s
+exit=0
