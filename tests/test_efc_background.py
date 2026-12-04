@@ -497,3 +497,87 @@ def test_mu_kz_inngangene_utenfor_domenet_er_nan():
     sol = EFCBackgroundSolver(params).solve(z_max=1.0, n_points=101)
     innganger = sol.mu_kz_inputs(z=1.0)
     assert all(np.isnan(v) for v in innganger.values())
+
+
+# ---------------------------------------------------------------------------
+# 8. A failed integration is not coverage (t_6fdf2f77)
+# ---------------------------------------------------------------------------
+
+#: The two measured failure cases from t_223c16c5 §1.5, with their own
+#: Gamma forms. Both make solve_ivp return success = False (not raise), which
+#: used to leave the raw dense-output values in the grid — finite numbers for
+#: z the solver never covered, including an absurd negative H(z).
+_BROKEN = {
+    "alpha": 0.01,
+    "k0": 1.0,
+    "omega_crit": 1.0e3,
+    "Omega_m": 0.3,
+    "V0": None,
+    "phi0": 0.0,
+    "phi_dot0": 0.0,
+    "lam0": 0.0,
+    "lam_dot0": 0.0,
+}
+
+
+def _gamma_x1_rho(gamma0, x):
+    """X1_rho: Gamma = gamma0 * rho/rho_crit (the card's first case)."""
+    return gamma0 * np.asarray(x, float)
+
+
+def _gamma_x3_rho32(gamma0, x):
+    """X3_rho32: Gamma = gamma0 * |x|^{3/2}/(1+|x|) (the card's second case)."""
+    x = np.abs(np.asarray(x, float))
+    return gamma0 * x ** 1.5 / (1.0 + x)
+
+
+@pytest.mark.parametrize("gamma_form,gamma0", [
+    (_gamma_x1_rho, 316.0),        # X1: last admissible / first broken gamma0
+    (_gamma_x3_rho32, 1.0e4),      # X3: first broken gamma0
+])
+def test_ode_feil_gir_all_nan_og_ingen_H(monkeypatch, gamma_form, gamma0):
+    """success = False must leave NO numbers in the grid.
+
+    The solver's contract is «NaN where the solver has no coverage»; that must
+    hold whether the failure arrives as a raised exception or as
+    ``res.success == False``. The public engine surface must say NaN too, not
+    a plausible low-z value followed by an absurd negative H(z).
+    """
+    import efc_inference.engine.efc_background as bg_module
+
+    monkeypatch.setattr(bg_module, "gamma_of_rho", gamma_form)
+    params = {**_BROKEN, "gamma0": gamma0, "H0": 70.0}
+
+    sol = EFCBackgroundSolver(params).solve(z_max=3.0, n_points=601)
+    assert sol.status.startswith("integration_failed:"), sol.status
+    assert not np.any(np.isfinite(sol.E))
+    assert not np.any(np.isfinite(sol.rho_m))
+    assert not np.any(np.isfinite(sol.phi))
+    assert all(np.isnan(v) for v in sol.mu_kz_inputs(z=1.0).values())
+
+    H = EFCBackgroundEngine().compute(params, np.array([0.5, 1.0, 2.0, 3.0]))
+    assert not np.any(np.isfinite(H)), H
+
+
+def test_gyldighetsporten_er_status_ikke_endelige_tall(monkeypatch):
+    """The gate is ``status`` — not ``np.isfinite``.
+
+    A failed solution that happens to carry finite numbers (the old bug) must
+    still be rejected by both public surfaces. This pins the status gate
+    itself, independently of what solve() writes into the grid.
+    """
+    from dataclasses import replace
+
+    sol = EFCBackgroundSolver(EFC).solve(z_max=1.0, n_points=51)
+    assert sol.status == "ok"
+    forgiftet = replace(sol, status="integration_failed: synthetic")
+    # The grid alone would pass an isfinite gate:
+    assert np.any(np.isfinite(forgiftet.E))
+    assert all(np.isnan(v) for v in forgiftet.mu_kz_inputs(z=0.5).values())
+
+    monkeypatch.setattr(EFCBackgroundSolver, "solve",
+                        lambda self, **kw: forgiftet)
+    H = EFCBackgroundEngine().compute({**EFC, "H0": 70.0},
+                                      np.array([0.0, 0.5, 1.0]))
+    assert not np.any(np.isfinite(H)), H
+

@@ -170,6 +170,19 @@ def gamma_prime_of_rho(gamma0: float, rho_over_crit: float) -> float:
 #: stopped at rho_crit (status + z_rho_crit), and the points after are NaN.
 VEGG_EPS = 1e-9
 
+#: Statuses that leave usable coverage on the returned grid. ``"ok"`` is the
+#: full solution; ``"rho_crit_reached"`` stopped honestly at the domain wall
+#: (finite up to ``z_rho_crit``, NaN after). Every other status means NO
+#: coverage — and finite numbers on the grid never overrule that status.
+#: This is the gate; ``np.isfinite`` is not (it is true for a destroyed
+#: solution, t_6fdf2f77).
+COVERAGE_STATUSES = ("ok", "rho_crit_reached")
+
+
+def _has_coverage(status: str) -> bool:
+    """True only for statuses that leave usable coverage on the grid."""
+    return status in COVERAGE_STATUSES
+
 
 def _x_num(rho_over_crit: float) -> float:
     """rho/rho_crit clipped to the wall (VEGG_EPS inside rho_crit)."""
@@ -267,8 +280,10 @@ class BackgroundSolution:
         def _at_z(arr):
             return float(np.interp(z, self.z, arr))
 
-        valid = np.isfinite(self.E)
         keys = ("phi_bar", "phi_dot_bar", "rho_bar", "lambda_dot_bar")
+        if not _has_coverage(self.status):
+            return {k: float("nan") for k in keys}
+        valid = np.isfinite(self.E)
         if not np.any(valid) or z > float(np.nanmax(self.z[valid])):
             return {k: float("nan") for k in keys}
         return {
@@ -476,9 +491,19 @@ class EFCBackgroundSolver:
         z_rho_crit = None
         if res.t_events and len(res.t_events[0]) > 0:
             z_rho_crit = float(res.t_events[0][0])
-        status = "rho_crit_reached" if z_rho_crit is not None else "ok"
-        if not res.success and status == "ok":
-            status = f"integration_failed: {res.message}"
+        if z_rho_crit is not None:
+            status = "rho_crit_reached"
+        elif not res.success:
+            # solve_ivp can return with success=False instead of raising. Its
+            # dense output then still interpolates numbers for z it never
+            # covered — raw values from a destroyed solution. The grid is NaN
+            # in BOTH failure branches: «NaN where the solver has no coverage».
+            return self._empty_grid(
+                z_grid, honesty,
+                status=f"integration_failed: {res.message}",
+                z_rho_crit=None)
+        else:
+            status = "ok"
 
         valid = z_grid <= (z_rho_crit if z_rho_crit is not None
                            else float(z_max) + 1e-12)
@@ -602,6 +627,8 @@ class EFCBackgroundEngine(EFCEngine):
             params_dict, nonminimal_sign=params_dict.get(
                 "nonminimal_sign", NONMINIMAL_SIGN_DEFAULT))
         sol = solver.solve(z_max=float(np.max(z)), n_points=2001)
+        if not _has_coverage(sol.status):
+            return np.full_like(z, np.nan)
         ok = np.isfinite(sol.E)
         if not np.any(ok):
             return np.full_like(z, np.nan)
