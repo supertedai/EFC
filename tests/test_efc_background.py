@@ -568,11 +568,17 @@ def test_gyldighetsporten_er_status_og_dekning(monkeypatch):
     forcibly breaks the invariant is still refused by the status gate, in
     both mismatch directions.
     """
-    from dataclasses import replace
+    from dataclasses import FrozenInstanceError, replace
 
     sol = EFCBackgroundSolver(EFC).solve(z_max=1.0, n_points=51)
     assert sol.status == "ok"
     assert sol.diagnostics, "a valid run must carry its measured diagnostics"
+
+    # The record is frozen: ordinary assignment cannot break the invariant.
+    uforanderlig = replace(sol)
+    with pytest.raises(FrozenInstanceError):
+        setattr(uforanderlig, "status", "integration_failed: synthetic")
+    assert uforanderlig.status == "ok"
 
     # 1. Construction with a failed status carries no numbers at all.
     forgiftet = replace(sol, status="integration_failed: synthetic")
