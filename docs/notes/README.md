@@ -20,6 +20,7 @@ contain open questions, partial results, and provisional conclusions.
 
 ```
 docs/notes/
+├── DELIVERABLE_INGEST.md          # Procedure: research-session deliverables → hash-verified PR (2026-12-04)
 ├── EFC_Content_Source_Policy_v1.0.md  # Source/content policy for external news + research (2026-08-19)
 ├── EFC_native_v2_graph_spec.md   # v2 graph kernel specification
 ├── growth_bug_2026.md            # Growth ODE friction correction + reproducer audit (2026-04-19)
@@ -28,6 +29,21 @@ docs/notes/
 ```
 
 ## File Descriptions
+
+### DELIVERABLE_INGEST.md
+
+**Full title**: Deliverable ingest — from a research session's working directory to a pull request
+**Status**: Procedure (2026-12-04), implemented by `scripts/ingest_deliverables.py`
+
+Research sessions on the Hermes server leave their deliverables in a working
+directory with `sha256sum` manifests; none of it reached git, so none of it
+was indexed. The procedure verifies every file against its manifest
+(fail-closed), copies the verified files under `docs/notes/<series>/<date>/`
+or next to the producing pipeline, records each file as `forelopig` unless a
+working-memory entry is named as the settlement, and commits only that
+directory. Push and draft PR follow independent review; the working-memory
+entry then points back as `EFC:<path>@<commit>`. Merge and publication stay
+with the owner.
 
 ### EFC_Content_Source_Policy_v1.0.md
 
