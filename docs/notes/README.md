@@ -21,6 +21,7 @@ contain open questions, partial results, and provisional conclusions.
 ```
 docs/notes/
 ├── DELIVERABLE_INGEST.md          # Procedure: research-session deliverables → hash-verified PR (2026-12-04)
+├── MCP-05/2026-12-04/            # MCP-05 deliverables, hash-pinned, mostly provisional — see its README.md and INGEST.json
 ├── EFC_Content_Source_Policy_v1.0.md  # Source/content policy for external news + research (2026-08-19)
 ├── EFC_native_v2_graph_spec.md   # v2 graph kernel specification
 ├── growth_bug_2026.md            # Growth ODE friction correction + reproducer audit (2026-04-19)
