@@ -45,6 +45,10 @@ STATUSES = ("forelopig", "settled")
 # it belongs with the notes, or with the pipeline that produced it -- never in
 # docs/public/, the ledger or a paper package.
 ALLOWED_DEST_ROOTS = ("docs/notes/", "pipelines/")
+# Names the tool writes into the target directory itself. A deliverable with
+# one of these names would be overwritten by the generated file, so it is
+# refused at verification.
+RESERVED_NAMES = frozenset({"README.md", "INGEST.json", "SHA256SUMS", "manifests"})
 MANIFEST_LINE = re.compile(r"^(?P<sha>[0-9a-fA-F]{64}) [ *](?P<name>.+)$")
 MEMORY_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{2,127}$")
 CARD_ID = re.compile(r"^t_[0-9a-f]{8}$")
@@ -104,6 +108,9 @@ def verify(source: Path, manifests: list[Path]) -> dict:
         if not safe_name(name):
             rec["verdict"], rec["reason"] = "unsafe-path", "entry is not a plain file name in the source directory"
             continue
+        if name in RESERVED_NAMES:
+            rec["verdict"], rec["reason"] = "unsafe-path", "name is reserved for a file the tool generates"
+            continue
         if len(declared) > 1:
             rec["verdict"], rec["reason"] = "conflict", "manifests disagree about this file's hash"
             continue
@@ -128,7 +135,45 @@ def check_dest(repo: Path, dest: str) -> Path:
     text = rel.as_posix()
     if not any(text.startswith(root) and len(text) > len(root) for root in ALLOWED_DEST_ROOTS):
         raise IngestError(f"--dest must be a subdirectory under one of {ALLOWED_DEST_ROOTS}: {dest}")
-    return repo / rel
+    target = repo / rel
+    # A symlink anywhere on the way would let a copy land outside the tree.
+    probe = repo
+    for part in rel.parts:
+        probe = probe / part
+        if probe.is_symlink():
+            raise IngestError(f"--dest passes through a symlink: {probe}")
+    if not str(target.resolve()).startswith(str(repo.resolve()) + "/"):
+        raise IngestError(f"--dest resolves outside the repository: {dest}")
+    return target
+
+
+def check_dest_contents(dest: Path, names: set[str], manifests: set[str]) -> None:
+    """The target directory may hold only what this run writes.
+
+    A file left by an earlier run with a different set would otherwise be
+    committed by `git add` with no status and no line in SHA256SUMS, while
+    the README listed it as left out. Re-running the same set is allowed:
+    those names are overwritten only by identical content (checked at copy).
+    """
+    if not dest.exists():
+        return
+    allowed = names | {"README.md", "INGEST.json", "SHA256SUMS"}
+    stray = []
+    for p in sorted(dest.rglob("*")):
+        rel = p.relative_to(dest).as_posix()
+        if p.is_symlink():
+            stray.append(rel + " (symlink)")
+        elif p.is_dir():
+            if rel != "manifests":
+                stray.append(rel + "/")
+        elif rel.startswith("manifests/"):
+            if rel[len("manifests/"):] not in manifests:
+                stray.append(rel)
+        elif rel not in allowed:
+            stray.append(rel)
+    if stray:
+        raise IngestError(f"{dest} already holds files this run would not write: {stray}; "
+                          "use a new directory, or remove them first")
 
 
 def parse_settled(values: list[str]) -> dict[str, str]:
@@ -173,6 +218,8 @@ def render_readme(meta: dict) -> str:
     if meta["excluded"]:
         out += ["", "## Left out (not verified against its manifest)", "",
                 "| File | Verdict | Reason |", "|---|---|---|", left]
+    if meta["notes"]:
+        out += ["", "## Notes recorded at ingest", ""] + [f"- {n}" for n in meta["notes"]]
     if meta["unmanifested"]:
         out += ["", "## In the source, but in no manifest (not ingested)", "",
                 ", ".join(f"`{n}`" for n in meta["unmanifested"])]
@@ -212,6 +259,7 @@ def ingest(args: argparse.Namespace) -> dict:
 
     dest = check_dest(repo, args.dest)
     manifest_names = {m.name for m in manifests}
+    check_dest_contents(dest, {n for n in files if n not in bad}, manifest_names)
     unmanifested = sorted(
         p.name for p in source.iterdir()
         if p.is_file() and p.name not in files and p.name not in manifest_names
@@ -227,7 +275,9 @@ def ingest(args: argparse.Namespace) -> dict:
             raise IngestError(f"{target} exists with different content; refusing to overwrite")
         shutil.copyfile(source / name, target)
         if sha256_file(target) != want:
-            raise IngestError(f"copy of {name} does not hash to its manifest value")
+            target.unlink()
+            raise IngestError(f"copy of {name} does not hash to its manifest value (source changed "
+                              "during the run?); the copy was removed")
         rec = {"name": name, "sha256": want,
                "status": "settled" if name in settled else "forelopig",
                "declared_in": sorted(files[name]["declared"])}
@@ -256,6 +306,7 @@ def ingest(args: argparse.Namespace) -> dict:
                       "declared": r["declared"], **({"sha256_on_disk": r["sha256"]} if "sha256" in r else {})}
                      for n, r in sorted(bad.items())],
         "unmanifested": unmanifested,
+        "notes": list(args.note or []),
         "pointer_form": "EFC:<repository path>@<commit that added the file>",
     }
     (dest / "INGEST.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -283,6 +334,11 @@ def ingest(args: argparse.Namespace) -> dict:
         body += list(args.trailer or [])
         git(repo, "commit", "-q", "-m", msg, "-m", "\n".join(body))
         sha = git(repo, "rev-parse", "HEAD").strip()
+        tree = set(git(repo, "ls-tree", "-r", "--name-only", sha, "--", rel).splitlines())
+        missing = [f["name"] for f in copied if f"{rel}/{f['name']}" not in tree]
+        if missing:
+            raise IngestError(f"commit {sha[:8]} does not hold {missing} (a .gitignore rule?); "
+                              "no pointers printed -- fix and amend")
         out["commit"] = sha
         out["pointers"] = {f["name"]: f"EFC:{rel}/{f['name']}@{sha}" for f in copied}
         out["ingest_record"] = f"EFC:{rel}/INGEST.json@{sha}"
@@ -309,6 +365,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--verify-only", action="store_true", help="verify and report; copy nothing")
     ap.add_argument("--commit", action="store_true", help="commit the target directory and print pointers")
     ap.add_argument("--message", help="commit subject (English; the language gate reads it)")
+    ap.add_argument("--note", action="append",
+                    help="a caveat recorded in INGEST.json and README.md; repeatable")
     ap.add_argument("--trailer", action="append", help="extra commit trailer line; repeatable")
     args = ap.parse_args(argv)
     if not args.verify_only and not (args.dest and args.series):

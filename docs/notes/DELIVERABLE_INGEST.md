@@ -7,8 +7,8 @@
 
 Research sessions on the Hermes server write their deliverables to a working
 directory (`/home/morten/hermes-filer/`) together with `sha256sum` manifests.
-Measured 2026-12-04: 45 `MCP05-*` files there, none of them in this
-repository. What is not in git is not indexed by the `efc-repo` knowledge
+Measured 2026-12-04: 45 `MCP05-*` files there (46 by the time the first
+batch was taken), none of them in this repository. What is not in git is not indexed by the `efc-repo` knowledge
 bank, so those results were invisible everywhere except the working
 directory. The working memory (`/opt/opus-ledger/arbeidsminne.jsonl`) stays
 out of git: it is working state, revised dozens of times a day. Its results
@@ -16,9 +16,11 @@ come here; the memory entry then points back at the exact file and commit.
 
 ## What the tool guarantees
 
-1. **Every file is hashed against its manifest.** A file that changed after
-   its manifest was written, is missing, is listed under two different hashes,
-   or is not a plain file name in the source directory, is not copied.
+1. **Every file is hashed against its manifest.** A file is not copied if it
+   changed after its manifest was written, is missing or is a symlink, is
+   listed under two different hashes, is not a plain file name in the source
+   directory, or carries a name the tool generates itself (`README.md`,
+   `INGEST.json`, `SHA256SUMS`, `manifests`).
 2. **Fail-closed by default.** One bad file refuses the whole set. With
    `--allow-partial` only the verified files are copied, and every file left
    out is recorded in `INGEST.json` and `README.md` with the reason.
@@ -27,11 +29,18 @@ come here; the memory entry then points back at the exact file and commit.
    working-memory entry that records the settlement; a settled mark without
    one is refused.
 4. **The copies are re-hashed**, and an existing file with different content
-   is never overwritten.
-5. **The commit holds exactly the target directory.** Anything else staged
+   is never overwritten. A copy that fails its re-hash is removed.
+5. **The target directory holds only this run's set.** A file left there by an
+   earlier run with a different set refuses the run, so nothing without a
+   status rides along in the commit. Re-running the same set is idempotent.
+6. **The commit holds exactly the target directory**, and every pointer is
+   checked against the commit tree before it is printed. Anything else staged
    refuses the commit.
-6. **Destinations are limited** to subdirectories of `docs/notes/` or
-   `pipelines/`. The tool never writes `docs/public/`, the validation ledger,
+7. **Caveats travel with the set.** `--note` records a caveat in
+   `INGEST.json` and the README, for example that a settled document's basis
+   file was left out because its manifest is stale.
+8. **Destinations are limited** to subdirectories of `docs/notes/` or
+   `pipelines/`, and may not pass through a symlink. The tool never writes `docs/public/`, the validation ledger,
    a paper package, a DOI or Figshare.
 
 ## Where a set goes

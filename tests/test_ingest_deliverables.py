@@ -140,3 +140,60 @@ def test_rerun_is_idempotent_and_never_overwrites(world, capsys):
     (repo / "docs/notes/S/2026-12-04/A-1.md").write_bytes(b"tampered\n")
     code, out = _run(src, repo, capsys=capsys)
     assert code == 2 and "refusing to overwrite" in out.err
+
+
+def test_stale_files_in_dest_refuse_the_run(world, capsys):
+    """Review finding: a file left by an earlier run must never ride along in the commit."""
+    src, repo, _ = world
+    assert _run(src, repo, capsys=capsys)[0] == 0
+    (src / "A-2.md").write_bytes(b"edited after the manifest\n")
+    code, out = _run(src, repo, "--allow-partial", "--commit", capsys=capsys)
+    assert code == 2 and "would not write" in out.err and "A-2.md" in out.err
+    log = subprocess.run(["git", "-C", str(repo), "log", "--oneline"],
+                         capture_output=True, text=True, check=True).stdout
+    assert len(log.splitlines()) == 1          # only the root commit
+
+
+def test_reserved_names_are_refused(world, capsys):
+    src, repo, _ = world
+    for name in ("README.md", "INGEST.json", "SHA256SUMS", "manifests"):
+        (src / name).write_bytes(b"a deliverable with a reserved name\n")
+    with (src / "SUMS-a.txt").open("a") as fh:
+        for name in ("README.md", "INGEST.json", "SHA256SUMS", "manifests"):
+            fh.write(f"{_sha(b'a deliverable with a reserved name' + chr(10).encode())}  {name}\n")
+    code, out = _run(src, repo, capsys=capsys)
+    assert code == 2
+    for name in ("README.md", "INGEST.json", "SHA256SUMS", "manifests"):
+        assert f"{name}: unsafe-path" in out.err
+
+
+def test_symlinks_are_refused_in_source_and_dest(world, capsys, tmp_path):
+    src, repo, files = world
+    (src / "A-1.md").unlink()
+    (src / "A-1.md").symlink_to(tmp_path / "elsewhere.md")
+    (tmp_path / "elsewhere.md").write_bytes(files["A-1.md"])
+    code, out = _run(src, repo, capsys=capsys)
+    assert code == 2 and "A-1.md: missing" in out.err
+    (repo / "docs").mkdir()
+    (tmp_path / "outside").mkdir()
+    (repo / "docs" / "notes").symlink_to(tmp_path / "outside")
+    with pytest.raises(ing.IngestError, match="symlink"):
+        ing.check_dest(repo, "docs/notes/S/2026-12-04")
+
+
+def test_ignored_dest_gives_no_pointers(world, capsys):
+    src, repo, _ = world
+    (repo / ".gitignore").write_text("docs/notes/S/2026-12-04/A-3.md\n")
+    subprocess.run(["git", "-C", str(repo), "add", ".gitignore"], check=True)
+    subprocess.run(["git", "-C", str(repo), "commit", "-q", "-m", "ignore"], check=True)
+    code, out = _run(src, repo, "--commit", capsys=capsys)
+    assert code == 2 and "does not hold" in out.err and "A-3.md" in out.err
+
+
+def test_notes_are_recorded(world, capsys):
+    src, repo, _ = world
+    code, out = _run(src, repo, "--note", "basis file left out: stale manifest", capsys=capsys)
+    assert code == 0, out.err
+    d = repo / "docs/notes/S/2026-12-04"
+    assert json.loads((d / "INGEST.json").read_text())["notes"] == ["basis file left out: stale manifest"]
+    assert "basis file left out: stale manifest" in (d / "README.md").read_text()
