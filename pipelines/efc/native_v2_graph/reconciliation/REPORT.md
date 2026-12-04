@@ -368,7 +368,9 @@ artifact finding, not a reproduction failure. Environment and command are in
 *Rule:* `|C_rerun − C_kt6_raw| ≤ 1e-6`, per N and variant.
 
 Variant D: 1.1616880176280118 / 1.1526296317203224 / 1.1584137252023492 vs 1.161688 / 1.152630 /
-1.158414 ⇒ ~2e-8 … 4e-7. **Verdict: `PASS`.** Source hashes are pinned in
+1.158414 ⇒ ~2e-8 … 4e-7. **Verdict: `PASS`.** Against the frozen raw JSONs the residual is
+`0.0` at N=21, 31 and 41; the `2e-8…4e-7` window is the comparison with the six-decimal printed
+values and is the conservative bound. Source hashes are pinned in
 `raw/gateB_kt6/gateB_manifest.json`.
 
 ### 5.7 Gate summary
@@ -448,7 +450,9 @@ normalisation `1.1368372360`, operator `face/edge = 0.8535397565`.
 
 At N=21 (inclusive window): `2.4286610670 × 0.5 × 1.1368372360 × 0.8535397565 = 1.1783083625`
 = the measured face/normalized cell exactly (difference `0.0e+00`). **This is arithmetic in
-the design's own axes, not evidence.**
+the design's own axes, not evidence.** Relative to the frozen KT6 reference the same value sits
+**+1.4307 %** above (`1.178308362507461` vs `1.1616880176280118`); that residual is not part of
+the identity.
 
 ### 7.2 The blind generalisation test — fails
 
@@ -526,7 +530,12 @@ for this source exists.
 
 ### 9.1 Classification of the relationship (exactly one, per the card)
 
-**Separate models — the two numbers measure different field laws.**
+**Separate models — the two numbers measure different discrete models whose continuum limits differ.**
+
+This is a **mathematical** statement about the two discrete formulations, not an ontological one.
+It says `(E)` and `(F)` do not share a continuum limit; it does **not** establish how either
+formulation relates to EFC's declared ontology. Both are treated here as **postulated effective
+models** (§9.5).
 
 Reasoning: the card's category 1 requires the *same* continuum constitutive law **and** the
 same model chain including Λ-lock; category 2 requires the *same* continuum law with a
@@ -534,7 +543,7 @@ different discrete realisation. Both fail: `(E)` and `(F)` have different contin
 (§2.1), and neither side implements the Λ-lock (§5.4). Category 3's definition — "the
 constitutive laws do not share a continuum limit (or the equations differ), so the two numbers
 measure different models" — is met. It is **not** `unresolved`: the derivation decides the
-continuum-law question independently of any fit.
+continuum-law question within these two forms, independently of any fit.
 
 This does **not** say the DOI result is wrong. It says the published `C≈2.32` is an estimator
 of a different discrete model, with a different observable convention and a different source
@@ -579,7 +588,7 @@ evidence.
 | KT2 number reproducible | — | exact rerun | N=21/31/41 pinned config, both masks | — | **PASS (byte-level); vs-published sphere N=21/N=31 fails — pre-existing code-vs-paper-table** |
 | KT6 number reproducible | — | exact rerun | N=21/31/41 KT6 config | — | **PASS** |
 | observable convention = ×2 | same field, two estimators | exact on interior nodes | all cells, all N | — | **PASS** |
-| operators differ (continuum) | different field laws | derivation `(E)` vs `(F)` | — | — | **established (mathematical)** |
+| operators differ (continuum) | **not assessed** — both formulations are postulated effective models | derivation `(E)` vs `(F)` | — | — | **established (mathematical distinction only)** |
 | operator gap systematic | — | — | 3 N × 2 sources × 2 windows | — | **numerically supported, not invariant** |
 | source factor generalises | — | frozen prediction | N=31/41 | — | **FAIL (blind test)** |
 | `K(h)≈1/√f_h` | — | secondary hypothesis | 1 prospective N + 2 retrospective | — | **`NUMERICALLY VERIFIED / UNRESOLVED`** |
@@ -587,6 +596,53 @@ evidence.
 | `C` geometry-robust | — | — | probe inert | — | **UNRESOLVED** |
 | `C` structural EFC constant | unresolved | unresolved | unresolved | — | **UNRESOLVED** |
 | physical EFC-C | — | — | — | none | **NOT ESTABLISHED** |
+
+### 9.5 Premise register — against MCP-00 v1.3
+
+Contract: `MCP00_ontologisk_kontrakt_v1.3.md`, frozen 2026-12-03, 296 lines,
+sha256 `d8f9e5709e73…b6ad`, source revision `bbe78fc0a`. The contract is EFC's **declared
+ontology**, not a proof of it.
+
+| Object | Status in v1.3 | Consequence for this report |
+|---|---|---|
+| Pre-geometric potential | postulated; stands before EF and S | nothing here tests it |
+| `E_f` and `S` | **co-primary** — "Neither is primary" (`QUICKSTART.md:9`) | the phrase "entropy-first" is not used and must not be |
+| Grid | model primitive, not ontologically primary; v1.3's own word is "modell-primitiv" | "first emergent structure" is owner/task shorthand, not a v1.3 quotation |
+| Continuum limit → effective metric | **`ukjent`** — link 3, the weakest link | precisely the requirement MCP-02 could not meet |
+| Metric / gravity | `UTL` with chain `A`; the action presupposes `√−g R` | the operator cannot be called emergent |
+| ΛCDM | `UTL`, chain `A`; established only in the perturbation sector | no background reduction is claimed here |
+| Graph-AQUAL operator | **postulated effective model**; bridge to EFC's mechanism `UNMAPPED` | every result in §§4–8 is a property of that model |
+
+Two wording cautions, both from the independent review: "first emergent structure" and
+`UNMAPPED` are **owner/task shorthand**, not phrases v1.3 quotes from source; and a mathematical
+distinction between two operators is not a statement about EFC's ontology.
+
+### 9.6 Original closure requirements — met and unmet
+
+The card's original closing criterion: *operator, normalisation and continuum limit shall be
+mathematically justified and numerically reproducible.*
+
+| Requirement | Status | Evidence |
+|---|---|---|
+| Operator formally defined | **met** (within the effective model) | §2; `harness/controlled_matrix.py` |
+| Normalisation derived | **not met** | `C` is shown convention-dependent (§9.2 rows 8–9); no derivation |
+| Continuum limit established | **not met** | v1.3 link 3 is `ukjent`; §2.1 derives per-form limits only |
+| Numerically reproducible | **met** | Gates A and B; 12-cell integrity §1.2 |
+
+**Six-dimension status:**
+
+| Dimension | Status |
+|---|---|
+| Numerical investigation | `COMPLETE` |
+| Structural derivation | `INCOMPLETE` |
+| Ontological anchoring | `PARTIAL` |
+| Continuum limit | `UNRESOLVED` |
+| Empirical validation | `NOT ASSESSED` |
+| Administrative closure | pending independent review and owner decision |
+
+**Framing:** the proposed `COMPLETED / FROZEN` is an **owner scope decision** — the bounded
+numerical investigation is finished — and **not** a rewrite of the original criterion. The
+criterion is not met, and this report does not claim that it is.
 
 ---
 
