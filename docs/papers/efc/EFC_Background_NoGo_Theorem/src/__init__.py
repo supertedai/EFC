@@ -1,18 +1,23 @@
 """
-EFC Background No-Go Theorem
-=============================
+EFC Background Sign Lemma (EFCLASS Technical Note I)
+====================================================
 
-Analytical proof, numerical verification, and observational confirmation that
-the EFC background coupling channel (β·T(a) modification to Friedmann equation)
-cannot suppress σ₈ and is observationally empty.
+Analytical proof and numerical verification that an additive, monotonically
+activating background gate with positive amplitude, closed by E(0)=1, yields
+ΔE²(z) ≤ 0 and therefore *enhances* growth: background-only EFC cannot
+suppress σ₈.
+
+The observational closure of the background channel is a separate evidence
+object (BAO–CMB no-go, alpha-collapse) declared in this package's index.json.
 
 Exports
 -------
 BackgroundNoGo : class
-    Sign lemma verification and growth enhancement computation.
+    Sign lemma verification and ΔH/H report. The fσ₈ values it returns are
+    stored CLASS reference values, not a growth computation.
 
 Version: 1.0
-DOI: 10.6084/m9.figshare.31985163
+DOI: 10.6084/m9.figshare.31333414
 License: CC-BY-4.0
 """
 

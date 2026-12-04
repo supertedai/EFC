@@ -106,8 +106,15 @@
     },
     {
       "@type": "ScholarlyArticle",
-      "name": "EFC Background No-Go Theorem",
-      "description": "Three-pillar proof that background-level Friedmann modification cannot suppress σ₈: sign lemma (ΔE² ≤ 0), CLASS verification, observational α-collapse under CMB+BAO. Redirects all EFC effects to perturbation sector.",
+      "name": "No-Go for Observable EFC Background Modifications from BAO–CMB Joint Constraints",
+      "description": "Structural no-go: any background H(z) modification observable at current precision is excluded, because a BAO improvement is bought with a CMB distance-prior penalty (Δχ²_total ≈ +98 across three parametrisations). Sub-percent residuals below current sensitivity are not excluded.",
+      "identifier": "figshare:31985163",
+      "url": "https://doi.org/10.6084/m9.figshare.31985163"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "EFCgate Technical Note I: Sign structure of an additive gate-function modification to the Friedmann equation in CLASS",
+      "description": "Conditional sign lemma: under E(0)=1 closure, A>0 and a monotone gate, ΔE² ≤ 0 and background-only EFC enhances rather than suppresses σ₈. Says nothing about BAO–CMB distances.",
       "identifier": "figshare:31333414",
       "url": "https://doi.org/10.6084/m9.figshare.31333414"
     },
