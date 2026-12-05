@@ -1,0 +1,237 @@
+{
+  "type": "efc-inferens-resultat",
+  "kilde": "regnepool-bestilling kjoert paa mini14 (regnepool.py → koe.py → selvplan.py, ADR-124 del d, ADR-132) — hermes-opus/efc-arbeid/",
+  "trace_id": "69b668e55787",
+  "slag": "efc_t7_loo",
+  "plattform": "arm64 Darwin 25.5.0",
+  "sekunder": 20.6,
+  "argv": [
+    "--variant",
+    "t7",
+    "--varm",
+    "200",
+    "--proev",
+    "800",
+    "--kjeder",
+    "2",
+    "--seed",
+    "42"
+  ],
+  "data_sha256": "b3e68bbd5495e090192176a6351488a0c4c2f672e502bb8ffb5dc6ed3f8432b2",
+  "maalt": {
+    "r_hat_maks": 1.0061094685676635,
+    "min_ess": 1020.7337145809183,
+    "divergenser": 0.0
+  },
+  "terskler": {
+    "r_hat": 1.01,
+    "min_ess": 400,
+    "divergenser": 0
+  },
+  "dom": "konvergert",
+  "begrunnelse": "R-hat 1.0061094685676635, ESS 1021, 0 divergenser",
+  "utdrag": "_excluded\": 0.055, \"alpha\": {\"mean\": -0.753241062684456, \"std\": 0.3896143920369935, \"significance\": 1.933298866980603, \"p_negative\": 0.975, \"median\": -0.7521800907942447, \"ci95_lo\": -1.5155247702938692, \"ci95_hi\": -0.00951540087759871}, \"daic\": 0.5938020989620725, \"passed\": true, \"p_negative\": 0.975, \"strength\": \"strong\"}, {\"idx\": 2, \"z_excluded\": 0.38, \"fs8_excluded\": 0.43, \"sig_excluded\": 0.054, \"alpha\": {\"mean\": -0.6715151567938799, \"std\": 0.39830954342509756, \"significance\": 1.685912797919588, \"p_negative\": 0.956875, \"median\": -0.669714337858761, \"ci95_lo\": -1.4367959245013406, \"ci95_hi\": 0.09003127601687445}, \"daic\": 1.2308671630455876, \"passed\": true, \"p_negative\": 0.956875, \"strength\": \"strong\"}, {\"idx\": 3, \"z_excluded\": 0.51, \"fs8_excluded\": 0.452, \"sig_excluded\": 0.057, \"alpha\": {\"mean\": -0.6917209052018936, \"std\": 0.41462019996865124, \"significance\": 1.668324180187539, \"p_negative\": 0.95625, \"median\": -0.6846676554193165, \"ci95_lo\": -1.550403794304769, \"ci95_hi\": 0.08781199118179521}, \"daic\": 1.007593601128093, \"passed\": true, \"p_negative\": 0.95625, \"strength\": \"strong\"}, {\"idx\": 4, \"z_excluded\": 0.61, \"fs8_excluded\": 0.457, \"sig_excluded\": 0.052, \"alpha\": {\"mean\": -0.6951725071128103, \"std\": 0.41044181834669674, \"significance\": 1.693717540559193, \"p_negative\": 0.950625, \"median\": -0.6949426249247246, \"ci95_lo\": -1.506486512454526, \"ci95_hi\": 0.14819137455308573}, \"daic\": 0.9046014479997098, \"passed\": true, \"p_negative\": 0.950625, \"strength\": \"strong\"}, {\"idx\": 5, \"z_excluded\": 0.77, \"fs8_excluded\": 0.42, \"sig_excluded\": 0.06, \"alpha\": {\"mean\": -0.6869627105581536, \"std\": 0.39558914621379954, \"significance\": 1.736556013058252, \"p_negative\": 0.956875, \"median\": -0.692235093318764, \"ci95_lo\": -1.4253170173869674, \"ci95_hi\": 0.09173151651133218}, \"daic\": 1.127445564170813, \"passed\": true, \"p_negative\": 0.956875, \"strength\": \"strong\"}, {\"idx\": 6, \"z_excluded\": 0.85, \"fs8_excluded\": 0.38, \"sig_excluded\": 0.08, \"alpha\": {\"mean\": -0.6717638031016135, \"std\": 0.3977216102908315, \"significance\": 1.6890301802066787, \"p_negative\": 0.955, \"median\": -0.6719358382600001, \"ci95_lo\": -1.4276529305963632, \"ci95_hi\": 0.11808414294401874}, \"daic\": 1.209984516169527, \"passed\": true, \"p_negative\": 0.955, \"strength\": \"strong\"}], \"pass_count\": 7, \"n_total\": 7, \"robustness_score\": 1.0, \"verdict\": \"PASS\", \"most_influential_idx\": 0, \"alpha_range\": [-0.753241062684456, -0.5766847773368324], \"total_time_seconds\": 15.773338794708252, \"criterion\": \"sign_consistency\", \"pass_p_negative\": 0.8, \"p_negative_range\": [0.913125, 0.975], \"strength_counts\": {\"medium\": 1, \"strong\": 6}, \"divergenser\": 0, \"variant\": \"t7\", \"funksjon\": \"run_t7_nuts\", \"mcmc_instanser\": 14, \"kjeder\": 2, \"varm\": 200, \"proev\": 800, \"seed\": 42}\n==========================================================\nvariant          t7 (run_t7_nuts)\nR-hat maks       1.0061094685676635\nmin ESS          1020.7337145809183\ndivergenser      0\nmodeller maalt   14\n==========================================================\n",
+  "skrevet": "2026-12-05T16:45:38Z",
+  "_lesemeg": "Landet av ruter.py på en gren. Ingen merge er gjort. Inn i validation-ledger gjennom den ENE skriveren der, ikke herfra (ADR-039 beslutning 1).",
+  "proveniens": {
+    "efc_repo": "supertedai/EFC",
+    "efc_commit": "02afbcac03de375af90788bcaef34f560b0fa9a2",
+    "efc_commit_tid": 1795906990,
+    "paa_main": true,
+    "min_alder_s": 21600,
+    "godkjent_tid": 1795906990,
+    "main_venter": false,
+    "kode_blob_sha1": {
+      "efc_inference/runs/jax_efc_nuts.py": "d92e587df059241155886e8e9700d11f06186f69",
+      "efc_inference/data/bao/bao_starter.csv": "150e6f3707606ddf146e2708809bb93273c70329",
+      "efc_inference/data/growth/fs8_extended.csv": "7905c5a4b88930e8c5731b3735f3b4175988221c",
+      "efc_inference/data/hubble/hz_cosmic_chronometers.csv": "2f0b1d27acd886259cc5c203ce9503e786c51b31",
+      "efc_inference/data/snia/pantheon_binned.csv": "66d3c7de167eaa2f032e8f31f91dfc901d3ba523",
+      "efc_inference/data/snia/pantheon_binned_covtotal.npy": "04a1bf1f75c0f35a01670558c12696f5fdf4b32a"
+    },
+    "fingeravtrykk": "9b4d649994e77fba6add826b4028f4ef631f2b1776aa0f5715aae570554c14d3",
+    "selvplan_versjon": "a1e1d9a985bcfbab",
+    "variant": "t7",
+    "underlag": {
+      "nats": {
+        "sha256": "72ac039f6165e19d320f6b96bf828f09a30e7881ca35edc874fe81678e69ec7a",
+        "laget_unix": 1796486820
+      },
+      "minne": {
+        "sha256": "0a8848d34bd6822af0a6b2426a71dbcb2da9659e25b77655b4a5aa6b7edc043c",
+        "laget_unix": 1796486825
+      }
+    }
+  },
+  "resultat": {
+    "loo_results": [
+      {
+        "idx": 0,
+        "z_excluded": 0.02,
+        "fs8_excluded": 0.36,
+        "sig_excluded": 0.04,
+        "alpha": {
+          "mean": -0.5766847773368324,
+          "std": 0.4221947266337686,
+          "significance": 1.3659213177171579,
+          "p_negative": 0.913125,
+          "median": -0.5919323528988287,
+          "ci95_lo": -1.3956431133624316,
+          "ci95_hi": 0.27440496591262636
+        },
+        "daic": 1.8012353723719627,
+        "passed": true,
+        "p_negative": 0.913125,
+        "strength": "medium"
+      },
+      {
+        "idx": 1,
+        "z_excluded": 0.15,
+        "fs8_excluded": 0.49,
+        "sig_excluded": 0.055,
+        "alpha": {
+          "mean": -0.753241062684456,
+          "std": 0.3896143920369935,
+          "significance": 1.933298866980603,
+          "p_negative": 0.975,
+          "median": -0.7521800907942447,
+          "ci95_lo": -1.5155247702938692,
+          "ci95_hi": -0.00951540087759871
+        },
+        "daic": 0.5938020989620725,
+        "passed": true,
+        "p_negative": 0.975,
+        "strength": "strong"
+      },
+      {
+        "idx": 2,
+        "z_excluded": 0.38,
+        "fs8_excluded": 0.43,
+        "sig_excluded": 0.054,
+        "alpha": {
+          "mean": -0.6715151567938799,
+          "std": 0.39830954342509756,
+          "significance": 1.685912797919588,
+          "p_negative": 0.956875,
+          "median": -0.669714337858761,
+          "ci95_lo": -1.4367959245013406,
+          "ci95_hi": 0.09003127601687445
+        },
+        "daic": 1.2308671630455876,
+        "passed": true,
+        "p_negative": 0.956875,
+        "strength": "strong"
+      },
+      {
+        "idx": 3,
+        "z_excluded": 0.51,
+        "fs8_excluded": 0.452,
+        "sig_excluded": 0.057,
+        "alpha": {
+          "mean": -0.6917209052018936,
+          "std": 0.41462019996865124,
+          "significance": 1.668324180187539,
+          "p_negative": 0.95625,
+          "median": -0.6846676554193165,
+          "ci95_lo": -1.550403794304769,
+          "ci95_hi": 0.08781199118179521
+        },
+        "daic": 1.007593601128093,
+        "passed": true,
+        "p_negative": 0.95625,
+        "strength": "strong"
+      },
+      {
+        "idx": 4,
+        "z_excluded": 0.61,
+        "fs8_excluded": 0.457,
+        "sig_excluded": 0.052,
+        "alpha": {
+          "mean": -0.6951725071128103,
+          "std": 0.41044181834669674,
+          "significance": 1.693717540559193,
+          "p_negative": 0.950625,
+          "median": -0.6949426249247246,
+          "ci95_lo": -1.506486512454526,
+          "ci95_hi": 0.14819137455308573
+        },
+        "daic": 0.9046014479997098,
+        "passed": true,
+        "p_negative": 0.950625,
+        "strength": "strong"
+      },
+      {
+        "idx": 5,
+        "z_excluded": 0.77,
+        "fs8_excluded": 0.42,
+        "sig_excluded": 0.06,
+        "alpha": {
+          "mean": -0.6869627105581536,
+          "std": 0.39558914621379954,
+          "significance": 1.736556013058252,
+          "p_negative": 0.956875,
+          "median": -0.692235093318764,
+          "ci95_lo": -1.4253170173869674,
+          "ci95_hi": 0.09173151651133218
+        },
+        "daic": 1.127445564170813,
+        "passed": true,
+        "p_negative": 0.956875,
+        "strength": "strong"
+      },
+      {
+        "idx": 6,
+        "z_excluded": 0.85,
+        "fs8_excluded": 0.38,
+        "sig_excluded": 0.08,
+        "alpha": {
+          "mean": -0.6717638031016135,
+          "std": 0.3977216102908315,
+          "significance": 1.6890301802066787,
+          "p_negative": 0.955,
+          "median": -0.6719358382600001,
+          "ci95_lo": -1.4276529305963632,
+          "ci95_hi": 0.11808414294401874
+        },
+        "daic": 1.209984516169527,
+        "passed": true,
+        "p_negative": 0.955,
+        "strength": "strong"
+      }
+    ],
+    "pass_count": 7,
+    "n_total": 7,
+    "robustness_score": 1.0,
+    "verdict": "PASS",
+    "most_influential_idx": 0,
+    "alpha_range": [
+      -0.753241062684456,
+      -0.5766847773368324
+    ],
+    "total_time_seconds": 15.773338794708252,
+    "criterion": "sign_consistency",
+    "pass_p_negative": 0.8,
+    "p_negative_range": [
+      0.913125,
+      0.975
+    ],
+    "strength_counts": {
+      "medium": 1,
+      "strong": 6
+    },
+    "divergenser": 0,
+    "variant": "t7",
+    "funksjon": "run_t7_nuts",
+    "mcmc_instanser": 14,
+    "kjeder": 2,
+    "varm": 200,
+    "proev": 800,
+    "seed": 42
+  },
+  "bestilling": {
+    "bestilt_av": "morten",
+    "profil": "default",
+    "lagt_ut": 1796488479
+  },
+  "regnenode": "mini14"
+}
