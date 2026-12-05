@@ -1,12 +1,15 @@
 # mcp05-discrete-gravity-robustness
 
-Numerical robustness study of the two numbers reported by
+Numerical robustness study of the numbers reported by
 *Discrete Entropic Gravity on a Cubic Graph* (DOI
 [10.6084/m9.figshare.31348411](https://doi.org/10.6084/m9.figshare.31348411)):
 the prefactor `C ≈ 2.32` (KT2, sealed prediction P1) and the mass-scaling
-exponent `0.18` (KT3, sealed prediction P2).
+exponent `0.18` (KT3, sealed prediction P2) in `REPORT.md`; the superposition
+violation `13.7 %` (KT4), the external field effect (KT5) and the growth check
+behind sealed prediction P4 (`σ₈ = 0.805`, `fσ₈ = 0.463`, `ε₀ = 0.8 %`) in
+`REPORT_P4_KT4_KT5.md`.
 
-**Read `REPORT.md`.** It contains the seven answers, the measured numbers with
+**Read the two reports.** They contain the questions, the measured numbers with
 their spreads, and the limits of the study. This file only maps the directory.
 
 **Revision r2 (2026-12-05).** The report was corrected after an independent
@@ -35,13 +38,19 @@ analytic AQUAL before any number is reported.
 | `s6d_record.py` | converged mass scans, ten masses each, two boxes |
 | `s7_scale.py` | `a₀` degeneracy (`(Φ,a₀,ρ) → (λΦ,λa₀,λρ)`) and the `a₀ = c²√Λ` arithmetic |
 | `summarize.py` | aggregates the result JSONs into `results_summary.json` |
+| `kt4_superposition.py` | KT4: `δΦ = Φ_joint − (Φ₁+Φ₂)` for `d = 8a`; gauge test, `a₀` scan, box/rule/boundary/smearing/separation variants, Newtonian control, noise floor, gauge-invariant gradient-level replacement |
+| `kt5_efe.py` | KT5: external field effect with two explicit constructions (uniform Dirichlet gradient, neighbour mass); perpendicular-axis estimator, boost profile, slopes, Newtonian and pure-MOND controls |
+| `p4_growth.py` | P4: integrates eq. (16) (validated against the paper's own ΛCDM row), shows `ε₀ ≡ 0` as written, and bounds the spread over five explicit readings of the undefined `β` |
+| `summarize_p4_kt4_kt5.py` | condenses `results_kt4/kt5/p4.json` into `results_summary_p4_kt4_kt5.json` |
 | `test_instrument.py` | fast pytest gate: exact Gauss law, the factor-2 observable, `C` vs the continuum value, the `a₀` degeneracy (`pytest -q test_instrument.py`, 5 passed, 9 s) |
+| `test_p4_kt4_kt5.py` | fast pytest gate for r3: exact Newtonian superposition, the gauge shift law, the growth integrator against the paper's ΛCDM row, `ε₀ = 0` as written, monotone EFE and its absence for a linear operator (6 checks) |
 | `run_all.sh` | runs the stages in order, one log each |
 
 Each `results_*.json` carries the per-shell rows, residuals, iteration counts and
 wall times, so a claim in the report can be traced to a row. Nothing is tuned.
 
 Environment: `/home/morten/.venvs/efc-mcp05/bin/python` (numpy 2.5.5,
-scipy 1.18.1). Pin: `bbe78fc0a9b66538b0df1bc006ec0e21371c0ab6`.
+scipy 1.18.1). Pin for r2: `bbe78fc0a9b66538b0df1bc006ec0e21371c0ab6`.
+Branch base for r3: `7408202b` (`wt/t_1027d784`, which carries PR #713).
 No primary source, DOI, Atlas status or sealed prediction is modified by this
 directory.
