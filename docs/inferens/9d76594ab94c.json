@@ -1,0 +1,123 @@
+{
+  "type": "efc-inferens-resultat",
+  "kilde": "regnepool-bestilling kjoert paa mini14 (regnepool.py → koe.py → selvplan.py, ADR-124 del d, ADR-132) — hermes-opus/efc-arbeid/",
+  "trace_id": "9d76594ab94c",
+  "slag": "efc_n2_sigma8",
+  "plattform": "arm64 Darwin 25.5.0",
+  "sekunder": 36.3,
+  "argv": [
+    "--variant",
+    "n2",
+    "--varm",
+    "300",
+    "--proev",
+    "1000",
+    "--kjeder",
+    "2",
+    "--seed",
+    "42"
+  ],
+  "data_sha256": "b3e68bbd5495e090192176a6351488a0c4c2f672e502bb8ffb5dc6ed3f8432b2",
+  "maalt": {
+    "r_hat_maks": 1.0023157840941121,
+    "min_ess": 1349.1664301776343,
+    "divergenser": 0.0
+  },
+  "terskler": {
+    "r_hat": 1.01,
+    "min_ess": 400,
+    "divergenser": 0
+  },
+  "dom": "konvergert",
+  "begrunnelse": "R-hat 1.0023157840941121, ESS 1349, 0 divergenser",
+  "utdrag": "WARNING: Could not load chi table for VariantG: No module named 'efc_inference'\n  BAO: 14 pts with diagonal errors\n=== N2: sigma8 SWEEP (NUTS) ===\n-- N2a stram (sigma8 stram) --\n  N2a stram: alpha = -0.669 ± 0.401 (1.67σ), ΔAIC=1.04\n-- N2b middels (sigma8 middels) --\n  N2b middels: alpha = -0.687 ± 0.425 (1.61σ), ΔAIC=1.25\n-- N2c flat (sigma8 flat) --\n  N2c flat: alpha = -0.732 ± 0.471 (1.55σ), ΔAIC=1.50\n  N2 VERDICT: MARGINAL\nRESULTAT_JSON {\"variants\": {\"stram\": {\"alpha\": {\"mean\": -0.6694043334374177, \"std\": 0.401053899960759, \"significance\": 1.669113137917161, \"p_negative\": 0.951, \"median\": -0.6728172493311844, \"ci95_lo\": -1.4502061174792884, \"ci95_hi\": 0.12284599412023198}, \"daic\": 1.0399764386363586}, \"middels\": {\"alpha\": {\"mean\": -0.686647999530162, \"std\": 0.4254602767627089, \"significance\": 1.6138944974012808, \"p_negative\": 0.9445, \"median\": -0.6954098202689758, \"ci95_lo\": -1.497583618468143, \"ci95_hi\": 0.15097638859106263}, \"daic\": 1.2482342834923088}, \"flat\": {\"alpha\": {\"mean\": -0.7318800017249075, \"std\": 0.47128488801576796, \"significance\": 1.5529460424804047, \"p_negative\": 0.937, \"median\": -0.7371358688344798, \"ci95_lo\": -1.667367285472537, \"ci95_hi\": 0.19245352204134678}, \"daic\": 1.4951530073789456}}, \"verdict\": \"MARGINAL\", \"alpha_survives_stram\": false, \"total_time_seconds\": 28.292375087738037, \"divergenser\": 0, \"variant\": \"n2\", \"funksjon\": \"run_n2_nuts\", \"mcmc_instanser\": 6, \"kjeder\": 2, \"varm\": 300, \"proev\": 1000, \"seed\": 42}\n==========================================================\nvariant          n2 (run_n2_nuts)\nR-hat maks       1.0023157840941121\nmin ESS          1349.1664301776343\ndivergenser      0\nmodeller maalt   6\n==========================================================\n",
+  "skrevet": "2026-12-05T19:15:40Z",
+  "_lesemeg": "Landet av ruter.py på en gren. Ingen merge er gjort. Inn i validation-ledger gjennom den ENE skriveren der, ikke herfra (ADR-039 beslutning 1).",
+  "proveniens": {
+    "efc_repo": "supertedai/EFC",
+    "efc_commit": "02afbcac03de375af90788bcaef34f560b0fa9a2",
+    "efc_commit_tid": 1795906990,
+    "paa_main": true,
+    "min_alder_s": 21600,
+    "godkjent_tid": 1795906990,
+    "main_venter": false,
+    "kode_blob_sha1": {
+      "efc_inference/runs/jax_efc_nuts.py": "d92e587df059241155886e8e9700d11f06186f69",
+      "efc_inference/data/bao/bao_starter.csv": "150e6f3707606ddf146e2708809bb93273c70329",
+      "efc_inference/data/growth/fs8_extended.csv": "7905c5a4b88930e8c5731b3735f3b4175988221c",
+      "efc_inference/data/hubble/hz_cosmic_chronometers.csv": "2f0b1d27acd886259cc5c203ce9503e786c51b31",
+      "efc_inference/data/snia/pantheon_binned.csv": "66d3c7de167eaa2f032e8f31f91dfc901d3ba523",
+      "efc_inference/data/snia/pantheon_binned_covtotal.npy": "04a1bf1f75c0f35a01670558c12696f5fdf4b32a"
+    },
+    "fingeravtrykk": "56733064ac970111d90f7f83ac7af74ca3166a5085ff36ef6c25e5670c2b4797",
+    "selvplan_versjon": "0b7b6b4dd5e54cae",
+    "variant": "n2",
+    "underlag": {
+      "nats": {
+        "sha256": "73f2eaa74f2ea725bac7a5d93ae06289cafaa5b9f537bbfad198179085872390",
+        "laget_unix": 1796494020
+      },
+      "minne": {
+        "sha256": "08c657db31979a67cd1981d6c34b980e127efc3e1fee31d2d7276f2766720bc7",
+        "laget_unix": 1796494025
+      }
+    }
+  },
+  "resultat": {
+    "variants": {
+      "stram": {
+        "alpha": {
+          "mean": -0.6694043334374177,
+          "std": 0.401053899960759,
+          "significance": 1.669113137917161,
+          "p_negative": 0.951,
+          "median": -0.6728172493311844,
+          "ci95_lo": -1.4502061174792884,
+          "ci95_hi": 0.12284599412023198
+        },
+        "daic": 1.0399764386363586
+      },
+      "middels": {
+        "alpha": {
+          "mean": -0.686647999530162,
+          "std": 0.4254602767627089,
+          "significance": 1.6138944974012808,
+          "p_negative": 0.9445,
+          "median": -0.6954098202689758,
+          "ci95_lo": -1.497583618468143,
+          "ci95_hi": 0.15097638859106263
+        },
+        "daic": 1.2482342834923088
+      },
+      "flat": {
+        "alpha": {
+          "mean": -0.7318800017249075,
+          "std": 0.47128488801576796,
+          "significance": 1.5529460424804047,
+          "p_negative": 0.937,
+          "median": -0.7371358688344798,
+          "ci95_lo": -1.667367285472537,
+          "ci95_hi": 0.19245352204134678
+        },
+        "daic": 1.4951530073789456
+      }
+    },
+    "verdict": "MARGINAL",
+    "alpha_survives_stram": false,
+    "total_time_seconds": 28.292375087738037,
+    "divergenser": 0,
+    "variant": "n2",
+    "funksjon": "run_n2_nuts",
+    "mcmc_instanser": 6,
+    "kjeder": 2,
+    "varm": 300,
+    "proev": 1000,
+    "seed": 42
+  },
+  "bestilling": {
+    "bestilt_av": "joakim",
+    "profil": "default",
+    "lagt_ut": 1796496892
+  },
+  "regnenode": "mini14"
+}
