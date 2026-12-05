@@ -9,6 +9,12 @@ exponent `0.18` (KT3, sealed prediction P2).
 **Read `REPORT.md`.** It contains the seven answers, the measured numbers with
 their spreads, and the limits of the study. This file only maps the directory.
 
+**Revision r2 (2026-12-05).** The report was corrected after an independent
+two-panel review: the analytic transition-radius baseline was wrong, three
+conversions and two significance figures did not match the quoted numbers, and
+five claims were stated more broadly than the measurement. Every change is
+listed in `REPORT.md` §13. The three headline conclusions did not change.
+
 The package ships no solver: `src/kill_tests.py` returns hard-coded values and
 `MANIFEST.md` lists a `solve_field` that does not exist. Everything here is
 therefore re-implemented from the paper's equations (4)–(6) and validated against

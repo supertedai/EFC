@@ -10,6 +10,8 @@ no primary source, DOI, Atlas status or sealed prediction.
 
 **Author:** researcher (Opus, `role:researcher`) · **Card:** `t_1027d784` ·
 **Pin:** `bbe78fc0a9b66538b0df1bc006ec0e21371c0ab6` · **Date:** 2026-12-04
+**Revision:** r2, 2026-12-05 — corrected after an independent two-panel review;
+what changed and why is listed in §13.
 
 ---
 
@@ -19,10 +21,11 @@ no primary source, DOI, Atlas status or sealed prediction.
 |---|---|---|
 | 1 | Is `C(a)` stable as `a → 0` at fixed physical domain? | **No limit is 2.32.** In deep MOND (`x = r_M/r ≤ 0.1`, `R_bc = 40 r_M`): `C = 0.9251 → 0.9688 → 0.9962` for `h/r_M = 5, 2.5, 1.25`; the same-shell continuum value is `1.0007`. The limit is **1**, which is the deep-MOND value *by construction* of `μ`. In the transition regime (`x ≈ 0.5–1`) the limit is `1.27`, again the continuum value. |
 | 2 | Domain effect or discretization effect? | **Discretization.** At fixed `h` and fixed physical radius, `C` is independent of the domain to 4–5 digits (`0.96883` for `R_bc/r_M = 30, 40, 60`), and only degrades when `r ≳ 0.6 R_bc`. At fixed `h = 1` (the paper's lattice) `C` is *identical* for `N = 21, 31, 41`. The reported `N`-trend therefore cannot be a domain effect at a fixed measurement radius. |
-| 3 | Boundaries and source distribution? | `C(10 r_M) = 0.9974 ± 0.003` and `p = 0.505 ± 0.008` over sphere-Dirichlet, margin-shell-Dirichlet (three margins), point/distributed/offset sources. The one exception is the paper's declared **"open"** boundary: it has **no solution** (discrete Gauss defect = 1.000). |
+| 3 | Boundaries and source distribution? | `C(20 r_M) = 0.9974 ± 0.003`, and at `10 r_M` `C ∈ [0.954, 0.970]`; `p = 0.505 ± 0.008` over sphere-Dirichlet, margin-shell-Dirichlet (three margins), point/distributed/offset sources. The one exception is the paper's declared **"open"** boundary: read as zero flux on the cube faces it has **no solution** (discrete Gauss defect = 1.000). |
 | 4 | Were the reported numbers converged? | **Yes, this is not where the error is.** At the paper's own criterion `‖ΔΦ‖∞ < 1e-4` the emulated solver (damped Picard, relaxation 0.3) stops after 21–22 iterations at a *relative equation residual* of `6.4e-8 … 6.9e-7`, and `C` equals the fully converged value to 4 decimals. Only a stop after ≤ 4 iterations moves `C` by 2–7 %. |
 | 5 | Is `C = 2.32` robust? | **It is not a constant, so "robust" does not apply.** `C` is the interpolation function's own value at the measurement radius: `C(x) = (1+x²)^{1/4}`, `x = r_M/r`. At the paper's own scale (box 20, `M = 50`, `a₀ = 2`) the *centred-gradient* value is `1.1404 ± 0.0019` (three resolutions × four bins) against a continuum reference of `1.1448`. The historical six-neighbour observable returns exactly `2 ×` that: `2.28 … 2.44`. |
-| 6 | Is the exponent `0.18` robust? (**priority**) | **No — it is not reproduced by any configuration.** `p = 0.5015 ± 0.0013` at `h = 0.125` (`L = 6`), `0.5032 ± 0.0055` (`L = 12`, `h = 0.25`), `0.5036 ± 0.0113` (`L = 8`), and `0.504–0.506` across every boundary/source choice. The deviation from `1/2` is *exactly* the measured drift `d ln(r_t/r_M)/d ln M`, which falls from `+0.030` to `+0.0015` under refinement. The published `0.18` is 240σ below the finest measurement. |
+| 6 | Is the exponent `0.18` robust? (**priority**) | **No — it is not reproduced by any configuration tested.** `p = 0.5015 ± 0.0013` at `h = 0.125` (`L = 6`), `0.5032 ± 0.0055` (`L = 12`, `h = 0.25`), `0.5036 ± 0.0113` (`L = 8`), and `0.504–0.506` across every boundary/source choice. The deviation from `1/2` is *exactly* the measured drift `d ln(r_t/r_M)/d ln M`, which falls from `+0.030` to `+0.0015` under refinement. The published `0.18` is `247σ` below the finest measurement and `19σ` below the
+coarsest, if the scan scatter is used as the uncertainty. |
 | 7 | Is `a₀` an independent physical parameter? | **No.** The equation is invariant under `(Φ, a₀, ρ) → (λΦ, λa₀, λρ)`, so only `M/a₀` enters. Four pairs `(M, a₀) = (1,1), (4,4), (0.25,0.25), (100,100)` — all with `r_M = 1` — give `C` identical to **9 significant digits**. `a₀` is an operator calibration; the identification `a₀ = c²√Λ` is a separate, falsifiable input (see §9). |
 
 ---
@@ -98,14 +101,17 @@ So `C` is a **function of the measurement radius**, and
 
 * `x → 0` (deep MOND): `C → 1` **exactly** — this is the normalisation that
   defines `a₀` in `μ`, not a dynamical statement;
-* `C = 2.32` would require `x = 5.3`, i.e. a measurement at `r = 0.19 r_M`,
-  deep *inside* the Newtonian regime;
+* `C = 2.32` would require `x = 5.3`. At that `x` the source ratio is
+  `s = x²/√(1+x²) = 5.21`, hence `r/r_M = 1/√s = 0.44` — well inside the
+  Newtonian regime. (`r = r_M/x` is the deep-MOND relation and does not hold
+  here.)
 * with the historical `2×` observable, `C_hist = 2.32` corresponds to
-  `x = 0.88`, i.e. `r = 1.14 r_M` — the transition region. That is where the
+  `x = 0.90`, i.e. `r = 1.11 r_M` — the transition region. That is where the
   paper's own measurement window sits (see §4).
 
-The transition radius, defined as the paper defines it (`g = a₀`), is
-`r_t/r_M = √v` with `v³ − v − 1 = 0`, i.e. **`r_t/r_M = 1.1509`**. Because the
+The transition radius, defined as the paper defines it (`g = a₀`), sits at
+`x = 1`, where `μ(1) = 1/√2`; the Newtonian source there is `g_N = a₀/√2`, and
+with `g_N/a₀ = (r_M/r)²` this gives **`r_t/r_M = 2^{1/4} = 1.18921`**. Because the
 solution depends on `M` only through `r_M = √(GM/a₀)`, `r_t ∝ M^{1/2}` holds
 exactly in the continuum: **`p = 1/2` is not a MOND assumption here, it is a
 scaling identity.** Any `p ≠ 1/2` on the graph must come from the drift of
@@ -235,7 +241,8 @@ converged (`residual ≤ 8e-10`).
 | distributed, `r_s < 4h` | 0.9538 | 0.9976 | `−2.3 %` | `−1.000` |
 | source offset by `1.5 h` | 0.9688 | 0.9974 | `−0.77 %` | `−1.000` |
 
-**The "open" boundary has no solution.** Dropping the missing neighbours at the
+**The "open" boundary, read as zero flux on the cube faces, has no solution.**
+Dropping the missing neighbours at the
 cube faces is a zero-flux boundary; the discrete divergence theorem then requires
 the total source inside to vanish, and it does not:
 `h·Σrhs/(4πGM) = 1.000000`. Any relaxation of that system drifts (the potential
@@ -292,7 +299,7 @@ this is an emulation of its declared parameters
 | continuum `(1+x²)^{1/4}` over `x ∈ [0, 5]` | 1.00 – 2.32 | by construction |
 
 The only sense in which "2.32" is reproducible is the last two rows: at
-`x ≈ 0.88` the historical observable gives `2.3`, and `2.32` is what
+`x ≈ 0.90` the historical observable gives `2.3`, and `2.32` is what
 `(1+x²)^{1/4}` reaches at `x = 5.3` with the centred estimator. Neither is a
 property of the discretisation, and neither is a deep-MOND value.
 
@@ -302,7 +309,7 @@ property of the discretisation, and neither is a deep-MOND value.
 
 `r_trans` is defined as the paper defines it: the radius where `g = a₀`, found
 by log–log interpolation between shells. The analytic target is
-`r_t/r_M = 1.1509` and `p = 1/2`.
+`r_t/r_M = 2^{1/4} = 1.1892` and `p = 1/2`.
 
 **Refinement at fixed box** (`L = 6`, `R_bc = 3`, six masses with
 `r_M ∈ [0.55, 1.8]`):
@@ -315,9 +322,9 @@ by log–log interpolation between shells. The analytic target is
 
 The deviation from `1/2` is *identically* the drift of `r_t/r_M`:
 `p = 1/2 + d ln(r_t/r_M)/d ln M`. That drift is a finite-`h`/finite-box effect
-and it vanishes under refinement. Note the mean `r_t/r_M = 1.186` against the
-analytic `1.151`: a `+3 %` discretisation offset in the *coefficient* that does
-not affect the exponent.
+and it vanishes under refinement. Note the mean `r_t/r_M = 1.1857` against the
+analytic `2^{1/4} = 1.1892`: a `−0.30 %` offset, i.e. the coefficient is
+reproduced rather than biased, and it does not affect the exponent.
 
 **Box and resolution, converged, ten masses each:**
 
@@ -342,7 +349,7 @@ not converged) shifts it by `+0.012`. p is not a stopping-rule artefact either.
 **Conclusion.** `p = 0.50 ± 0.01` for every well-posed configuration, converging
 to `0.5015 ± 0.0013` under refinement. The published
 `0.18 ± 0.03` is **not** a property of the operator as specified: it is
-`240σ` from the finest measurement and `6σ` from the coarsest. Three mechanisms
+`247σ` from the finest measurement and `19σ` from the coarsest. Three mechanisms
 that could in principle produce a low exponent were tested and do not:
 
 1. **unconverged solves** — `p` is invariant from 2 iterations upward;
@@ -353,12 +360,17 @@ that could in principle produce a low exponent were tested and do not:
 
 A `p ≈ 0.18` requires the transition radius to be pinned by a scale that does
 **not** scale with `√M` — which is what the paper's *interpretation* invokes
-("Λ-locking dominates over local mass"). But **Λ does not appear in the field
-equation**: eq. (6) contains no bulk term, and `a₀ = c²√Λ` is only a
-*definition* of the coefficient. The Λ-locked screening length `L_Λ = 1/√Λ`
-is never coupled to `Φ` anywhere in the package's equations or code. So the
-published exponent is neither reproducible from the stated operator nor
-explained by the stated mechanism.
+("Λ-locking dominates over local mass"). **The displayed field equation carries
+no bulk term**: eq. (6) is the AQUAL operator alone, and the paper's §4 term
+`F_bulk = ½μ_Λ(S_i−S_V)²` is a functional of the *entropy* field with no stated
+`S`–`Φ` coupling — so the paper never writes how it would enter the equation
+that was solved. In the shipped code Λ enters only through
+`src/lambda_screening.py`'s pure functions (`screening_length`,
+`acceleration_scale`, `bulk_entropic_term`); `aqual_operator.py` never reads it.
+The mechanism is therefore **stated but not specified**: it cannot be tested
+from the package, and no configuration of eq. (4)–(6) that we ran gives
+`p ≈ 0.18`. That is narrower than saying Λ is absent from the paper's model, and
+it is the whole claim made here.
 
 ---
 
@@ -382,10 +394,12 @@ Identical to nine significant digits. Varying `a₀` alone at fixed `M` moves `C
 only through `r/r_M` (`1.2789 / 1.2210 / 1.2329` at `r/r_M = 1` for
 `a₀ = 0.25 / 1 / 4` — the residual differences are the different `h/r_M`).
 
-**Consequence.** `a₀` is a *calibration* of the operator's acceleration scale, not
-an independently measurable parameter of it, and `a₀,eff = C²a₀` has no content
-while `C` is not a constant: `C²` is just `√(1+x²)` at whatever radius one
-measures. What *is* falsifiable is the separate identification the package ships
+**Consequence.** `a₀` cannot be separated from the mass scale *by the operator*:
+only the ratio `M/a₀` enters, so `a₀` is a calibration of the acceleration scale
+that becomes measurable once the mass scale is fixed externally — the invariance
+does not forbid that, because it rescales `ρ` as well. And `a₀,eff = C²a₀` has no
+content while `C` is not a constant: `C²` is just `√(1+x²)` at whatever radius
+one measures. What *is* falsifiable is the separate identification the package ships
 (`src/lambda_screening.py`, eq. 10):
 
 ```
@@ -407,16 +421,25 @@ the arithmetic is `c²√Λ` with the package's own numbers. `L_Λ = 1/√Λ = 9
 
 1. The operator, as written in eq. (4)–(6) and discretised with a proper node
    measure, **reproduces continuum AQUAL**: `C → (1+x²)^{1/4}` as `h → 0`, and in
-   the deep-MOND limit `C → 1` regardless of domain, boundary condition, source
-   shape or source position.
+   the deep-MOND limit `C → 1` in every well-posed variant we ran (three domains,
+   three margin shells, point/distributed/offset source). This is a statement
+   about the `normalized` quadrature; the `published` variant uses a different
+   source measure and edge-gradient convention and its refinement was not run
+   separately.
 2. It satisfies a **discrete Gauss law exactly** (`|flux| = 4πGM` at every
    radius), so its flux normalisation carries no free prefactor.
 3. Its mass-scaling exponent is **`p = 0.50 ± 0.01`**, `0.5015 ± 0.0013` at the
-   finest resolution, for every boundary/source choice and every stopping rule.
-4. The published `C = 2.32–2.44` is reproduced **as `2 ×` the continuum value at
-   the paper's own measurement window**, where the factor `2` is the
-   six-neighbour gradient convention (`C_hist/C_centred = 2.0000` exactly) and
-   the rest is `(1+x²)^{1/4}` at `x ≈ 0.9`. It is not a discrete renormalisation.
+   finest resolution, for every well-posed boundary/source choice and every
+   stopping rule past two iterations. Two named exceptions: the `open` boundary
+   has no solution, and `open`+one pinned node gives `0.5451 ± 0.0170` (the pinned
+   corner absorbs the monopole); a two-iteration stop gives `0.5103`.
+4. The published `C = 2.32–2.44` is **consistent with** `2 ×` the continuum value
+   at the paper's own measurement window: the factor `2` is the six-neighbour
+   gradient convention (`C_hist/C_centred = 2.0000` exactly in our
+   implementation) and the rest is `(1+x²)^{1/4}` at `x ≈ 0.9`. Only the innermost
+   `N = 21` bin is reproduced (`2.442` vs the published `2.443`); the `N = 31` and
+   `N = 41` values are not, so this is a reconstruction of the convention, not a
+   replay of the paper's estimator.
 5. The published `0.18` is **not reproduced** by any configuration tested, and
    the mechanism the paper invokes for it (Λ-locking overriding mass) is not
    present in the stated field equation.
@@ -433,8 +456,12 @@ the arithmetic is `c²√Λ` with the package's own numbers. `L_Λ = 1/√Λ = 9
 * The paper's solver is not shipped, so the published numbers cannot be re-run
   exactly; the reproduction in §4 is at the paper's *declared* scale with the
   paper's *declared* observable, not a replay of their code.
-* The `+3 %` offset in `r_t/r_M` at `h = 0.25` is a discretisation bias whose
-  continuum limit was not followed below `h = 0.125` for the mass scan.
+* The `r_t/r_M` coefficient was followed to `h = 0.125` only (`−0.30 %` from
+  `2^{1/4}`); it was not refined further for the mass scan.
+* Two runs of the same configuration disagree by `0.6 %`: §4's converged
+  four-bin mean at `N = 21` is `2.2818`, §6's converged value is `2.2953`. The
+  cause was not isolated; no conclusion here depends on it, but it should be
+  reconciled before either number is quoted on its own.
 * `KT1`, `KT4`, `KT5` and the growth check (`P4`) were not re-measured here;
   `src/growth_check.py` is a hard-coded table, so `P4` is not currently a
   reproducible numerical result either.
@@ -456,8 +483,11 @@ predicts `a₀ = 9.47e-10 m/s²`, which is `3.8 ×` the programme's own
 `7.9 ×` the standard empirical `1.2e-10`. That comparison does not need this
 operator, and it is the one place where the Λ-locking idea meets data. It is
 `3.8×` off; and if the prefactor were real (`C² = 5.38`) it would be `20×` off.
-**That is the dependence that kills the Λ-locking story as shipped**, independent
-of everything above.
+**That is the dependence that puts the Λ-locking story under its strongest
+tension** — a `3.8×` mismatch with the programme's own `g†` — and it is
+arithmetic that does not need this operator. It does not by itself rule the idea
+out: a coupling that rescales the effective `a₀` would move it, and the paper's
+§4 bulk term is not specified well enough to test.
 
 **Downstream dependency to be aware of (not changed here):**
 `pipelines/efc/grav_bridge/scripts/variant_i_mcmc.py` samples a parameter `C`
@@ -498,3 +528,49 @@ and it is explicit in every table.
 `adr/ADR-EFC-GRAPHAQUAL-NORMALIZATION-2026-11-16` (task `t_bfded048`, PR #657) and
 matches its measured `C` values (`2.32` historical / `1.16` centred at
 `N = 21`); the historical six-neighbour factor of two is that ADR's finding 1.
+
+---
+
+## 13. Revision r2 — independent review and what it changed
+
+This report was reviewed by two independent panels on 2026-12-05, both on direct
+vendor routes with the answering model echoed (`model_verified: true`):
+
+| rung | route | model | verdict | confidence |
+|---|---|---|---|---|
+| panel | `openai` | `gpt-6-luna` | `BLOCK` | 0.97 |
+| escalation (BLOCK) | `deepseek` | `deepseek-v4-pro` | findings agree; no contradicting verdict | — |
+
+Neither panel saw the author's conclusions as conclusions — they were given the
+paper's printed definitions and this document, and asked to say which claims the
+evidence supports. Both blocked, on the same two grounds plus overlapping minor
+ones. The corrections applied in r2:
+
+| # | finding (both panels) | change |
+|---|---|---|
+| 1 | `r_t/r_M = 1.1509` from `v³−v−1=0` is wrong for the paper's `μ` and definition | replaced with `2^{1/4} = 1.18921`, derived in §2 |
+| 2 | the `+3 %` "discretisation offset" followed from #1 | now `−0.30 %`; the coefficient is reproduced, not biased |
+| 3 | `C = 2.32 ⇒ r = 0.19 r_M` used the deep-MOND relation outside its domain | now `r = 0.44 r_M` |
+| 4 | `x = 0.88` / `r = 1.14 r_M` for `C_hist = 2.32` | now `x = 0.90` / `r = 1.11 r_M` |
+| 5 | `240σ` / `6σ` do not match the quoted numbers (`247`, `19.4`) | corrected |
+| 6 | TL;DR row 3 labelled `C(20 r_M) = 0.9974` as `C(10 r_M)` | relabelled; `10 r_M` range added |
+| 7 | "reproduced as `2×`" claims more than was shown (only `N = 21` matches) | now "consistent with", with the two unmatched values named |
+| 8 | "Λ does not appear in the field equation … never coupled to `Φ` anywhere" denies the paper's §4 bulk term | narrowed to: eq. (6) has no bulk term, `F_bulk` is an entropy functional whose `Φ`-coupling the paper never writes, and the shipped code never reads Λ in the operator |
+| 9 | "for every boundary/source choice and every stopping rule" contradicts §8's `open`+pinned `0.545` and 2-iteration `0.5103` | exceptions named in §10 |
+| 10 | "`a₀` not independently measurable" is stronger than a degeneracy under joint rescaling | narrowed in §9 |
+| 11 | "the `open` boundary has no solution" holds only under the zero-flux reading | qualified in §5 and the TL;DR |
+| 12 | two converged runs of the same configuration differ by `0.6 %` (unprompted; found while checking) | recorded in §10 as unreconciled |
+
+**What did not change.** Every finding that the two panels checked as correct
+stayed: `p = 0.5015 ± 0.0013` and the non-reproduction of `0.18`; `C` not being a
+constant of the operator; the exact `2.0000×` ratio between the two gradient
+conventions; the discrete Gauss law; the `a₀` invariance; the incompatibility of a
+pure zero-flux boundary with a monopole. The three headline conclusions are
+unchanged; what changed is that six auxiliary numbers and five quantifiers were
+wrong or too wide.
+
+**Provenance.** Panel answers are kept on disk with their JSON (route, model echo,
+`model_verified`); the arbitration is recorded in
+`MCP05-E4.4f-REVIEW-t1027d784-20261205.md`. A panel verdict is a second opinion,
+not an authoritative source: it is not a merge authorisation and it does not
+replace the measurements.
