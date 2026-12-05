@@ -1,0 +1,34 @@
+{
+  "skjema": "regnepool/1",
+  "jobber": {
+    "mcp05_robusthet": {
+      "beskrivelse": "MCP-05 discrete-gravity robustness: one stage of the protocol (aqual3d solver). Result = the stage's JSON.",
+      "skript": "reports/mcp05-discrete-gravity-robustness/pool_trinn.py",
+      "filer": [
+        "reports/mcp05-discrete-gravity-robustness/aqual3d.py",
+        "reports/mcp05-discrete-gravity-robustness/common.py",
+        "reports/mcp05-discrete-gravity-robustness/validate.py",
+        "reports/mcp05-discrete-gravity-robustness/s1_s2.py",
+        "reports/mcp05-discrete-gravity-robustness/s2c_fixed_h.py",
+        "reports/mcp05-discrete-gravity-robustness/s3_bc_source.py",
+        "reports/mcp05-discrete-gravity-robustness/s3b_p_variants.py",
+        "reports/mcp05-discrete-gravity-robustness/s4_convergence.py",
+        "reports/mcp05-discrete-gravity-robustness/s4b_p_convergence.py",
+        "reports/mcp05-discrete-gravity-robustness/s6c_fine.py",
+        "reports/mcp05-discrete-gravity-robustness/s6d_record.py",
+        "reports/mcp05-discrete-gravity-robustness/s7_scale.py"
+      ],
+      "krever": ["numpy", "scipy"],
+      "parametre": {
+        "trinn": {
+          "type": "valg",
+          "valg": ["validate", "s1_s2", "s2c_fixed_h", "s3_bc_source", "s3b_p_variants",
+                   "s4_convergence", "s4b_p_convergence", "s6c_fine", "s6d_record", "s7_scale"],
+          "standard": "validate"
+        }
+      },
+      "argv": ["--trinn", "{trinn}"],
+      "tidsavbrudd_s": 3600
+    }
+  }
+}
