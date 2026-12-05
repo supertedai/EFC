@@ -8,7 +8,8 @@ current directory. The pool node keeps only stdout, so this wrapper:
    into the fetched code tree),
 2. reads the JSON file the stage wrote, and
 3. prints it as one ``RESULTAT_JSON {...}`` line, which the pool delivers
-   back to whoever ordered the job.
+   back to whoever ordered the job, followed by the tail of the stage's own
+   log (the pool keeps only the end of stdout).
 
 Usage (the pool builds this argv from ``regnepool/manifest.json``):
 
@@ -20,6 +21,8 @@ moves the output from a file to stdout.
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
 import os
 import runpy
@@ -29,6 +32,7 @@ import time
 from pathlib import Path
 
 HER = Path(__file__).resolve().parent
+LOGGHALE = 4000      # chars of the stage's own log printed after RESULTAT_JSON
 
 # stage name -> (script, the JSON file that script writes)
 TRINN = {
@@ -51,6 +55,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     skript, utfil = TRINN[a.trinn]
     sti = HER / skript
+    # The fetched code tree is a shared, hash-verified cache on the node:
+    # write nothing into it, not even __pycache__ (review round 1).
+    sys.dont_write_bytecode = True
 
     # The stages put their own directory on sys.path (aqual3d, common); this
     # makes the wrapper independent of that.
@@ -62,15 +69,21 @@ def main(argv=None) -> int:
     with tempfile.TemporaryDirectory(prefix=f"mcp05-{a.trinn}-") as tmp:
         os.chdir(tmp)
         try:
+            logg = io.StringIO()
             try:
-                runpy.run_path(str(sti), run_name="__main__")
+                with contextlib.redirect_stdout(logg):
+                    runpy.run_path(str(sti), run_name="__main__")
             except SystemExit as e:
                 if e.code not in (None, 0):
+                    sys.stdout.write(logg.getvalue())
                     print(f"!! {skript} exited with {e.code}", file=sys.stderr)
                     return e.code if isinstance(e.code, int) else 1
-            sys.stdout.flush()
+            except BaseException:
+                sys.stdout.write(logg.getvalue())
+                raise
             fil = Path(tmp) / utfil
             if not fil.is_file():
+                sys.stdout.write(logg.getvalue())
                 print(f"!! {skript} wrote no {utfil}", file=sys.stderr)
                 return 3
             resultat = json.loads(fil.read_text(encoding="utf-8"))
@@ -84,6 +97,13 @@ def main(argv=None) -> int:
         "sekunder": round(time.time() - t0, 1),
         "resultat": resultat,
     }, separators=(",", ":")))
+    # The pool keeps the last 6000 chars of stdout. The JSON line can be far
+    # longer, so the stage's own log goes AFTER it, where that tail sees it.
+    # NaN in the stages' JSON is passed through as Python's json writes it
+    # (the pool reads it; a strict JSON reader does not) — see README.
+    hale = logg.getvalue()[-LOGGHALE:]
+    print("--- stage log (tail) ---")
+    sys.stdout.write(hale if hale.endswith("\n") or not hale else hale + "\n")
     return 0
 
 
