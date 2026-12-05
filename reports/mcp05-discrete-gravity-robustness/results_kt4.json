@@ -1,0 +1,1474 @@
+{
+ "what": "KT4 broken superposition, re-derived from eq. (4)-(6)",
+ "instrument": "aqual3d.py, rule=normalized unless stated",
+ "paper_claim": {
+  "ratio": 0.137,
+  "normalization": "delta_Phi/Phi_max",
+  "configuration": "two equal point masses, d = 8a",
+  "stated_a0": null,
+  "stated_box": null,
+  "stated_h": null
+ },
+ "variants": {
+  "a0": 1.0,
+  "M": 1.0,
+  "rows": [
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 1.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.1408199552348355,
+    "ratio_saddle": 0.3683367053268249,
+    "ratio_rms": 0.36295132996639906,
+    "ratio_core": 0.1408199552348355,
+    "dphi_peak": 0.9172662648527452,
+    "phi_max": 6.513751998593416,
+    "phi_at_mid": 2.4409757335860163,
+    "dphi_at_mid": -0.8991009594918027,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.0625,
+    "rM": 1.0,
+    "residual": [
+     3.06987703286802e-10,
+     3.0698855143471706e-10,
+     9.646658947344868e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     15,
+     15,
+     13
+    ],
+    "seconds": 144.6,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.750768303560932,
+     "grad_scale_over_h": 7.403748649172535
+    },
+    "tag": "baseline N=41 h=1"
+   },
+   {
+    "config": {
+     "N": 61,
+     "h": 1.0,
+     "side": 60.0,
+     "bc": "sphere",
+     "a0": 1.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.16215177922110635,
+    "ratio_saddle": 0.37580228186763953,
+    "ratio_rms": 0.3858201898624397,
+    "ratio_core": 0.16215177922110635,
+    "dphi_peak": 1.148452300750364,
+    "phi_max": 7.082576005437236,
+    "phi_at_mid": 3.006785515864353,
+    "dphi_at_mid": -1.1299568579483914,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.0625,
+    "rM": 1.0,
+    "residual": [
+     5.289614416658577e-10,
+     5.289620070978011e-10,
+     6.021420468627296e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     15,
+     15,
+     15
+    ],
+    "seconds": 190.4,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.090841940899038,
+     "grad_scale_over_h": 12.068250562900591
+    },
+    "tag": "box N=61 h=1"
+   },
+   {
+    "config": {
+     "N": 31,
+     "h": 1.0,
+     "side": 30.0,
+     "bc": "sphere",
+     "a0": 1.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.12392146433532766,
+    "ratio_saddle": 0.36175843714327455,
+    "ratio_rms": 0.3391197405185044,
+    "ratio_core": 0.12392146433532766,
+    "dphi_peak": 0.7572124522764263,
+    "phi_max": 6.1104220833562195,
+    "phi_at_mid": 2.044296952766101,
+    "dphi_at_mid": -0.7395416706894231,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.0625,
+    "rM": 1.0,
+    "residual": [
+     3.794432833742861e-10,
+     3.7944271794234273e-10,
+     3.5327763747880786e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     14,
+     14,
+     14
+    ],
+    "seconds": 5.0,
+    "smoothness": {
+     "dphi_peak_over_rms": 3.6975278547415225,
+     "grad_scale_over_h": 4.803190803327078
+    },
+    "tag": "box N=31 h=1"
+   },
+   {
+    "config": {
+     "N": 81,
+     "h": 0.5,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 1.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -2.0,
+       0.0,
+       0.0
+      ],
+      [
+       2.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 4.0
+    },
+    "ratio_peak": 0.1357607959159128,
+    "ratio_saddle": 0.3576597758340588,
+    "ratio_rms": 0.3930014764267583,
+    "ratio_core": 0.1357607959159128,
+    "dphi_peak": 1.2765902088175656,
+    "phi_max": 9.403231619297937,
+    "phi_at_mid": 3.4979178939223754,
+    "dphi_at_mid": -1.2510645298262197,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.25,
+    "rM": 1.0,
+    "residual": [
+     4.802689871464672e-10,
+     4.802688457884813e-10,
+     1.9630256271805567e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     14,
+     14,
+     14
+    ],
+    "seconds": 294.9,
+    "smoothness": {
+     "dphi_peak_over_rms": 1.8074114281727687,
+     "grad_scale_over_h": 15.814604649755148
+    },
+    "tag": "refined N=81 h=0.5"
+   },
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 1.0,
+     "M": 1.0,
+     "rule": "published",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.21609449648828832,
+    "ratio_saddle": 0.49824806410802003,
+    "ratio_rms": 0.36299133448304244,
+    "ratio_core": 0.21609449648828832,
+    "dphi_peak": 1.389851451730805,
+    "phi_max": 6.431683704661728,
+    "phi_at_mid": 2.7894768727681107,
+    "dphi_at_mid": -1.389851451730805,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.0625,
+    "rM": 1.0,
+    "residual": [
+     9.343827888884087e-10,
+     9.343827888884087e-10,
+     6.096712944462912e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     15,
+     15,
+     17
+    ],
+    "seconds": 143.1,
+    "smoothness": {
+     "dphi_peak_over_rms": 3.5937933557094186,
+     "grad_scale_over_h": 6.9622939391474725
+    },
+    "tag": "published rule"
+   },
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "dirichlet",
+     "a0": 1.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.22273471821944094,
+    "ratio_saddle": 0.3845495326045252,
+    "ratio_rms": 0.3941727354144853,
+    "ratio_core": 0.22273471821944094,
+    "dphi_peak": 2.132271929334992,
+    "phi_max": 9.573145786972697,
+    "phi_at_mid": 5.496391377312733,
+    "dphi_at_mid": -2.113634735157154,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.0625,
+    "rM": 1.0,
+    "residual": [
+     3.4832445365487537e-10,
+     3.4832417093890367e-10,
+     7.237432840070904e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     17,
+     17,
+     15
+    ],
+    "seconds": 285.7,
+    "smoothness": {
+     "dphi_peak_over_rms": 1.40076914382714,
+     "grad_scale_over_h": 33.388712522732995
+    },
+    "tag": "dirichlet bc"
+   }
+  ]
+ },
+ "a0_scan": {
+  "N": 41,
+  "h": 1.0,
+  "M": 1.0,
+  "d": 8.0,
+  "rows": [
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 0.03,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.03668118972052258,
+    "ratio_saddle": 0.20711763726143476,
+    "ratio_rms": 0.28295828442606347,
+    "ratio_core": 0.03668118972052258,
+    "dphi_peak": 0.12242087060485812,
+    "phi_max": 3.337429116601566,
+    "phi_at_mid": 0.5573888559671374,
+    "dphi_at_mid": -0.11544506288376766,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 2.0833333333333335,
+    "rM": 5.773502691896258,
+    "residual": [
+     1.8883820121089415e-10,
+     1.8883820134893904e-10,
+     2.374556141041341e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     11,
+     11,
+     11
+    ],
+    "seconds": 129.1,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.3025442431447236,
+     "grad_scale_over_h": 7.85981110694073
+    }
+   },
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 0.1,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.07275730411336885,
+    "ratio_saddle": 0.30026434907311483,
+    "ratio_rms": 0.337075244730824,
+    "ratio_core": 0.07275730411336885,
+    "dphi_peak": 0.26519811111800695,
+    "phi_max": 3.644968905180723,
+    "phi_at_mid": 0.848080598408314,
+    "dphi_at_mid": -0.2546483688426101,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.625,
+    "rM": 3.1622776601683795,
+    "residual": [
+     3.949686486291516e-10,
+     3.9496865635966643e-10,
+     2.2842884528077189e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     12,
+     12,
+     12
+    ],
+    "seconds": 147.2,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.5759869726132227,
+     "grad_scale_over_h": 7.563389367890307
+    }
+   },
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 0.3,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.11107338936143077,
+    "ratio_saddle": 0.3454578631829208,
+    "ratio_rms": 0.355706005317662,
+    "ratio_core": 0.11107338936143077,
+    "dphi_peak": 0.48805946673188005,
+    "phi_max": 4.394026954050565,
+    "phi_at_mid": 1.375232890333642,
+    "dphi_at_mid": -0.475085015673532,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.20833333333333334,
+    "rM": 1.8257418583505538,
+    "residual": [
+     4.594798922425208e-10,
+     4.5948017495849244e-10,
+     4.305320384696841e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     14,
+     14,
+     13
+    ],
+    "seconds": 140.6,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.6907527414925934,
+     "grad_scale_over_h": 7.456986719200961
+    }
+   },
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 1.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.1408199552348355,
+    "ratio_saddle": 0.3683367053268249,
+    "ratio_rms": 0.36295132996639906,
+    "ratio_core": 0.1408199552348355,
+    "dphi_peak": 0.9172662648527452,
+    "phi_max": 6.513751998593416,
+    "phi_at_mid": 2.4409757335860163,
+    "dphi_at_mid": -0.8991009594918027,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.0625,
+    "rM": 1.0,
+    "residual": [
+     3.06987703286802e-10,
+     3.0698855143471706e-10,
+     9.646658947344868e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     15,
+     15,
+     13
+    ],
+    "seconds": 37.9,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.750768303560932,
+     "grad_scale_over_h": 7.403748649172535
+    }
+   },
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 3.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.1521721245911326,
+    "ratio_saddle": 0.37710319044385987,
+    "ratio_rms": 0.3652078865250201,
+    "ratio_core": 0.1521721245911326,
+    "dphi_peak": 1.606338666320907,
+    "phi_max": 10.556063869364625,
+    "phi_at_mid": 4.187489935836628,
+    "dphi_at_mid": -1.5791158147555464,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.020833333333333332,
+    "rM": 0.5773502691896257,
+    "residual": [
+     1.404241749883453e-10,
+     1.404241749883453e-10,
+     7.759432453943247e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     16,
+     16,
+     15
+    ],
+    "seconds": 123.9,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.7746980698099577,
+     "grad_scale_over_h": 7.382732246463735
+    }
+   },
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 10.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.1564140373341962,
+    "ratio_saddle": 0.3805915383581457,
+    "ratio_rms": 0.36603066086376473,
+    "ratio_core": 0.1564140373341962,
+    "dphi_peak": 2.9455606355072277,
+    "phi_max": 18.831817691744032,
+    "phi_at_mid": 7.6176371172618245,
+    "dphi_at_mid": -2.899208229112788,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.00625,
+    "rM": 0.31622776601683794,
+    "residual": [
+     6.562714122336068e-10,
+     6.562711295176351e-10,
+     3.867093665625789e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     15,
+     15,
+     16
+    ],
+    "seconds": 49.9,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.7843323890826275,
+     "grad_scale_over_h": 7.374286079586883
+    }
+   }
+  ]
+ },
+ "smearing": {
+  "a0": 1.0,
+  "N": 41,
+  "h": 1.0,
+  "rows": [
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 1.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.1408199552348355,
+    "ratio_saddle": 0.3683367053268249,
+    "ratio_rms": 0.36295132996639906,
+    "ratio_core": 0.1408199552348355,
+    "dphi_peak": 0.9172662648527452,
+    "phi_max": 6.513751998593416,
+    "phi_at_mid": 2.4409757335860163,
+    "dphi_at_mid": -0.8991009594918027,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.0625,
+    "rM": 1.0,
+    "residual": [
+     3.06987703286802e-10,
+     3.0698855143471706e-10,
+     9.646658947344868e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     15,
+     15,
+     13
+    ],
+    "seconds": 57.6,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.750768303560932,
+     "grad_scale_over_h": 7.403748649172535
+    },
+    "r_s_over_h": null
+   },
+   {
+    "ratio_peak": 0.1408199552348355,
+    "ratio_rms": 0.36295132996639906,
+    "residual": [
+     3.06987703286802e-10,
+     3.0698855143471706e-10,
+     9.646658947344868e-10
+    ],
+    "seconds": 40.1,
+    "r_s_over_h": 1.0
+   },
+   {
+    "ratio_peak": 0.2583462217569172,
+    "ratio_rms": 0.3630748283124221,
+    "residual": [
+     4.544252089673161e-10,
+     4.5442580532131885e-10,
+     9.389819195496126e-10
+    ],
+    "seconds": 36.0,
+    "r_s_over_h": 2.0
+   }
+  ]
+ },
+ "newton_control": {
+  "ratio_peak": 2.046703857814956e-12,
+  "dphi_peak": 6.5549579653101375e-12,
+  "seconds": 3.9
+ },
+ "noise_floor": {
+  "tol_1e-08": {
+   "ratio_peak": 0.14081995425459076,
+   "ratio_saddle": 0.36833670109548544,
+   "dphi_peak": 0.9172662584676741,
+   "residual": [
+    1.583821318316212e-09,
+    1.5838211570797594e-09,
+    9.646658947344868e-10
+   ]
+  },
+  "tol_1e-10": {
+   "ratio_peak": 0.1408199548386284,
+   "ratio_saddle": 0.36833669992269386,
+   "dphi_peak": 0.9172662617839435,
+   "residual": [
+    7.756143053612685e-11,
+    7.756100646216932e-11,
+    7.52971583188965e-12
+   ]
+  }
+ },
+ "gauge": {
+  "a0": 1.0,
+  "rows": [
+   {
+    "phi_bc": 0.0,
+    "ratio_peak": 0.1408199552348355,
+    "dphi_peak": 0.9172662648527452,
+    "phi_max": 6.513751998593416,
+    "shift_prediction": -0.0,
+    "shift_measured_mean": 0.0
+   },
+   {
+    "phi_bc": 1.0,
+    "ratio_peak": 0.2551676260239065,
+    "dphi_peak": 1.9172662588737324,
+    "phi_max": 7.513751994126813,
+    "shift_prediction": -1.0,
+    "shift_measured_mean": -1.0000000003840999
+   },
+   {
+    "phi_bc": -2.5,
+    "ratio_peak": 0.6214275077694663,
+    "dphi_peak": 2.494255898160299,
+    "phi_max": 4.013751993556108,
+    "shift_prediction": 2.5,
+    "shift_measured_mean": 2.4999999987247965
+   }
+  ],
+  "statement": "operator depends on Phi only through differences, so delta_Phi(c) = delta_Phi(0) - c and the ratio is a gauge-dependent quantity"
+ },
+ "gradient_invariant": [
+  {
+   "a0": 1.0,
+   "grad_ratio_peak": 0.035350664130415835,
+   "grad_ratio_mean": 0.3544672473059307,
+   "g_joint_max": 1.9527337694730855,
+   "dg_peak": 0.06903043562076391
+  },
+  {
+   "a0": 10.0,
+   "grad_ratio_peak": 0.04321706066103918,
+   "grad_ratio_mean": 0.3581012397207148,
+   "g_joint_max": 5.300563528587789,
+   "dg_peak": 0.22907477555267036
+  }
+ ],
+ "separation_scan": {
+  "a0": 10.0,
+  "N": 61,
+  "h": 1.0,
+  "rows": [
+   {
+    "config": {
+     "N": 61,
+     "h": 1.0,
+     "side": 60.0,
+     "bc": "sphere",
+     "a0": 10.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -2.0,
+       0.0,
+       0.0
+      ],
+      [
+       2.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 4.0
+    },
+    "ratio_peak": 0.2324152376552981,
+    "ratio_saddle": 0.3865885592903097,
+    "ratio_rms": 0.4052984976280797,
+    "ratio_core": 0.2324152376552981,
+    "dphi_peak": 5.0177333592388145,
+    "phi_max": 21.58951973140747,
+    "phi_at_mid": 12.979518505281824,
+    "dphi_at_mid": -5.0177333592388145,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.025,
+    "rM": 0.31622776601683794,
+    "residual": [
+     3.211009376025941e-10,
+     3.211011761441953e-10,
+     9.714369577173879e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     14,
+     14,
+     14
+    ],
+    "seconds": 81.3,
+    "smoothness": {
+     "dphi_peak_over_rms": 1.6704735425895596,
+     "grad_scale_over_h": 10.349467295218808
+    },
+    "d_over_h": 4.0
+   },
+   {
+    "config": {
+     "N": 61,
+     "h": 1.0,
+     "side": 60.0,
+     "bc": "sphere",
+     "a0": 10.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.17848664207871012,
+    "ratio_saddle": 0.38645848800426214,
+    "ratio_rms": 0.3874523536580206,
+    "ratio_core": 0.17848664207871012,
+    "dphi_peak": 3.6821754977616683,
+    "phi_max": 20.629977990946124,
+    "phi_at_mid": 9.406380559204095,
+    "dphi_at_mid": -3.6351756085027,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.00625,
+    "rM": 0.31622776601683794,
+    "residual": [
+     5.311458466210868e-10,
+     5.311458466210868e-10,
+     8.733916241687491e-11
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     15,
+     15,
+     16
+    ],
+    "seconds": 88.9,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.1150702409365083,
+     "grad_scale_over_h": 11.996085150597816
+    },
+    "d_over_h": 8.0
+   },
+   {
+    "config": {
+     "N": 61,
+     "h": 1.0,
+     "side": 60.0,
+     "bc": "sphere",
+     "a0": 10.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -6.0,
+       0.0,
+       0.0
+      ],
+      [
+       6.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 12.0
+    },
+    "ratio_peak": 0.14588965474138776,
+    "ratio_saddle": 0.388821493161884,
+    "ratio_rms": 0.36605759408424443,
+    "ratio_core": 0.14588965474138776,
+    "dphi_peak": 2.9296779311070864,
+    "phi_max": 20.081464558267676,
+    "phi_at_mid": 7.4578338150655625,
+    "dphi_at_mid": -2.899766079726982,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.0027777777777777775,
+    "rM": 0.31622776601683794,
+    "residual": [
+     2.2851776497566334e-10,
+     2.2851804769163502e-10,
+     4.073563525163827e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     17,
+     17,
+     15
+    ],
+    "seconds": 114.3,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.797857473585322,
+     "grad_scale_over_h": 10.93433095442031
+    },
+    "d_over_h": 12.0
+   },
+   {
+    "config": {
+     "N": 61,
+     "h": 1.0,
+     "side": 60.0,
+     "bc": "sphere",
+     "a0": 10.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -8.0,
+       0.0,
+       0.0
+      ],
+      [
+       8.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 16.0
+    },
+    "ratio_peak": 0.12178531103078095,
+    "ratio_saddle": 0.38783493880971226,
+    "ratio_rms": 0.34340815257522334,
+    "ratio_core": 0.12178531103078095,
+    "dphi_peak": 2.3966459128307696,
+    "phi_max": 19.679269138008138,
+    "phi_at_mid": 6.124684303649049,
+    "dphi_at_mid": -2.375366562134534,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.0015625,
+    "rM": 0.31622776601683794,
+    "residual": [
+     3.818448141957698e-10,
+     3.818436833318831e-10,
+     7.571670882087801e-11
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     15,
+     15,
+     17
+    ],
+    "seconds": 95.6,
+    "smoothness": {
+     "dphi_peak_over_rms": 3.776046976378513,
+     "grad_scale_over_h": 9.4387960468616
+    },
+    "d_over_h": 16.0
+   }
+  ]
+ },
+ "box_saturated": {
+  "a0": 10.0,
+  "M": 1.0,
+  "h": 1.0,
+  "rows": [
+   {
+    "config": {
+     "N": 31,
+     "h": 1.0,
+     "side": 30.0,
+     "bc": "sphere",
+     "a0": 10.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.13853838032586926,
+    "ratio_saddle": 0.37512139576874637,
+    "ratio_rms": 0.34366343353735407,
+    "ratio_core": 0.13853838032586926,
+    "dphi_peak": 2.4322550869511526,
+    "phi_max": 17.556543401402664,
+    "phi_at_mid": 6.363205011316677,
+    "dphi_at_mid": -2.3869743454077934,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.00625,
+    "rM": 0.31622776601683794,
+    "residual": [
+     1.1060094863586577e-10,
+     1.1060086912199873e-10,
+     7.427598822916796e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     15,
+     15,
+     15
+    ],
+    "seconds": 13.9,
+    "smoothness": {
+     "dphi_peak_over_rms": 3.73996946741151,
+     "grad_scale_over_h": 4.7942345436138964
+    },
+    "box_r_bc": 15.0
+   },
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 10.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.1564140373341962,
+    "ratio_saddle": 0.3805915383581457,
+    "ratio_rms": 0.36603066086376473,
+    "ratio_core": 0.1564140373341962,
+    "dphi_peak": 2.9455606355072277,
+    "phi_max": 18.831817691744032,
+    "phi_at_mid": 7.6176371172618245,
+    "dphi_at_mid": -2.899208229112788,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.00625,
+    "rM": 0.31622776601683794,
+    "residual": [
+     6.562714122336068e-10,
+     6.562711295176351e-10,
+     3.867093665625789e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     15,
+     15,
+     16
+    ],
+    "seconds": 29.3,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.7843323890826275,
+     "grad_scale_over_h": 7.374286079586883
+    },
+    "box_r_bc": 20.0
+   },
+   {
+    "config": {
+     "N": 81,
+     "h": 1.0,
+     "side": 80.0,
+     "bc": "sphere",
+     "a0": 10.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.19207156457965127,
+    "ratio_saddle": 0.3896069660488622,
+    "ratio_rms": 0.3970685214003617,
+    "ratio_core": 0.19207156457965127,
+    "dphi_peak": 4.206698542306231,
+    "phi_max": 21.90172476343697,
+    "phi_at_mid": 10.676168660453035,
+    "dphi_at_mid": -4.159509680825052,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.00625,
+    "rM": 0.31622776601683794,
+    "residual": [
+     5.110228703033653e-10,
+     5.11022614092016e-10,
+     2.8345089185404275e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     15,
+     15,
+     16
+    ],
+    "seconds": 242.3,
+    "smoothness": {
+     "dphi_peak_over_rms": 1.8704921946686217,
+     "grad_scale_over_h": 15.465083383916676
+    },
+    "box_r_bc": 40.0
+   }
+  ]
+ },
+ "paper_a0_values": {
+  "N": 41,
+  "h": 1.0,
+  "M": 1.0,
+  "rows": [
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 0.001,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.0007041006365836072,
+    "ratio_saddle": 0.005412054482044087,
+    "ratio_rms": 0.014647558084342953,
+    "ratio_core": 0.0007041006365836072,
+    "dphi_peak": 0.002255529667624767,
+    "phi_max": 3.20341944096075,
+    "phi_at_mid": 0.41210042303203,
+    "dphi_at_mid": -0.0022303099415227623,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 62.5,
+    "rM": 31.622776601683793,
+    "residual": [
+     1.0906689626144686e-11,
+     1.0906688590807875e-11,
+     3.708140232843922e-13
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     10,
+     10,
+     10
+    ],
+    "seconds": 8.2,
+    "smoothness": {
+     "dphi_peak_over_rms": 1.347714097641122,
+     "grad_scale_over_h": 12.524129712370597
+    }
+   },
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 0.5,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.12623562200939148,
+    "ratio_saddle": 0.35748956266420584,
+    "ratio_rms": 0.3597552342459469,
+    "ratio_core": 0.12623562200939148,
+    "dphi_peak": 0.6397827546609349,
+    "phi_max": 5.068163363692519,
+    "phi_at_mid": 1.74833815027483,
+    "dphi_at_mid": -0.6250126407308956,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.125,
+    "rM": 1.4142135623730951,
+    "residual": [
+     1.5165280523578408e-10,
+     1.5165209844585487e-10,
+     3.5730874316108767e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     15,
+     15,
+     14
+    ],
+    "seconds": 12.7,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.721872439159288,
+     "grad_scale_over_h": 7.429235283190036
+    }
+   },
+   {
+    "config": {
+     "N": 41,
+     "h": 1.0,
+     "side": 40.0,
+     "bc": "sphere",
+     "a0": 2.0,
+     "M": 1.0,
+     "rule": "normalized",
+     "mu": "standard",
+     "tol": 1e-09,
+     "pos": [
+      [
+       -4.0,
+       0.0,
+       0.0
+      ],
+      [
+       4.0,
+       0.0,
+       0.0
+      ]
+     ],
+     "d": 8.0
+    },
+    "ratio_peak": 0.1492214222849927,
+    "ratio_saddle": 0.3747585428291974,
+    "ratio_rms": 0.3646315710318953,
+    "ratio_core": 0.1492214222849927,
+    "dphi_peak": 1.3077241226677216,
+    "phi_max": 8.763648694958462,
+    "phi_at_mid": 3.427624956378323,
+    "dphi_at_mid": -1.2845317340173317,
+    "dphi_sign_at_mid": -1.0,
+    "x_source_external": 0.03125,
+    "rM": 0.7071067811865476,
+    "residual": [
+     4.8566787269976216e-11,
+     4.856636319601869e-11,
+     6.403271568835999e-10
+    ],
+    "converged": [
+     true,
+     true,
+     true
+    ],
+    "iters": [
+     16,
+     16,
+     14
+    ],
+    "seconds": 27.1,
+    "smoothness": {
+     "dphi_peak_over_rms": 2.768255059738299,
+     "grad_scale_over_h": 7.3883863478362555
+    }
+   }
+  ]
+ }
+}

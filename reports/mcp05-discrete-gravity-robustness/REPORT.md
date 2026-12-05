@@ -13,6 +13,10 @@ no primary source, DOI, Atlas status or sealed prediction.
 **Revision:** r2, 2026-12-05 — corrected after an independent two-panel review;
 what changed and why is listed in §13.
 
+**Companion:** `REPORT_P4_KT4_KT5.md` (card `t_df5199b0`) covers the three
+numbers this report does not: KT4 broken superposition, KT5 external field
+effect, and the growth check behind sealed prediction P4.
+
 ---
 
 ## TL;DR — the seven questions, answered with numbers
