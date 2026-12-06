@@ -1,0 +1,22 @@
+PASS  A1  T_S: trykt == handling (rho og p)  
+PASS  A2  T_J: rho_trykt - rho_handling == 2*kappa_J*q^2  
+PASS  A3  T_J: p_trykt == p_handling  
+PASS  A4  T_x: rho_trykt - rho_handling == (1/2)*gamma*q*Sdot  
+PASS  A5  T_x: p_trykt - p_handling == -(3/2)*gamma*q*Sdot  
+PASS  A6  stov: T_mu_nu == rho_m u_mu u_nu  
+PASS  A7  stov: delta rho/delta g == 1/2 rho (g + uu)  
+PASS  A8  stov: delta rho/delta g == 1/2 rho (g - uu)  [STROMKOBLING-Q §7] er FEIL  
+PASS  B1  [lambda]: qdot + 3Hq - Gamma_bar == 0  
+PASS  B2  [q]: lamdot - gamma*Sdot - kappa_J*q == 0  
+PASS  B3  rho fra T_mu_nu (Rute A) == rho fra Friedmann (Rute B)    rho = S_0**2*m_S**2/2 - S_0*m_S**2*S(t) + Sdot**2*kappa_S/2 - Sdot*gamma*q(t) + V_0 - 3*kappa_J*q(t)**2/2 + m_S**2*S(t)**2/2 + m_c/a(t)**3
+PASS  B4  lambda*Gamma og lambda*Gamma'*rho_m faller UT av Friedmann  
+PASS  B5  p_B - p_A == -(lamdot*q + lam*Gamma_bar)  [totalderivert]    p_B - p_A = -lamdot*q(t) - Gamma_bar(a(t))*lam(t)
+PASS  B6  ... dvs. -(1/a^3) d/dt(a^3 lam q)  (bruker Gamma = qdot+3Hq)  
+PASS  C1  LHS (rho_mdot + 3H rho_m) == 0 for standard geometrisk stov  
+PASS  C2  kravet LHS = RHS tvinger lambda*Gamma' == 0  (dvs. lambda = 0)  
+PASS  D1  Sigma = 0: Hamilton-skranken propagerer (restledd < 1e-9)    1.220e-11
+PASS  D2  Sigma = Gamma(rho_m): skranken propagerer IKKE (restledd > 1e-6)    8.149e-05
+PASS  D3  Sigma = konst (ikke-A3): propagerer heller ikke    1.069e-03
+PASS  D4  brudd/ren-forhold > 1e5    ratio = 6.68e+06
+
+0 FAIL av 20

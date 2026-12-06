@@ -1,0 +1,74 @@
+{
+  "schema": "efc-deliverable-ingest/1",
+  "tool_version": "1.0.0",
+  "series": "MCP-05",
+  "batch": "2026-12-06",
+  "card": "t_13cb395f",
+  "ingested_at": "2026-12-06T18:34:57Z",
+  "source": {
+    "host": "hermes",
+    "path": "kanban:morten/t_13cb395f (attachments)"
+  },
+  "manifests": [
+    {
+      "name": "SHA256SUMS.txt",
+      "sha256": "d44a999a45bc75de549b0c09ddf6cfed0d3b8f1a1fb1a1824c0491c41eaa3c47"
+    }
+  ],
+  "files": [
+    {
+      "name": "B1B-STOV-FLRW-20261206.md",
+      "sha256": "9f1445ce1052466c0600d35446168eb8b4834f5c74630000337397f275a72284",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS.txt"
+      ]
+    },
+    {
+      "name": "b1b_dust_flrw.py",
+      "sha256": "cab203d16b129dca8d5e4188f8caa394967ee5eb506dcc7517437552b46fbab1",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS.txt"
+      ]
+    },
+    {
+      "name": "b1b_flrw_numerikk.json",
+      "sha256": "6be2b750b6eda89a676e313c6efe8d5e3468f126d72e4079837432066724599f",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS.txt"
+      ]
+    },
+    {
+      "name": "b1b_flrw_numerikk2.py",
+      "sha256": "4c3be14394b369fa36b505fde742b3e5c2da99323b062a095244e89636041d11",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS.txt"
+      ]
+    },
+    {
+      "name": "b1b_pilot_test.log",
+      "sha256": "cf1227cdd9ffb5ce90530026730698a20e28628505b8ff01cd8f9ca5c813e959",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS.txt"
+      ]
+    },
+    {
+      "name": "b1b_pilot_test.py",
+      "sha256": "639e2bfa50d2605b368bf1f36c817959c3afdc4ab6935f6991ed3402965e122f",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS.txt"
+      ]
+    }
+  ],
+  "excluded": [],
+  "unmanifested": [],
+  "notes": [
+    "MCP-05 pilot (GitHub #719): proposed by GPT through the ADR-129 bridge, approved by Morten in triage, executed by the researcher profile. Result: negative, with a concrete contradiction; nothing here is settled. The science is the owner's decision."
+  ],
+  "pointer_form": "EFC:<repository path>@<commit that added the file>"
+}
