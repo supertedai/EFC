@@ -1,0 +1,434 @@
+
+==============================================================================
+A. KILDEBELEGG — fil:linje og sha256, verifisert linje for linje
+==============================================================================
+rot:   /opt/agent-work/EFC/.worktrees/t_4c08d877
+HEAD:  e45c777cfc759842d39b662684e174b29e925ff9
+
+N1   theory/formal/notation/index.tex:15
+     \subsection*{2. Core Scalar Fields}
+     -> TREFF | sha256 bf8f8c618748c35b... | rolle: katalogens egen seksjon for E_f
+N2   theory/formal/notation/index.tex:21
+     E_f(\mathbf{x},t) &:&\;\text{energy–flow potential} \\
+     -> TREFF | sha256 bf8f8c618748c35b... | rolle: E_f(x,t) oppfoert i katalogen
+N3   theory/formal/notation/index.tex:32
+     E_f = \rho(1-S)
+     -> TREFF | sha256 bf8f8c618748c35b... | rolle: definisjonen av E_f
+N4   theory/formal/notation/index.tex:47
+     I_0 = \gamma |E_f \cdot \nabla S|
+     -> TREFF | sha256 bf8f8c618748c35b... | rolle: prikkprodukt-operasjonen
+N5   theory/formal/notation/index.tex:54
+     \nabla S, \quad \nabla \rho, \quad \nabla E_f
+     -> TREFF | sha256 bf8f8c618748c35b... | rolle: gradient-operatoren (observasjon, ikke bevis)
+N6   theory/formal/notation/index.tex:73
+     \hat{\mathbf{u}}
+     -> TREFF | sha256 bf8f8c618748c35b... | rolle: deklarert retning som ikke er en gradient
+N7   theory/formal/notation/index.tex:78
+     \mathbf{v} = c_{\text{eff}}\hat{\mathbf{u}}
+     -> TREFF | sha256 bf8f8c618748c35b... | rolle: retning baaret av deklarert vektor
+N8   theory/formal/notation/index.tex:81
+     \subsection*{6. Canonical Update Ordering}
+     -> TREFF | sha256 bf8f8c618748c35b... | rolle: kjeden som oppdateringsrekkefoelge
+N9   theory/formal/notation/index.tex:84
+     S \rightarrow \rho \rightarrow E_f \rightarrow R \rightarrow c_{\text{eff}}
+     -> TREFF | sha256 bf8f8c618748c35b... | rolle: selve kjeden
+N10  theory/formal/notation/index.tex:42
+     c_{\text{eff}} = (1 + R)^{-1}
+     -> TREFF | sha256 bf8f8c618748c35b... | rolle: R gaar inn additivt med 1 => R er dimensjonsloes
+N11  theory/formal/notation/index.tex:19
+     S(\mathbf{x},t) &:&\;\text{entropy field, normalized } 0 \leq S \leq 1 \\
+     -> TREFF | sha256 bf8f8c618748c35b... | rolle: S er normalisert og dimensjonsloes i katalogen
+C1   theory/formal/efc-c0-model/index.tex:20
+     \item Energy–flow field: $E_f(\mathbf{x}, t)$
+     -> TREFF | sha256 8f69dc2e4ed51089... | rolle: E_f som felt i C0
+C2   theory/formal/efc-c0-model/index.tex:41
+     \Phi_I = E_f \cdot \nabla S.
+     -> TREFF | sha256 8f69dc2e4ed51089... | rolle: informasjonsfluksen
+C3   theory/formal/efc-c0-model/index.tex:44
+     Regions with strong energy–flow aligned with entropy gradients carry
+     -> TREFF | sha256 8f69dc2e4ed51089... | rolle: prosaen som krever retning (vinkel)
+C4   theory/formal/efc-c0-model/index.tex:52
+     I_0 = \gamma \, |E_f \cdot \nabla S|.
+     -> TREFF | sha256 8f69dc2e4ed51089... | rolle: resonansformen
+C5   theory/formal/efc-c0-model/index.tex:58
+     \item Resonance peaks where energy flow opposes or sharpens entropy gradients.
+     -> TREFF | sha256 8f69dc2e4ed51089... | rolle: retningsavhengig tolkning
+C6   theory/formal/efc-c0-model/index.tex:59
+     \item $I_0$ is the foundational measure used for consciousness and cognition mappings.
+     -> TREFF | sha256 8f69dc2e4ed51089... | rolle: I_0 som bro mot kognisjon
+F1   theory/formal/efc-formal-spec/index.tex:63
+     E_f(\mathbf{x},t) &: \text{energy–flow potential},\\[4pt]
+     -> TREFF | sha256 c9dd0e449e625e64... | rolle: E_f i nota­sjonslisten
+F2   theory/formal/efc-formal-spec/index.tex:72
+     E_f = \rho(1 - S)
+     -> TREFF | sha256 c9dd0e449e625e64... | rolle: definisjonen, gjentatt
+F3   theory/formal/efc-formal-spec/index.tex:87
+     I_0 = \gamma |E_f \cdot \nabla S|
+     -> TREFF | sha256 c9dd0e449e625e64... | rolle: resonansformen, gjentatt
+F4   theory/formal/efc-formal-spec/index.tex:102
+     E_0 = \rho(1-S)
+     -> TREFF | sha256 c9dd0e449e625e64... | rolle: samme formel, annet navn (E_0)
+F5   theory/formal/efc-formal-spec/index.tex:128
+     \nabla E_f = 0
+     -> TREFF | sha256 c9dd0e449e625e64... | rolle: likevektsbetingelsen
+F6   theory/formal/efc-formal-spec/index.tex:168
+     \frac{d\rho}{dt} = F(E_f, \nabla E_f)
+     -> TREFF | sha256 c9dd0e449e625e64... | rolle: rho-dynamikk med baade E_f og nabla E_f som argument
+F7   theory/formal/efc-formal-spec/index.tex:177
+     \frac{dS}{dt} \propto -\rho + |\nabla E_f|
+     -> TREFF | sha256 c9dd0e449e625e64... | rolle: norm av gradienten
+F8   theory/formal/efc-formal-spec/index.tex:197
+     E_f > R
+     -> TREFF | sha256 c9dd0e449e625e64... | rolle: struktur­terskelen (dimensjonskrav)
+F9   theory/formal/efc-formal-spec/index.tex:246
+     Primary causal chain:
+     -> TREFF | sha256 c9dd0e449e625e64... | rolle: kjeden som kausal rangordning
+F10  theory/formal/efc-formal-spec/index.tex:269
+     \frac{dE_f}{dt} &= \nabla_t E_f, \\[6pt]
+     -> TREFF | sha256 c9dd0e449e625e64... | rolle: tidsderivert med nabla_t
+F11  theory/formal/efc-formal-spec/index.tex:77
+     c_{\text{eff}} = (1 + R)^{-1}
+     -> TREFF | sha256 c9dd0e449e625e64... | rolle: R dimensjonsloes (samme som N10)
+F12  theory/formal/efc-formal-spec/index.tex:233
+     I_0 = \gamma |E_f \cdot \nabla S|
+     -> TREFF | sha256 c9dd0e449e625e64... | rolle: resonansformen, gjentatt i C0-seksjonen
+H1   theory/formal/efc-h-model/index.tex:82
+     \nabla S(\mathbf{x}) \neq 0
+     -> TREFF | sha256 79e45459f305afd4... | rolle: halo-regimet: gradient ulik null
+H2   theory/formal/efc-h-model/index.tex:90
+     E_f(\mathbf{x}) \approx \text{constant},
+     -> TREFF | sha256 79e45459f305afd4... | rolle: samtidig: E_f tilnaermet konstant
+H3   theory/formal/efc-h-model/index.tex:62
+     \nabla E_f = 0,
+     -> TREFF | sha256 79e45459f305afd4... | rolle: likevektslukkingen som baerer S -> rho
+H4   theory/formal/efc-h-model/index.tex:134
+     \frac{d\rho}{dt} &= F(E_f, \nabla E_f), \\
+     -> TREFF | sha256 79e45459f305afd4... | rolle: bade verdi og gradient som argument (T8)
+D1   theory/formal/efc-flow-diagram/index.tex:9
+     The EFC Flow Diagram describes the causally ordered relationships between
+     -> TREFF | sha256 562fa8fda1c3f6fc... | rolle: kjeden som kausal
+D2   theory/formal/efc-flow-diagram/index.tex:20
+     The causal structure of EFC is:
+     -> TREFF | sha256 562fa8fda1c3f6fc... | rolle: kjeden som kausal struktur
+D3   theory/formal/efc-flow-diagram/index.tex:29
+     S \rightarrow C, \quad (E_f, \nabla S) \rightarrow I_0
+     -> TREFF | sha256 562fa8fda1c3f6fc... | rolle: paret (E_f, nabla S) foer inn i I_0
+D4   theory/formal/efc-flow-diagram/index.tex:84
+     The EFC Flow Diagram imposes this update order in simulations:
+     -> TREFF | sha256 562fa8fda1c3f6fc... | rolle: kjeden som numerisk
+D5   theory/formal/efc-flow-diagram/index.tex:121
+     \item conceptual map for all formal models (S, D, H, C$_0$)
+     -> TREFF | sha256 562fa8fda1c3f6fc... | rolle: kjeden som begrepskart
+D6   theory/formal/efc-flow-diagram/index.tex:61
+     I_0 = \gamma |E_f \cdot \nabla S|
+     -> TREFF | sha256 562fa8fda1c3f6fc... | rolle: resonansformen, gjentatt i flytdiagrammet
+S1   theory/formal/efc-s-model/index.tex:33
+     \nabla E_f = 0.
+     -> TREFF | sha256 f897727a68628a88... | rolle: likevektslukkingen
+S2   theory/formal/efc-s-model/index.tex:45
+     \rho(1 - S) = E_0,
+     -> TREFF | sha256 f897727a68628a88... | rolle: rho uttrykt ved S under lukkingen
+D7   theory/formal/efc-d-model/index.tex:51
+     \frac{d\rho}{dt} = F(E_f, \nabla E_f).
+     -> TREFF | sha256 a482272ee18979a8... | rolle: bade verdi og gradient som argument (T8)
+P1   theory/formal/parameters/index.tex:47
+     I_0 = \gamma |E_f \cdot \nabla S|
+     -> TREFF | sha256 3f381bfe905990c9... | rolle: resonansformen, gjentatt
+P2   theory/formal/parameters/index.tex:52
+     \gamma > 0
+     -> TREFF | sha256 3f381bfe905990c9... | rolle: gamma: bare fortegn, ingen dimensjon
+P3   theory/formal/parameters/index.tex:69
+     E_f > R
+     -> TREFF | sha256 3f381bfe905990c9... | rolle: terskelen, gjentatt
+M1   docs/papers/efc/efc_master/index.json:30
+     "latex": "E_f \\propto -\\nabla S",
+     -> TREFF | sha256 64175ead9e1ea52e... | rolle: proporsjonaliteten
+M2   docs/papers/efc/efc_master/index.json:31
+     "description": "The scalar energy-flow field aligns to leading order with the negative entropy gradient, encoding energy transport along entropy-driven channels."
+     -> TREFF | sha256 64175ead9e1ea52e... | rolle: prosaen som kaller feltet skalart og proporsjonalt med en gradient
+K1   docs/papers/efc/efc_master_v1/src/efc_master_v1.py:31
+     """Ef(x) = rho(x) * (1 - S(x))   [Eq. 1]"""
+     -> TREFF | sha256 aad9f4992c597fe6... | rolle: implementasjon: skalar tetthet
+K2   docs/papers/efc/efc_master_v1/src/efc_master_v1.py:57
+     """In EFC the dynamically relevant density is Ef itself (units of rho)."""
+     -> TREFF | sha256 aad9f4992c597fe6... | rolle: implementasjon: E_f baerer rho-enhet
+K3   ...damental-Dynamic-of-the-Universe/src/fundamental_dynamic.py:17
+     Ef is a vector field with units W/m^2 representing the local
+     -> TREFF | sha256 d1796fe1db976f2e... | rolle: implementasjon: vektorfelt, W/m^2
+K4   ...damental-Dynamic-of-the-Universe/src/fundamental_dynamic.py:42
+     return self.magnitude / temperature
+     -> TREFF | sha256 d1796fe1db976f2e... | rolle: implementasjon: |nabla S| ~ |E_f|/T
+K5   ...amic Framework/src/homo_fluxus_a_thermodynamic_framework.py:92
+     """Compute E_f · ∇Φ_coh as a pointwise dot product of vector fields.
+     -> TREFF | sha256 2ac966f38146b2ad... | rolle: kognisjonsbroen: E_f er vektor
+K6   docs/papers/efc/EFC-R-SPARC/src/efc_r_sparc.py:12
+     Eq 1:  E_f = rho * (1 - S)
+     -> TREFF | sha256 14590c7c5e45adf4... | rolle: implementasjon: skalar felt
+K7   docs/papers/efc/EFC-R-SPARC/src/efc_r_sparc.py:76
+     We treat E_f as an effective density and compute the enclosed
+     -> TREFF | sha256 14590c7c5e45adf4... | rolle: implementasjon: E_f som tetthet
+X1   ...rten/mcp01-fryst-20261204/MCP00_ontologisk_kontrakt_v1.3.md:57
+     **Presisering kontrakten må bære:** eierens formulering «entropi og energistrøm er fundamentale» er **riktig, men grovere enn kilden**. Kilden sier at de er *co-primære* — «neither is primary» — og at begge er differensierte aspekter av **ett pre-geometrisk potensial**, som dermed er det som står først i kjeden (§2, ledd 0). Den som leser punkt 1 som «to primitiva», leser det kilden uttrykkelig avviser.
+     -> TREFF | sha256 d8f9e5709e73799c... | rolle: kontrakten sier «aspekt», ikke «skalar»
+X2   ...us-filer/morten/MCP05-REGELTEST-OG-TYPEREGISTER-20261206.md:42
+     | `E_f` | fundamental type kontra effektiv fysisk representasjon | **åpen** |
+     -> TREFF | sha256 bffef7d2793e78eb... | rolle: typeregisteret: E_fs type er aapen
+X3   ...us-filer/morten/MCP05-REGELTEST-OG-TYPEREGISTER-20261206.md:56
+     | `E_f` | i modellene: energitetthet, `E_f = ρ(1−S)` | **regime/emergent** — representasjon, ikke fundamentalt | `efc_master_v1.py:31` |
+     -> TREFF | sha256 bffef7d2793e78eb... | rolle: typeregisteret: modellenes E_f er regime-nivaa
+X4   ...us-filer/morten/MCP05-REGELTEST-OG-TYPEREGISTER-20261206.md:90
+     2. **`E_f` trenger ikke være en energitetthet (skalar) fundamentalt** — tetthetstypen er hva den
+     -> TREFF | sha256 bffef7d2793e78eb... | rolle: typeregisteret: tetthetstypen er effektiv, ikke fundamental
+X5   ...rten/mcp01-fryst-20261204/MCP00_ontologisk_kontrakt_v1.3.md:75
+     ### 1.3 Romtid, metrikk og gravitasjon er emergente beskrivelser
+     -> TREFF | sha256 d8f9e5709e73799c... | rolle: kontrakten §1.3: geometrien er emergent — samme klasse som volum-problemet
+X6   ...rten/mcp01-fryst-20261204/MCP00_ontologisk_kontrakt_v1.3.md:87
+     **Dokumentert premisskonflikt:** virkningen over er skrevet på `√−g` og `R`, altså **forutsetter** den en metrikk og en Ricci-skalar; gridspesifikasjonen sier samtidig «no metric, no Einstein equations» (`EFC_native_v2_graph_spec.md:55`). En virkning som forutsetter metrikken kan ikke være leddet som viser at metrikken er emergent. Det er ikke en motsigelse mellom to påstander om verden, men en **ubrott lenke**: pakken som skal demonstrere emergens, starter etter det punktet der emergensen skulle skje.
+     -> TREFF | sha256 d8f9e5709e73799c... | rolle: kontrakten §1.3: dokumentert premisskonflikt om metrikken
+X7   ...rten/mcp01-fryst-20261204/MCP00_ontologisk_kontrakt_v1.3.md:40
+     > «Energy-flow and entropy are co-primary, differentiated aspects of a single pre-geometric potential, providing a non-circular ontological foundation…»
+     -> TREFF | sha256 d8f9e5709e73799c... | rolle: kontraktens ordretting av koprimariteten
+X8   ...rten/mcp01-fryst-20261204/MCP00_ontologisk_kontrakt_v1.3.md:45
+     > «**Answer**: Neither is primary. Both emerge from a **co-primary structure**.»
+     -> TREFF | sha256 d8f9e5709e73799c... | rolle: kontrakten: ingen av dem er primaer
+
+Siteringer verifisert: 62/62
+
+Dokumenthasher (sha256, hele filen):
+  bffef7d2793e78eb765f7bcb9ae0d5b5befe696be2ea94c309e1a2b1c1e7366e  ...us-filer/morten/MCP05-REGELTEST-OG-TYPEREGISTER-20261206.md
+  d8f9e5709e73799cb1fc7900fb1fa6b5ae34af6f3007a8d84f3c2f8c45b4b6ad  ...rten/mcp01-fryst-20261204/MCP00_ontologisk_kontrakt_v1.3.md
+  d1796fe1db976f2e6585bf1ec9dd932a46a42cf7f1142256fddee2557f2d86d0  ...damental-Dynamic-of-the-Universe/src/fundamental_dynamic.py
+  14590c7c5e45adf4857aff1e812b1a458154f603cfa06b85b0071bfc00e02d20  docs/papers/efc/EFC-R-SPARC/src/efc_r_sparc.py
+  2ac966f38146b2adc7a11f632a4b00c01c7a49aa04738822c07f21ad46ff9ff5  ...amic Framework/src/homo_fluxus_a_thermodynamic_framework.py
+  64175ead9e1ea52edefdd6173cc9ed09f097c8c9a88e40bab0c79f08a7db0d7a  docs/papers/efc/efc_master/index.json
+  aad9f4992c597fe6499cf3edcb2954cea87ed47fa13da49fd9e2ec11e02c2de6  docs/papers/efc/efc_master_v1/src/efc_master_v1.py
+  8f69dc2e4ed51089a10992d00c7b2dacbf1c0fc85f1cbbbffc253a096c3d76f5  theory/formal/efc-c0-model/index.tex
+  a482272ee18979a8ac927f7fe140ca742d325e0fdf6162160448b1ffbaa2c043  theory/formal/efc-d-model/index.tex
+  562fa8fda1c3f6fcf3f0e0289dc4e89ec62f8c5d0a4f3838763240667f27a73a  theory/formal/efc-flow-diagram/index.tex
+  c9dd0e449e625e648ee18de5e55c2df590f0d854029d4ec4b2887b6779b3d734  theory/formal/efc-formal-spec/index.tex
+  79e45459f305afd431a1617c9a9143fb1ee4d3dca85c5a3396bd5a869387009a  theory/formal/efc-h-model/index.tex
+  f897727a68628a88636076c31a57c41b4050d4993c7d5a123290959a33a2bdbd  theory/formal/efc-s-model/index.tex
+  bf8f8c618748c35b254f91499800d250e7bfb305eed476eeae8fca91b6a63f58  theory/formal/notation/index.tex
+  3f381bfe905990c98d5796747987279932e7ec8f12c2170f04d5632ce44bec07  theory/formal/parameters/index.tex
+
+==============================================================================
+B. TYPEINVENTAR — hvilken type hver utsagn tvinger frem
+==============================================================================
+Klassen er hva utsagnet BRUKER E_f som. Kilden sier hva den kaller den.
+
+T1  SKALAR (0-jet)                   notation:15-21
+     katalogen foerer E_f i seksjonen «Core Scalar Fields»
+T2  SKALAR (0-jet)                   notation:32; spec:72; master_v1.py:31; sparc:12
+     E_f = rho(1-S): punktvis produkt av to skalarer
+T3  SKALAR MED RHO-ENHET             master_v1.py:57; sparc:76
+     koden sier «units of rho» / «effective density»
+T4  VEKTOR (1-jet, prikkoperand)     notation:47; c0:41,52; spec:87,233; flow:61; params:47
+     prikkprodukt mot nabla S forutsetter vektor paa begge sider
+T5  VEKTOR (1-jet, fluks)            fundamental_dynamic.py:17-18
+     «vector field with units W/m^2 … energy current density»
+T6  VEKTOR (1-jet, prikkoperand)     homo_fluxus:92
+     «dot product of vector fields» i kognisjonsbroen
+T7  GRADIENT-PROPORSJONAL            efc_master/index.json:30
+     E_f proporsjonal med -nabla S (krever vektor + dimensjonsbaerende koeffisient)
+T8  SKALAR (0-jet, argument)         spec:168; h-model:134; d-model:51
+     F(E_f, nabla E_f): baade verdien og gradienten er argumenter
+
+Fordeling over 8 utsagn:
+  GRADIENT-PROPORSJONAL            1
+  SKALAR (0-jet)                   2
+  SKALAR (0-jet, argument)         1
+  SKALAR MED RHO-ENHET             1
+  VEKTOR (1-jet, fluks)            1
+  VEKTOR (1-jet, prikkoperand)     2
+
+Antall innbyrdes utelukkende hovedtyper: 3 (0-jet skalar / 1-jet vektor / proporsjonal-med-gradient)
+
+==============================================================================
+C. RANG-ALGEBRA — kan E_f prikkes med nabla S?
+==============================================================================
+Typesystemet: 0 = skalar (0-jet), 1 = vektor (1-jet).
+Regler: mul(0,0)=0, mul(0,1)=mul(1,0)=1, dot(1,1)=0, grad(0)=1, norm(_)=0.
+
+Lesning R1: E_f skalar, «.» = punktvis produkt, |.| = norm av vektor   -> VELFORMET, rang 0
+Lesning R2: E_f vektor (katalogen overstyrt), «.» = prikkprodukt       -> VELFORMET, rang 0
+Lesning R3: E_f skalar med prikkprodukt, slik formelen staar skrevet   -> IKKE VELFORMET: prikkprodukt krever vektor paa BEGGE sider (fikk rang 0 og 1)
+
+Lemma L1 (rang er ufoelsom for skalarkoeffisienter):
+  For enhver skalar kappa gjelder mul(kappa, x) = x naar x har rang 1,
+  og mul(kappa, 0) = 0. Skalarmultiplikasjon bevarer altsaa rangen.
+  Bevis ved uttoemming over (0,1) x (0,1):
+    mul(kappa rang 0, E_f rang 0) = 0
+    mul(kappa rang 1, E_f rang 0) = 1
+    mul(kappa rang 0, E_f rang 1) = 1
+    mul(kappa rang 1, E_f rang 1) = IKKE VELFORMET: vektor*vektor uten indeks er ikke en tensor av rang 0/1
+
+  Konsekvens: dot(mul(kappa, E_f), nabla S) er IKKE VELFORMET naar kappa
+  har rang 0 og E_f har rang 0. En SKALAR konstant kan ikke reparere
+  rangen. En rang-1-koeffisient kan — men da er koeffisienten selv en
+  vektor, altsaa en ny premiss, ikke en konstant.
+    kappa rang 0 -> IKKE VELFORMET: prikkprodukt krever vektor paa BEGGE sider (fikk rang 0 og 1)
+    kappa rang 1 -> 0
+
+Lemma L2 (retning krever derivat eller ekstern vektor):
+  En naturlig (differomorfisme-ekvivariant) rang-1-konstruksjon fra
+  bare 0-jet av S og rho finnes ikke: en vektor som avhenger punktvis av
+  skalarene alene transformeres ikke som vektor. Retning maa komme fra
+  minst ett av: (i) nabla S, (ii) nabla rho, (iii) en ekstern deklarert
+  vektor som u-hatt (notation:73,78). Katalogen har alle tre tilgjengelige;
+  den oppgir ikke hvilken som brukes i I_0.
+  Dette er den presise grunnen til at den ene representasjonen er skalar
+  (0-jet) og den andre maa baere retning (1-jet): det er samme skillet som
+  0-jet/1-jet, og det er ikke et valg — det er hva en vektor ER.
+
+==============================================================================
+D. DIMENSJONS-ALGEBRA — hva proporsjonaliteten krever
+==============================================================================
+[rho]        = M / L^3
+[S]          = 1
+[E_f]        = M / L^3   (notation:32)
+[nabla S]    = 1 / L
+[nabla E_f]  = M / L^4
+[W/m^2]      = M / T^3   (fundamental_dynamic.py:17)
+
+Krav for E_f = kappa * (-nabla S):  [kappa] = [E_f]/[nabla S] = M / L^2
+Krav for E_f = kappa * (-nabla S) med [E_f] = W/m^2:  [kappa] = M L / T^3
+
+Kandidater for kappa bygget av symbolene korpuset faktisk har:
+  rho / |nabla S|              = M / L^2        ADMISSIBEL
+  (1-S) * rho / |nabla S|      = M / L^2        ADMISSIBEL
+  rho * ell   (ell = lengde)   = M / L^2        ADMISSIBEL
+  1 / |nabla S|                = L              avvist
+  rho                          = M / L^3        avvist
+  rho^(2/3)                    = M^(2/3) / L^2  avvist
+  rho / |nabla rho|            = L              avvist
+
+Admissible kappa-konstruksjoner blant kandidatene: 3
+Merk: rho/|nabla S| er singular der |nabla S| = 0, og (1-S) er en
+dimensjonsloes faktor som ikke endrer enheten. Familien er derfor ikke
+entydig: korpuset oppgir ingen regel som velger ledd.
+
+Terskelen E_f > R (spec:197, params:69):
+  [E_f] = M / L^3 mens [R] = 1, fordi c_eff = (1+R)^-1 (notation:42, spec:77)
+  -> sammenligningen er ikke dimensjonshomogen slik den staar.
+
+Hoeyresiden i I_0 = gamma |E_f . nabla S| under de to velformede
+lesningene (seksjon C):
+  R1 (E_f skalar, punktvis produkt):   [|E_f nabla S|] = M / L^4
+  R2 (E_f vektor, prikkprodukt):       [|E_f . nabla S|] = M / (L T^3)
+  De to er ikke like: lesningen bestemmer hvilken dimensjon gamma maa
+  baere. Siden [gamma] og [I_0] ikke er erklaert (seksjon G), kan
+  ligningen ikke dimensjonskontrolleres i noen av lesningene.
+
+Kognisjonsbroen E_f . nabla Phi_coh (homo_fluxus:9):
+  med E_f som fluks [W/m^2] og nabla Phi_coh som gradient av et potensial
+  er produktet velformet bare hvis Phi_coh har en deklarert enhet.
+  Ingenting i korpuset oppgir [Phi_coh] — se seksjon G.
+
+==============================================================================
+E. KONFLIKTSSOEK — par av utsagn som ikke kan gjelde samtidig
+==============================================================================
+E1  [TYPE]
+     A: notation:32 (E_f = rho(1-S), skalar)
+     B: c0:41 (Phi_I = E_f . nabla S, prikk krever vektor)
+     en skalar kan ikke vaere operand i et prikkprodukt
+
+E2  [TYPE]
+     A: notation:32 (skalar)
+     B: efc_master/index.json:30 (E_f proporsjonal med -nabla S)
+     en gradient er en vektor; proporsjonalitet tilordner E_f vektortypen
+
+E3  [TYPE+DIM]
+     A: efc_master/index.json:31 («the scalar … field»)
+     B: fundamental_dynamic.py:17 («vector field with units W/m^2»)
+     samme symbol, to uforenlige typer og to uforenlige enheter
+
+E4  [TEGN]
+     A: efc_master/index.json:30 (-nabla S, dvs. mot gradienten)
+     B: c0:44 («aligned with entropy gradients», dvs. med gradienten)
+     alignment-prosaen gir motsatt fortegn av -nabla S
+
+E5  [STRUKTUR]
+     A: efc_master/index.json:30 (E_f proporsjonal med -nabla S)
+     B: h-model:82,90 (nabla S != 0 samtidig som E_f ~ konstant)
+     er E_f proporsjonal med gradienten, kan den ikke vaere konstant naar gradienten ikke er null
+
+E6  [DIM]
+     A: spec:197 / params:69 (E_f > R)
+     B: notation:42 / spec:77 (c_eff = (1+R)^-1, R dimensjonsloes)
+     ML^-3 sammenlignet med 1
+
+E7  [DIM]
+     A: spec:172 / flow:49 / h-model:51 (drho/dt proporsjonal med E_f - R)
+     B: notation:42 (R dimensjonsloes)
+     ML^-3 minus 1
+
+Antall konfliktpar: 7  (TYPE: 3, TEGN: 1, STRUKTUR: 1, DIM: 2)
+
+Merk: E5 er en konflikt mellom to modellutsagn, ikke en maaling.
+Merk: E6/E7 rammer det effektive nivaaet selv — de sier ikke noe om
+      ontologien, men de viser at heller ikke det effektive nivaaet er
+      entydig typet slik det staar.
+
+==============================================================================
+F. OPPDATERINGSKJEDEN S -> rho -> E_f -> R -> c_eff
+==============================================================================
+Numeriske formuleringer (3):
+  notation:81  «6. Canonical Update Ordering»
+  flow:84      «imposes this update order in simulations»
+  flow:120     «update sequence for numerical solvers»
+
+Kausale/ontologiske formuleringer (4):
+  flow:9       «causally ordered relationships»
+  flow:20      «The causal structure of EFC is:»
+  spec:246     «Primary causal chain:»
+  flow:121     «conceptual map for all formal models»
+
+Formuleringer som sier begge deler (1) — telles ikke i noen av bunkene:
+  flow:14      «canonical dependency and update ordering» — «dependency» kan leses kausalt
+
+Maalt: korpuset bruker kjeden i BEGGE modi — 3 steder som numerisk
+rekkefoelge, 4 steder som kausal rangordning, og 1 sted(er) som begge.
+
+Leddvis status for kjeden som ontologisk rangordning:
+  S -> rho: bare utledet under likevektslukkingen nabla E_f = 0.
+    s-model:45   rho(1-S) = E_0 gjelder under nabla E_f = 0 (s-model:33)
+    h-model:62   nabla E_f = 0 -> rho(1-S) = konstant
+  Uten den lukkingen er S -> rho en antakelse, ikke en konsekvens.
+
+Kollisjon med koprimariteten (kontrakt v1.3 §1.1):
+  Kontrakten: S og E_f er «differentiated aspects» av ett pre-geometrisk
+  potensial; kilden avviser uttrykkelig at en av dem er primaer
+  (MCP00_ontologisk_kontrakt_v1.3.md:43-46, 57).
+  En rangordning S -> rho -> E_f setter S foer E_f. Det er en annen
+  paastand enn kontraktens. Ingen av de to er utledet av den andre her.
+
+==============================================================================
+G. I_0 OG GAMMA — finnes en dimensjonserklæring i korpuset?
+==============================================================================
+Filer skannet: 22 (.tex under theory/formal)
+Linjer som baade nevner I_0/gamma og dimensjon/enhet: 0
+
+Maalt: [I_0] og [gamma] er ikke erklaert noe sted i det formelle korpuset.
+  parameters:52 oppgir bare gamma > 0 (fortegn, ikke enhet).
+  Konsekvens: ligningen I_0 = gamma|E_f . nabla S| kan ikke
+  dimensjonskontrolleres — verken forkastes eller bekreftes. Det er en
+  annen dom enn «feil dimensjon», og den skal ikke blandes med den.
+
+Kodekorpus (git grep, *.py):
+  filer som nevner gamma: 1
+  filer som nevner I_0:   0
+  -> I_0 er en formel uten kjorende implementasjon aa kontrollere mot.
+
+==============================================================================
+OPPSUMMERING (tall, ikke dom)
+==============================================================================
+Siteringer verifisert:      62/62
+Dokumenter hashet:          15
+Typeklasser for E_f:        3 hovedtyper (0-jet / 1-jet / gradient)
+Rang-escape via skalar:     nei (lemma L1, uttoemt)
+Dimensjonskrav paa kappa:   M / L^2
+Konfliktpar:                7
+Kjedeformuleringer:         3 numeriske / 4 kausale / 1 begge
+Dimensjonserklæring I_0/gamma: ikke funnet
+
+Instrumentet avsier dom. Dommene staar i leveransedokumentet.
