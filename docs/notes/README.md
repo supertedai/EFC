@@ -23,6 +23,7 @@ docs/notes/
 ├── DELIVERABLE_INGEST.md          # Procedure: research-session deliverables → hash-verified PR (2026-12-04)
 ├── MCP-05/2026-12-04/            # MCP-05 deliverables, hash-pinned, mostly provisional — see its README.md and INGEST.json
 ├── MCP-05/2026-12-06/            # MCP-05 pilot B1b (#719): GPT-proposed, Opus-executed; provisional, negative result — see its README.md
+├── MCP-01/2026-12-06/            # MCP-01 type- and bridge clarification for E_f — hash-pinned, provisional; verdict UNMAPPED (see the document)
 ├── EFC_Content_Source_Policy_v1.0.md  # Source/content policy for external news + research (2026-08-19)
 ├── EFC_native_v2_graph_spec.md   # v2 graph kernel specification
 ├── growth_bug_2026.md            # Growth ODE friction correction + reproducer audit (2026-04-19)
@@ -142,6 +143,25 @@ killed mutations, red-before/green-after) is kept as a historical record; the
 residual risks from that round are closed, and the note ends on what actually
 remains — a canonical-format drift (`--sjekk` exits 1) in
 `schema/regime_nodes.jsonld`.
+
+### MCP-01/2026-12-06 — type- and bridge clarification for `E_f`
+
+**Full title**: MCP-01 — Type- og broavklaring for `E_f` (skalar, vektor eller gradient?)
+**Status**: Provisional deliverable (2026-12-06), hash-pinned — not canon
+
+Measures, line by line, which mathematical type the corpus assigns to `E_f` and
+whether the bridge from the ontological `E_f^ont` to the effective
+representations (`Φ_E^eff`, `J_E^eff`, `ρ`) is derivable. It is not: the
+catalog places `E_f` in its own section for scalar fields
+(`theory/formal/notation/index.tex:15–21`) while the C₀ model uses it as a
+dot-product operand (`:47`) and the master paper makes it proportional to
+`−∇S` (`docs/papers/efc/efc_master/index.json:30`). Three mutually exclusive
+types for one symbol, and the paper's own `W/m²` implementation adds a fourth
+dimension. The verdict is `UNMAPPED` — a statement about the documentation, not
+about nature. `E_f ∝ −∇S` is classified as a constitutive law at the effective
+level, and the chain `S → ρ → E_f → R → c_eff` as a numerical update sequence
+(also called causal in two places). No frozen source is changed and no new
+postulate is added; `maal_type_og_bro.py` reproduces every claim.
 
 ## How Notes Relate to the Broader EFC Programme
 
