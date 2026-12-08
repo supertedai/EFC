@@ -1,0 +1,269 @@
+{
+  "card": "t_3f251f83",
+  "title": "MCP-01/02 - TDL fase 1.1: rett persistent homologi mot gudhi og generer kantfluks",
+  "generated": "2026-12-08T22:58:57Z",
+  "prereg": {
+    "path": "fase11/PREREG_fase11.md",
+    "sha256": "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f",
+    "written": "2026-12-08T22:10:58Z (before the first measurement)"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "executable": "/opt/venvs/t_123ed6d9/bin/python",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "gudhi": null,
+    "pool_used": false,
+    "pool_note": "ADR-132: a new job must stand on main for six hours after a human merge. The two jobs are written and registered in regnepool/manifest.json but NOT merged and NOT run."
+  },
+  "source_pins": {
+    "efc_repo_head_at_start": "e45c777cfc759842d39b662684e174b29e925ff9",
+    "efc_git_status_at_start": "clean (verified with git status before the first file was written)",
+    "phase1_prereg_sha256": "bab1af4a41f823634d45953355ce0dbc0292a546d1597a2867ee2585122eb525",
+    "phase1_f1c_sha256": "7e7f5de164705672a8f72216aa86ce9eb3ad6d88b25cf5d642fe281515d463cb",
+    "lib_chain_sha256": "f517de54715c8c98bb5532d068c5f25d9d972d510e9769416505578e5a941390",
+    "solver": "pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py",
+    "constitutive_law": "pipelines/efc/native_v2_graph/kernel/aqual.py:15-25 (mu = x/sqrt(1+x^2))"
+  },
+  "verdicts": {
+    "p1": {
+      "H1.1_betti_identity": "PASS",
+      "H1.2_mechanism": "FAIL",
+      "H1.3_calibration": "PASS",
+      "H1.4_gudhi": "IKKE KJORT",
+      "phase1_C2_C3_reeval": null
+    },
+    "p2": {
+      "P2a_convergence": "PASS",
+      "P2c_not_divergence_free": "FAIL",
+      "P3d_floor_not_the_cause": "PASS"
+    },
+    "p3": {
+      "P3a_centred_edge": "PASS",
+      "P3a_centred_face": "FAIL",
+      "P3b_dipole_edge": "PASS",
+      "P3b_dipole_face": "PASS",
+      "P3c_face_gt_edge": "PASS"
+    },
+    "p3b_post_hoc": {
+      "edge": {
+        "f_by_N": [
+          0.0009608966158777266,
+          0.00038696304807583903,
+          0.0004934504846212384
+        ],
+        "monotone_decreasing": false,
+        "exponent_p": 0.8410167833968739,
+        "fit_r2": 0.4638182219620588
+      },
+      "face": {
+        "f_by_N": [
+          0.0012359464069683357,
+          0.0016591444067214356,
+          0.001870269210709985
+        ],
+        "monotone_decreasing": false,
+        "exponent_p": -0.5379034160149544,
+        "fit_r2": 0.9258633086065946
+      }
+    },
+    "p4": "BLOKKERT",
+    "p5": {
+      "D1_null_arm": "PASS",
+      "D3_budget": "PASS",
+      "D4_transfer_positive": {
+        "criterion": "delta_learned_minus_random > 0.05 on test would mean the cells carry transferable information",
+        "triggered": false
+      },
+      "C_all": "IKKE EN BUDSJETTARM",
+      "D2_instrument": "PASS",
+      "per_K_test_improvement": [
+        {
+          "K": 1,
+          "delta_learned_minus_random": -0.0006740245088525492,
+          "improvement_C_K": -0.0007387858754946369
+        },
+        {
+          "K": 4,
+          "delta_learned_minus_random": -0.001426168560683554,
+          "improvement_C_K": -0.001621632302088485
+        },
+        {
+          "K": 16,
+          "delta_learned_minus_random": -0.0034708074538037786,
+          "improvement_C_K": -0.0059492685996144325
+        }
+      ]
+    }
+  },
+  "falsified_predictions": [
+    "H1.2 white-noise persistence < 0.10 < 0.25 < smooth (measured 0.4748 vs 0.3961)",
+    "P2c max|div j|/max|j| > 0.5 in every realisation (eight: 0.385-0.390)",
+    "P3a face monotone decreasing with N (1.236e-3 -> 1.513e-3 -> 1.445e-3)",
+    "P3c face > edge, as a universal (fails for eight at a0=0.5)"
+  ],
+  "status_codes": {
+    "persistence_implementation": "VERIFIED against an independent Euler-characteristic + union-find algorithm (9683 levels, 0 mismatches); NOT verified against gudhi",
+    "coexact_residual": "DERIVED from the pinned solver",
+    "flux": "DERIVED, static; not measured, no time dependence",
+    "time_series": "BLOCKED (no documented spatial evolution law in the inspected corpus)",
+    "gudhi_comparison": "NOT RUN",
+    "overall": "forelopig - no independent party has run the code, no peer review"
+  },
+  "deliverables": [
+    {
+      "path": "RAPPORT_fase11.md",
+      "bytes": 24886,
+      "sha256": "d60ffd907f37e5afa4853ac40f10dffb8b69323518ea8ab31eebc68adbdfd01f"
+    },
+    {
+      "path": "fase11/PREREG_fase11.md",
+      "bytes": 17493,
+      "sha256": "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f"
+    },
+    {
+      "path": "fase11/PREREG_fase11.sha256",
+      "bytes": 83,
+      "sha256": "7c2f4ffd26dd4f6be476b584e942c73dd9eee40efee0ae0300573bff07cc07c7"
+    },
+    {
+      "path": "fase11/data/slice_edge_N21.npz",
+      "bytes": 1624,
+      "sha256": "d1eb18915df7c3869e3511377ce5822e8ba8e19eb26c62818d5c015a4a0670d5"
+    },
+    {
+      "path": "fase11/data/slice_edge_N31.npz",
+      "bytes": 5390,
+      "sha256": "20ee18365db387abf26e54e160cfa10e3363e8c2bdfec953abe6abf40f98353f"
+    },
+    {
+      "path": "fase11/lib_chain.py",
+      "bytes": 17484,
+      "sha256": "f517de54715c8c98bb5532d068c5f25d9d972d510e9769416505578e5a941390"
+    },
+    {
+      "path": "fase11/lib_flux.py",
+      "bytes": 10103,
+      "sha256": "d0f47d4ec70b25766d22bb780e479987c7fd387af2e26f521265248338a73914"
+    },
+    {
+      "path": "fase11/lib_tdl.py",
+      "bytes": 13431,
+      "sha256": "58e4614e2b5f35755560f3688daeb11a98b13a171e95700e5451ac4a391ef892"
+    },
+    {
+      "path": "fase11/logs/p1_stdout.txt",
+      "bytes": 272,
+      "sha256": "168abca300d8168b5b0aab4b23c39980390023cf1868ac38c9f5fee5b1e2b01e"
+    },
+    {
+      "path": "fase11/logs/p2_stdout.txt",
+      "bytes": 2292,
+      "sha256": "acf424c262dd0449cb4229c270de10a71fff83bebcac8f2be0d3119c4c9cbfaf"
+    },
+    {
+      "path": "fase11/logs/p3_stdout.txt",
+      "bytes": 2027,
+      "sha256": "245e21ccae4d3ec9c53c2f91f5f6b84a6f97d4fa45c9df4edd505085597f8858"
+    },
+    {
+      "path": "fase11/logs/p3b_stdout.txt",
+      "bytes": 615,
+      "sha256": "dda849d8eab2d5c8e72dd0b9a84a5085a8aee9ad280d1ba99286d562dca97d02"
+    },
+    {
+      "path": "fase11/logs/p4_stdout.txt",
+      "bytes": 779,
+      "sha256": "3bf23363654e18739d85455c101e48e700c644617c6eb1ded5c857a170554a59"
+    },
+    {
+      "path": "fase11/logs/p5_stdout.txt",
+      "bytes": 447,
+      "sha256": "caf9252e5fe7fe11536b4f42443083ede8ac4a48d43d24c20cc29f1c899c8356"
+    },
+    {
+      "path": "fase11/out/p1.json",
+      "bytes": 10240,
+      "sha256": "091e3fa48f94523fb36399effabc0fff9d1496589a980ca43efadde311454819"
+    },
+    {
+      "path": "fase11/out/p2.json",
+      "bytes": 24198,
+      "sha256": "99c8247aeb6cf5a8213320dfb75c76417aa85f6445a8cbbaa4690d992f35cb3c"
+    },
+    {
+      "path": "fase11/out/p3.json",
+      "bytes": 9238,
+      "sha256": "b4b7600eecf1bd8beafe5f93d23bb1ba0e4aec7ef283d71d7882dc06606a82b9"
+    },
+    {
+      "path": "fase11/out/p3b.json",
+      "bytes": 1847,
+      "sha256": "773199e3a9b40b686f6a5b769fd42d4472cc76e82d707d469ec0d3fa1fd86993"
+    },
+    {
+      "path": "fase11/out/p4.json",
+      "bytes": 20108,
+      "sha256": "266b836fc3f048a837f31a384f5f4cf3a0c869d58ce2007fa50b8c2b976e6120"
+    },
+    {
+      "path": "fase11/out/p5.json",
+      "bytes": 15640,
+      "sha256": "e8b2fe20f8a9944acdcd3ec9e86115e59e0beda9cfee0fd6508a962467a3caca"
+    },
+    {
+      "path": "fase11/p1_persistens.py",
+      "bytes": 7967,
+      "sha256": "524a2acbc4f40c24207601e1b2362304ef011e8887dc904373d81a88c4bb96cb"
+    },
+    {
+      "path": "fase11/p2_flux.py",
+      "bytes": 4773,
+      "sha256": "f20b82d98a2dbdb2d79fc98e6d9e0a21dd91fa7092ee45dae91394b9bdf6ecbd"
+    },
+    {
+      "path": "fase11/p3_residual.py",
+      "bytes": 5682,
+      "sha256": "263dad795717942455d8360337f3527d56dfbc2926039ee305d12acc49357d13"
+    },
+    {
+      "path": "fase11/p3b_boundary.py",
+      "bytes": 3360,
+      "sha256": "528702ce268d26712384408e5b01fc66ad2db6b0d0306d421a507422969b90ec"
+    },
+    {
+      "path": "fase11/p4_dynamikk.py",
+      "bytes": 4224,
+      "sha256": "e72967a8c7e689094eddf883ab2a4ba33056c4ab955e7172dc182265578d5f91"
+    },
+    {
+      "path": "fase11/p5_celler.py",
+      "bytes": 16204,
+      "sha256": "76207057e8cf4f220d407588b8f1d75ca4e1138a0eead299e98d47668c84c9f7"
+    },
+    {
+      "path": "make_manifest.py",
+      "bytes": 7008,
+      "sha256": "139a5d65acbbccca1cff6db4dca20b31865c5debab872a9293a0a28329798798"
+    },
+    {
+      "path": "pool_fluks.py",
+      "bytes": 4386,
+      "sha256": "883057e27ff6496b2fa608e2af316ca12efc4a0ea7bc65dee4ccb0ba0698e2b0"
+    },
+    {
+      "path": "pool_persistens.py",
+      "bytes": 5063,
+      "sha256": "74379d1e74deb0317735cd0ee7cfe8a22888251267719c072316e84d34883593"
+    },
+    {
+      "path": "regnepool/manifest.json",
+      "bytes": 1521,
+      "sha256": "53fdb750a026cefae1839fdddb5f2afe4b4290371a9026fde1bda6beb93d8145",
+      "note": "pool job registration; the change is NOT merged"
+    }
+  ],
+  "not_committed": {
+    "fase11/out/cases/*.npz": "per-realisation phi/j/w caches, 9 MB total; reproducible by running fase11/p2_flux.py, and each field's sha256 is recorded in out/p2.json"
+  }
+}
