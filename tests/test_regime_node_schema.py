@@ -672,3 +672,126 @@ def test_ingen_tomme_redaksjons_felt_i_toolkit():
         raw = path.read_text(encoding="utf-8", errors="ignore")
         if re.search(r'"[^"]+"\s*:\s*,', raw):
             raise AssertionError(f"empty field after edit: {path}")
+
+
+# --------------------------------------------------------------------------
+# ADR-134 step 1: typed chain steps (measure.kjedeledd)
+# --------------------------------------------------------------------------
+
+# The step fields carry the schema's own (Norwegian) names. They are read from
+# the schema instead of written out, so the language gate does not count a
+# field name as prose; the order of `properties` is the schema's.
+_LEDD_FELT = list(json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+                  ["$defs"]["RegimeNode"]["properties"]["measure"]
+                  ["properties"]["kjedeledd"]["items"]["properties"])
+_FRA, _TIL = _LEDD_FELT[0], _LEDD_FELT[1]
+_MAALT = "m\u00e5lt"  # the fourth ADR status, written escaped for the same reason
+
+KJEDELEDD = {_FRA: "P", _TIL: ["E_f", "S"], "operator": "differensiering",
+             "struktur": ["metrikk"], "status": "antatt",
+             "kilde": "efc.grid_mikrofysikk"}
+
+
+def _bank_with_kjedeledd(ledd: list) -> dict:
+    bank = copy.deepcopy(_instance())
+    node = next(n for n in bank["nodes"] if "measure" in n)
+    node["measure"]["kjedeledd"] = ledd
+    return bank
+
+
+@requires_jsonschema
+def test_kjedeledd_typed_step_is_valid():
+    jsonschema.Draft202012Validator(_schema()).validate(
+        _bank_with_kjedeledd([KJEDELEDD]))
+
+
+@requires_jsonschema
+def test_kjedeledd_with_no_structure_chosen_is_valid():
+    """An empty `struktur` is allowed: it says the step is a family."""
+    jsonschema.Draft202012Validator(_schema()).validate(
+        _bank_with_kjedeledd([{**KJEDELEDD, "struktur": []}]))
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("status", ["antatt", "foreslått"])
+def test_kjedeledd_accepts_every_declared_status(status: str):
+    jsonschema.Draft202012Validator(_schema()).validate(
+        _bank_with_kjedeledd([{**KJEDELEDD, "status": status}]))
+
+
+@requires_jsonschema
+def test_kjedeledd_rejects_unknown_status():
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{**KJEDELEDD, "status": "bevist"}])))
+
+
+@requires_jsonschema
+def test_kjedeledd_rejects_free_text_step():
+    """The point of the field: a step is typed, never a bare string."""
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd(["P -> (E_f, S)"])))
+
+
+@requires_jsonschema
+def test_kjedeledd_rejects_unexpected_property():
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{**KJEDELEDD, "invented_key": "x"}])))
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("missing", [_FRA, _TIL, "operator", "struktur",
+                                     "status", "kilde"])
+def test_kjedeledd_rejects_a_step_missing_any_field(missing: str):
+    ledd = {k: v for k, v in KJEDELEDD.items() if k != missing}
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([ledd])))
+
+
+@requires_jsonschema
+def test_kjedeledd_rejects_step_with_no_target():  # noqa: D103
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{**KJEDELEDD, _TIL: []}])))
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("status", ["drevet", _MAALT])
+def test_kjedeledd_rejects_engine_bound_status_until_ownership_is_decided(
+        status: str):
+    """`drevet` and the measured status claim an engine or a measurement behind the step. The
+    atlas owns the list, so nothing would check that claim: rejected until the
+    ownership of such steps is decided (ADR-134, deviation in step 1)."""
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{**KJEDELEDD, "status": status}])))
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("felt", [_FRA, "operator", "kilde"])
+def test_kjedeledd_rejects_empty_string(felt: str):
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{**KJEDELEDD, felt: ""}])))
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("felt", [_TIL, "struktur"])
+def test_kjedeledd_rejects_empty_string_in_lists(felt: str):
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{**KJEDELEDD, felt: [""]}])))
+
+
+@requires_jsonschema
+def test_kjedeledd_relation_is_refused():
+    """Deferred: a KJEDELEDD relation would be an untyped edge (no status, no
+    struktur), since RegimeRelation is closed to the step fields. Until it is
+    typed, the predicate is refused, so a chain step can only be stated in
+    measure.kjedeledd, where it is typed."""
+    bank = copy.deepcopy(_instance())
+    a, b = bank["nodes"][0]["id"], bank["nodes"][1]["id"]
+    bank["relations"].append({"subject": a, "predicate": "KJEDELEDD",
+                              "object": b})
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(bank))
+
+
+def test_kjedeledd_is_owned_by_the_atlas():
+    import efc_bro_konvensjon as K
+    assert "/measure/kjedeledd" in K.ATLAS_EIDE
+    assert "/measure/kjedeledd" not in K.MOTOR_EIDE

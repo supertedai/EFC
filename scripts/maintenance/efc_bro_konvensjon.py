@@ -112,6 +112,13 @@ ATLAS_EIDE: tuple[str, ...] = (
     # The runtime arbiter verdict, written by the settlement path into the
     # bank; no engine emits it, so the atlas carries it alone (like /settlement).
     "/settlement_result",
+    # ADR-134 step 1 (Hetzner repo): the typed chain steps. A curated claim
+    # about the node (which step is assumed, under which structure), not
+    # something an engine derives from its parameters, so the atlas owns the
+    # whole list. No engine emits it today. When an engine first DRIVES a
+    # step (status "drevet"), who owns that step is a new decision, not a
+    # silent change of this row.
+    "/measure/kjedeledd",
 )
 
 #: Paths where the engine may emit a SUBSET of the atlas's list.
