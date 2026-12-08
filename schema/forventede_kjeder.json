@@ -1,0 +1,25 @@
+{
+  "_om": "Utkastet ble skrevet av claude-code 2026-12-08 paa Mortens ord; det er Mortens naar han har merget det. ADR-134 ledd 2a: den forventede kjeden er Mortens alene, og ingen automatikk skriver eller utvider den. Kjedevakten leser BARE `kjeder[].steg[].fra/til`. Et forventet steg er dekket naar en node et sted i atlaset har et kjedeledd med samme `fra` og samme MENGDE `til`; `node` avgjoer ikke dekningen. Alle andre felt her ignoreres av vakten og er notater.",
+  "kjeder": [
+    {
+      "node": "efc.grid_mikro_engine",
+      "maal": "effektiv gravitasjonsrespons",
+      "steg": [
+        {
+          "fra": "P",
+          "til": ["E_f", "S"],
+          "grunnlag": "ADR-134 (maalt 2026-12-06): «steget P→(E_f, S). Verken kjeden eller `emergence.loop` nevner P, E_f eller S». Skjemaet merker at steget er en familie til en metrikk eller volumform er valgt (T1-review 2026-12-06), saa `struktur` i kjedeleddet kan staa tom."
+        }
+      ],
+      "aapne_ledd": {
+        "_": "IKKE talt av vakten. ADR-134 skriver kjeden som `P → (E_f, S) → … → effektiv gravitasjonsrespons`. Leddene mellom er ikke bestemt; de staar her som raamateriale fra atlaset, ikke som forslag til fysikk.",
+        "fra_atlaset_emergence_loop": "density -> mode occupancy -> entropy production -> effective gravitational response — the loop is the paper's bridge",
+        "fra_atlaset_proxy_chain": "density -> grid-mode occupancy -> entropy production — a pure theory chain",
+        "spoersmaal": [
+          "Hva er neste steg fra (E_f, S)? Ett steg til responsen, eller flere?",
+          "Skal kjeden ankres i efc.grid_mikro_engine (har motor) eller efc.grid_mikrofysikk (beskrevet, ikke drevet)? Vakten teller dekning uansett node."
+        ]
+      }
+    }
+  ]
+}
