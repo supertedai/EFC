@@ -1,0 +1,1027 @@
+{
+  "inventory": {
+    "repo_head": "e45c777cfc759842d39b662684e174b29e925ff9",
+    "git_status_clean": true,
+    "n_files": 31,
+    "files": [
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/matrix_edge_N21.json",
+        "bytes": 22027,
+        "sha256": "75261659f626488418f282f986096a9b1888cd2257a2aeca3a7ed92840152cca",
+        "top_keys": [
+          "N",
+          "h",
+          "box_side",
+          "mode",
+          "n_nodes",
+          "n_edges",
+          "source_mode",
+          "source_nodes",
+          "unsampled_node_mass_fraction_f_h",
+          "source_input_mass_over_M",
+          "nodes_off_degree6_not_dirichlet",
+          "cubic_face_nodes_inside_dirichlet_shell_frac",
+          "source_mass_discrete_over_M",
+          "active_source_mass_over_M",
+          "boundary_nodes",
+          "r_max",
+          "R_sphere",
+          "window",
+          "shells",
+          "converged"
+        ],
+        "carries_per_node_field": false,
+        "field_sha256": "cd436abaf5dc7dc25c88a61e2098c5f50cbf7c69a6530d66cbdce9941aef3cfb",
+        "N": 21,
+        "h": 1.0,
+        "mode": "edge",
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "r_source": 2.0,
+          "boundary_margin": 1.5,
+          "max_iter": 500,
+          "tol": 0.0001,
+          "damping": 0.3
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/matrix_edge_N31.json",
+        "bytes": 22135,
+        "sha256": "729ff1928517164358354dccd8888d7f1da169d44b9c6cc632072264680e0767",
+        "top_keys": [
+          "N",
+          "h",
+          "box_side",
+          "mode",
+          "n_nodes",
+          "n_edges",
+          "source_mode",
+          "source_nodes",
+          "unsampled_node_mass_fraction_f_h",
+          "source_input_mass_over_M",
+          "nodes_off_degree6_not_dirichlet",
+          "cubic_face_nodes_inside_dirichlet_shell_frac",
+          "source_mass_discrete_over_M",
+          "active_source_mass_over_M",
+          "boundary_nodes",
+          "r_max",
+          "R_sphere",
+          "window",
+          "shells",
+          "converged"
+        ],
+        "carries_per_node_field": false,
+        "field_sha256": "4d72cd32bdf927045357171ccd4f220782af7ee7f25df954bb0db2497d29ef94",
+        "N": 31,
+        "h": 0.6666666666666666,
+        "mode": "edge",
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "r_source": 2.0,
+          "boundary_margin": 1.5,
+          "max_iter": 500,
+          "tol": 0.0001,
+          "damping": 0.3
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/matrix_edge_N41.json",
+        "bytes": 22137,
+        "sha256": "dc8faee75b0e685b63c3c238335a1d682dc5702eacf7fd8a93077d89f5943fdb",
+        "top_keys": [
+          "N",
+          "h",
+          "box_side",
+          "mode",
+          "n_nodes",
+          "n_edges",
+          "source_mode",
+          "source_nodes",
+          "unsampled_node_mass_fraction_f_h",
+          "source_input_mass_over_M",
+          "nodes_off_degree6_not_dirichlet",
+          "cubic_face_nodes_inside_dirichlet_shell_frac",
+          "source_mass_discrete_over_M",
+          "active_source_mass_over_M",
+          "boundary_nodes",
+          "r_max",
+          "R_sphere",
+          "window",
+          "shells",
+          "converged"
+        ],
+        "carries_per_node_field": false,
+        "field_sha256": "969af53b81b5d4ec3ee8df28da63d66e67281be3020b8c4c43c64929f242b6c9",
+        "N": 41,
+        "h": 0.5,
+        "mode": "edge",
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "r_source": 2.0,
+          "boundary_margin": 1.5,
+          "max_iter": 500,
+          "tol": 0.0001,
+          "damping": 0.3
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/matrix_edge_legacy_continuum_N21.json",
+        "bytes": 22137,
+        "sha256": "411f6eb09a9a12bc18d136b0a4323e1f2737a01009838fa12568c82fd3712545",
+        "top_keys": [
+          "N",
+          "h",
+          "box_side",
+          "mode",
+          "n_nodes",
+          "n_edges",
+          "source_mode",
+          "source_nodes",
+          "unsampled_node_mass_fraction_f_h",
+          "source_input_mass_over_M",
+          "nodes_off_degree6_not_dirichlet",
+          "cubic_face_nodes_inside_dirichlet_shell_frac",
+          "source_mass_discrete_over_M",
+          "active_source_mass_over_M",
+          "boundary_nodes",
+          "r_max",
+          "R_sphere",
+          "window",
+          "shells",
+          "converged"
+        ],
+        "carries_per_node_field": false,
+        "field_sha256": "e9a3c6119b04b6a1d4f098d51eff69bc3e029cc601b5c0be4c8012c991df5268",
+        "N": 21,
+        "h": 1.0,
+        "mode": "edge",
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "r_source": 2.0,
+          "boundary_margin": 1.5,
+          "max_iter": 500,
+          "tol": 0.0001,
+          "damping": 0.3
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/matrix_edge_legacy_continuum_N31.json",
+        "bytes": 22783,
+        "sha256": "0b17f06fe1906e70eeb8579408afa3459d1dd6da519e025337c348793ad0eb65",
+        "top_keys": [
+          "N",
+          "h",
+          "box_side",
+          "mode",
+          "n_nodes",
+          "n_edges",
+          "source_mode",
+          "source_nodes",
+          "unsampled_node_mass_fraction_f_h",
+          "source_input_mass_over_M",
+          "nodes_off_degree6_not_dirichlet",
+          "cubic_face_nodes_inside_dirichlet_shell_frac",
+          "source_mass_discrete_over_M",
+          "active_source_mass_over_M",
+          "boundary_nodes",
+          "r_max",
+          "R_sphere",
+          "window",
+          "shells",
+          "converged"
+        ],
+        "carries_per_node_field": false,
+        "field_sha256": "fe051dc2176e46c03ff5b6b2f2a89254c3a976683a33ba8ccef0b6565bcfde2c",
+        "N": 31,
+        "h": 0.6666666666666666,
+        "mode": "edge",
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "r_source": 2.0,
+          "boundary_margin": 1.5,
+          "max_iter": 500,
+          "tol": 0.0001,
+          "damping": 0.3
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/matrix_edge_legacy_continuum_N41.json",
+        "bytes": 22778,
+        "sha256": "0c8a72c697abcfb1ead416b94ba1047bb130d73c5c342922cfed5d0975cd5969",
+        "top_keys": [
+          "N",
+          "h",
+          "box_side",
+          "mode",
+          "n_nodes",
+          "n_edges",
+          "source_mode",
+          "source_nodes",
+          "unsampled_node_mass_fraction_f_h",
+          "source_input_mass_over_M",
+          "nodes_off_degree6_not_dirichlet",
+          "cubic_face_nodes_inside_dirichlet_shell_frac",
+          "source_mass_discrete_over_M",
+          "active_source_mass_over_M",
+          "boundary_nodes",
+          "r_max",
+          "R_sphere",
+          "window",
+          "shells",
+          "converged"
+        ],
+        "carries_per_node_field": false,
+        "field_sha256": "c1d139ba3f8c9c8bf88e10805d4da3217a909fd63b8ae8358926c0cb89acbbd2",
+        "N": 41,
+        "h": 0.5,
+        "mode": "edge",
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "r_source": 2.0,
+          "boundary_margin": 1.5,
+          "max_iter": 500,
+          "tol": 0.0001,
+          "damping": 0.3
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/matrix_face_N21.json",
+        "bytes": 22203,
+        "sha256": "fbe982c59e42fc9124bf573296c6a1ffe94cf46c2f4f52ebe32926e33bf91787",
+        "top_keys": [
+          "N",
+          "h",
+          "box_side",
+          "mode",
+          "n_nodes",
+          "n_edges",
+          "source_mode",
+          "source_nodes",
+          "unsampled_node_mass_fraction_f_h",
+          "source_input_mass_over_M",
+          "nodes_off_degree6_not_dirichlet",
+          "cubic_face_nodes_inside_dirichlet_shell_frac",
+          "source_mass_discrete_over_M",
+          "active_source_mass_over_M",
+          "boundary_nodes",
+          "r_max",
+          "R_sphere",
+          "window",
+          "shells",
+          "converged"
+        ],
+        "carries_per_node_field": false,
+        "field_sha256": "45e57e7d13648eb6ea02286da3fd3846b797c2d9267a495e5fbdac6e95709d7d",
+        "N": 21,
+        "h": 1.0,
+        "mode": "face",
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "r_source": 2.0,
+          "boundary_margin": 1.5,
+          "max_iter": 500,
+          "tol": 0.0001,
+          "damping": 0.3
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/matrix_face_N31.json",
+        "bytes": 22300,
+        "sha256": "3c1b31ab426c6c59e633ba622b32f281e8c04e4f71908297cd33c0d1b294bd54",
+        "top_keys": [
+          "N",
+          "h",
+          "box_side",
+          "mode",
+          "n_nodes",
+          "n_edges",
+          "source_mode",
+          "source_nodes",
+          "unsampled_node_mass_fraction_f_h",
+          "source_input_mass_over_M",
+          "nodes_off_degree6_not_dirichlet",
+          "cubic_face_nodes_inside_dirichlet_shell_frac",
+          "source_mass_discrete_over_M",
+          "active_source_mass_over_M",
+          "boundary_nodes",
+          "r_max",
+          "R_sphere",
+          "window",
+          "shells",
+          "converged"
+        ],
+        "carries_per_node_field": false,
+        "field_sha256": "1d0b6b4465a1bd9454bd4535e72cabc53574b34259423b4b4fe372e8a5d8cb4a",
+        "N": 31,
+        "h": 0.6666666666666666,
+        "mode": "face",
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "r_source": 2.0,
+          "boundary_margin": 1.5,
+          "max_iter": 500,
+          "tol": 0.0001,
+          "damping": 0.3
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/matrix_face_N41.json",
+        "bytes": 22137,
+        "sha256": "7a94fddc6598fc67b3958d5a8e703fe9840b3aca957a5014e388babd03eefc32",
+        "top_keys": [
+          "N",
+          "h",
+          "box_side",
+          "mode",
+          "n_nodes",
+          "n_edges",
+          "source_mode",
+          "source_nodes",
+          "unsampled_node_mass_fraction_f_h",
+          "source_input_mass_over_M",
+          "nodes_off_degree6_not_dirichlet",
+          "cubic_face_nodes_inside_dirichlet_shell_frac",
+          "source_mass_discrete_over_M",
+          "active_source_mass_over_M",
+          "boundary_nodes",
+          "r_max",
+          "R_sphere",
+          "window",
+          "shells",
+          "converged"
+        ],
+        "carries_per_node_field": false,
+        "field_sha256": "d8985aad48735c977e79b8e318dc35d98cbc4a177002d4a5d5cd2de9c2bff709",
+        "N": 41,
+        "h": 0.5,
+        "mode": "face",
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "r_source": 2.0,
+          "boundary_margin": 1.5,
+          "max_iter": 500,
+          "tol": 0.0001,
+          "damping": 0.3
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/matrix_face_legacy_continuum_N21.json",
+        "bytes": 22298,
+        "sha256": "c4ee05e54804d7c0e667e917196acee015f07dc1d9d96cda10434dc727a53dcc",
+        "top_keys": [
+          "N",
+          "h",
+          "box_side",
+          "mode",
+          "n_nodes",
+          "n_edges",
+          "source_mode",
+          "source_nodes",
+          "unsampled_node_mass_fraction_f_h",
+          "source_input_mass_over_M",
+          "nodes_off_degree6_not_dirichlet",
+          "cubic_face_nodes_inside_dirichlet_shell_frac",
+          "source_mass_discrete_over_M",
+          "active_source_mass_over_M",
+          "boundary_nodes",
+          "r_max",
+          "R_sphere",
+          "window",
+          "shells",
+          "converged"
+        ],
+        "carries_per_node_field": false,
+        "field_sha256": "e50a0166f7aa0e7d612ce6e4016266cc2bb9db48991d442be8d60f2be6944ce9",
+        "N": 21,
+        "h": 1.0,
+        "mode": "face",
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "r_source": 2.0,
+          "boundary_margin": 1.5,
+          "max_iter": 500,
+          "tol": 0.0001,
+          "damping": 0.3
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/matrix_face_legacy_continuum_N31.json",
+        "bytes": 22998,
+        "sha256": "cc2cc59deb5c562949344b2aae0b10e07c071a55f4ac5d9a1d0bdd40a6417659",
+        "top_keys": [
+          "N",
+          "h",
+          "box_side",
+          "mode",
+          "n_nodes",
+          "n_edges",
+          "source_mode",
+          "source_nodes",
+          "unsampled_node_mass_fraction_f_h",
+          "source_input_mass_over_M",
+          "nodes_off_degree6_not_dirichlet",
+          "cubic_face_nodes_inside_dirichlet_shell_frac",
+          "source_mass_discrete_over_M",
+          "active_source_mass_over_M",
+          "boundary_nodes",
+          "r_max",
+          "R_sphere",
+          "window",
+          "shells",
+          "converged"
+        ],
+        "carries_per_node_field": false,
+        "field_sha256": "26d78bb6eeaa3549a28416d5308b4fb126a9eefe0f854d26700180bc52600ffd",
+        "N": 31,
+        "h": 0.6666666666666666,
+        "mode": "face",
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "r_source": 2.0,
+          "boundary_margin": 1.5,
+          "max_iter": 500,
+          "tol": 0.0001,
+          "damping": 0.3
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/matrix_face_legacy_continuum_N41.json",
+        "bytes": 22777,
+        "sha256": "4ce551d74dfe5ac85eba670466e8b4ad2304f2246162b0ae326ae0d581161020",
+        "top_keys": [
+          "N",
+          "h",
+          "box_side",
+          "mode",
+          "n_nodes",
+          "n_edges",
+          "source_mode",
+          "source_nodes",
+          "unsampled_node_mass_fraction_f_h",
+          "source_input_mass_over_M",
+          "nodes_off_degree6_not_dirichlet",
+          "cubic_face_nodes_inside_dirichlet_shell_frac",
+          "source_mass_discrete_over_M",
+          "active_source_mass_over_M",
+          "boundary_nodes",
+          "r_max",
+          "R_sphere",
+          "window",
+          "shells",
+          "converged"
+        ],
+        "carries_per_node_field": false,
+        "field_sha256": "73d0b3f5ebf30ef7cf06fa28be1cf840d5e45292927c71e25161cc6bea87dc2f",
+        "N": 41,
+        "h": 0.5,
+        "mode": "face",
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "r_source": 2.0,
+          "boundary_margin": 1.5,
+          "max_iter": 500,
+          "tol": 0.0001,
+          "damping": 0.3
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/manifest.json",
+        "bytes": 2453,
+        "sha256": "210055c44fcb2724ed714bd934ba0b66494124b31f9dfa40fd45780cf05cd385",
+        "top_keys": [
+          "argv",
+          "numpy",
+          "scipy",
+          "python",
+          "executable",
+          "started_utc",
+          "runs",
+          "finished_utc"
+        ],
+        "carries_per_node_field": false
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/matrix/manifest_2026-12-03T19-52-16Z.json",
+        "bytes": 3090,
+        "sha256": "47f0736425f63fe771ed60b8ba95df4be451326dddccf33d7fdba5da5541e1a5",
+        "top_keys": [
+          "argv",
+          "numpy",
+          "scipy",
+          "python",
+          "executable",
+          "started_utc",
+          "solver_pid",
+          "solver_pgid",
+          "watch_parent_pipe",
+          "runs",
+          "finished_utc"
+        ],
+        "carries_per_node_field": false
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/gateA_kt2_repro/environment.json",
+        "bytes": 877,
+        "sha256": "5b9da802d929bcc05ffaf7e08b673e200a444ca96d41c7b06bb0a99108193123",
+        "top_keys": [
+          "driver",
+          "legacy_tree",
+          "legacy_commit",
+          "argv",
+          "started_utc",
+          "python",
+          "executable",
+          "platform",
+          "numpy",
+          "scipy",
+          "env_PYTHONPATH",
+          "cwd",
+          "finished_utc",
+          "wall_time_s"
+        ],
+        "carries_per_node_field": false
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/gateA_kt2_repro/kt2_C_convergence.json",
+        "bytes": 1659,
+        "sha256": "c9ec5b5ed89ae8aa39df349ec172c6aa082bef30a5fc605484753f0bea1df7a8",
+        "top_keys": [
+          "test",
+          "description",
+          "params",
+          "results",
+          "verdict"
+        ],
+        "carries_per_node_field": false,
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/gateB_kt6/gateB_manifest.json",
+        "bytes": 2678,
+        "sha256": "0de3bf2c5a879b822ea720099e83b04ed2ed364901045486cb2ed63880a59940",
+        "top_keys": [
+          "driver",
+          "tree",
+          "argv",
+          "python",
+          "executable",
+          "source_sha256",
+          "started_utc",
+          "notes",
+          "per_N",
+          "finished_utc"
+        ],
+        "carries_per_node_field": false
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/raw/gateB_kt6/kt6_physical_normalization.json",
+        "bytes": 10365,
+        "sha256": "6dbfbae2bc80844f92100bc4953ea23515876732efb08ebdc7dfd8406eb4ea9c",
+        "top_keys": [
+          "test",
+          "run_id",
+          "description",
+          "scope",
+          "epistemic_status",
+          "params",
+          "results",
+          "source_radius_sensitivity"
+        ],
+        "carries_per_node_field": false,
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "box_side": 20.0,
+          "r_source": 2.0,
+          "unit_system": "dimensionless code units; no SI mapping asserted",
+          "boundary_condition": "Dirichlet Phi=0 pinned on the spherical margin shell (boundary_mask: r > r_max - boundary_margin*h); outer cube faces are graph-truncated and not Dirichlet-pinned",
+          "boundary_margin": 1.5,
+          "max_iter": 500,
+          "tol": 0.0001
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/outputs/runs/kt6_fixed_box_20261116/kt6_N21_raw.json",
+        "bytes": 12345,
+        "sha256": "2bc9852190e3285890f9a74a685ac8ca08f00dccc1cef8c02d71b4a6e6f75a96",
+        "top_keys": [
+          "test",
+          "description",
+          "scope",
+          "params",
+          "results",
+          "source_radius_sensitivity"
+        ],
+        "carries_per_node_field": false,
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "box_side": 20.0,
+          "r_source": 2.0,
+          "max_iter": 500,
+          "tol": 0.0001
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/outputs/runs/kt6_fixed_box_20261116/kt6_N31_raw.json",
+        "bytes": 9173,
+        "sha256": "354dd1acee27fe1803b4fc9fa9a2fbf47b7f3c472d80af20406f818efc0551f0",
+        "top_keys": [
+          "test",
+          "description",
+          "scope",
+          "params",
+          "results",
+          "source_radius_sensitivity"
+        ],
+        "carries_per_node_field": false,
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "box_side": 20.0,
+          "r_source": 2.0,
+          "max_iter": 500,
+          "tol": 0.0001
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/outputs/runs/kt6_fixed_box_20261116/kt6_N41_raw.json",
+        "bytes": 9143,
+        "sha256": "da66230cc71cc024c6ced6e194e83ea3beaeb968ce39070d3a83afd25a79895b",
+        "top_keys": [
+          "test",
+          "description",
+          "scope",
+          "params",
+          "results",
+          "source_radius_sensitivity"
+        ],
+        "carries_per_node_field": false,
+        "params": {
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "box_side": 20.0,
+          "r_source": 2.0,
+          "max_iter": 500,
+          "tol": 0.0001
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/outputs/runs/kt6_fixed_box_20261116/manifest.json",
+        "bytes": 16792,
+        "sha256": "d31047d2334e1f1cb22d0da456f3dbad96eedf7562dc6c7992f425b6b672362f",
+        "top_keys": [
+          "run_id",
+          "status",
+          "model",
+          "provenance",
+          "parameters",
+          "results",
+          "raw_files",
+          "verification"
+        ],
+        "carries_per_node_field": false
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/outputs/runs/kt6_acceptance_probes_20261116/kt6_acceptance_probes.json",
+        "bytes": 2586,
+        "sha256": "47fc4da1d794f3076dc65490f57c9749b32d9be18c48bd456ffaf66f2fe53768",
+        "top_keys": [
+          "test",
+          "scope",
+          "params",
+          "boundary_margin_sensitivity",
+          "boundary_symmetry",
+          "far_radius_probe"
+        ],
+        "carries_per_node_field": false,
+        "params": {
+          "N": 21,
+          "box_side": 20.0,
+          "spacing": 1.0,
+          "M": 50.0,
+          "G_eff": 1.0,
+          "a0": 2.0,
+          "r_source": 2.0,
+          "max_iter": 100,
+          "tol": 0.001
+        }
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/00-PROTOCOL-ADDENDUM-01.md",
+        "bytes": 12959,
+        "sha256": "4f238fb8f6b3716fc34540c373d0489891df6252d6815dc4d3d26953fc6398c7"
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/00-PROTOCOL-FROZEN.md",
+        "bytes": 14312,
+        "sha256": "4ff4a109a3a363334e3bbf659d61b5bc8b266f26ec920ae155815c561abd2bbb"
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/01-EQUATIONS.md",
+        "bytes": 7627,
+        "sha256": "99ab2a0196d3746c86d9f08204a91be9ca4918184b0786bd83506bad178b09a7"
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/02-DECOMPOSITION-FACTORS-FROZEN.md",
+        "bytes": 3333,
+        "sha256": "2c9cff05c845a37c239365801474c9b5acc51715823144088bb9ef23c9cbdc92"
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/03-KH-HYPOTHESIS-FROZEN.md",
+        "bytes": 2375,
+        "sha256": "bd0185ae46c01dbf7bc45d1c9c6860dda56e4d209753afac68334db5572bb133"
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/03b-KH-RESULTS.md",
+        "bytes": 1883,
+        "sha256": "4d3ec655b962333c547505c9e8272be0fd2a11017d244a184b1dad3bb8ff7033"
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/04-CONFIG-AUDIT.md",
+        "bytes": 5259,
+        "sha256": "f9b6f078e2e5f89fc1a44bc43d138e07201b0afb757d026c3d9afde8089dfbd2"
+      },
+      {
+        "path": "pipelines/efc/native_v2_graph/reconciliation/REPORT.md",
+        "bytes": 42638,
+        "sha256": "0df8d17cc47f39631967e471049b155c495903c9b283a9916a5310416b566359"
+      }
+    ],
+    "npz_or_npy_committed": [],
+    "gitignore_mentions_npz": [],
+    "matrix_record_structure": {
+      "top_keys": [
+        "N",
+        "h",
+        "box_side",
+        "mode",
+        "n_nodes",
+        "n_edges",
+        "source_mode",
+        "source_nodes",
+        "unsampled_node_mass_fraction_f_h",
+        "source_input_mass_over_M",
+        "nodes_off_degree6_not_dirichlet",
+        "cubic_face_nodes_inside_dirichlet_shell_frac",
+        "source_mass_discrete_over_M",
+        "active_source_mass_over_M",
+        "boundary_nodes",
+        "r_max",
+        "R_sphere",
+        "window",
+        "shells",
+        "converged",
+        "iterations",
+        "final_change",
+        "residual_inf",
+        "residual_rhs_scale",
+        "mu_mean_final",
+        "mu_min_final",
+        "wall_time_s",
+        "iteration_journal",
+        "observables",
+        "params",
+        "field_sha256"
+      ],
+      "observable_keys": [
+        "masks",
+        "flux",
+        "g1_over_g2_ratio_median"
+      ],
+      "mask_entry_keys": [
+        "O1_legacy",
+        "O2_centered",
+        "g_radial",
+        "window_counts_total",
+        "C_sector_O2",
+        "C_closure_by_shell",
+        "C_closure_flux_ratio_F_over_4piGM"
+      ],
+      "has_per_node_phi": false,
+      "field_sha256_present": true,
+      "what_is_stored": "radial-bin aggregates (C, slopes, flux per shell) plus scalar metadata; the per-node potential is NOT committed, only its sha256"
+    },
+    "grid_and_units": {
+      "N": 21,
+      "h": 1.0,
+      "box_side": 20.0,
+      "n_nodes": 9261,
+      "n_edges": 26460,
+      "units": "dimensionless code units throughout; no SI mapping is asserted by the artifact or its report",
+      "boundary": "Dirichlet shell Phi=0 on r > r_max - 1.5h; outer cube faces truncated, not pinned",
+      "operator": "edge mode: w_ij = mu(|Phi_i-Phi_j|/(a0 h)); face mode: w_ij = mu(|0.5*(grad_i+grad_j)|/a0) -- a PER-EDGE weight from node-centred gradients, not a topological 2-cell quantity",
+      "params": {
+        "M": 50.0,
+        "G_eff": 1.0,
+        "a0": 2.0,
+        "r_source": 2.0,
+        "boundary_margin": 1.5,
+        "max_iter": 500,
+        "tol": 0.0001,
+        "damping": 0.3
+      }
+    },
+    "direction_dependent_edge_flux_present": false,
+    "time_series_present": false,
+    "independent_realisations_present": false
+  },
+  "regeneration": [
+    {
+      "N": 21,
+      "mode": "edge",
+      "field_sha256": "cd436abaf5dc7dc25c88a61e2098c5f50cbf7c69a6530d66cbdce9941aef3cfb",
+      "expected": "cd436abaf5dc7dc25c88a61e2098c5f50cbf7c69a6530d66cbdce9941aef3cfb",
+      "match": true,
+      "seconds": null
+    },
+    {
+      "N": 21,
+      "mode": "face",
+      "field_sha256": "45e57e7d13648eb6ea02286da3fd3846b797c2d9267a495e5fbdac6e95709d7d",
+      "expected": "45e57e7d13648eb6ea02286da3fd3846b797c2d9267a495e5fbdac6e95709d7d",
+      "match": true,
+      "seconds": null
+    },
+    {
+      "N": 31,
+      "mode": "edge",
+      "field_sha256": "4d72cd32bdf927045357171ccd4f220782af7ee7f25df954bb0db2497d29ef94",
+      "expected": "4d72cd32bdf927045357171ccd4f220782af7ee7f25df954bb0db2497d29ef94",
+      "match": true,
+      "seconds": null
+    },
+    {
+      "N": 31,
+      "mode": "face",
+      "field_sha256": "1d0b6b4465a1bd9454bd4535e72cabc53574b34259423b4b4fe372e8a5d8cb4a",
+      "expected": "1d0b6b4465a1bd9454bd4535e72cabc53574b34259423b4b4fe372e8a5d8cb4a",
+      "match": true,
+      "seconds": null
+    }
+  ],
+  "regen_all_match": true,
+  "derived_arm": [
+    {
+      "N": 21,
+      "mode": "edge",
+      "n_nodes": 9261,
+      "n_edges": 26460,
+      "flux_definition": "j_e = w_e * (Phi_head - Phi_tail), canonical orientation",
+      "flux_equals_w_times_dphi_maxabs": 0.0,
+      "euclidean": {
+        "grad_fraction": 0.9996523326744369,
+        "coexact_fraction": 0.00034766732556312796,
+        "rel_residual": 0.01864583936333013
+      },
+      "metric_diag_1_over_w": {
+        "grad_fraction": 0.9995788634872672,
+        "coexact_fraction": 0.0004211365127327893,
+        "rel_residual": 0.020521610870805774
+      },
+      "pure_gradient_control": {
+        "grad_fraction": 1.0,
+        "rel_residual": 1.5893359984169625e-14
+      },
+      "divergence": {
+        "max_abs_div_flux_over_max_abs_flux": 1.6992529872809863,
+        "max_abs_div_coexact": 2.556256909706095e-12,
+        "max_abs_div_gradient_part": 23.270488717062197,
+        "note": "coexact part is divergence-free by construction; the source sits entirely in the gradient part"
+      },
+      "w_range": [
+        1e-06,
+        0.9897147599159682
+      ]
+    },
+    {
+      "N": 21,
+      "mode": "face",
+      "n_nodes": 9261,
+      "n_edges": 26460,
+      "flux_definition": "j_e = w_e * (Phi_head - Phi_tail), canonical orientation",
+      "flux_equals_w_times_dphi_maxabs": 0.0,
+      "euclidean": {
+        "grad_fraction": 0.9984873069124124,
+        "coexact_fraction": 0.0015126930875876132,
+        "rel_residual": 0.038893355314084985
+      },
+      "metric_diag_1_over_w": {
+        "grad_fraction": 0.9975162952001202,
+        "coexact_fraction": 0.0024837047998798045,
+        "rel_residual": 0.04983678159632458
+      },
+      "pure_gradient_control": {
+        "grad_fraction": 1.0,
+        "rel_residual": 1.5623652606603027e-14
+      },
+      "divergence": {
+        "max_abs_div_flux_over_max_abs_flux": 1.690582884954887,
+        "max_abs_div_coexact": 2.471993096331282e-12,
+        "max_abs_div_gradient_part": 23.269680364726597,
+        "note": "coexact part is divergence-free by construction; the source sits entirely in the gradient part"
+      },
+      "w_range": [
+        1e-06,
+        0.9838569426143213
+      ]
+    },
+    {
+      "N": 31,
+      "mode": "edge",
+      "n_nodes": 29791,
+      "n_edges": 86490,
+      "flux_definition": "j_e = w_e * (Phi_head - Phi_tail), canonical orientation",
+      "flux_equals_w_times_dphi_maxabs": 0.0,
+      "euclidean": {
+        "grad_fraction": 0.9997018342500564,
+        "coexact_fraction": 0.0002981657499435686,
+        "rel_residual": 0.01726747665246979
+      },
+      "metric_diag_1_over_w": {
+        "grad_fraction": 0.9996319575230338,
+        "coexact_fraction": 0.0003680424769662016,
+        "rel_residual": 0.019184433193769012
+      },
+      "pure_gradient_control": {
+        "grad_fraction": 1.0,
+        "rel_residual": 1.912445679204877e-14
+      },
+      "divergence": {
+        "max_abs_div_flux_over_max_abs_flux": 2.337199433861164,
+        "max_abs_div_coexact": 8.424372310855688e-13,
+        "max_abs_div_gradient_part": 22.16964414145494,
+        "note": "coexact part is divergence-free by construction; the source sits entirely in the gradient part"
+      },
+      "w_range": [
+        1e-06,
+        0.9904472948687539
+      ]
+    },
+    {
+      "N": 31,
+      "mode": "face",
+      "n_nodes": 29791,
+      "n_edges": 86490,
+      "flux_definition": "j_e = w_e * (Phi_head - Phi_tail), canonical orientation",
+      "flux_equals_w_times_dphi_maxabs": 0.0,
+      "euclidean": {
+        "grad_fraction": 0.9985547322863141,
+        "coexact_fraction": 0.001445267713685916,
+        "rel_residual": 0.03801667678382692
+      },
+      "metric_diag_1_over_w": {
+        "grad_fraction": 0.997569644756452,
+        "coexact_fraction": 0.0024303552435479547,
+        "rel_residual": 0.049298633282759324
+      },
+      "pure_gradient_control": {
+        "grad_fraction": 1.0,
+        "rel_residual": 1.9635208975297357e-14
+      },
+      "divergence": {
+        "max_abs_div_flux_over_max_abs_flux": 2.3246052262181403,
+        "max_abs_div_coexact": 9.399148126476575e-13,
+        "max_abs_div_gradient_part": 22.29842257642013,
+        "note": "coexact part is divergence-free by construction; the source sits entirely in the gradient part"
+      },
+      "w_range": [
+        1e-06,
+        0.9898361093447395
+      ]
+    }
+  ],
+  "seconds_total": 37.898210525512695
+}

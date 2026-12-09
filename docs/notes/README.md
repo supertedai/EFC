@@ -22,6 +22,7 @@ contain open questions, partial results, and provisional conclusions.
 docs/notes/
 ├── DELIVERABLE_INGEST.md          # Procedure: research-session deliverables → hash-verified PR (2026-12-04)
 ├── MCP-01/2026-12-08/            # MCP-01/02 T1–T4 independent check (t_f1cfb3ee): GPT-proposed, Opus-executed; provisional — see its README.md and INGEST.json
+├── MCP-01/2026-12-08-tdl-fase1/   # MCP-01/02 TDL phase 1 (t_ae885840): Hodge, persistent homology, cell inference; researcher-executed, provisional — see its README.md
 ├── MCP-05/2026-12-04/            # MCP-05 deliverables, hash-pinned, mostly provisional — see its README.md and INGEST.json
 ├── MCP-05/2026-12-06/            # MCP-05 pilot B1b (#719): GPT-proposed, Opus-executed; provisional, negative result — see its README.md
 ├── EFC_Content_Source_Policy_v1.0.md  # Source/content policy for external news + research (2026-08-19)

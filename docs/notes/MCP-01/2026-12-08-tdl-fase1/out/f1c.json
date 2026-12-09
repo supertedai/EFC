@@ -1,0 +1,262 @@
+{
+  "filtration": "cubical lower-star: F(cell)=max vertex scalar; ties by dimension then deterministic key",
+  "implementation": "GF(2) reduction, integer bitmask columns",
+  "tests": {
+    "C2_synthetic_ring": {
+      "verdict": "ACCEPT",
+      "longest_H1": 0.5170502947307534,
+      "threshold": 0.5,
+      "diagram": {
+        "n_intervals": 3969,
+        "n_finite": 3969,
+        "n_essential": 0,
+        "n_positive": 1,
+        "total_persistence": 0.5170502947307534,
+        "max_persistence": 0.5170502947307534,
+        "longest": [
+          0.51705
+        ]
+      },
+      "H0": {
+        "n_intervals": 4096,
+        "n_finite": 4095,
+        "n_essential": 1,
+        "n_positive": 35,
+        "total_persistence": 0.4120774016303967,
+        "max_persistence": 0.017880593520380544,
+        "longest": [
+          0.016162,
+          0.016162,
+          0.017881,
+          0.017881,
+          0.017881
+        ]
+      }
+    },
+    "C3_synthetic_smooth": {
+      "verdict": "REJECT",
+      "longest_H1": 0.39610610217382036,
+      "threshold": 0.25,
+      "diagram": {
+        "n_intervals": 3969,
+        "n_finite": 3969,
+        "n_essential": 0,
+        "n_positive": 41,
+        "total_persistence": 3.777134683179035,
+        "max_persistence": 0.39610610217382036,
+        "longest": [
+          0.235072,
+          0.249823,
+          0.293232,
+          0.336841,
+          0.396106
+        ]
+      }
+    },
+    "C1_tiebreak_invariance": {
+      "verdict": "ACCEPT",
+      "rows": [
+        {
+          "seed": 1,
+          "bottleneck_H0": 0.0,
+          "bottleneck_H1": 0.0
+        },
+        {
+          "seed": 2,
+          "bottleneck_H0": 0.0,
+          "bottleneck_H1": 0.0
+        },
+        {
+          "seed": 3,
+          "bottleneck_H0": 0.0,
+          "bottleneck_H1": 0.0
+        },
+        {
+          "seed": 4,
+          "bottleneck_H0": 0.0,
+          "bottleneck_H1": 0.0
+        },
+        {
+          "seed": 5,
+          "bottleneck_H0": 0.0,
+          "bottleneck_H1": 0.0
+        }
+      ],
+      "base_H0": {
+        "n_intervals": 441,
+        "n_finite": 440,
+        "n_essential": 1,
+        "n_positive": 0,
+        "total_persistence": 0.0,
+        "max_persistence": 0.0,
+        "longest": []
+      },
+      "base_H1": {
+        "n_intervals": 400,
+        "n_finite": 400,
+        "n_essential": 0,
+        "n_positive": 0,
+        "total_persistence": 0.0,
+        "max_persistence": 0.0,
+        "longest": []
+      }
+    },
+    "C4_resolution": {
+      "verdict": "STABIL (VAKU\u00d8S: begge H1-diagrammer trivielle)",
+      "threshold": 0.05,
+      "bottleneck_H0": 0.0,
+      "bottleneck_H1": 0.0,
+      "N21": {
+        "H0": {
+          "n_intervals": 441,
+          "n_finite": 440,
+          "n_essential": 1,
+          "n_positive": 0,
+          "total_persistence": 0.0,
+          "max_persistence": 0.0,
+          "longest": []
+        },
+        "H1": {
+          "n_intervals": 400,
+          "n_finite": 400,
+          "n_essential": 0,
+          "n_positive": 0,
+          "total_persistence": 0.0,
+          "max_persistence": 0.0,
+          "longest": []
+        }
+      },
+      "N31": {
+        "H0": {
+          "n_intervals": 961,
+          "n_finite": 960,
+          "n_essential": 1,
+          "n_positive": 0,
+          "total_persistence": 0.0,
+          "max_persistence": 0.0,
+          "longest": []
+        },
+        "H1": {
+          "n_intervals": 900,
+          "n_finite": 900,
+          "n_essential": 0,
+          "n_positive": 0,
+          "total_persistence": 0.0,
+          "max_persistence": 0.0,
+          "longest": []
+        }
+      }
+    },
+    "C5_boundary_crop": {
+      "verdict": "STABIL (VAKU\u00d8S: begge H1-diagrammer trivielle)",
+      "threshold": 0.05,
+      "crop_shape": [
+        17,
+        17
+      ],
+      "bottleneck_H0": 0.0,
+      "bottleneck_H1": 0.0,
+      "crop": {
+        "H0": {
+          "n_intervals": 289,
+          "n_finite": 288,
+          "n_essential": 1,
+          "n_positive": 0,
+          "total_persistence": 0.0,
+          "max_persistence": 0.0,
+          "longest": []
+        },
+        "H1": {
+          "n_intervals": 256,
+          "n_finite": 256,
+          "n_essential": 0,
+          "n_positive": 0,
+          "total_persistence": 0.0,
+          "max_persistence": 0.0,
+          "longest": []
+        }
+      }
+    },
+    "C6_boundary_topology": {
+      "verdict": "M\u00c5LING",
+      "open_disc": {
+        "H0": {
+          "n_intervals": 441,
+          "n_finite": 440,
+          "n_essential": 1,
+          "n_positive": 0,
+          "total_persistence": 0.0,
+          "max_persistence": 0.0,
+          "longest": []
+        },
+        "H1": {
+          "n_intervals": 400,
+          "n_finite": 400,
+          "n_essential": 0,
+          "n_positive": 0,
+          "total_persistence": 0.0,
+          "max_persistence": 0.0,
+          "longest": []
+        }
+      },
+      "periodic_torus": {
+        "H0": {
+          "n_intervals": 441,
+          "n_finite": 440,
+          "n_essential": 1,
+          "n_positive": 0,
+          "total_persistence": 0.0,
+          "max_persistence": 0.0,
+          "longest": []
+        },
+        "H1": {
+          "n_intervals": 442,
+          "n_finite": 440,
+          "n_essential": 2,
+          "n_positive": 0,
+          "total_persistence": 0.0,
+          "max_persistence": 0.0,
+          "longest": []
+        }
+      },
+      "note": "same scalar values, different complex: the boundary condition changes the topology, so no Betti number is BC-independent"
+    },
+    "C7_3d_subsample": {
+      "verdict": "M\u00c5LING",
+      "shape": [
+        11,
+        11,
+        11
+      ],
+      "H0": {
+        "n_intervals": 1331,
+        "n_finite": 1330,
+        "n_essential": 1,
+        "n_positive": 0,
+        "total_persistence": 0.0,
+        "max_persistence": 0.0,
+        "longest": []
+      },
+      "H1": {
+        "n_intervals": 2300,
+        "n_finite": 2300,
+        "n_essential": 0,
+        "n_positive": 0,
+        "total_persistence": 0.0,
+        "max_persistence": 0.0,
+        "longest": []
+      },
+      "H2": {
+        "n_intervals": 1000,
+        "n_finite": 1000,
+        "n_essential": 0,
+        "n_positive": 0,
+        "total_persistence": 0.0,
+        "max_persistence": 0.0,
+        "longest": []
+      },
+      "note": "H2 classes are features of the sublevel sets of the potential on a subsampled lattice, not physical cavities"
+    }
+  },
+  "seconds_total": 2.7825512886047363
+}
