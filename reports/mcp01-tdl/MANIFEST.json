@@ -1,11 +1,11 @@
 {
   "card": "t_3f251f83",
   "title": "MCP-01/02 - TDL fase 1.1: rett persistent homologi mot gudhi og generer kantfluks",
-  "generated": "2026-12-08T22:58:57Z",
+  "generated": "2026-12-09T07:49:37Z",
   "prereg": {
     "path": "fase11/PREREG_fase11.md",
     "sha256": "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f",
-    "written": "2026-12-08T22:10:58Z (before the first measurement)"
+    "written": "2026-12-08T22:10:58Z (self-reported timestamp of the write; there is no external timestamping. The hash is committed together with the results, so the ordering 'hashed before the first measurement' is documented, not attested)"
   },
   "environment": {
     "python": "3.12.13",
@@ -103,7 +103,7 @@
     "P3c face > edge, as a universal (fails for eight at a0=0.5)"
   ],
   "status_codes": {
-    "persistence_implementation": "VERIFIED against an independent Euler-characteristic + union-find algorithm (9683 levels, 0 mismatches); NOT verified against gudhi",
+    "persistence_implementation": "Betti curves (alive H1 count per filtration level) match an independent Euler-characteristic + union-find algorithm (9683 levels, 0 mismatches); the birth-death pairing that longest_H1/C3 depends on is NOT independently verified, and H1.3 ran on the same implementation; gudhi NOT RUN",
     "coexact_residual": "DERIVED from the pinned solver",
     "flux": "DERIVED, static; not measured, no time dependence",
     "time_series": "BLOCKED (no documented spatial evolution law in the inspected corpus)",
@@ -113,8 +113,8 @@
   "deliverables": [
     {
       "path": "RAPPORT_fase11.md",
-      "bytes": 24886,
-      "sha256": "d60ffd907f37e5afa4853ac40f10dffb8b69323518ea8ab31eebc68adbdfd01f"
+      "bytes": 34220,
+      "sha256": "d1a1c25d63a2c8cb73ed3656a8fcbf8ce14bfd1dfe43f28bcc04ce0dd01ed48e"
     },
     {
       "path": "fase11/PREREG_fase11.md",
@@ -167,6 +167,11 @@
       "sha256": "245e21ccae4d3ec9c53c2f91f5f6b84a6f97d4fa45c9df4edd505085597f8858"
     },
     {
+      "path": "fase11/logs/p3_stdout_note.md",
+      "bytes": 1324,
+      "sha256": "534a11197cf0d0797897207ff67cead225168bf9ddfe805db53b13f94b816d04"
+    },
+    {
       "path": "fase11/logs/p3b_stdout.txt",
       "bytes": 615,
       "sha256": "dda849d8eab2d5c8e72dd0b9a84a5085a8aee9ad280d1ba99286d562dca97d02"
@@ -180,6 +185,16 @@
       "path": "fase11/logs/p5_stdout.txt",
       "bytes": 447,
       "sha256": "caf9252e5fe7fe11536b4f42443083ede8ac4a48d43d24c20cc29f1c899c8356"
+    },
+    {
+      "path": "fase11/logs/p5b_structural.txt",
+      "bytes": 5932,
+      "sha256": "322a956da0b96e2bf16390fedd5904cfa430bb9f4c2b18ec72afe3b75d3cedff"
+    },
+    {
+      "path": "fase11/logs/woodbury_dense_check.txt",
+      "bytes": 940,
+      "sha256": "f84eb76dc7290d914426c731cba46f9622e12257b81c221e33b53a1ffb06cfb1"
     },
     {
       "path": "fase11/out/p1.json",
@@ -242,14 +257,24 @@
       "sha256": "76207057e8cf4f220d407588b8f1d75ca4e1138a0eead299e98d47668c84c9f7"
     },
     {
+      "path": "fase11/p5b_structural.py",
+      "bytes": 6677,
+      "sha256": "7f1394babd73ff66eba19949942510a8c8d1114f6fa0ea9a8b5c4d37ea420ab2"
+    },
+    {
+      "path": "fase11/verify_woodbury.py",
+      "bytes": 6333,
+      "sha256": "78b94aab5352f5220372fde26fa8c9cc06734f80333c1bacf55fd4ea6edf240f"
+    },
+    {
       "path": "make_manifest.py",
-      "bytes": 6996,
-      "sha256": "6782322be2fb97dfec150469881278770dc185b0f098810ef592ad84b89cd124"
+      "bytes": 7593,
+      "sha256": "c14d4ecf2fa819abfe37c1331320b11ba0f70f1cb2a2b15e4155d1ef2c3f58b0"
     },
     {
       "path": "pool_fluks.py",
-      "bytes": 4386,
-      "sha256": "883057e27ff6496b2fa608e2af316ca12efc4a0ea7bc65dee4ccb0ba0698e2b0"
+      "bytes": 6880,
+      "sha256": "f1db095d1c3f8af25a850e1de2b9d3771f2c750ae94d8bd9e8fa8179ffee8b4f"
     },
     {
       "path": "pool_persistens.py",
@@ -259,7 +284,7 @@
     {
       "path": "regnepool/manifest.json",
       "bytes": 3420,
-      "sha256": "7e276a90d1897a5cf2064c40fa912018209a340dc4aaf24d0f72acda8c9b1ac2",
+      "sha256": "ef5e63fb831b829b6d1dfc4e852453299abce17f0a6ce83a408533d48911580e",
       "note": "pool job registration; the change is NOT merged"
     }
   ],

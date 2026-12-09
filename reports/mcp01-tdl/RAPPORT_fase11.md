@@ -131,7 +131,8 @@ Det finnes ingen direkte en-array-koding av det, så mappingen må navngis og
 forklares — ikke bare måles.
 
 **Konsekvens for status:** persistensresultatene i denne rapporten er merket
-`egen implementasjon, verifisert mot uavhengig algoritme (H1.1) — ikke mot gudhi`.
+`egen implementasjon, verifisert mot uavhengig algoritme på Betti-kurven (H1.1) —
+paringen er ikke verifisert, og ikke mot gudhi`.
 
 ### 1.4 Hva kontrollen nå er
 
