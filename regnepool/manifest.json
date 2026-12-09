@@ -52,6 +52,26 @@
       "argv": ["--nmax", "{nmax}", "--nmin", "{nmin}", "--a0", "{a0}"],
       "tidsavbrudd_s": 6600
     },
+    "tdl11_fluks51": {
+      "beskrivelse": "MCP-01/02 TDL fase 1.1: the N = 51 point of the coexact-residual sweep alone (4 rows, same pinned solver and script as tdl11_fluks). Split out because tdl11_fluks cannot start at 51 (nmin max 41), N = 41 alone took 1518 s on the Mac mini (~380 s per row), and 41 + 51 in one job risks exceeding the 6600 s pool limit (N = 51 is unmeasured). The script stops itself at 6300 s and delivers the rows it has.",
+      "skript": "reports/mcp01-tdl/pool_fluks.py",
+      "filer": [
+        "reports/mcp01-tdl/fase11/lib_flux.py",
+        "reports/mcp01-tdl/fase11/lib_tdl.py",
+        "reports/mcp01-tdl/fase11/lib_chain.py",
+        "pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py",
+        "pipelines/efc/native_v2_graph/reconciliation/harness/lifecycle.py",
+        "pipelines/efc/native_v2_graph/kernel/__init__.py",
+        "pipelines/efc/native_v2_graph/kernel/aqual.py",
+        "pipelines/efc/native_v2_graph/kernel/observables.py"
+      ],
+      "krever": ["numpy", "scipy"],
+      "parametre": {
+        "a0": {"type": "float", "min": 0.1, "max": 10.0, "standard": 2.0}
+      },
+      "argv": ["--nmax", "51", "--nmin", "51", "--a0", "{a0}"],
+      "tidsavbrudd_s": 6600
+    },
     "tdl11_gudhi": {
       "beskrivelse": "MCP-01/02 TDL fase 1.1: independent persistent-homology implementation check. Compares the phase-1 GF(2) lower-star diagram against gudhi.CubicalComplex on the same fields under the four principled convention mappings, and reports which one matches exactly.",
       "skript": "reports/mcp01-tdl/pool_persistens.py",
