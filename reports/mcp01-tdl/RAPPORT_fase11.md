@@ -113,27 +113,50 @@ på samme implementasjon som C3, så den kalibrerer terskelen og er ikke en
 uavhengig kontroll av koden.
 
 **Status: kalibrering, ikke blind test.** 0.396 var kjent på forhånd. Det som er
-blindt er H1.1 (over — og bare for Betti-kurven) og gudhi-sammenligningen
-(under).
+blindt er H1.1 (over — og bare for Betti-kurven). gudhi-sammenligningen (under)
+var ment som blind, men er **ikke lenger det**: den ble rettet etter at første
+pool-kjøring ga FAIL, og utfallet av den rettede versjonen er kjent fra en
+forhåndskjøring på .12.
 
-### 1.3 H1.4 gudhi: IKKE KJØRT
+### 1.3 H1.4 gudhi: første pool-kjøring FAIL (sammenligningsfeil); rettet jobb ikke kjørt i poolen
 
-`gudhi` finnes ikke på denne verten, og regnepoolen kan ikke ta nye jobber i
+*Opprinnelig tilstand, erstattet av tillegget under:* `gudhi` finnes ikke på denne verten, og regnepoolen kan ikke ta nye jobber i
 denne kjøringen (§6). Sammenligningen er skrevet ferdig som pool-jobb
 (`reports/mcp01-tdl/pool_persistens.py`, `krever: ["gudhi"]`) og er **ikke
 kjørt**. Jobben er testet lokalt så langt det går: den avviser manglende gudhi
 med en gyldig `RESULTAT_JSON` i stedet for å krasje.
 
-Den prøver fire konvensjonsmappinger (`f` og `−f`, med og uten `+inf`-kant) og
-rapporterer hvilken som gir eksakt likt diagram. Grunnen til at det må gjøres
-slik: gudhis kubiske kompleks gir hver celle **minimum** over sine cofaces, altså
-en supernivå-(upper-star)-filtrering, mens vi vil ha lower-star på nodeverdier.
-Det finnes ingen direkte en-array-koding av det, så mappingen må navngis og
-forklares — ikke bare måles.
+Den prøvde opprinnelig fire konvensjonsmappinger (`f` og `−f`, med og uten
+`+inf`-kant) og rapporterte hvilken som gir eksakt likt diagram. **RETTET
+2026-12-09:** begrunnelsen som sto her — at det ikke finnes noen direkte
+en-array-koding av lower-star — var feil. `gudhi.CubicalComplex(vertices=f)` gir
+hver celle **maksimum** over hjørnene sine, som er nøyaktig lower-star-filtreringen
+på det 4-sammenhengende rutenettet `lib_tdl.cubical_cells` bygger. De fire
+`top_dimensional_cells`-kodingene legger verdiene på rutene og filtrerer et dualt
+kompleks; ingen av dem er lower-star.
 
 **Konsekvens for status:** persistensresultatene i denne rapporten er merket
 `egen implementasjon, verifisert mot uavhengig algoritme på Betti-kurven (H1.1) —
 paringen er ikke verifisert, og ikke mot gudhi`.
+
+**Tillegg 2026-12-09 — første pool-kjøring og retting.** Jobben kjørte i poolen
+(`18f97ce52260`, mini14, gudhi 3.13.0, EFC `217edd30`) og ga **FAIL**: ingen av de
+fire kodingene stemte. To feil i sammenligningen, ikke i implementasjonen:
+
+1. Ingen av kodingene var lower-star (over).
+2. Antallene kunne aldri bli like. `lib_tdl.persistence` returnerer alle par,
+   også de med null lengde (av 4096 par i H0 ved 64² har 3235–4060 null lengde,
+avhengig av feltet); gudhi utelater par med
+   persistens 0. `max_dev` ble derfor aldri regnet ut.
+
+`pool_persistens.py` sammenligner nå bare endelige par med persistens > 1e-10
+pluss essensielle par (på fødsel), rapporterer hvor mange nullpar hver side
+mistet, og lar `vertices` alene avgjøre dommen; de fire gamle kodingene står igjen
+som diagnostikk. Forhåndskjørt med samme gudhi 3.13.0 på .12 (ikke i poolen):
+`vertices` stemmer **eksakt** (`max_dev` 0.0) for ring, smooth og white i H0 og
+H1 ved 32², 64² og 128²; de fire andre stemmer ikke. **Den autoritative
+pool-kjøringen av den rettede jobben er ikke gjort.** Til den er det, gjelder
+statusen over uendret.
 
 ### 1.4 Hva kontrollen nå er
 
