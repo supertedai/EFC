@@ -183,6 +183,22 @@ Den pinnede konfigurasjonen (centred, a₀ = 2, edge) reproduseres til
 3.4767e‑4 mot fase 1s 3.4767e‑4 — som den skal, siden ingenting i løseren er
 endret.
 
+**P2b — `mu_mean`, rapportert som måling (PREREG §2.3 strøk den som prediksjon).**
+Verdiene lå bare i `out/p2.json`; de hører i rapporten:
+
+| kilde | a₀ = 2, edge | a₀ = 2, face | a₀ = 0.5, edge | a₀ = 0.5, face |
+|---|---|---|---|---|
+| centred | 0.4496 | 0.5805 | 0.7244 | 0.8567 |
+| offcentre | 0.4369 | 0.5758 | 0.7066 | 0.8542 |
+| dipole | 0.4278 | 0.5694 | 0.6987 | 0.8500 |
+| eight | 0.3769 | 0.5120 | 0.6378 | 0.8040 |
+
+`mu_mean` faller monotont med hvor kompakt kilden er (centred → offcentre →
+dipole → eight) og er høyere på den newtonske siden (`a₀ = 0.5`), som forventet
+av `μ(x) = x/√(1+x²)`. Gjetningen som ble strøket i PREREG §2.3 — at `dipole` og
+`eight` gir lavere `mu_mean` enn `centred` — ville altså ha holdt, men den var
+ikke forhåndsregistrert og teller ikke som en prediksjon.
+
 **P2c FALSIFISERT:** `eight` gir 0.385–0.390, under terskelen 0.5. Åtte
 separate kilder fordeler fluksen over flere kanter, så `max|j|` faller relativt
 til divergensen ved kildene. Prediksjonen var formulert som en universal, og den
