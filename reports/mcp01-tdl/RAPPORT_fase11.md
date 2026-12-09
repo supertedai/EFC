@@ -493,6 +493,13 @@ Manifestendringen er **ikke** merget.
 | N-sveip N = 15, 21, 31, 12 løsninger (~270 s: p3 52.7 s + p3b 216.0 s) | hele 16-realisasjonssettet ved høyere N |
 | F1d, 16 realisasjoner × 4 armer × 3 K (~280 s) | |
 
+**Loggene er rå og blir stående rå.** Den siste linja i `logs/p3_stdout.txt` er
+en løs `5.29` som ikke kommer fra programmet: `p3_residual.py`s siste utskrift er
+`print("seconds", …)`, og en ny kjøring (2026-12-09) reproduserer `out/p3.json`
+felt for felt bortsett fra tidsfeltene og slutter på `seconds 49.86` uten noen
+ekstra linje. Sjekken og forklaringen står i `fase11/logs/p3_stdout_note.md`; den
+committede loggen er ikke redigert, fordi en redigert rålogg ikke er evidens.
+
 **Pooljobben dømmer mot de forhåndsregistrerte kriteriene.** `pool_fluks.py`
 bygger stigen av odde oppløsninger (21, 31, 41, 51; PREREG §6 navngir N = 41 og
 51, ikke 32), og evaluerer P3a som monotonisk avtagende **og** `p ∈ [0.5, 3.0]`,
