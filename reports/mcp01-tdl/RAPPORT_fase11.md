@@ -477,6 +477,17 @@ Manifestendringen er **ikke** merget.
 | N-sveip N = 15, 21, 31, 12 løsninger (~270 s: p3 52.7 s + p3b 216.0 s) | hele 16-realisasjonssettet ved høyere N |
 | F1d, 16 realisasjoner × 4 armer × 3 K (~280 s) | |
 
+**Pooljobben dømmer mot de forhåndsregistrerte kriteriene.** `pool_fluks.py`
+bygger stigen av odde oppløsninger (21, 31, 41, 51; PREREG §6 navngir N = 41 og
+51, ikke 32), og evaluerer P3a som monotonisk avtagende **og** `p ∈ [0.5, 3.0]`,
+P3b som `|f(31)−f(21)|/f(21) < 0.30` på de to førregistrerte punktene, og P3c som
+`f_face > f_edge` ved samme `N` og kilde. Den tidligere versjonen brukte
+`round(N·1.5)` (som ga 21, 32, 41 — partall, og aldri 51), utelot monotonisjekken
+i P3a og brukte første-til-siste i P3b. Skriptet og manifestets `nmax`-standard
+(41 → 51) er rettet, og `selvplan.valider_manifest` gir `{}` som feilliste.
+Jobben er fortsatt **ikke kjørt**, og ingen av disse kriteriene er dermed avgjort
+ved N = 41 eller 51.
+
 **Poolen er også stengt fra denne arbeidskvernen.** Et bestillingsforsøk gir
 `[regnepool] «pn» er ikke en bestiller (morten, joakim).` Køen krever altså en
 autorisert bestiller-identitet i tillegg til at jobben står på `main` i seks
@@ -487,7 +498,7 @@ antatt.
 
 ```
 python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_gudhi --param n_grid=64
-python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_fluks --param nmax=41 --param nmin=21 --param a0=2.0
+python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_fluks --param nmax=51 --param nmin=21 --param a0=2.0
 ```
 
 ---

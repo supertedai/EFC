@@ -45,7 +45,7 @@
       ],
       "krever": ["numpy", "scipy"],
       "parametre": {
-        "nmax": {"type": "int", "min": 21, "max": 61, "standard": 41},
+        "nmax": {"type": "int", "min": 21, "max": 61, "standard": 51},
         "nmin": {"type": "int", "min": 11, "max": 41, "standard": 21},
         "a0": {"type": "float", "min": 0.1, "max": 10.0, "standard": 2.0}
       },

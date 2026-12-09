@@ -8,9 +8,18 @@ N-sweep for the convergence question:
     is the coexact residual a discretisation artefact (-> 0) or a stable
     continuum quantity (-> const)?
 
+The outcome is judged against the *pre-registered* criteria, not against
+whatever the numbers happen to look like:
+
+  P3a  centred: f(N) monotone decreasing AND the fitted f ~ h^p has p in
+       [0.5, 3.0]
+  P3b  dipole:  |f(31) - f(21)| / f(21) < 0.30, evaluated on the two
+       pre-registered resolutions (N = 31 and N = 21), not on first/last
+  P3c  f_face > f_edge at the same N and the same source
+
 Order with
 
-    regnepool.py bestill tdl11_fluks --param nmax=41 --param nmin=21 --param a0=2.0
+    regnepool.py bestill tdl11_fluks --param nmax=51 --param nmin=21 --param a0=2.0
 
 Prints one ``RESULTAT_JSON`` line with every row plus the fitted exponents.
 """
@@ -55,14 +64,19 @@ def main():
             i += 2
         else:
             i += 1
-    nmax = int(args.get("nmax", 41))
+    nmax = int(args.get("nmax", 51))
     nmin = int(args.get("nmin", 21))
     a0 = float(args.get("a0", 2.0))
-    ladder = []
-    n = nmin
-    while n <= nmax:
-        ladder.append(n)
-        n = int(round(n * 1.5))
+    # PREREG §6 names N = 41 and 51, i.e. odd resolutions.  The old ladder
+    # ``round(n * 1.5)`` produced 21, 32, 41: even N, and never 51, so the
+    # verdict was computed on resolutions the pre-registration does not name.
+    # The ladder is now taken from an explicit odd series and clipped to
+    # [nmin, nmax]; N = 21 and 31 - the two points P3b is registered on -
+    # are always in it as long as they fall inside that window.
+    _LADDER = (11, 15, 21, 31, 41, 51, 61)
+    ladder = [n for n in _LADDER if nmin <= n <= nmax]
+    if not ladder:
+        raise SystemExit(f"empty ladder for nmin={nmin} nmax={nmax}")
     if ladder[-1] != nmax:
         ladder.append(nmax)
 
@@ -95,20 +109,46 @@ def main():
 
     get = lambda N, s, m: next(r for r in res["rows"]
                                if r["N"] == N and r["source"] == s and r["mode"] == m)
+    # ---- P3a: centred, monotone decreasing + exponent in [0.5, 3.0] -------
     for mode in ("edge", "face"):
         sub = [get(N, "centred", mode) for N in ladder]
         f = [r["coexact_euclidean"] for r in sub]
+        decreasing = all(f[i + 1] < f[i] for i in range(len(f) - 1))
         p, r2 = fit_exponent([r["h"] for r in sub], f)
         res["tests"][f"P3a_centred_{mode}"] = {
-            "f_by_N": f, "exponent_p": p, "fit_r2": r2,
-            "verdict": "PASS" if (0.5 <= p <= 3.0) else "FAIL"}
-        sub = [get(N, "dipole", mode) for N in ladder]
-        fd = [r["coexact_euclidean"] for r in sub]
-        res["tests"][f"P3b_dipole_{mode}"] = {
-            "f_by_N": fd,
-            "rel_change_low_to_high": abs(fd[-1] - fd[0]) / max(fd[0], 1e-300),
-            "verdict": ("PASS" if abs(fd[-1] - fd[0]) / max(fd[0], 1e-300) < 0.30
-                        else "FAIL")}
+            "criterion": "PREREG §3 P3a: f(N) monotone decreasing and p in [0.5, 3.0]",
+            "f_by_N": f, "monotone_decreasing": decreasing,
+            "exponent_p": p, "fit_r2": r2,
+            "verdict": "PASS" if (decreasing and 0.5 <= p <= 3.0) else "FAIL"}
+    # ---- P3b: dipole, the PRE-REGISTERED |f(31)-f(21)|/f(21) < 0.30 -------
+    for mode in ("edge", "face"):
+        if 21 in ladder and 31 in ladder:
+            f21 = get(21, "dipole", mode)["coexact_euclidean"]
+            f31 = get(31, "dipole", mode)["coexact_euclidean"]
+            rel = abs(f31 - f21) / max(f21, 1e-300)
+            res["tests"][f"P3b_dipole_{mode}"] = {
+                "criterion": "PREREG §3 P3b: |f(31)-f(21)|/f(21) < 0.30",
+                "f_21": f21, "f_31": f31, "rel_change_21_to_31": rel,
+                "verdict": "PASS" if rel < 0.30 else "FAIL"}
+        else:
+            res["tests"][f"P3b_dipole_{mode}"] = {
+                "criterion": "PREREG §3 P3b: |f(31)-f(21)|/f(21) < 0.30",
+                "verdict": "IKKE EVALUERBAR",
+                "why": ("the pre-registered criterion is defined on N = 21 and "
+                        f"N = 31; the ladder is {ladder}")}
+    # ---- P3c: face > edge at the same N and the same source ---------------
+    p3c = {}
+    for source in ("centred", "dipole"):
+        for N in ladder:
+            fe = get(N, source, "edge")["coexact_euclidean"]
+            ff = get(N, source, "face")["coexact_euclidean"]
+            p3c[f"{source}_N{N}"] = {"edge": fe, "face": ff,
+                                     "face_gt_edge": bool(ff > fe)}
+    res["tests"]["P3c_face_gt_edge"] = {
+        "criterion": "PREREG §3 P3c: f_face > f_edge at the same N and source",
+        "rows": p3c,
+        "verdict": "PASS" if all(v["face_gt_edge"] for v in p3c.values()) else "FAIL"}
+    res["prereg_sha256"] = "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f"
     res["seconds_total"] = round(time.time() - t0, 1)
     print("RESULTAT_JSON " + json.dumps(res))
 
