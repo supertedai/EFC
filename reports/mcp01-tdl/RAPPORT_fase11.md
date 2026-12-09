@@ -201,28 +201,58 @@ realisasjon, og det ser ille ut til man regner på det.
 - **P3a-edge PASS:** `p = 1.51`, `r² = 0.82`, monotont avtagende.
 - **P3a-face FALSIFISERT:** ikke monotont, `p = −0.20`. Resten *stiger* fra
   N = 15 til N = 21 (1.236e‑3 → 1.513e‑3) og faller så knapt (→ 1.445e‑3).
-- **P3b PASS:** dipol er stabil innen 18–21 % fra N = 21 til N = 31, begge
-  moduser (`< 0.30`).
+- **P3b PASS, men svakt:** relativ endring 20.6 % (edge) og 17.9 % (face) fra
+  N = 21 til N = 31, begge `< 0.30`. Kriteriet er oppfylt, men det skiller ikke
+  en rest som konvergerer mot null fra en som konvergerer mot en konstant
+  (se §3.2).
 - **P3c PASS** i sveip-konfigurasjonene, men **ikke universelt** (se §0).
 
-### 3.2 Svar på spørsmålet kortet stilte
+### 3.2 Svar på spørsmålet kortet stilte: uavklart
 
-**Resten er ikke et diskretiseringsartefakt som går mot null. Den er en stabil,
-konfigurasjonsavhengig størrelse med en kontinuumverdi som ligger mellom 3e‑4 og
-9e‑3 av fluksens energi, avhengig av operator og symmetri.**
+**Kortet spurte om resten er et diskretiseringsartefakt som går mot null, eller
+en stabil størrelse. Med tre punkter (N = 15, 21, 31) kan jeg ikke avgjøre det,
+og jeg oppgir det ikke som avgjort.**
 
-Tre uavhengige observasjoner peker samme vei:
+Den tidligere formuleringen i dette avsnittet — «ikke et diskretiseringsartefakt
+… en kontinuumverdi mellom 3e‑4 og 9e‑3» — er **trukket tilbake**. Den motsier
+P3a-edge (PASS, `p = 1.51`, monotont avtagende, jf. PREREG §3), den motsier
+målingen i tabellen over, og den motsier uavklart-listen i §7. Commit-kroppen
+til `c4f33792` («the coexact residual does not vanish with resolution … a stable
+configuration- and operator-dependent quantity») inneholder den samme
+overpåstanden og er trukket tilbake her; en commit-melding kan ikke rettes uten
+å skrive om grenen, så rettelsen står i dette avsnittet i stedet.
 
-1. **Dipol er stabil** (P3b) i begge moduser — det er hva en kontinuumverdi gjør.
-2. **Den symmetriske saken flater ut.** Mellom N = 21 og N = 31 er `h`-forholdet
-   1.5, men resten faller bare 14.2 % (edge, 3.4767e‑4 → 2.9817e‑4). En ren
-   `h^p`-lov med `p ≥ 1` ville gitt minst 33 %. Lokal eksponent mellom de to
-   siste punktene er `p ≈ 0.38`.
-3. **Face-modus vokser med oppløsningen** i den sfæriske domene-testen (§3.4):
-   1.236e‑3 → 1.659e‑3 → 1.870e‑3, `p = −0.54`, `r² = 0.93`. En artefakt som skal
-   forsvinne, vokser ikke monotont med `r² = 0.93`.
+Det som faktisk er målt, arm for arm (euklidisk indreprodukt, `a₀ = 2`):
 
-Mekanismen som forklarer størrelsesordenen er den kontinuerlige identiteten
+| Arm | f(15) | f(21) | f(31) | monoton | endring 21→31 | lokal `p` |
+|---|---|---|---|---|---|---|
+| centred edge | 9.609e‑4 | 3.477e‑4 | 2.982e‑4 | ja | 14.2 % | 0.38 |
+| centred face | 1.236e‑3 | 1.513e‑3 | 1.445e‑3 | **nei** | 4.5 % | 0.11 |
+| dipole edge | 3.902e‑3 | 3.154e‑3 | 2.503e‑3 | ja | 20.6 % | 0.57 |
+| dipole face | 4.175e‑3 | 3.543e‑3 | 2.909e‑3 | ja | 17.9 % | 0.49 |
+
+- **centred edge** faller monotont med `p = 1.51`. Det er forenlig med at resten
+  går mot null som `h^1.5` — det er P3a-prediksjonen, og den holdt.
+- **dipole edge og dipole face** faller også monotont, med 21 % og 18 % over
+  `h`-forholdet 1.5 (lokal `p` ≈ 0.57 og 0.49). P3b-kriteriet (`< 0.30`) er
+  oppfylt, men det kriteriet **forbyr ikke** at resten går mot null: en lov som
+  `h^0.5` gir samme tall. P3b er derfor ikke et argument for en ikke-null
+  kontinuumsverdi, slik det ble framstilt.
+- **centred face** er ikke monoton (P3a-face FALSIFISERT), og det er den ene
+  armen som ikke lar seg beskrive som en avtagende potenslaw.
+
+Det eneste som peker mot en rest som ikke forsvinner, er den *post hoc*
+sfæriske domene-testen (§3.4): der vokser face-armen monotont (`p = −0.54`,
+`r² = 0.93`). Den var ikke forhåndsregistrert, den har tre punkter, og edge-armen
+i samme test er ikke monoton — så den bærer ikke alene en konklusjon om en
+kontinuumsverdi.
+
+**Hva som ville avgjort spørsmålet:** N = 41 og 51 med samme låste operator og
+randbetingelse (`tdl11_fluks` i poolen, ikke kjørt, §6). En rest som går mot null
+skal fortsette å falle med `h`; en konstant rest skal flate ut. Med tre punkter
+og N ≤ 31 kan de to ikke skilles, og ingen av dem er i dag avvist.
+
+Mekanismen som setter størrelsesordenen er den kontinuerlige identiteten
 `∇×(μ∇Φ) = ∇μ × ∇Φ`. Den er null når `μ` er konstant langs ekvipotensialene
 (sfærisk symmetri, eller `μ → 1`), og ikke-null ellers. Målingene følger den:
 
@@ -436,6 +466,9 @@ python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_fluks --param nma
 5. Hvorfor Neumann+gauge flytter den koeksakte resten i motsatt retning for de
    to kildene (dipol 3.154e‑3 → 1.346e‑3, sentrert 3.477e‑4 → 1.664e‑3). Ingen
    mekanisme er foreslått, og ingen påstand er gjort.
+6. Om den koeksakte resten går mot null eller mot en konstant. Tre punkter
+   (N ≤ 31) skiller ikke `h^p` fra `konstant + h^p`; P3a-edge er forenlig med
+   null, P3b er forenlig med begge. Krever N = 41 og 51 — pool.
 
 **Fire ting jeg ville gjort annerledes i en fase 2:**
 
