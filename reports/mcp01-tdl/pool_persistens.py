@@ -9,17 +9,30 @@ runnable on Hermes, where gudhi is absent.  Order it with
 What it does.  For each field it computes the diagram twice: with the phase-1
 implementation (``lib_tdl.persistence``, already verified locally against an
 independent Euler-characteristic/union-find Betti curve) and with
-``gudhi.CubicalComplex``.  It then reports which convention mapping reproduces
-the lower-star diagram exactly, and how large the mismatch is for the others.
+``gudhi.CubicalComplex``, and reports which encoding reproduces the lower-star
+diagram exactly.
 
-Why four encodings.  gudhi's cubical complex assigns to every cell the
-*minimum* of the filtration values of its cofaces, so the value placed on the
-top-dimensional cells is a superlevel (upper-star) quantity, not the vertex
-value we want.  The lower-star filtration of a vertex-valued field is therefore
-reached through the usual duality: sublevel sets of ``f`` are superlevel sets
-of ``-f``.  Rather than assert which array layout implements that, the job runs
-the two principled candidates (``f`` and ``-f``) with and without the
-``+inf`` border, and *explains* the match instead of only measuring it.
+The encoding that should match.  ``CubicalComplex(vertices=f)`` gives every
+cell the *maximum* of its vertex values, which is exactly the lower-star
+filtration of a vertex-valued field on the 4-connected cubical grid that
+``lib_tdl.cubical_cells`` builds.  That is the primary encoding (``vertices``)
+and the verdict is decided by it alone.
+
+The four ``top_dimensional_cells`` encodings (``f`` and ``-f``, with and
+without a ``+inf`` border) are kept as diagnostics only.  There the array
+values sit on the squares and every lower cell gets the *minimum* over its
+cofaces, so they filter a dual complex; none of them is the lower-star
+diagram, and a mismatch there is expected.  (The first run of this job,
+2026-12-09, offered only these four and reported FAIL for that reason.)
+
+What is compared.  gudhi drops pairs of zero persistence
+(``compute_persistence`` keeps only persistence > ``min_persistence`` = 0),
+while ``lib_tdl.persistence`` returns every pair, including the many
+zero-length ones a lower-star filtration produces.  Zero-length pairs carry
+no information and depend on the tie-break, so both sides are reduced to
+finite pairs with persistence > ``tol`` plus essential pairs, and the counts
+dropped on each side are reported.  Finite pairs are compared after sorting,
+essential pairs by birth.
 
 Output: one ``RESULTAT_JSON`` line.
 """
@@ -36,12 +49,18 @@ sys.path.insert(0, os.path.join(HERE, "fase11"))
 import lib_tdl as T  # noqa: E402
 
 
-def gudhi_diagram(values2d, sign, pad):
+def gudhi_diagram(values2d, encoding):
+    """Diagram from gudhi for one named encoding (see module docstring)."""
     import gudhi
-    a = sign * np.asarray(values2d, float)
-    if pad:
-        a = np.pad(a, 1, mode="constant", constant_values=np.inf)
-    cc = gudhi.CubicalComplex(top_dimensional_cells=a)
+    a = np.asarray(values2d, float)
+    if encoding == "vertices":
+        cc = gudhi.CubicalComplex(vertices=a)
+    else:
+        sign = -1.0 if encoding.startswith("-f") else 1.0
+        a = sign * a
+        if encoding.endswith("_padinf"):
+            a = np.pad(a, 1, mode="constant", constant_values=np.inf)
+        cc = gudhi.CubicalComplex(top_dimensional_cells=a)
     cc.compute_persistence()
     out = {}
     for d in (0, 1):
@@ -50,16 +69,32 @@ def gudhi_diagram(values2d, sign, pad):
     return out
 
 
+ENCODINGS = ("vertices", "f", "f_padinf", "-f", "-f_padinf")
+PRIMARY = "vertices"
+
+
+def informative(diag, tol):
+    """Finite pairs with persistence > tol, and essential pairs."""
+    fin = sorted((b, d) for b, d in diag
+                 if np.isfinite(d) and (d - b) > tol)
+    ess = sorted(b for b, d in diag if not np.isfinite(d))
+    return fin, ess, len(diag) - len(fin) - len(ess)
+
+
 def compare(ours, theirs, tol=1e-10):
-    a = sorted((round(b, 12), round(d, 12)) for b, d in ours)
-    b = sorted((round(x, 12), round(y, 12)) for x, y in theirs)
-    if len(a) != len(b):
-        return {"match": False, "n_ours": len(a), "n_gudhi": len(b),
-                "max_dev": None}
-    if not a:
-        return {"match": True, "n": 0, "max_dev": 0.0}
-    dev = max(max(abs(x[0] - y[0]), abs(x[1] - y[1])) for x, y in zip(a, b))
-    return {"match": bool(dev <= tol), "n": len(a), "max_dev": float(dev)}
+    fa, ea, za = informative(ours, tol)
+    fb, eb, zb = informative(theirs, tol)
+    out = {"n_ours": len(fa) + len(ea), "n_gudhi": len(fb) + len(eb),
+           "n_essential_ours": len(ea), "n_essential_gudhi": len(eb),
+           "zero_dropped_ours": za, "zero_dropped_gudhi": zb}
+    if len(fa) != len(fb) or len(ea) != len(eb):
+        out.update(match=False, max_dev=None)
+        return out
+    devs = [max(abs(x[0] - y[0]), abs(x[1] - y[1])) for x, y in zip(fa, fb)]
+    devs += [abs(x - y) for x, y in zip(ea, eb)]
+    dev = float(max(devs, default=0.0))
+    out.update(match=bool(dev <= tol), max_dev=dev)
+    return out
 
 
 def fields(n_grid):
@@ -98,28 +133,30 @@ def main():
         ours = T.persistence(cells, s)
         entry = {"ours": {d: T.summary(ours.get(d, [])) for d in (0, 1)},
                  "encodings": {}}
-        for sign, sign_name in ((+1.0, "f"), (-1.0, "-f")):
-            for pad in (False, True):
-                key = f"{sign_name}{'_padinf' if pad else ''}"
-                theirs = gudhi_diagram(s, sign, pad)
-                entry["encodings"][key] = {
-                    "H0": compare(ours.get(0, []), theirs[0]),
-                    "H1": compare(ours.get(1, []), theirs[1]),
-                }
+        for key in ENCODINGS:
+            theirs = gudhi_diagram(s, key)
+            entry["encodings"][key] = {
+                "H0": compare(ours.get(0, []), theirs[0]),
+                "H1": compare(ours.get(1, []), theirs[1]),
+            }
         res["fields"][name] = entry
 
-    # the convention that reproduces the diagram exactly is the answer
-    keys = list(next(iter(res["fields"].values()))["encodings"])
-    winners = [k for k in keys if all(
-        v["encodings"][k]["H0"]["match"] and v["encodings"][k]["H1"]["match"]
-        for v in res["fields"].values())]
+    # the verdict is decided by the lower-star encoding alone; the others are
+    # reported so a reader can see which ones also happen to agree
+    def ok(k):
+        return all(v["encodings"][k]["H0"]["match"]
+                   and v["encodings"][k]["H1"]["match"]
+                   for v in res["fields"].values())
     res["summary"] = {
-        "exact_matching_encodings": winners,
-        "verdict": ("PASS" if winners else "FAIL"),
+        "primary_encoding": PRIMARY,
+        "primary_match": ok(PRIMARY),
+        "exact_matching_encodings": [k for k in ENCODINGS if ok(k)],
+        "verdict": "PASS" if ok(PRIMARY) else "FAIL",
+        "compared": "finite pairs with persistence > 1e-10, and essential "
+                    "pairs by birth; zero-length pairs dropped on both sides",
         "explanation_required": (
-            "if no encoding matches exactly, the difference must be explained "
-            "(tie-break order, dimension ordering, or the cell/vertex "
-            "off-by-one) before any of the phase-1.1 diagrams is quoted"),
+            "if the vertices encoding does not match exactly, the difference "
+            "must be explained before any of the phase-1.1 diagrams is quoted"),
     }
     print("RESULTAT_JSON " + json.dumps(res))
 
