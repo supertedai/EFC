@@ -401,10 +401,23 @@ To ting måtte rettes underveis, begge dokumentert i koden:
 | 16 | 0.06543 | 0.06589 | 0.06561 | −0.595 % | −0.248 % | −0.347 % |
 
 På den realisasjonen der cellene hadde mest å forklare — `eight`, a₀ = 2, edge,
-koeksakt andel **0.89 %** — er hold-out-feilen **bit-identisk** i de to armene
-(`0.1544540174036129` i begge), og i face-varianten blir den *verre*
-(0.16087 → 0.16108). Cellene treffer altså ikke den koeksakte delen selv der den
-er størst.
+koeksakt andel **0.89 %** — er hold-out-feilen identisk i de to armene ved
+**K = 1 og K = 4** (`0.154454017404` i begge), og ved **K = 16** skiller de seg
+først i femte siffer (`C_K` **0.154498686** mot `G` **0.154454017**, Δ = 4.5e‑5).
+Det er **ikke** evidens for at cellene «bommer på» den koeksakte delen. Identiteten
+ved K = 1 og 4 er strukturell, ikke en egenskap ved dette ene feltet:
+
+`C = B1oᵀ Qo` (`fase11/p5_celler.py:121-129`) er divergensen av hver valgt
+flatesyklus begrenset til de **observerte** kantene. Er alle fire kantene i flata
+observert, er syklusen divergensfri (∂∂ = 0), så kolonnen er *eksakt* null:
+potensialblokken flytter seg ikke, og flatekolonnen er null på de skjulte kantene
+— prediksjonen der er da nøyaktig G-armens. `fase11/p5b_structural.py`
+(`logs/p5b_structural.txt`) måler dette på alle 16 realisasjoner: **0** flater
+uten skjult kant har en ikke-null `C`-kolonne, og **0** flater med skjult kant har
+en eksakt null-kolonne. For `eight` a₀ = 2 edge er 0 av de 16 valgte flatene
+skjult ved K = 1 og K = 4, og 9 av 16 ved K = 16 — det er hele forskjellen mellom
+«identisk» og «ulik i femte siffer». Face-varianten er ikke identisk ved noe K
+(2 av de 4 valgte flatene har skjult kant ved K = 4: 0.1608732 → 0.1610817).
 
 - **D1 PASS:** `Δ_learned − Δ_random < 0.02` og `Δ_learned < 0.05` for K = 4 og 16.
 - **D2 PASS (instrument):** med injisert sirkulasjon (α = 0.5) forbedrer
