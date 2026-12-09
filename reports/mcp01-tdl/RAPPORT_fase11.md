@@ -422,8 +422,8 @@ To ting måtte rettes underveis, begge dokumentert i koden:
 | 4 | 0.06543 | 0.06553 | 0.06544 | −0.162 % | −0.020 % | −0.143 % |
 | 16 | 0.06543 | 0.06589 | 0.06561 | −0.595 % | −0.248 % | −0.347 % |
 
-På den realisasjonen der cellene hadde mest å forklare — `eight`, a₀ = 2, edge,
-koeksakt andel **0.89 %** — er hold-out-feilen identisk i de to armene ved
+På `eight`, a₀ = 2, edge — koeksakt energiandel **0.89 %**, den nest største i
+settet (den største er face-varianten av samme kilde, **0.91 %**) — er hold-out-feilen identisk i de to armene ved
 **K = 1 og K = 4** (`0.154454017404` i begge), og ved **K = 16** skiller de seg
 først i femte siffer (`C_K` **0.154498686** mot `G` **0.154454017**, Δ = 4.5e‑5).
 Det er **ikke** evidens for at cellene «bommer på» den koeksakte delen. Identiteten
@@ -442,7 +442,7 @@ skjult ved K = 1 og K = 4, og 9 av 16 ved K = 16 — det er hele forskjellen mel
 (2 av de 4 valgte flatene har skjult kant ved K = 4: 0.1608732 → 0.1610817).
 
 - **D1 PASS:** `Δ_learned − Δ_random < 0.02` og `Δ_learned < 0.05` for K = 4 og 16.
-  Kriteriet kan ikke feile ved disse andelene (se underpowered-avsnittet).
+  Et PASS her viser ikke overføring (se underpowered-avsnittet).
 - **D2 PASS (instrument):** med injisert sirkulasjon (α = 0.5) forbedrer
   cellebasisen hold-out-rekonstruksjonen med **82.9 %** (α = 0: −4.4 %;
   `â = 0.238` mot injisert 0.25). Instrumentet kan altså bruke en celle det ser.
@@ -451,15 +451,20 @@ skjult ved K = 1 og K = 4, og 9 av 16 ved K = 16 — det er hele forskjellen mel
 - **D4 ikke utløst:** `Δ_learned − Δ_random = −0.35 %`, ikke `> +5 %`.
 
 **Styrke — og hvorfor punkt 5 er underpowered.** Den største koeksakte andelen i
-hele settet er **0.89 %** (`eight`, a₀ = 2, edge); de øvrige ligger på 0.002–0.36 %.
-Deteksjonsgrensen er **ikke målt**, men anslått til `≳ 1 %` av fluksnormen —
-samme anslag som den forrige versjonen brukte — og den ligger **over** den
-største andelen som finnes i settet. To konsekvenser:
+hele settet er **0.91 %** av fluksenergien (`eight`, a₀ = 2, face), fulgt av
+**0.89 %** (samme kilde, edge); de øvrige ligger på 0.002–0.35 %. Andelen er en andel
+av *kvadrert* norm (`fase11/lib_chain.py:384`), så 0.9 % av energien er omtrent
+9.5 % av fluksnormen. Den sier derfor ikke hvor mye en cellebasis *kunne*
+forbedre hold-out-feilen, og den sammenlignes ikke med noen deteksjonsgrense her:
+en deteksjonsgrense er **ikke målt**. (En tidligere versjon av denne rapporten
+sammenlignet energiandelen med et anslått «~1 %» og konkluderte med at D1 ikke
+kunne feile; det sammenlignet ulike enheter og er trukket.) To ting viser
+likevel at testen har lite styrke:
 
-- **D1 kan ikke feile.** Kriteriet er `Δ_learned − Δ_random < 0.02` og
-  `Δ_learned < 0.05`. Med en koeksakt andel på ≤ 0.89 % kan ingen arm komme i
-  nærheten av 2 %. Et PASS her er ikke en test; det er en kontroll av at
-  ingenting gikk galt.
+- **De fleste valgte flatene kan ikke flytte prediksjonen.** En flate uten skjult
+  kant gir en eksakt null-kolonne (over). For `eight` a₀ = 2 edge har 0 av de
+  valgte flatene skjult kant ved K = 1 og K = 4. Et D1-PASS er da ikke en test av
+  overføring, bare en kontroll av at ingenting gikk galt.
 - **Overføringen er nesten utelukket av design.** Flatene ble valgt av greedy OMP
   på gjennomsnittlig `|⟨j_coex, φ_face⟩|` over **treningsrealisasjonene**
   (`centred`, `offcentre`) og brukt uendret på testkildene (`dipole`, `eight`),
@@ -553,8 +558,9 @@ python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_fluks --param nma
    gjøres kvantitativ. Jeg har en kvalitativ forklaring som stemmer med målingen,
    men jeg har ikke testet den; den står som hypotese.
 4. Om celleinferens har noe å hente i det hele tatt i dette settet: alle 16
-   realisasjonene har koeksakt andel ≤ 0.89 %, under testens deteksjonsgrense på
-   ~1 %. Spørsmålet er ikke besvart, bare ikke testet.
+   realisasjonene ble testet med lite styrke (de fleste valgte flatene hadde ingen
+   skjult kant, og utvalget ble gjort på andre kildeposisjoner enn testen).
+   Spørsmålet er ikke besvart, bare ikke testet.
 5. Hvorfor Neumann+gauge flytter den koeksakte resten i motsatt retning for de
    to kildene (dipol 3.154e‑3 → 1.346e‑3, sentrert 3.477e‑4 → 1.664e‑3). Ingen
    mekanisme er foreslått, og ingen påstand er gjort.
@@ -570,9 +576,9 @@ python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_fluks --param nma
 - Kalibrert persistens-terskelen mot ensemblet **før** fase 1, ikke etter. Det
   var den ene feilen som kostet en hel deltest.
 - Definert F1d-oppgaven med en *målbar* effektstørrelse først (den koeksakte
-  andelen), og valgt `K`, budsjett og utvelgelse ut fra den. Nå ble testen uten
-  styrke i alle 16 realisasjoner (største andel 0.89 % mot en deteksjonsgrense på
-  ~1 %), og flatene ble valgt på andre kildeposisjoner enn testen — det så jeg
+  andelen), og valgt `K`, budsjett og utvelgelse ut fra den. Nå hadde testen lite
+  styrke: deteksjonsgrensen ble aldri målt, de fleste valgte flatene hadde ingen
+  skjult kant, og flatene ble valgt på andre kildeposisjoner enn testen — det så jeg
   først etterpå.
 - Kjørt gudhi på en node med pakken fra start. Uavhengig implementasjon er ikke
   en luksus når ens egen kontroll nettopp har feilet.
