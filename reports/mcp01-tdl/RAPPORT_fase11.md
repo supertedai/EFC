@@ -230,13 +230,20 @@ Mekanismen som forklarer størrelsesordenen er den kontinuerlige identiteten
   sentrerte saken (1.89e‑5 mot 3.48e‑4);
 - økende asymmetri gir monotont større rest: centred 3.48e‑4 → offcentre 9.97e‑4
   → dipole 3.15e‑3 → eight 8.88e‑3 (edge, a₀ = 2);
-- Neumann+gauge-randen gir `max|∇·j|/max|j| = 0.056` mot 1.699 — fluksen blir
-  nesten divergensfri, men den koeksakte resten *øker* (1.35e‑3 som dipol).
+- Neumann+gauge-randen gjør fluksen nesten divergensfri (`max|∇·j|/max|j|` =
+  0.056 for dipolen og 0.111 for den sentrerte saken, mot 1.610 og 1.699 med
+  Dirichlet), men den koeksakte resten beveger seg **motsatt vei for de to
+  kildene**: den faller for dipolen (3.154e‑3 → 1.346e‑3) og øker for den
+  sentrerte saken (3.477e‑4 → 1.664e‑3). Den tidligere formuleringen her sa at
+  resten «øker» i begge tilfeller; det er feil og er rettet.
 
-Det siste er verdt å merke seg: **divergensfrihet og «ren gradient» er ikke
-samme egenskap.** En fluks kan være nesten divergensfri og samtidig ha en
-koeksakt del, fordi den harmoniske delen ikke er med i denne projeksjonen.
-(Fase 1 fant det samme fra den andre siden, A8.)
+**Divergensfrihet og «ren gradient» er ikke samme egenskap** — en fluks kan være
+nesten divergensfri og samtidig ha en koeksakt del, fordi den harmoniske delen
+ikke er med i denne projeksjonen. Men forholdet er heller ikke envegs: to nesten
+divergensfrie armer har rest på 1.3e‑3 og 1.7e‑3, og fortegnet på endringen fra
+Dirichlet til Neumann er ulikt for de to kildene. Jeg har ingen mekanisme for
+det, og oppgir det ikke som funn — det står i §7. (Fase 1 fant det samme fra den
+andre siden, A8.)
 
 ### 3.3 Korreksjon av egen forhåndsregistrering
 
@@ -426,6 +433,9 @@ python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_fluks --param nma
    men jeg har ikke testet den; den står som hypotese.
 4. Om celleinferens har noe å hente i de sentrerte realisasjonene, der
    koeksakt andel er 0.03 % og testen er uten styrke.
+5. Hvorfor Neumann+gauge flytter den koeksakte resten i motsatt retning for de
+   to kildene (dipol 3.154e‑3 → 1.346e‑3, sentrert 3.477e‑4 → 1.664e‑3). Ingen
+   mekanisme er foreslått, og ingen påstand er gjort.
 
 **Fire ting jeg ville gjort annerledes i en fase 2:**
 
