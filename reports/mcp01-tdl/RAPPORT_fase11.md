@@ -461,10 +461,16 @@ sammenlignet energiandelen med et anslått «~1 %» og konkluderte med at D1 ikk
 kunne feile; det sammenlignet ulike enheter og er trukket.) To ting viser
 likevel at testen har lite styrke:
 
-- **De fleste valgte flatene kan ikke flytte prediksjonen.** En flate uten skjult
-  kant gir en eksakt null-kolonne (over). For `eight` a₀ = 2 edge har 0 av de
-  valgte flatene skjult kant ved K = 1 og K = 4. Et D1-PASS er da ikke en test av
-  overføring, bare en kontroll av at ingenting gikk galt.
+- **Ved K = 1 og K = 4 kan de fleste valgte flatene ikke flytte prediksjonen.** En
+  flate uten skjult kant gir en eksakt null-kolonne (over). Summert over de 16
+  realisasjonene har 7 av 16 (K = 1) og 25 av 64 (K = 4) valgte flater skjult kant
+  (`logs/p5b_structural.txt`), så 9/16 og 39/64 kan ikke flytte prediksjonen. For
+  `eight` a₀ = 2 edge har 0 av de valgte flatene skjult kant ved K = 1 og K = 4. Et
+  D1-PASS ved disse K er da ikke en test av overføring, bare en kontroll av at
+  ingenting gikk galt. **Ved K = 16 gjelder dette ikke:** 138 av 256 valgte flater
+  har skjult kant (over halvparten i 11 av 16 realisasjoner), og der gir cellene
+  ingen gevinst (Δ_learned − Δ_random = −0.35 %). Argumentet for lav styrke ved
+  K = 16 hviler bare på utvelgelsen (neste punkt).
 - **Overføringen er nesten utelukket av design.** Flatene ble valgt av greedy OMP
   på gjennomsnittlig `|⟨j_coex, φ_face⟩|` over **treningsrealisasjonene**
   (`centred`, `offcentre`) og brukt uendret på testkildene (`dipole`, `eight`),
@@ -558,8 +564,9 @@ python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_fluks --param nma
    gjøres kvantitativ. Jeg har en kvalitativ forklaring som stemmer med målingen,
    men jeg har ikke testet den; den står som hypotese.
 4. Om celleinferens har noe å hente i det hele tatt i dette settet: alle 16
-   realisasjonene ble testet med lite styrke (de fleste valgte flatene hadde ingen
-   skjult kant, og utvalget ble gjort på andre kildeposisjoner enn testen).
+   realisasjonene ble testet med lite styrke (ved K = 1 og 4 hadde de fleste valgte
+   flatene ingen skjult kant; ved K = 16 hadde 138 av 256 det, men utvalget ble
+   gjort på andre kildeposisjoner enn testen).
    Spørsmålet er ikke besvart, bare ikke testet.
 5. Hvorfor Neumann+gauge flytter den koeksakte resten i motsatt retning for de
    to kildene (dipol 3.154e‑3 → 1.346e‑3, sentrert 3.477e‑4 → 1.664e‑3). Ingen
@@ -577,8 +584,8 @@ python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_fluks --param nma
   var den ene feilen som kostet en hel deltest.
 - Definert F1d-oppgaven med en *målbar* effektstørrelse først (den koeksakte
   andelen), og valgt `K`, budsjett og utvelgelse ut fra den. Nå hadde testen lite
-  styrke: deteksjonsgrensen ble aldri målt, de fleste valgte flatene hadde ingen
-  skjult kant, og flatene ble valgt på andre kildeposisjoner enn testen — det så jeg
+  styrke: deteksjonsgrensen ble aldri målt, ved K = 1 og 4 hadde de fleste valgte
+  flatene ingen skjult kant, og flatene ble valgt på andre kildeposisjoner enn testen — det så jeg
   først etterpå.
 - Kjørt gudhi på en node med pakken fra start. Uavhengig implementasjon er ikke
   en luksus når ens egen kontroll nettopp har feilet.
