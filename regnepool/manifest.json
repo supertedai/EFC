@@ -29,6 +29,41 @@
       },
       "argv": ["--trinn", "{trinn}"],
       "tidsavbrudd_s": 3600
+    },
+    "tdl11_fluks": {
+      "beskrivelse": "MCP-01/02 TDL fase 1.1: authoritative N-sweep of the coexact residual of the constitutive flux. Runs the pinned Graph-AQUAL solver unchanged at resolutions that do not fit on Hermes, for a symmetric and an asymmetric source and both operator modes.",
+      "skript": "reports/mcp01-tdl/pool_fluks.py",
+      "filer": [
+        "reports/mcp01-tdl/fase11/lib_flux.py",
+        "reports/mcp01-tdl/fase11/lib_tdl.py",
+        "reports/mcp01-tdl/fase11/lib_chain.py",
+        "pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py",
+        "pipelines/efc/native_v2_graph/reconciliation/harness/lifecycle.py",
+        "pipelines/efc/native_v2_graph/kernel/__init__.py",
+        "pipelines/efc/native_v2_graph/kernel/aqual.py",
+        "pipelines/efc/native_v2_graph/kernel/observables.py"
+      ],
+      "krever": ["numpy", "scipy"],
+      "parametre": {
+        "nmax": {"type": "int", "min": 21, "max": 61, "standard": 51},
+        "nmin": {"type": "int", "min": 11, "max": 41, "standard": 21},
+        "a0": {"type": "float", "min": 0.1, "max": 10.0, "standard": 2.0}
+      },
+      "argv": ["--nmax", "{nmax}", "--nmin", "{nmin}", "--a0", "{a0}"],
+      "tidsavbrudd_s": 6600
+    },
+    "tdl11_gudhi": {
+      "beskrivelse": "MCP-01/02 TDL fase 1.1: independent persistent-homology implementation check. Compares the phase-1 GF(2) lower-star diagram against gudhi.CubicalComplex on the same fields under the four principled convention mappings, and reports which one matches exactly.",
+      "skript": "reports/mcp01-tdl/pool_persistens.py",
+      "filer": [
+        "reports/mcp01-tdl/fase11/lib_tdl.py"
+      ],
+      "krever": ["numpy", "scipy", "gudhi"],
+      "parametre": {
+        "n_grid": {"type": "int", "min": 32, "max": 128, "standard": 64}
+      },
+      "argv": ["--n_grid", "{n_grid}"],
+      "tidsavbrudd_s": 3600
     }
   }
 }

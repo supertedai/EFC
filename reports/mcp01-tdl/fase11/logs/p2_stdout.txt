@@ -1,0 +1,26 @@
+[1/20] N21_centred_a2_edge_dirichlet_shell_m1.5 conv=True it=13 coex_eu=3.477e-04 coex_mt=4.211e-04 t=7.48s
+[2/20] N21_centred_a2_face_dirichlet_shell_m1.5 conv=True it=14 coex_eu=1.513e-03 coex_mt=2.484e-03 t=8.04s
+[3/20] N21_centred_a0.5_edge_dirichlet_shell_m1.5 conv=True it=12 coex_eu=1.891e-05 coex_mt=1.986e-05 t=7.31s
+[4/20] N21_centred_a0.5_face_dirichlet_shell_m1.5 conv=True it=12 coex_eu=3.059e-04 coex_mt=3.796e-04 t=7.08s
+[5/20] N21_offcentre_a2_edge_dirichlet_shell_m1.5 conv=True it=14 coex_eu=9.968e-04 coex_mt=1.615e-03 t=7.99s
+[6/20] N21_offcentre_a2_face_dirichlet_shell_m1.5 conv=True it=14 coex_eu=1.852e-03 coex_mt=2.867e-03 t=8.08s
+[7/20] N21_offcentre_a0.5_edge_dirichlet_shell_m1.5 conv=True it=12 coex_eu=2.021e-04 coex_mt=2.881e-04 t=7.16s
+[8/20] N21_offcentre_a0.5_face_dirichlet_shell_m1.5 conv=True it=12 coex_eu=3.236e-04 coex_mt=3.998e-04 t=7.33s
+[9/20] N21_dipole_a2_edge_dirichlet_shell_m1.5 conv=True it=13 coex_eu=3.154e-03 coex_mt=4.254e-03 t=7.75s
+[10/20] N21_dipole_a2_face_dirichlet_shell_m1.5 conv=True it=14 coex_eu=3.543e-03 coex_mt=5.046e-03 t=8.05s
+[11/20] N21_dipole_a0.5_edge_dirichlet_shell_m1.5 conv=True it=13 coex_eu=4.810e-04 coex_mt=6.128e-04 t=7.47s
+[12/20] N21_dipole_a0.5_face_dirichlet_shell_m1.5 conv=True it=13 coex_eu=5.563e-04 coex_mt=6.781e-04 t=7.66s
+[13/20] N21_eight_a2_edge_dirichlet_shell_m1.5 conv=True it=13 coex_eu=8.884e-03 coex_mt=1.405e-02 t=7.56s
+[14/20] N21_eight_a2_face_dirichlet_shell_m1.5 conv=True it=13 coex_eu=9.113e-03 coex_mt=1.362e-02 t=7.93s
+[15/20] N21_eight_a0.5_edge_dirichlet_shell_m1.5 conv=True it=14 coex_eu=2.311e-03 coex_mt=3.221e-03 t=8.73s
+[16/20] N21_eight_a0.5_face_dirichlet_shell_m1.5 conv=True it=14 coex_eu=1.772e-03 coex_mt=2.224e-03 t=8.37s
+[17/20] N21_centred_a2_edge_dirichlet_shell_m3 conv=True it=13 coex_eu=9.069e-04 coex_mt=2.803e-03 t=7.11s
+[18/20] N21_dipole_a2_edge_dirichlet_shell_m3 conv=True it=13 coex_eu=5.508e-03 coex_mt=9.262e-03 t=7.03s
+[19/20] N21_centred_a2_edge_neumann_gauge_m1.5 conv=True it=11 coex_eu=1.664e-03 coex_mt=3.420e-03 t=7.05s
+[20/20] N21_dipole_a2_edge_neumann_gauge_m1.5 conv=True it=11 coex_eu=1.346e-03 coex_mt=2.944e-03 t=7.1s
+{
+  "P2a_convergence": "PASS",
+  "P2c_not_divergence_free": "FAIL",
+  "P3d_floor_not_the_cause": "PASS"
+}
+seconds 152.3
