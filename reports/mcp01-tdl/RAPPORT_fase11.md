@@ -5,7 +5,7 @@ Forgjenger: fase 1 (`t_ae885840`, PR #726) og T1–T4 (`t_f1cfb3ee`, PR #725)
 
 | | |
 |---|---|
-| Forhåndsregistrering | `fase11/PREREG_fase11.md`, sha256 `5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f` (skrevet og hashet 2026-12-08T22:10:58Z, før første måling) |
+| Forhåndsregistrering | `fase11/PREREG_fase11.md`, sha256 `5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f`. Tidsstempelet `2026-12-08T22:10:58Z` er **selvrapportert** (fra skrivetidspunktet); det finnes ingen ekstern tidsstempling. Hashen ligger i `MANIFEST.json` og er committet sammen med resultatene, så rekkefølgen «hashet før første måling» er ikke uavhengig bevist — den er dokumentert, ikke attestert. |
 | EFC `main`-head | `e45c777cfc759842d39b662684e174b29e925ff9` |
 | Miljø | `docker`, `/opt/venvs/t_123ed6d9` (CPython 3.12.13, numpy 2.5.3, scipy 1.18.1); **ingen gudhi**, **ingen pool** |
 | Råresultater | `fase11/out/*.json`, logger i `fase11/logs/`, feltcaser i `fase11/out/cases/` |
@@ -403,8 +403,12 @@ To ting måtte rettes underveis, begge dokumentert i koden:
   spenntre observert (20 % av *ikke-tre*-kantene skjules).
 - **`L − C·D⁻¹·Cᵀ` er en 9 261² tett matrise (686 MB)** og drepte prosessen med
   SIGKILL. Elimineringen gjøres nå med Woodbury-identiteten (K+1 tynne løsninger
-  i stedet for én tett blokk). Den gir bit-identiske resultater med den
-  tidligere versjonen på kontrollen, så omskrivingen er verifisert.
+  i stedet for én tett blokk). At omskrivingen gir samme løsning er **målt**:
+  `fase11/verify_woodbury.py` (`logs/woodbury_dense_check.txt`) løser samme
+  system med begge veier ved n = 10 og n = 40, for K = 4, 8 og 16, og største
+  avvik er 7.5e‑14 relativt i `φ`, 1.5e‑14 i `a` og 1.3e‑15 i hold-out-feilen.
+  Det er **ikke** bit-identisk; den tidligere formuleringen «bit-identisk» er
+  svekket til disse tallene.
 
 ### 5.2 Resultat
 

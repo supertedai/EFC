@@ -94,7 +94,10 @@ def main():
         "prereg": {
             "path": "fase11/PREREG_fase11.md",
             "sha256": sha256(os.path.join(FASE11, "PREREG_fase11.md")),
-            "written": "2026-12-08T22:10:58Z (before the first measurement)",
+            "written": ("2026-12-08T22:10:58Z (self-reported timestamp of the write; there is no "
+                        "external timestamping. The hash is committed together with the results, "
+                        "so the ordering 'hashed before the first measurement' is documented, "
+                        "not attested)"),
         },
         "environment": {
             "python": platform.python_version(),
