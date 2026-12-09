@@ -124,7 +124,11 @@ def main():
             "P3c face > edge, as a universal (fails for eight at a0=0.5)",
         ],
         "status_codes": {
-            "persistence_implementation": "VERIFIED against an independent Euler-characteristic + union-find algorithm (9683 levels, 0 mismatches); NOT verified against gudhi",
+            "persistence_implementation": ("Betti curves (alive H1 count per filtration level) match an "
+                                           "independent Euler-characteristic + union-find algorithm "
+                                           "(9683 levels, 0 mismatches); the birth-death pairing that "
+                                           "longest_H1/C3 depends on is NOT independently verified, and "
+                                           "H1.3 ran on the same implementation; gudhi NOT RUN"),
             "coexact_residual": "DERIVED from the pinned solver",
             "flux": "DERIVED, static; not measured, no time dependence",
             "time_series": "BLOCKED (no documented spatial evolution law in the inspected corpus)",

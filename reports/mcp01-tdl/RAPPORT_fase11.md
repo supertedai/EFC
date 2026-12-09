@@ -11,7 +11,8 @@ Forgjenger: fase 1 (`t_ae885840`, PR #726) og T1–T4 (`t_f1cfb3ee`, PR #725)
 | Råresultater | `fase11/out/*.json`, logger i `fase11/logs/`, feltcaser i `fase11/out/cases/` |
 
 **Status på evidensnivå.** Alt her er `DERIVED` fra den pinnede løseren eller
-`VERIFIED` kun mot en uavhengig algoritme jeg selv har skrevet og kjørt.
+`VERIFIED` kun mot en uavhengig algoritme jeg selv har skrevet og kjørt — og den
+`VERIFIED`-en gjelder Betti-kurven, ikke fødsel–død-paringen (§1.1).
 **Ingen `VERIFIED` i betydningen «en uavhengig part har kjørt koden».** Ingen
 fagfelle har sett dette. Fase 1- og fase 1.1-tallene er foreløpige.
 
@@ -58,7 +59,7 @@ feile.
 
 ## 1. Punkt 1 — rett persistent homologi (F1c)
 
-### 1.1 H1.1 implementasjonsriktighet: PASS
+### 1.1 H1.1 — Betti-kurven stemmer med en uavhengig algoritme: PASS
 
 Sammenlignet med en **uavhengig algoritme**: `β₁(t) = β₀(t) − χ(t)` med
 `χ = V − E + F` på subnivåkomplekset og `β₀` fra union-find. Ingen delt kodevei
@@ -73,9 +74,22 @@ med GF(2)-reduksjonen. (β₂ = 0 for alle ekte subnivåmengder av et rektangel:
 | EFC-potensial, snitt N=21 | 213 | **0** | 0 | 0.0 |
 | EFC-potensial, snitt N=31 | 879 | **0** | 0 | 0.0 |
 
-**9 683 filtrasjonsnivåer, null avvik, heltallslikhet.** Konklusjon:
-persistensimplementasjonen er riktig på disse feltene, og C3-avvisningen i fase 1
-kan ikke skyldes koden. Det er den blinde testen i punkt 1, og den passerte.
+**9 683 filtrasjonsnivåer, null avvik, heltallslikhet.**
+
+**Hva dette viser, og hva det ikke viser.** Det som er verifisert er *antallet
+levende H1-intervaller på hvert nivå* — Betti-kurven. Det som **ikke** er
+verifisert er fødsel–død-paringen: `longest_H1`, og dermed C3-kriteriet i fase 1,
+avhenger av hvilke intervaller som hører sammen, ikke bare av hvor mange som er
+levende. En likhet i den første er ikke en likhet i den andre. Testen deler ingen
+kodevei med GF(2)-reduksjonen, men den er ikke uavhengig av implementasjonen i
+den forstand som betyr noe her — H1.3 (§1.2) kjørte på samme kode som C3 gjorde.
+
+**Status er derfor:** «Betti-kurvene stemmer med en uavhengig algoritme; paringen
+er ikke uavhengig verifisert.» Påstanden i commit `c4f33792` om at C3-avvisningen
+var «terskelen, ikke koden» er **trukket tilbake**: den kan ikke avgjøres før en
+full persistensimplementasjon (gudhi, §1.3) har kjørt på de samme feltene. Det
+som *er* vist er at terskelen 0.25 er ugyldig som negativ kontroll (§1.2); det
+som *ikke* er vist er at paringen er riktig.
 
 Bemerk også: EFC-potensialet gir **nøyaktig null** positive H1-intervaller ved
 begge oppløsninger. Subnivåmengdene er kontraktible, som forventet for et
@@ -92,11 +106,14 @@ sfærisk symmetrisk potensial — detektoren rapporterer ingen falske H1-trekk d
 Fase-1-verdien 0.3961 ligger innenfor `mean ± 2sd` og innenfor 5–95 %-båndet.
 **31 av 32 seeds gir `longest_H1 > 0.25`.** Terskelen 0.25 ligger praktisk talt
 på 5-persentilen til sin egen nullfamilie: den ville avvist 97 % av rene glatte
-felt. Det er den kvantitative grunnen til at C3 ikke var en test av
-implementasjonen, men av terskelen.
+felt. Det er den kvantitative grunnen til at 0.25 ikke kan brukes som negativ
+kontroll for noe tilfeldig felt — **ikke** til at paringen er riktig. H1.3 kjørte
+på samme implementasjon som C3, så den kalibrerer terskelen og er ikke en
+uavhengig kontroll av koden.
 
 **Status: kalibrering, ikke blind test.** 0.396 var kjent på forhånd. Det som er
-blindt er H1.1 (over) og gudhi-sammenligningen (under).
+blindt er H1.1 (over — og bare for Betti-kurven) og gudhi-sammenligningen
+(under).
 
 ### 1.3 H1.4 gudhi: IKKE KJØRT
 
