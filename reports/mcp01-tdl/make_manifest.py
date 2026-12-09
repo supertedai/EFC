@@ -19,7 +19,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 FASE11 = os.path.join(HERE, "fase11")
 EXCLUDE_DIRS = {os.path.join(FASE11, "out", "cases"), os.path.join(FASE11, "__pycache__")}
 
