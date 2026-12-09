@@ -215,8 +215,9 @@ Tre uavhengige observasjoner peker samme vei:
 
 1. **Dipol er stabil** (P3b) i begge moduser — det er hva en kontinuumverdi gjør.
 2. **Den symmetriske saken flater ut.** Mellom N = 21 og N = 31 er `h`-forholdet
-   1.5, men resten faller bare 17 % (edge). En ren `h^p`-lov med `p ≥ 1` ville gitt
-   minst 33 %. Lokal eksponent mellom de to siste punktene er `p ≈ 0.38`.
+   1.5, men resten faller bare 14.2 % (edge, 3.4767e‑4 → 2.9817e‑4). En ren
+   `h^p`-lov med `p ≥ 1` ville gitt minst 33 %. Lokal eksponent mellom de to
+   siste punktene er `p ≈ 0.38`.
 3. **Face-modus vokser med oppløsningen** i den sfæriske domene-testen (§3.4):
    1.236e‑3 → 1.659e‑3 → 1.870e‑3, `p = −0.54`, `r² = 0.93`. En artefakt som skal
    forsvinne, vokser ikke monotont med `r² = 0.93`.
