@@ -474,7 +474,7 @@ Manifestendringen er **ikke** merget.
 |---|---|
 | persistens, 9 683 nivåer (~20 s) | `tdl11_fluks`: N = 41, 51 — den autoritative N-sveipen |
 | 20 realisasjoner à N = 21 (~150 s) | `tdl11_gudhi`: gudhi-sammenligningen |
-| N-sveip N = 15, 21, 31, 12 løsninger (~440 s) | hele 16-realisasjonssettet ved høyere N |
+| N-sveip N = 15, 21, 31, 12 løsninger (~270 s: p3 52.7 s + p3b 216.0 s) | hele 16-realisasjonssettet ved høyere N |
 | F1d, 16 realisasjoner × 4 armer × 3 K (~280 s) | |
 
 **Poolen er også stengt fra denne arbeidskvernen.** Et bestillingsforsøk gir
