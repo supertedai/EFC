@@ -52,8 +52,9 @@ høydeforskjellen voll–piksel er stor; i et glatt felt stiger hele nabolaget
 sammen, så hullet fødes nær toppen. Konsekvensen for fase 1 er likevel den
 samme, og sterkere: **en fast terskel på 0.25 på en min-max-normalisert skala
 er ikke en gyldig negativ kontroll for noe tilfeldig felt** — verken korrelert
-eller ukorrelert. Det er ikke en detalj om C3; det er grunnen til at C3 måtte
-feile.
+eller ukorrelert. Det er ikke en detalj om C3: det er grunnen til at
+C3-*kriteriet* ikke kan brukes som negativ kontroll, uavhengig av om paringen i
+implementasjonen er riktig (den er ikke uavhengig verifisert, §1.1).
 
 ---
 
@@ -451,7 +452,8 @@ skjult ved K = 1 og K = 4, og 9 av 16 ved K = 16 — det er hele forskjellen mel
 
 **Styrke — og hvorfor punkt 5 er underpowered.** Den største koeksakte andelen i
 hele settet er **0.89 %** (`eight`, a₀ = 2, edge); de øvrige ligger på 0.002–0.36 %.
-Testens egen deteksjonsgrense er `≳ 1 %` av fluksnormen, altså **over** den
+Deteksjonsgrensen er **ikke målt**, men anslått til `≳ 1 %` av fluksnormen —
+samme anslag som den forrige versjonen brukte — og den ligger **over** den
 største andelen som finnes i settet. To konsekvenser:
 
 - **D1 kan ikke feile.** Kriteriet er `Δ_learned − Δ_random < 0.02` og
