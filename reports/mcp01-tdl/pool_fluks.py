@@ -21,11 +21,22 @@ Order with
 
     regnepool.py bestill tdl11_fluks --param nmax=51 --param nmin=21 --param a0=2.0
 
-Prints one ``RESULTAT_JSON`` line with every row plus the fitted exponents.
+Prints a ``RESULTAT_JSON`` line with every row plus the fitted exponents.
+
+Time budget.  The pool kills a job at ``tidsavbrudd_s`` (6600 s, the pool's
+maximum) and keeps nothing: the node's runner drops stdout on a timeout.  The
+first run (3803259e5aaf, 2026-12-09) died that way and delivered no row at
+all.  Every row is therefore computed in its own child process, and the parent
+stops a row that would cross ``--budsjett_s`` (default 6300 s), then prints
+the rows it has, with ``"avbrutt": true`` and the tests evaluated on the
+resolutions that completed all four rows.  A cumulative ``RESULTAT_JSON``
+line is also printed after each completed resolution; the pool reads the last
+one.
 """
 from __future__ import annotations
 
 import json
+import multiprocessing as mp
 import os
 import sys
 import time
@@ -47,6 +58,126 @@ def fit_exponent(hs, fs):
     ss_res = float(np.sum((y - pred) ** 2))
     ss_tot = float(np.sum((y - y.mean()) ** 2))
     return float(slope), float(1.0 - ss_res / max(ss_tot, 1e-300))
+
+
+BUDSJETT_S = 6300          # below the manifest's tidsavbrudd_s = 6600
+
+
+def compute_row(N, source, mode, a0):
+    t1 = time.time()
+    case = F.build_case(N=N, source=source, a0=a0, mode=mode)
+    lat = case["lat"]
+    B1 = T.B1_from_edges(lat.n, lat.edge_i, lat.edge_j)
+    eu = T.coexact_fraction(B1, case["j"], w_metric=None)
+    mt = T.coexact_fraction(B1, case["j"], w_metric=1.0 / case["sol"]["w"])
+    return {
+        "N": N, "h": case["h"], "source": source, "mode": mode,
+        "coexact_euclidean": eu["coexact_fraction"],
+        "coexact_metric_1_over_w": mt["coexact_fraction"],
+        "div_j_over_max_j": case["div_j_over_max_j"],
+        "floor_flux_l2_fraction": case["floor_flux_l2_fraction"],
+        "converged": case["converged"],
+        "iterations": case["iterations"],
+        "j_sha256": case["j_sha256"],
+        "seconds": round(time.time() - t1, 1),
+    }
+
+
+def _row_worker(conn, N, source, mode, a0):
+    try:
+        conn.send(("ok", compute_row(N, source, mode, a0)))
+    except BaseException as exc:                      # report, never hang
+        conn.send(("error", f"{type(exc).__name__}: {exc}"))
+    finally:
+        conn.close()
+
+
+def run_row(ctx, N, source, mode, a0, timeout_s):
+    """Row in a child process.  Returns ("ok", row), ("error", msg) or
+    ("budget", None) if it did not finish within timeout_s."""
+    parent, child = ctx.Pipe(duplex=False)
+    p = ctx.Process(target=_row_worker, args=(child, N, source, mode, a0))
+    p.start()
+    child.close()
+    try:
+        if parent.poll(max(timeout_s, 0.0)):
+            try:
+                return parent.recv()
+            except EOFError:
+                return ("error", f"worker exited with code {p.exitcode} "
+                                 "without a result")
+        return ("budget", None)
+    finally:
+        if p.is_alive():
+            p.terminate()
+        p.join(10)
+        if p.is_alive():
+            p.kill()
+            p.join()
+        parent.close()
+
+
+def evaluate(res, done):
+    """The pre-registered tests on the resolutions in `done` (all four rows
+    present).  Replaces res["tests"]."""
+    tests = {}
+    get = lambda N, s, m: next(r for r in res["rows"]
+                               if r["N"] == N and r["source"] == s and r["mode"] == m)
+    # ---- P3a: centred, monotone decreasing + exponent in [0.5, 3.0] -------
+    for mode in ("edge", "face"):
+        crit = "PREREG §3 P3a: f(N) monotone decreasing and p in [0.5, 3.0]"
+        if len(done) < 2:
+            tests[f"P3a_centred_{mode}"] = {
+                "criterion": crit, "verdict": "IKKE EVALUERBAR",
+                "why": f"needs at least two resolutions; completed: {done}"}
+            continue
+        sub = [get(N, "centred", mode) for N in done]
+        f = [r["coexact_euclidean"] for r in sub]
+        decreasing = all(f[i + 1] < f[i] for i in range(len(f) - 1))
+        p, r2 = fit_exponent([r["h"] for r in sub], f)
+        tests[f"P3a_centred_{mode}"] = {
+            "criterion": crit, "ns": list(done),
+            "f_by_N": f, "monotone_decreasing": decreasing,
+            "exponent_p": p, "fit_r2": r2,
+            "verdict": "PASS" if (decreasing and 0.5 <= p <= 3.0) else "FAIL"}
+    # ---- P3b: dipole, the PRE-REGISTERED |f(31)-f(21)|/f(21) < 0.30 -------
+    for mode in ("edge", "face"):
+        if 21 in done and 31 in done:
+            f21 = get(21, "dipole", mode)["coexact_euclidean"]
+            f31 = get(31, "dipole", mode)["coexact_euclidean"]
+            rel = abs(f31 - f21) / max(f21, 1e-300)
+            tests[f"P3b_dipole_{mode}"] = {
+                "criterion": "PREREG §3 P3b: |f(31)-f(21)|/f(21) < 0.30",
+                "f_21": f21, "f_31": f31, "rel_change_21_to_31": rel,
+                "verdict": "PASS" if rel < 0.30 else "FAIL"}
+        else:
+            tests[f"P3b_dipole_{mode}"] = {
+                "criterion": "PREREG §3 P3b: |f(31)-f(21)|/f(21) < 0.30",
+                "verdict": "IKKE EVALUERBAR",
+                "why": ("the pre-registered criterion is defined on N = 21 and "
+                        f"N = 31; completed resolutions are {done}")}
+    # ---- P3c: face > edge at the same N and the same source ---------------
+    p3c = {}
+    for source in ("centred", "dipole"):
+        for N in done:
+            fe = get(N, source, "edge")["coexact_euclidean"]
+            ff = get(N, source, "face")["coexact_euclidean"]
+            p3c[f"{source}_N{N}"] = {"edge": fe, "face": ff,
+                                     "face_gt_edge": bool(ff > fe)}
+    tests["P3c_face_gt_edge"] = {
+        "criterion": "PREREG §3 P3c: f_face > f_edge at the same N and source",
+        "rows": p3c,
+        "verdict": ("IKKE EVALUERBAR" if not p3c else
+                    "PASS" if all(v["face_gt_edge"] for v in p3c.values())
+                    else "FAIL")}
+    res["tests"] = tests
+
+
+def emit(res, done, t0):
+    evaluate(res, done)
+    res["ns_completed"] = list(done)
+    res["seconds_total"] = round(time.time() - t0, 1)
+    print("RESULTAT_JSON " + json.dumps(res), flush=True)
 
 
 def main():
@@ -80,78 +211,48 @@ def main():
     if ladder[-1] != nmax:
         ladder.append(nmax)
 
+    budsjett = float(args.get("budsjett_s", BUDSJETT_S))
+
     t0 = time.time()
-    res = {"job": "tdl11_fluks", "ns": ladder, "a0": a0, "rows": [], "tests": {}}
+    res = {"job": "tdl11_fluks", "ns": ladder, "a0": a0, "rows": [], "tests": {},
+           "prereg_sha256":
+               "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f",
+           "budsjett_s": budsjett, "avbrutt": False, "avbrutt_ved": None,
+           "row_errors": []}
+    ctx = mp.get_context("spawn")
+    done = []
     for N in ladder:
+        complete = True
         for source in ("centred", "dipole"):
             for mode in ("edge", "face"):
-                t1 = time.time()
-                case = F.build_case(N=N, source=source, a0=a0, mode=mode)
-                lat = case["lat"]
-                B1 = T.B1_from_edges(lat.n, lat.edge_i, lat.edge_j)
-                eu = T.coexact_fraction(B1, case["j"], w_metric=None)
-                mt = T.coexact_fraction(B1, case["j"], w_metric=1.0 / case["sol"]["w"])
-                res["rows"].append({
-                    "N": N, "h": case["h"], "source": source, "mode": mode,
-                    "coexact_euclidean": eu["coexact_fraction"],
-                    "coexact_metric_1_over_w": mt["coexact_fraction"],
-                    "div_j_over_max_j": case["div_j_over_max_j"],
-                    "floor_flux_l2_fraction": case["floor_flux_l2_fraction"],
-                    "converged": case["converged"],
-                    "iterations": case["iterations"],
-                    "j_sha256": case["j_sha256"],
-                    "seconds": round(time.time() - t1, 1),
-                })
-                sys.stderr.write(
-                    f"N={N} {source} {mode} coex={eu['coexact_fraction']:.4e} "
-                    f"t={time.time()-t1:.0f}s\n")
+                if res["avbrutt"]:
+                    break
+                left = budsjett - (time.time() - t0)
+                kind, val = run_row(ctx, N, source, mode, a0, left)
+                if kind == "ok":
+                    res["rows"].append(val)
+                    sys.stderr.write(
+                        f"N={N} {source} {mode} "
+                        f"coex={val['coexact_euclidean']:.4e} t={val['seconds']:.0f}s\n")
+                elif kind == "budget":
+                    res["avbrutt"] = True
+                    res["avbrutt_ved"] = {"N": N, "source": source, "mode": mode,
+                                          "seconds": round(time.time() - t0, 1)}
+                    complete = False
+                    sys.stderr.write(f"budget {budsjett:.0f}s reached at N={N} "
+                                     f"{source} {mode}\n")
+                else:
+                    res["row_errors"].append({"N": N, "source": source,
+                                              "mode": mode, "error": val})
+                    complete = False
+                    sys.stderr.write(f"N={N} {source} {mode} ERROR {val}\n")
                 sys.stderr.flush()
-
-    get = lambda N, s, m: next(r for r in res["rows"]
-                               if r["N"] == N and r["source"] == s and r["mode"] == m)
-    # ---- P3a: centred, monotone decreasing + exponent in [0.5, 3.0] -------
-    for mode in ("edge", "face"):
-        sub = [get(N, "centred", mode) for N in ladder]
-        f = [r["coexact_euclidean"] for r in sub]
-        decreasing = all(f[i + 1] < f[i] for i in range(len(f) - 1))
-        p, r2 = fit_exponent([r["h"] for r in sub], f)
-        res["tests"][f"P3a_centred_{mode}"] = {
-            "criterion": "PREREG §3 P3a: f(N) monotone decreasing and p in [0.5, 3.0]",
-            "f_by_N": f, "monotone_decreasing": decreasing,
-            "exponent_p": p, "fit_r2": r2,
-            "verdict": "PASS" if (decreasing and 0.5 <= p <= 3.0) else "FAIL"}
-    # ---- P3b: dipole, the PRE-REGISTERED |f(31)-f(21)|/f(21) < 0.30 -------
-    for mode in ("edge", "face"):
-        if 21 in ladder and 31 in ladder:
-            f21 = get(21, "dipole", mode)["coexact_euclidean"]
-            f31 = get(31, "dipole", mode)["coexact_euclidean"]
-            rel = abs(f31 - f21) / max(f21, 1e-300)
-            res["tests"][f"P3b_dipole_{mode}"] = {
-                "criterion": "PREREG §3 P3b: |f(31)-f(21)|/f(21) < 0.30",
-                "f_21": f21, "f_31": f31, "rel_change_21_to_31": rel,
-                "verdict": "PASS" if rel < 0.30 else "FAIL"}
-        else:
-            res["tests"][f"P3b_dipole_{mode}"] = {
-                "criterion": "PREREG §3 P3b: |f(31)-f(21)|/f(21) < 0.30",
-                "verdict": "IKKE EVALUERBAR",
-                "why": ("the pre-registered criterion is defined on N = 21 and "
-                        f"N = 31; the ladder is {ladder}")}
-    # ---- P3c: face > edge at the same N and the same source ---------------
-    p3c = {}
-    for source in ("centred", "dipole"):
-        for N in ladder:
-            fe = get(N, source, "edge")["coexact_euclidean"]
-            ff = get(N, source, "face")["coexact_euclidean"]
-            p3c[f"{source}_N{N}"] = {"edge": fe, "face": ff,
-                                     "face_gt_edge": bool(ff > fe)}
-    res["tests"]["P3c_face_gt_edge"] = {
-        "criterion": "PREREG §3 P3c: f_face > f_edge at the same N and source",
-        "rows": p3c,
-        "verdict": "PASS" if all(v["face_gt_edge"] for v in p3c.values()) else "FAIL"}
-    res["prereg_sha256"] = "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f"
-    res["seconds_total"] = round(time.time() - t0, 1)
-    print("RESULTAT_JSON " + json.dumps(res))
-
+        if res["avbrutt"]:
+            break
+        if complete:
+            done.append(N)
+            emit(res, done, t0)              # cumulative; the pool keeps the last
+    emit(res, done, t0)
 
 if __name__ == "__main__":
     main()
