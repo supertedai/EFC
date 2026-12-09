@@ -149,8 +149,14 @@ def main():
         json.dump(man, fh, indent=2)
     with open(os.path.join(HERE, "SHA256SUMS"), "w") as fh:
         for r in man["deliverables"]:
-            base = HERE if not r["path"].startswith("regnepool/") else REPO
-            fh.write(f"{r['sha256']}  {r['path']}\n")
+            if r["path"].startswith("regnepool/"):
+                # The pool manifest lives at the repo root, outside this
+                # directory.  Write it as a path relative to this directory so
+                # that `sha256sum -c SHA256SUMS` works in one command here.
+                fh.write(f"{r['sha256']}  "
+                         f"{os.path.relpath(os.path.join(REPO, r['path']), HERE)}\n")
+            else:
+                fh.write(f"{r['sha256']}  {r['path']}\n")
     print(json.dumps({"n_deliverables": len(man["deliverables"]),
                       "verdicts": man["verdicts"]}, indent=1)[:2000])
 

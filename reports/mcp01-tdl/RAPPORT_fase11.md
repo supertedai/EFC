@@ -581,7 +581,10 @@ python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_fluks --param nma
 
 Settet ligger **repo-resident** under `reports/mcp01-tdl/`, med `SHA256SUMS` i
 verktøyets egen manifestformat (én `sha256␠␠sti` per linje) og `MANIFEST.json`
-med miljø, pinner, verdicts og de fire falsifiserte prediksjonene.
+med miljø, pinner, verdicts og de fire falsifiserte prediksjonene. Alle stiene i
+`SHA256SUMS` er relative til denne katalogen — også `../../regnepool/manifest.json`
+— så `sha256sum -c SHA256SUMS` går grønt i én kommando herfra (35 av 35 rader,
+også de tre nye scriptene og de tre nye loggene).
 
 `scripts/ingest_deliverables.py` er **ikke** kjørt, og skal ikke kjøres for dette
 settet: verktøyet henter *eksterne* arbeidskataloger inn i git, og dette settet

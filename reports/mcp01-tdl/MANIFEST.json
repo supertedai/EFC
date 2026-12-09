@@ -1,7 +1,7 @@
 {
   "card": "t_3f251f83",
   "title": "MCP-01/02 - TDL fase 1.1: rett persistent homologi mot gudhi og generer kantfluks",
-  "generated": "2026-12-09T07:49:37Z",
+  "generated": "2026-12-09T07:50:31Z",
   "prereg": {
     "path": "fase11/PREREG_fase11.md",
     "sha256": "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f",
@@ -113,8 +113,8 @@
   "deliverables": [
     {
       "path": "RAPPORT_fase11.md",
-      "bytes": 34220,
-      "sha256": "d1a1c25d63a2c8cb73ed3656a8fcbf8ce14bfd1dfe43f28bcc04ce0dd01ed48e"
+      "bytes": 34457,
+      "sha256": "aa031c780ccd4338c4d31d1da184e639b3fd1958f8dd30fec2960708082d8cbe"
     },
     {
       "path": "fase11/PREREG_fase11.md",
@@ -268,8 +268,8 @@
     },
     {
       "path": "make_manifest.py",
-      "bytes": 7593,
-      "sha256": "c14d4ecf2fa819abfe37c1331320b11ba0f70f1cb2a2b15e4155d1ef2c3f58b0"
+      "bytes": 7948,
+      "sha256": "a3eee2652a158ee4c40e56f93e19028c7d3912b9b011457a67253e3d2b640546"
     },
     {
       "path": "pool_fluks.py",
