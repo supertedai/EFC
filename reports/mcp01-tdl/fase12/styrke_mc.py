@@ -16,8 +16,9 @@ z ~ N(0, 1) uavhengig. Regelen kjoeres slik §3.3 staar:
   kondisjonstall for J^T W J over 1e12 = singulaer = trinn 2 feilet. Alt regnes
   paa f / maalt f(fineste), saa regelen er uavhengig av enheten til f.
 
-Funksjonene tilpass() og regel() er den normative implementasjonen av §3.3:
-analyseskriptet skal importere og bruke dem uendret (filen hashes ved laasing).
+Funksjonene tilpass_full() og regel_full() (kortformer tilpass() og regel()) er den
+normative implementasjonen av §3.3, ogsaa RESERVE og aarsakskodene: analyseskriptet
+skal importere og bruke regel_full uendret (filen hashes ved laasing).
 
 Bruk: python3 styrke_mc.py [--n 20000] [--seed 20261210]
 Utdata: tabellene i §3.5 (stdout) og styrke_mc.json ved siden av skriptet.
@@ -100,6 +101,7 @@ def tilpass_full(fo, eps, h):
         cov = np.linalg.inv(np.where(singul[:, None, None], np.eye(3), A))
         sc = np.sqrt(cov[:, 0, 0])
     singul |= ~np.isfinite(sc) | ~np.isfinite(c)
+    sc = np.where(singul, np.nan, sc)  # ingen meningsloes sigma_c fra en erstattet matrise
     singul &= ~grense  # p paa grense rapporteres som det, selv om kovariansen ogsaa er daarlig
     return c * skala[:, 0], sc * skala[:, 0], p, x2min, grense, singul
 

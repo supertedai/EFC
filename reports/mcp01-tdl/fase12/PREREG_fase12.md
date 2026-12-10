@@ -26,7 +26,7 @@ Forgjenger: fase 1.1 (`t_3f251f83`; rapporten oppdatert i EFC#732)
 > `MODELLBRUDD` (6), falsk bekreftelse (7, allerede i revisjon 2), uklippet
 > `c_max` med formflagg (8), `margin=9.0` i kallet (9), låseorden (10),
 > review-port for `pool_fluks12.py` (11), indreproduktet (12), og konsekvensen
-> av §1.3 (13). `RESERVE` har fått egen Monte Carlo (§3.5, tabell D). **Fire av
+> av §1.3 (reviewets orienteringspunkt 13). `RESERVE` har fått egen Monte Carlo (§3.5, tabell D). **Fire av
 > rettingene er vitenskapelige valg; de står med alternativer i §9 og må
 > avgjøres av Morten før låsing.** Utkastet bruker anbefalingen inntil da.
 
@@ -419,15 +419,18 @@ dipole-arm utelukker H_mek med `c ≥ c_max` (med flagget `NEGATIV GRENSE`:
 
 **25 %-linja er en konvensjon, ikke et estimat.** Ingen har regnet ut hvor stor
 den koeksakte andelen i en dipol under `μ = x/√(1+x²)` er i kontinuum, så
-linja er ikke forankret i H_mek. For gitt `p̂` er kravet `ĉ < 0.25·f(61)`
-det samme som at hele fallet `f(21)/f(61)` er større enn `0.25 + 0.75·3^p`:
+linja er ikke forankret i H_mek. Som illustrasjon (modellverdier, uten `2σ_c`,
+for gitt `p`): `c < 0.25·f(fineste)` er det samme som at hele fallet
+`f(21)/f(fineste)` er større enn `0.25 + 0.75·(h₂₁/h_fineste)^p`:
 
 | `p` | 0.5 | 0.7 | 1.0 |
 |---|---|---|---|
-| `f(21)/f(61)` må være over | 1.55 | 1.87 | 2.50 |
+| `f(21)/f(61)` må være over (h-forhold 3) | 1.55 | 1.87 | 2.50 |
+| `f(21)/f(51)` må være over (h-forhold 2.5) | 1.44 | 1.67 | 2.13 |
 
 De målte boks-stigene har `f(21)/f(51)` = 2.00 (dipole edge) og 1.66 (centred
-edge), altså nær linja. Om en dipole-arm havner på den ene eller andre siden,
+edge), altså nær den nederste raden. Selve regelen bruker `ĉ + 2σ_c` og målte
+verdier, så tabellen viser størrelsesordenen, ikke en presis grense. Om en dipole-arm havner på den ene eller andre siden,
 kan derfor avgjøres av tredje siffer i fallet, ikke av mekanismen. Valget er V3
 i §9. Centred-armene skiller ikke hypotesene. De er kontrollen: begge sier
 `c = 0`, og blir en centred-arm `KONSTANT`, er instrumentet eller premisset
@@ -455,7 +458,8 @@ bekreftes av `UAVKLART` når dataene er presise nok. Valget er V1 i §9.
 - **Q2.** Dipole, begge operatorer: ikke `NULL-FORENLIG`.
   Begrunnelse: H_mek gir `c > 0`. Prediksjonen er at `c` er stor nok til at
   designet ikke kan utelukke den på 25 %-nivået. Falsifiseres den, er H_mek
-  med `c ≥ c_max` utelukket for denne representasjonen.
+  med `c ≥ c_max` utelukket for denne representasjonen (med flagget
+  `NEGATIV GRENSE`: bare `c ≥ 0.25·f(61)`, §3.4).
 - **Q3 (forutsetning, ikke prediksjon).** Ingen arm trenger `DROPP-21` eller
   får `MODELLBRUDD`. Den sier at `c + C·h^p` beskriver kule-rekka fra N = 21.
   Den har ingen målt støtte: på den eneste målte stigen (boksen) gir regelen
@@ -471,7 +475,8 @@ bekreftes av `UAVKLART` når dataene er presise nok. Valget er V1 i §9.
   reserveform er V2 i §9.
 
 **Hva som ikke kan leses ut, uansett utfall:** `NULL-FORENLIG` i alle armer
-skiller ikke H_disk fra H_mek med en konstant under `c_max`. Det er designets
+skiller ikke H_disk fra H_mek med en konstant under `c_max` (under
+`0.25·f(61)` i en arm med flagget `NEGATIV GRENSE`, §3.4). Det er designets
 grense, og den skal stå i rapporten med tallet.
 
 ---
@@ -559,19 +564,32 @@ er vitenskapelige valg. Utkastet bruker anbefalingen (A) inntil Morten har
 valgt. Når valget er tatt, skrives det inn her med hans ord og dato, og først
 da kan fila låses.
 
-**V1 — hva vakten i §4.2 måler (funn 3).**
-- **A (utkastet, anbefalt):** vakten gjelder bare en bekreftelse via
-  `UAVKLART` og bruker presisjonen `2σ_c/f(fineste)`. `KONSTANT` og
-  `NULL-FORENLIG` leses alltid. Vakten og §3.4 rapporterer samme tall.
-- **B (reviewerens forslag):** vakten bruker `c_max/f(fineste)`. Ulempe: en
-  klar `KONSTANT` i en dipole-arm har stor `ĉ` og dermed `c_max/f ≥ 0.25`,
-  og blir «ikke testet» for Q2 akkurat når den er avgjørende.
+**V1 — vakten i §4.2 (funn 3).** To ting skal velges: *når* vakten gjelder
+(bare for en bekreftelse via `UAVKLART`, eller for alle utfall) og *hva* den
+måler. Det som fjerner motsigelsen reviewet fant, er å la vakten gjelde bare
+`UAVKLART`; `KONSTANT` og `NULL-FORENLIG` leses da alltid. Innenfor det:
+- **A (utkastet, anbefalt):** en bekreftelse via `UAVKLART` er «ikke testet»
+  når presisjonen `2σ_c/f(fineste) ≥ 0.25`. Da teller `UAVKLART` som
+  bekreftelse bare når designet var presist nok til å ha gitt det motsatte.
+  Vakten og §3.4 rapporterer samme tall.
+- **B′ (reviewerens mål, med samme virkeområde):** vakten bruker
+  `c_max/f(fineste)`. Siden `UAVKLART` per definisjon har `c_max/f ≥ 0.25`,
+  er det det samme som at **`UAVKLART` aldri teller som bekreftelse** av Q1
+  eller Q2. Enkelt og strengt: Q1 bekreftes bare av `NULL-FORENLIG`, Q2 bare
+  av `KONSTANT`. Ulempe: en `UAVKLART` med høy presisjon (`ĉ` mellom de to
+  grensene) teller ikke, selv om den skiller.
 - **C:** vakten bruker styrken fra §3.5 ved målt ε og `p̂` (under 80 % ⇒
   ikke testet). Avhenger av en modellberegning i tillegg til dataene.
+
+(Reviewerens forslag slik det sto, `c_max/f` brukt på *alle* utfall, ville
+gjort en klar `KONSTANT` i en dipole-arm «ikke testet» for Q2, fordi stor `ĉ`
+gir `c_max/f ≥ 0.25`. Det er virkeområdet, ikke målet, som gir den ulempen.)
 
 **V2 — reserveform når Q3 feiler (funn 4).**
 - **A (utkastet, anbefalt):** ingen reserveform. Q3 er en forutsetning; fire
   `MODELLBRUDD` betyr at fase 1.2 ikke svarer, og det rapporteres som utfallet.
+  Kostnad: den eneste målte stigen (boksen) gir `MODELLBRUDD` i alle armer
+  (§3.5), så «ikke noe svar» etter 12 pool-jobber er et realistisk utfall.
 - **B:** forhåndsregistrer `c + C₁·h^p + C₂·h^{2p}` med samme domsregel når
   begge tilpasningene i §3.3 feiler. Ulempe: fire parametre på fem punkter gir
   én frihetsgrad (null etter `DROPP-21`), så χ²-porten blir nesten tannløs;
@@ -594,4 +612,5 @@ da kan fila låses.
 
 De øvrige rettingene i revisjon 3 er presiseringer uten faglig valg:
 årsakskoder for `MODELLBRUDD` (funn 6), `margin=9.0` (9), låseorden (10),
-review-port (11), indreproduktet (12), konsekvensen av §1.3 (13) og tabell D.
+review-port (11), indreproduktet (12), konsekvensen av §1.3 (reviewets
+orienteringspunkt 13) og tabell D.
