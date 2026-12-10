@@ -28,7 +28,8 @@ Forgjenger: fase 1.1 (`t_3f251f83`; rapporten oppdatert i EFC#732)
 > review-port for `pool_fluks12.py` (11), indreproduktet (12), og konsekvensen
 > av §1.3 (reviewets orienteringspunkt 13). `RESERVE` har fått egen Monte Carlo (§3.5, tabell D). **Fire av
 > rettingene er vitenskapelige valg; de står med alternativer i §9 og må
-> avgjøres av Morten før låsing.** Utkastet bruker anbefalingen inntil da.
+> avgjøres av Morten før låsing.** Morten valgte A på alle fire 2026-12-10
+> (§9). Fila er fortsatt ikke låst.
 
 ---
 
@@ -560,9 +561,12 @@ grense, og den skal stå i rapporten med tallet.
 ## 9. Valg som Morten tar før låsing
 
 Revisjon 3 rettet funn 3–12 i Opus-reviewet `t_3c701cbc`. Fire av rettingene
-er vitenskapelige valg. Utkastet bruker anbefalingen (A) inntil Morten har
-valgt. Når valget er tatt, skrives det inn her med hans ord og dato, og først
-da kan fila låses.
+er vitenskapelige valg.
+
+**Avgjort 2026-12-10 av Morten, ordrett: «Ja, A på alle».** V1, V2, V3 og V4
+er dermed alternativ A, som er det teksten i §3–§4 allerede sier.
+Alternativene står under for sporbarhet. Valget er ikke en låsing: fila
+hashes først når Morten sier at den skal låses.
 
 **V1 — vakten i §4.2 (funn 3).** To ting skal velges: *når* vakten gjelder
 (bare for en bekreftelse via `UAVKLART`, eller for alle utfall) og *hva* den
