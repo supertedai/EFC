@@ -322,5 +322,43 @@
   ],
   "not_committed": {
     "fase11/out/cases/*.npz": "per-realisation phi/j/w caches, 9 MB total; reproducible by running fase11/p2_flux.py, and each field's sha256 is recorded in out/p2.json"
+  },
+  "prereg_fase12": {
+    "card": "t_6f7ae030",
+    "path": "fase12/PREREG_fase12.md",
+    "sha256": "db21ee71f8342b39bcfaf78faf9ee53cd73e4bcde55e491a43b17d888f128578",
+    "locked": "2026-12-10T17:51:54Z (self-reported; the hash is committed before any phase 1.2 ball row or epsilon probe is run, so the ordering is documented in git, not attested)",
+    "locked_by": "Morten Magnusson, in chat: \u00abl\u00e5s fila\u00bb (2026-12-10); relayed by the parent session as \u00abl\u00e5s PREREG_fase12 og merge 733\u00bb. Choices V1-V4 = A: \u00abJa, A p\u00e5 alle\u00bb. DROPP-21 gives the verdict: \u00abJa, DROPP-21 d\u00f8mmer\u00bb.",
+    "reviews": [
+      "draft ce8e8e44: Opus review t_3c701cbc BLOCK 0.85",
+      "revision 2 (findings 1-2): BLOCK 0.65 -> BLOCK 0.75 (unit-dependent singularity rule) -> PASS 0.85",
+      "revision 3 (findings 3-12): BLOCK 0.7 -> PASS 0.85",
+      "recording of choices V1-V4: PASS 0.9",
+      "lock commit: PASS 0.9"
+    ],
+    "pr": "https://github.com/supertedai/EFC/pull/735 merged into wt/tdl12-prereg; EFC#733",
+    "files": [
+      {
+        "path": "fase12/PREREG_fase12.md",
+        "sha256": "db21ee71f8342b39bcfaf78faf9ee53cd73e4bcde55e491a43b17d888f128578"
+      },
+      {
+        "path": "fase12/styrke.py",
+        "sha256": "0e9d182040692a5c303ce501cedf2640b056f5aebefb2186086c485f0df6777c"
+      },
+      {
+        "path": "fase12/styrke_mc.json",
+        "sha256": "9c88185353b029c4e10c390be5866792be41c3fdf0d94f478958f1cd4e288dfe"
+      },
+      {
+        "path": "fase12/styrke_mc.py",
+        "sha256": "431312947a1a345d466c7b6ee08a010e055307126cd85470d871808b75b65f59"
+      },
+      {
+        "path": "fase12/PREREG_fase12.sha256",
+        "sha256": "48ebe929f2ca6c123423cbf02017ef1f0c1b2db4ed6bdf7f70b6ef6194e24cb8"
+      }
+    ],
+    "note": "MANIFEST.json otherwise describes the phase 1.1 deliverable set; this key only records the phase 1.2 pre-registration lock. WARNING: make_manifest.py rewrites MANIFEST.json and SHA256SUMS from scratch and would drop this key and the fase12 lines; the lock itself also stands in fase12/PREREG_fase12.sha256 and in git."
   }
 }

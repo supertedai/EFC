@@ -1,15 +1,17 @@
-# PREREG — MCP-01/02 TDL fase 1.2 · UTKAST
+# PREREG — MCP-01/02 TDL fase 1.2
 
 Kort: `t_6f7ae030` · Forfatter: claude-code (researcher-hatt) · Dato: 2026-12-10
 Forgjenger: fase 1.1 (`t_3f251f83`; rapporten oppdatert i EFC#732)
 
-> **Status: UTKAST, IKKE LÅST.** Fila er ikke hashet og står ikke i
-> `SHA256SUMS`. Reglene i §3 og §4 er et forslag. Låsing er menneskeord:
-> Morten leser, retter eller godtar, og først da hashes fila og legges i
-> `MANIFEST.json`. Ingen måling av det fase 1.2 dømmer er kjørt; det som er
-> målt før fila ble skrevet, står i §1.4. Endres en regel etter at et tall
-> foreligger, er det en ny forhåndsregistrering med egen hash, ikke en
-> retting i denne.
+> **Status: LÅST 2026-12-10 på Mortens ord, ordrett «lås fila».** Fila er
+> hashet i `fase12/PREREG_fase12.sha256`, i `SHA256SUMS` og i `MANIFEST.json`
+> (`prereg_fase12`), sammen med `styrke.py`, `styrke_mc.py` og
+> `styrke_mc.json`. Den skal ikke endres. Ingen måling av det fase 1.2 dømmer
+> er kjørt før låsing; det som er målt før fila ble skrevet, står i §1.4.
+> Endres en regel etter dette, er det en ny forhåndsregistrering med egen hash,
+> ikke en retting i denne.
+>
+> Revisjonsnotatene under beskriver hvordan utkastet ble til før låsing.
 >
 > **Revisjon 2 (2026-12-10, etter Opus-review `t_3c701cbc`, BLOCK).** To
 > blokkerende funn rettet, fortsatt ulåst: (1) §3.3 trinn 4 navngir nå
@@ -135,8 +137,9 @@ Rettelsen av RAPPORT_fase11 §3.4 hører i et eget tillegg (kort `t_3164a874`).
 | `reports/mcp01-tdl/fase11/lib_chain.py` | `f517de54715c8c98bb5532d068c5f25d9d972d510e9769416505578e5a941390` |
 | `pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py` | `79b44572d56f47247d1d286dfbef78664f318ced82664bc1ea539c2713ca07a4` |
 | `pipelines/efc/native_v2_graph/kernel/aqual.py` | `a68997ce25d76e008d91cd9552f8bccb271b4bab28d90f09e2fa311bb83c0444` |
-| `reports/mcp01-tdl/fase12/styrke.py` | hashes ved låsing, sammen med denne fila |
-| `reports/mcp01-tdl/fase12/styrke_mc.py` og `styrke_mc.json` | hashes ved låsing, sammen med denne fila |
+| `reports/mcp01-tdl/fase12/styrke.py` | `0e9d182040692a5c303ce501cedf2640b056f5aebefb2186086c485f0df6777c` |
+| `reports/mcp01-tdl/fase12/styrke_mc.py` | `431312947a1a345d466c7b6ee08a010e055307126cd85470d871808b75b65f59` |
+| `reports/mcp01-tdl/fase12/styrke_mc.json` | `9c88185353b029c4e10c390be5866792be41c3fdf0d94f478958f1cd4e288dfe` |
 | `reports/mcp01-tdl/fase11/PREREG_fase11.md` | `5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f` |
 
 Faste parametre, som i fase 1.1: `box_side = 20`, `M = 50`, `G = 1`,
@@ -203,7 +206,7 @@ optimum), uten skalering med χ².
 **Normativ implementasjon.** Funksjonene `tilpass_full` og `regel_full` (med
 kortformene `tilpass` og `regel`) i `fase12/styrke_mc.py` er regelen i dette
 avsnittet, også `RESERVE` (fire punkter) og årsakskodene for `MODELLBRUDD`, og analyseskriptet (§6)
-skal importere og bruke dem uendret. Fila hashes ved låsing (§2). Er teksten og
+skal importere og bruke dem uendret. Fila er hashet i §2. Er teksten og
 koden uenige, gjelder koden, og uenigheten skal stå i rapporten. Dermed
 avhenger dommen ikke av startverdier, optimeringsrutine eller
 implementasjonsvalg.
