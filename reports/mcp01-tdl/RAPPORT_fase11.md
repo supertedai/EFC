@@ -198,6 +198,40 @@ To tidligere bestillinger av samme jobb samme kveld (`185544e2c2c3` og
 var at 6-timerskarantenen gjelder hele filsettet, også `regnepool/manifest.json`,
 som PR #730 endret. De to kjøringene er ugyldige og siteres ikke.
 
+**Tillegg 2026-12-10 (kveld) — de diagnostiske kodingene klassifisert.** Kort
+`t_cf84613a` (pool-jobb `6d07df88cde4`, mini14) ba om en avgjørelse for hver koding
+som fortsatt avvek fra gudhi: feil i vår kode (a) eller reell matematisk forskjell (b).
+
+| Koding (gammel) | Klasse | Hva det er | Nå i jobben |
+|---|---|---|---|
+| `f` (`top_dimensional_cells=f`) | (b) | T-konstruksjonen: verdier på rutene, lavere celler får **minimum** av kofasene, 8-sammenheng. Et annet kompleks enn lower-star på hjørnene (V). | `direct_T(f)`, forventet `expected_difference` |
+| `-f` | (b), pluss (a) i sammenligningen | T-konstruksjon av superlevel-mengdene, i enheter av −f. Ble sammenlignet direkte med V(f), uten fortegnsbytte og uten H0↔H1-bytte — meningsløst slik. | `direct_T(-f)`, forventet `expected_difference`; den meningsfulle varianten er dual-sjekken under |
+| `f_padinf`, `-f_padinf` | (a) | `+inf`-kanten er en no-op: en topp-celle med +∞ kommer aldri inn i filtreringen, så utdata var bit for bit lik den upaddede (selvtesten slår det fast). Kanten som gir dualitet, er **−∞**. | Fjernet |
+
+Rettingen av (a): to nye **bindende** sjekker bygger på Alexander-dualitet
+(jf. Bleile, Garin, Heiss, Maggs & Robins 2022). Komplementet til
+sublevel-mengden av V(f) er den duale T-konstruksjonen av −f, pluss den ubegrensede
+utsiden, som er en kant som er til stede fra start (−∞). Da skal
+V(f) H0 endelig (b, d) ↔ T(−f) H1 (−d, −b), V(f) H1 ↔ T(−f) H0 endelig (−d, −b),
+og V har én essensiell H0-klasse og T én (født ved −∞), uten partner (redusert
+homologi). `dual_T(-f)_pad-inf` tester dette mot vår V(f); `dual_T(f)_pad-inf`
+tester det samme mot vår V(−f) (superlevel). Dommen krever nå at `vertices` og
+begge dual-sjekkene stemmer, og at selvtesten passerer; de to direkte
+T-sammenligningene rapporteres som `expected_difference` og teller ikke som avvik.
+
+Ny `--selftest` (håndregnede 2×2- og 3×3-tilfeller der V og T skal skille seg,
+at +∞-kant er no-op, og alle sjekker på små tilfeldige felt med og uten bånd i
+verdiene og med tilfeldig tie-break). Mutasjonsprøver: en forskjøvet død, +∞ i
+stedet for −∞ i dual-sjekken og manglende H0↔H1-bytte gir alle FAIL.
+
+Kjørt **lokalt** med gudhi 3.13.0 (ikke i poolen, ikke blindt), 32², 64², 128²:
+`vertices`, `dual_T(-f)_pad-inf` og `dual_T(f)_pad-inf` stemmer eksakt
+(`max_dev` 0.0) i H0 og H1 for ring, glatt felt og hvit støy; ingen `DEVIATION`.
+Utdata: `fase11/out/lokal_gudhi/n{32,64,128}.json`. Ingen feil i
+`lib_tdl.persistence` ble funnet; alle (a)-feilene lå i diagnostikken i
+`pool_persistens.py`. Den endrede jobben brukes av poolen først når filsettet har
+stått uendret på main i 6 timer.
+
 ### 1.4 Hva kontrollen nå er
 
 Fast terskel 0.25 er erstattet av en ensembleformulering som ble skrevet før

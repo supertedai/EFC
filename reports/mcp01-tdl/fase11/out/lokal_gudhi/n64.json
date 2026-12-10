@@ -1,0 +1,600 @@
+{
+ "fields": {
+  "ring": {
+   "checks": {
+    "direct_T(-f)": {
+     "H0": {
+      "match": false,
+      "max_dev": null,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 5,
+      "n_ours": 36,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 4060
+     },
+     "H1": {
+      "match": false,
+      "max_dev": null,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 36,
+      "n_ours": 1,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3968
+     },
+     "decides_verdict": false,
+     "expectation": "different",
+     "match": false,
+     "status": "expected_difference",
+     "why": "type (b): T = top_dimensional_cells is the dual cubical complex (values on squares, lower cells take the min of their cofaces, 8-connected), not the vertex lower-star complex; T(-f) is in addition the superlevel filtration in units of -f. Not supposed to give the V(f) diagram; see the module docstring."
+    },
+    "direct_T(f)": {
+     "H0": {
+      "match": false,
+      "max_dev": null,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 28,
+      "n_ours": 36,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 4060
+     },
+     "H1": {
+      "match": false,
+      "max_dev": 0.002267208132515578,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 1,
+      "n_ours": 1,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3968
+     },
+     "decides_verdict": false,
+     "expectation": "different",
+     "match": false,
+     "status": "expected_difference",
+     "why": "type (b): T = top_dimensional_cells is the dual cubical complex (values on squares, lower cells take the min of their cofaces, 8-connected), not the vertex lower-star complex; T(-f) is in addition the superlevel filtration in units of -f. Not supposed to give the V(f) diagram; see the module docstring."
+    },
+    "dual_T(-f)_pad-inf": {
+     "H0": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 35,
+      "n_ours": 35,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 4060
+     },
+     "H1": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 1,
+      "n_ours": 1,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3968
+     },
+     "decides_verdict": true,
+     "essential": {
+      "gudhi_H0": 1,
+      "gudhi_H1": 0,
+      "ok": true,
+      "ours_H0": 1,
+      "ours_H1": 0
+     },
+     "expectation": "identical_under_duality",
+     "match": true,
+     "status": "match"
+    },
+    "dual_T(f)_pad-inf": {
+     "H0": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 4,
+      "n_ours": 4,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 4091
+     },
+     "H1": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 28,
+      "n_ours": 28,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3941
+     },
+     "decides_verdict": true,
+     "essential": {
+      "gudhi_H0": 1,
+      "gudhi_H1": 0,
+      "ok": true,
+      "ours_H0": 1,
+      "ours_H1": 0
+     },
+     "expectation": "identical_under_duality",
+     "match": true,
+     "status": "match"
+    },
+    "vertices": {
+     "H0": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 36,
+      "n_ours": 36,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 4060
+     },
+     "H1": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 1,
+      "n_ours": 1,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3968
+     },
+     "decides_verdict": true,
+     "expectation": "identical",
+     "match": true,
+     "status": "match"
+    }
+   },
+   "ours": {
+    "0": {
+     "longest": [
+      0.016162,
+      0.016162,
+      0.017881,
+      0.017881,
+      0.017881
+     ],
+     "max_persistence": 0.017880593520380482,
+     "n_essential": 1,
+     "n_finite": 4095,
+     "n_intervals": 4096,
+     "n_positive": 35,
+     "total_persistence": 0.4120774016303964
+    },
+    "1": {
+     "longest": [
+      0.51705
+     ],
+     "max_persistence": 0.5170502947307533,
+     "n_essential": 0,
+     "n_finite": 3969,
+     "n_intervals": 3969,
+     "n_positive": 1,
+     "total_persistence": 0.5170502947307533
+    }
+   }
+  },
+  "smooth": {
+   "checks": {
+    "direct_T(-f)": {
+     "H0": {
+      "match": false,
+      "max_dev": null,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 58,
+      "n_ours": 68,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 4028
+     },
+     "H1": {
+      "match": false,
+      "max_dev": null,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 55,
+      "n_ours": 41,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3928
+     },
+     "decides_verdict": false,
+     "expectation": "different",
+     "match": false,
+     "status": "expected_difference",
+     "why": "type (b): T = top_dimensional_cells is the dual cubical complex (values on squares, lower cells take the min of their cofaces, 8-connected), not the vertex lower-star complex; T(-f) is in addition the superlevel filtration in units of -f. Not supposed to give the V(f) diagram; see the module docstring."
+    },
+    "direct_T(f)": {
+     "H0": {
+      "match": false,
+      "max_dev": null,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 55,
+      "n_ours": 68,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 4028
+     },
+     "H1": {
+      "match": false,
+      "max_dev": null,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 48,
+      "n_ours": 41,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3928
+     },
+     "decides_verdict": false,
+     "expectation": "different",
+     "match": false,
+     "status": "expected_difference",
+     "why": "type (b): T = top_dimensional_cells is the dual cubical complex (values on squares, lower cells take the min of their cofaces, 8-connected), not the vertex lower-star complex; T(-f) is in addition the superlevel filtration in units of -f. Not supposed to give the V(f) diagram; see the module docstring."
+    },
+    "dual_T(-f)_pad-inf": {
+     "H0": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 67,
+      "n_ours": 67,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 4028
+     },
+     "H1": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 41,
+      "n_ours": 41,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3928
+     },
+     "decides_verdict": true,
+     "essential": {
+      "gudhi_H0": 1,
+      "gudhi_H1": 0,
+      "ok": true,
+      "ours_H0": 1,
+      "ours_H1": 0
+     },
+     "expectation": "identical_under_duality",
+     "match": true,
+     "status": "match"
+    },
+    "dual_T(f)_pad-inf": {
+     "H0": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 67,
+      "n_ours": 67,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 4028
+     },
+     "H1": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 43,
+      "n_ours": 43,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3926
+     },
+     "decides_verdict": true,
+     "essential": {
+      "gudhi_H0": 1,
+      "gudhi_H1": 0,
+      "ok": true,
+      "ours_H0": 1,
+      "ours_H1": 0
+     },
+     "expectation": "identical_under_duality",
+     "match": true,
+     "status": "match"
+    },
+    "vertices": {
+     "H0": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 68,
+      "n_ours": 68,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 4028
+     },
+     "H1": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 41,
+      "n_ours": 41,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3928
+     },
+     "decides_verdict": true,
+     "expectation": "identical",
+     "match": true,
+     "status": "match"
+    }
+   },
+   "ours": {
+    "0": {
+     "longest": [
+      0.38458,
+      0.397301,
+      0.402164,
+      0.41178,
+      0.468167
+     ],
+     "max_persistence": 0.468167129121067,
+     "n_essential": 1,
+     "n_finite": 4095,
+     "n_intervals": 4096,
+     "n_positive": 67,
+     "total_persistence": 6.132772492180779
+    },
+    "1": {
+     "longest": [
+      0.235072,
+      0.249823,
+      0.293232,
+      0.336841,
+      0.396106
+     ],
+     "max_persistence": 0.39610610217382036,
+     "n_essential": 0,
+     "n_finite": 3969,
+     "n_intervals": 3969,
+     "n_positive": 41,
+     "total_persistence": 3.7771346831790362
+    }
+   }
+  },
+  "white": {
+   "checks": {
+    "direct_T(-f)": {
+     "H0": {
+      "match": false,
+      "max_dev": null,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 474,
+      "n_ours": 861,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3235
+     },
+     "H1": {
+      "match": false,
+      "max_dev": null,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 794,
+      "n_ours": 436,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3533
+     },
+     "decides_verdict": false,
+     "expectation": "different",
+     "match": false,
+     "status": "expected_difference",
+     "why": "type (b): T = top_dimensional_cells is the dual cubical complex (values on squares, lower cells take the min of their cofaces, 8-connected), not the vertex lower-star complex; T(-f) is in addition the superlevel filtration in units of -f. Not supposed to give the V(f) diagram; see the module docstring."
+    },
+    "direct_T(f)": {
+     "H0": {
+      "match": false,
+      "max_dev": null,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 450,
+      "n_ours": 861,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3235
+     },
+     "H1": {
+      "match": false,
+      "max_dev": null,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 773,
+      "n_ours": 436,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3533
+     },
+     "decides_verdict": false,
+     "expectation": "different",
+     "match": false,
+     "status": "expected_difference",
+     "why": "type (b): T = top_dimensional_cells is the dual cubical complex (values on squares, lower cells take the min of their cofaces, 8-connected), not the vertex lower-star complex; T(-f) is in addition the superlevel filtration in units of -f. Not supposed to give the V(f) diagram; see the module docstring."
+    },
+    "dual_T(-f)_pad-inf": {
+     "H0": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 860,
+      "n_ours": 860,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3235
+     },
+     "H1": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 436,
+      "n_ours": 436,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3533
+     },
+     "decides_verdict": true,
+     "essential": {
+      "gudhi_H0": 1,
+      "gudhi_H1": 0,
+      "ok": true,
+      "ours_H0": 1,
+      "ours_H1": 0
+     },
+     "expectation": "identical_under_duality",
+     "match": true,
+     "status": "match"
+    },
+    "dual_T(f)_pad-inf": {
+     "H0": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 835,
+      "n_ours": 835,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3260
+     },
+     "H1": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 414,
+      "n_ours": 414,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3555
+     },
+     "decides_verdict": true,
+     "essential": {
+      "gudhi_H0": 1,
+      "gudhi_H1": 0,
+      "ok": true,
+      "ours_H0": 1,
+      "ours_H1": 0
+     },
+     "expectation": "identical_under_duality",
+     "match": true,
+     "status": "match"
+    },
+    "vertices": {
+     "H0": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 861,
+      "n_ours": 861,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3235
+     },
+     "H1": {
+      "match": true,
+      "max_dev": 0.0,
+      "n_essential_gudhi": 0,
+      "n_essential_ours": 0,
+      "n_gudhi": 436,
+      "n_ours": 436,
+      "zero_dropped_gudhi": 0,
+      "zero_dropped_ours": 3533
+     },
+     "decides_verdict": true,
+     "expectation": "identical",
+     "match": true,
+     "status": "match"
+    }
+   },
+   "ours": {
+    "0": {
+     "longest": [
+      0.456005,
+      0.467225,
+      0.47883,
+      0.48148,
+      0.490934
+     ],
+     "max_persistence": 0.4909344622884907,
+     "n_essential": 1,
+     "n_finite": 4095,
+     "n_intervals": 4096,
+     "n_positive": 860,
+     "total_persistence": 115.20915619940874
+    },
+    "1": {
+     "longest": [
+      0.38142,
+      0.387715,
+      0.431655,
+      0.437866,
+      0.474817
+     ],
+     "max_persistence": 0.4748173259606796,
+     "n_essential": 0,
+     "n_finite": 3969,
+     "n_intervals": 3969,
+     "n_positive": 436,
+     "total_persistence": 53.36100713175835
+    }
+   }
+  }
+ },
+ "gudhi_version": "3.13.0",
+ "job": "tdl11_gudhi",
+ "kjort": {
+  "dato": "2026-12-10",
+  "gudhi": "3.13.0",
+  "hvor": "lokalt (macOS, utenfor poolen)",
+  "merk": "ikke en pool-kjoring; ikke blind"
+ },
+ "n_grid": 64,
+ "selftest": {
+  "hand_T_one_component": true,
+  "hand_V_loop": true,
+  "hand_V_two_components": true,
+  "hand_dual_loop_is_T_H0": true,
+  "hand_gudhi_vertices_agrees": true,
+  "pass": true,
+  "plus_inf_pad_is_noop": true,
+  "random_fields_no_deviation": true
+ },
+ "summary": {
+  "compared": "finite pairs with persistence > 1e-10, and essential pairs by birth; zero-length pairs dropped on both sides; dual checks map (b,d)->(-d,-b) and swap H0<->H1",
+  "deciding_checks": [
+   "vertices",
+   "dual_T(-f)_pad-inf",
+   "dual_T(f)_pad-inf"
+  ],
+  "deviations": [],
+  "expected_differences": [
+   "direct_T(f)",
+   "direct_T(-f)"
+  ],
+  "explanation_required": "a DEVIATION in any check means a bug in our code or in the mapping and must be explained before any phase-1.1 diagram is quoted; expected_difference is the documented type-(b) difference between the vertex and the top-cell complex",
+  "primary_encoding": "vertices",
+  "primary_match": true,
+  "selftest_pass": true,
+  "status_per_check": {
+   "direct_T(-f)": [
+    "expected_difference"
+   ],
+   "direct_T(f)": [
+    "expected_difference"
+   ],
+   "dual_T(-f)_pad-inf": [
+    "match"
+   ],
+   "dual_T(f)_pad-inf": [
+    "match"
+   ],
+   "vertices": [
+    "match"
+   ]
+  },
+  "verdict": "PASS"
+ }
+}
