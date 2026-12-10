@@ -353,7 +353,10 @@ og N ≤ 31 kan de to ikke skilles, og ingen av dem er i dag avvist.
 **Tillegg 2026-12-10 — N = 41 og N = 51 fra poolen.** To separate pool-jobber,
 samme `box_side = 20`, `a₀ = 2.0`, samme randbetingelse. Radene regnes av
 `pool_fluks.py` med samme `lib_flux.py`, `lib_tdl.py` og `kernel/aqual.py`
-(blobene står i postenes `proveniens`, identiske i de to jobbene). Det er de
+(blobene står i postenes `proveniens` og er identiske i de to jobbene). Selve
+`pool_fluks.py` er **ikke** samme blob (`857beb90` mot `70046cec`): N = 51-jobben
+har driveren fra PR #729, med tidsbudsjett og delresultat. Radberegningen
+(`compute_row`) er den samme kodeveien i begge. Det er de
 samme bibliotekene som ga N ≤ 31 over, men gjennom en annen driver, og N ≤ 31 er
 ikke kjørt om i poolen.
 
@@ -392,8 +395,13 @@ Hva tallene viser, uten dom:
   vinduet.
 - P3a-face ble falsifisert på stigen 15–31, og den dommen står (§0). PREREG
   definerer P3a på hele stigen, og ingen pool-jobb har kjørt 21–51 i én kjøring.
-  N = 51 er dessuten ufullstendig, så jobbene setter selv `IKKE EVALUERBAR` på
-  P3a–c. **Ingen ny forhåndsregistrert dom er satt her.** Om tallene over endrer
+  N = 51-posten (`a04c62b80632`) setter selv `IKKE EVALUERBAR` på P3a–c.
+  **N = 41-posten (`ff0ee38c6190`) inneholder derimot `FAIL` på P3a-edge og
+  P3a-face og `PASS` på P3c.** Den eldre driveren regnet P3a på ett enkelt punkt
+  (`exponent_p` 3.89 med `fit_r2` 1.0, og `fit_r2` −7.9e269 for face). Det er
+  ikke målinger, og de to P3a-dommene er ugyldige. Det var nettopp denne feilen
+  PR #729 rettet. P3c er definert ved én N og kan formelt regnes ved N = 41, men
+  den regnes heller ikke her. **Ingen ny forhåndsregistrert dom er satt her.** Om tallene over endrer
   svaret på kortets spørsmål, er forskerens vurdering, ikke denne rapportens.
 - `max|∇·j|/max|j|` fortsetter å falle med N (centred edge 0.95 → 0.397 →
   0.202 for N = 31, 41, 51). Det er en egen størrelse og ikke den koeksakte
@@ -614,8 +622,11 @@ slik i fase 2.
 Tre gyldige kjøringer står i `fase11/out/pool/`: `1bd56625cef4` (gudhi, §1.3),
 `ff0ee38c6190` (N = 41) og `a04c62b80632` (N = 51, tre av fire rader, §3.2). Den
 fulle N-sveipen 21–51 i én jobb (`tdl11_fluks` med `nmax=51`) er **ikke** kjørt.
-En N = 51-rad tar ≈ 1600 s, og fire rader går ikke innenfor poolens grense på
-6600 s, så den jobben får ikke plass slik den er definert. Teksten under beskriver
+N = 51-jobben ble stoppet av skriptets eget budsjett på 6300 s, på cpu11, med
+≈ 1600 s per rad. På cpu11 får fire N = 51-rader alene knapt plass, og den fulle
+sveipen gjør det ikke. På mini14 tok en N = 41-rad ≈ 380 s. Hvor lang tid en
+N = 51-rad tar der, er ikke målt, så om den fulle sveipen får plass innenfor
+poolens grense på 6600 s på den noden, er uavklart. Teksten under beskriver
 tilstanden 2026-12-08 og står uendret.
 
 **Poolen er ikke brukt.** ADR-132 krever merge til `main` + 6 timers karantene,
@@ -701,7 +712,9 @@ python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_fluks --param nma
    null, P3b er forenlig med begge. Krever N = 41 og 51 — pool.
    *Tillegg 2026-12-10:* N = 41 og 51 er målt (§3.2, N = 51 uten dipole face).
    Ingen arm flater ut, og den lokale `p` øker med N. Ingen forhåndsregistrert
-   dom er satt på de nye punktene. Vurderingen er forskerens.
+   dom er satt på de nye punktene. P3a-`FAIL` og P3c-`PASS` i N = 41-posten
+   kommer fra en ugyldig ettpunkts-evaluering (§3.2). Vurderingen er
+   forskerens.
 
 **Fire ting jeg ville gjort annerledes i en fase 2:**
 
