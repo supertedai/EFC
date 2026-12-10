@@ -15,7 +15,8 @@ Forgjenger: fase 1.1 (`t_3f251f83`; rapporten oppdatert i EFC#732)
 > blokkerende funn rettet, fortsatt ulåst: (1) §3.3 trinn 4 navngir nå
 > tilpasningen som gir dommen etter en godkjent `DROPP-21`, og tilpasningen er
 > definert som det globale χ²-minimum med faste vekter fra de målte verdiene,
-> så ett datasett gir én dom; (2) §3.5 tabell B og C er regnet på nytt med en
+> med `styrke_mc.py` (`tilpass`, `regel`) som normativ implementasjon, så ett
+> datasett gir én dom; (2) §3.5 tabell B og C er regnet på nytt med en
 > Monte Carlo av hele regelen (`styrke_mc.py`) i stedet for lineariseringen, og
 > cellene der 80 % styrke ikke kan nås, er merket uoppnåelig. Funn 3–12 i
 > reviewet er ikke behandlet her.
@@ -179,11 +180,18 @@ Vektet minste kvadraters tilpasning av `f = c + C·h^p` (tre parametre) til
 punktene ved N = 21–61, med vekt `1/(ε·f_i)²`, der `f_i` er den målte verdien
 (vektene er faste og itereres ikke). Tilpasningen er det **globale** minimum av
 χ² over `p ∈ (0, 6]`: for fast `p` er `c` og `C` lineære og løses eksakt, så
-χ² profileres over `p` (gitter 0.005–6 med steg 0.025) og minimum etterpoleres
-lokalt rundt beste gitterpunkt. Dermed avhenger `ĉ` ikke av startverdier eller
-optimeringsrutine. Usikkerheten `σ_c` på `ĉ` tas fra den lineariserte
-kovariansen (jakobianen `[1, h^p, C·h^p·ln h]` i optimum), uten skalering med
-χ².
+χ² profileres over `p` på 241 jevnt fordelte punkter fra 0.005 til 6.0
+(begge med), og minimum etterpoleres med gyllent snitt i intervallet mellom
+nabopunktene til beste gitterpunkt, 30 iterasjoner. Usikkerheten `σ_c` på `ĉ`
+tas fra den lineariserte kovariansen (jakobianen `[1, h^p, C·h^p·ln h]` i
+optimum), uten skalering med χ².
+
+**Normativ implementasjon.** Funksjonene `tilpass` og `regel` i
+`fase12/styrke_mc.py` er regelen i dette avsnittet, og analyseskriptet (§6)
+skal importere og bruke dem uendret. Fila hashes ved låsing (§2). Er teksten og
+koden uenige, gjelder koden, og uenigheten skal stå i rapporten. Dermed
+avhenger dommen ikke av startverdier, optimeringsrutine eller
+implementasjonsvalg.
 
 En rad med `converged = False` regnes som manglende.
 
@@ -203,8 +211,8 @@ En rad med `converged = False` regnes som manglende.
    (eller `RESERVE`), eller `DROPP-21`-tilpasningen når trinn 3 ble brukt og
    besto. En tilpasning som har feilet trinn 2, brukes aldri til dom, til
    `c_max` (§3.4) eller til tallene i §7; `ĉ`, `σ_c`, `p̂` og χ² kommer alltid
-   fra den samme, godkjente tilpasningen. `f(fineste)` er `f(61)`, også etter
-   `DROPP-21`, og `f(51)` i `RESERVE`. Reglene, i denne rekkefølgen:
+   fra den samme, godkjente tilpasningen. `f(fineste)` er den **målte**
+   `f(61)`, også etter `DROPP-21`, og den målte `f(51)` i `RESERVE`. Reglene, i denne rekkefølgen:
    - `KONSTANT` hvis `ĉ − 2σ_c > 0`.
    - ellers `NULL-FORENLIG` hvis `ĉ + 2σ_c < 0.25·f(fineste)`.
    - ellers `UAVKLART`.
@@ -213,15 +221,15 @@ En rad med `converged = False` regnes som manglende.
 og kan være korrelert mellom N. Vernet mot det er χ²-testen i trinn 2, ikke
 `σ_c`.
 
-`p` begrenses til `(0, 6]`. Ligger det globale minimum på en av gitterets
-ytterpunkter (`p = 6` eller `p = 0.005`, det vil si `p → 0`), eller lar
-tilpasningen seg ikke regne ut (singulær kovarians), behandles det som at
-trinn 2 feilet for den tilpasningen.
+`p` begrenses til `(0, 6]`. Ligger det beste gitterpunktet på et av
+ytterpunktene (`p = 6.0` eller `p = 0.005`, det vil si `p → 0`), eller er
+`JᵀWJ` singulær (kondisjonstall over 1e12, eller ikke-endelige tall), behandles
+det som at trinn 2 feilet for den tilpasningen.
 
 Hvorfor trinn 4 må navngi tilpasningen: etter en godkjent `DROPP-21` finnes to
 tilpasninger, og de kan gi motsatt dom. Eksempel uten støy (`c = 0`, `p = 1`,
 ε = 3e‑3, N = 21-punktet 90 % for høyt): femtpunktstilpasningen feiler trinn 2
-med χ² ≈ 10³ og ville gitt `KONSTANT`, fordi det dårlige grove punktet tvinger
+med χ² ≈ 1.6·10³ og ville gitt `KONSTANT`, fordi det dårlige grove punktet tvinger
 en stor `p̂` og en kunstig liten `σ_c`; `DROPP-21` gir χ² = 0 og
 `NULL-FORENLIG`. Regelen over gir `NULL-FORENLIG` (tallene i
 `fase12/styrke_mc.json`, `demo_dropp21`).
@@ -237,7 +245,9 @@ To beregninger, begge på syntetiske kurver `f = c + C·h^p` med uavhengig
 relativ støy ε på hvert punkt, ingen data. Grensene er skalert mot det fineste
 punktet i tilpasningen.
 
-- `fase12/styrke.py`: linearisert kovarians. Gir bare tabell A.
+- `fase12/styrke.py`: linearisert kovarians. Gir bare tabell A. `RESERVE`- og
+  `DROPP-21`-kolonnene der er bare linearisert og dermed optimistiske i den
+  svake enden, slik tabell B viser for femtpunktstilpasningen.
 - `fase12/styrke_mc.py`: Monte Carlo av **hele regelen i §3.3** (global
   tilpasning, χ²-port, `DROPP-21`, dom fra den godkjente tilpasningen),
   20 000 trekk per punkt, sann `c/f(61)` i steg på 0.01 fra 0 til 0.95, frø
@@ -269,9 +279,11 @@ målte styrke og hvor den ligger står i parentes.
 | 1.5 | fra 0.02 | fra 0.04 | fra 0.13 | fra 0.02 | fra 0.06 | fra 0.19 |
 | 2.0 | fra 0.01 | fra 0.03 | fra 0.09 | fra 0.02 | fra 0.04 | fra 0.13 |
 
-Styrken er ikke monoton i `c`. Med relativ støy vokser den absolutte støyen på
-de grove punktene når `c` vokser, så kurven `h^p` blir vanskeligere å skille
-fra konstanten, og styrken topper seg og faller igjen. «Minste `c`» betyr
+Styrken er ikke monoton i `c`. Når `c` vokser, blir den målte kurven flatere
+i forhold til støyen, og `p̂` blir dårlig bestemt. I de svake cellene havner
+da det globale minimum ofte på en `p`-grense, oftest `p → 0`, og regelen
+sender arma til `MODELLBRUDD` (§3.3). Styrken topper seg derfor og faller
+igjen. «Minste `c`» betyr
 derfor ikke «alle `c` over». 50 %-kolonnene stemmer med lineariseringen
 (`c > 2σ_c`); 80 %-kolonnene ligger høyere enn lineariseringen (`c > 2.84σ_c`)
 ga i den svake enden (ε = 1e‑2, eller `p = 0.5`), og i de to cellene som er
@@ -288,8 +300,13 @@ falsk `KONSTANT` / andelen `NULL-FORENLIG`, i prosent per arm.
 | 1.5 | 2.4 / 97.1 | 2.6 / 96.9 | 3.3 / 96.2 |
 | 2.0 | 2.6 / 96.9 | 2.7 / 96.9 | 3.2 / 96.3 |
 
-Under riktig modell går 0.3–0.6 % av trekkene via `DROPP-21`, og 0.4–0.8 %
-ender som `MODELLBRUDD`.
+Når den sanne konstanten er 0, går 0.3–0.6 % av trekkene via `DROPP-21`, og
+0.4–0.8 % ender som `MODELLBRUDD`. Ved stor `c` er andelene langt høyere selv
+om modellen holder: ved `c/f(61) = 0.95` er `MODELLBRUDD` 38 %, 24 % og 15 %
+(og `DROPP-21` 13 %, 11 % og 10 %) for `p = 0.5`/ε = 1e‑2, `p = 0.7`/ε = 1e‑2
+og `p = 0.5`/ε = 3e‑3, og under 1 % i cellene med `p ≥ 1.5`. Et `MODELLBRUDD`
+eller en `DROPP-21` betyr altså ikke alene at `c + C·h^p` er feil modell; i de
+svake cellene kan det være en stor konstant (dette gjelder også Q3, §4.2).
 
 Lesning: ved ε = 3e‑3 og `p = 0.7` finner designet en konstant på 19 % av
 `f(61)` eller mer med minst 80 % sannsynlighet (på 17 %: 75 %), og når den
@@ -304,7 +321,7 @@ rapporten si at designet ikke hadde 80 % styrke for noen `c` i den arma.
 **Falsk alarm.** Andelen falsk `KONSTANT` per arm er ikke fast. Den er
 2.4–3.1 % ved ε = 1e‑3, men vokser når ε vokser og `p` minker, opp til 7.8 %
 (tabell C). Med to centred-armer er sjansen for at kontrollen i §4.1 feiler av
-tilfeldighet alene derfor omtrent 5–6 % ved ε ≤ 3e‑3 og `p ≥ 0.7`, og opp mot
+tilfeldighet alene derfor omtrent 5–7 % ved ε ≤ 3e‑3 og `p ≥ 0.7`, og opp mot
 15 % i den svakeste cellen. Den samme andelen gjelder en falsk `KONSTANT` i en
 dipole-arm, altså i den retningen som støtter H_mek.
 

@@ -12,7 +12,11 @@ z ~ N(0, 1) uavhengig. Regelen kjoeres slik §3.3 staar:
      feiler den ogsaa -> MODELLBRUDD;
   4. dom fra den tilpasningen som besto trinn 2, med f(61) som skala:
      KONSTANT hvis c - 2s > 0, ellers NULL-FORENLIG hvis c + 2s < 0.25 f(61), ellers UAVKLART.
-  s = sigma_c fra den lineariserte kovariansen inv(J^T W J), J = [1, h^p, C h^p ln h].
+  s = sigma_c fra den lineariserte kovariansen inv(J^T W J), J = [1, h^p, C h^p ln h];
+  kondisjonstall for J^T W J over 1e12 = singulaer = trinn 2 feilet.
+
+Funksjonene tilpass() og regel() er den normative implementasjonen av §3.3:
+analyseskriptet skal importere og bruke dem uendret (filen hashes ved laasing).
 
 Bruk: python3 styrke_mc.py [--n 20000] [--seed 20261210]
 Utdata: tabellene i §3.5 (stdout) og styrke_mc.json ved siden av skriptet.
@@ -74,9 +78,14 @@ def tilpass(fo, eps, h):
     c, C, x2min = _lin(fo, w, hp)
     J = np.stack([np.ones_like(hp), hp, C[:, None] * hp * lnh[None, :]], 2)
     A = np.einsum("nki,nk,nkj->nij", J, w, J)
-    cov = np.linalg.pinv(A)
-    sc = np.sqrt(np.abs(cov[:, 0, 0]))
-    return c, sc, p, x2min, grense
+    # Singulaer kovarians (kondisjonstall > 1e12 eller ikke-endelig) = trinn 2 feilet.
+    with np.errstate(all="ignore"):
+        kond = np.linalg.cond(A)
+        singul = ~np.isfinite(kond) | (kond > 1e12)
+        cov = np.linalg.inv(np.where(singul[:, None, None], np.eye(3), A))
+        sc = np.sqrt(cov[:, 0, 0])
+    singul |= ~np.isfinite(sc) | ~np.isfinite(c)
+    return c, sc, p, x2min, grense | singul
 
 
 def dom(c, sc, ff):
