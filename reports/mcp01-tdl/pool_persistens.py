@@ -281,6 +281,10 @@ def selftest():
     check("hand_dual_loop_is_T_H0", _dual_map(t[0]) == [(0.0, 1.0)])
     check("hand_dual_essential_is_T_H1",
           _dual_map(t[1], finite_only=False) == [(0.0, np.inf)])
+    r = compare_dual(ours, t)
+    check("hand_compare_dual_counts_essential_partner",
+          r["match"] and r["H0"]["n_essential_ours"] == 1
+          and r["H0"]["n_essential_gudhi"] == 1)
 
     # 3. +inf padding is a no-op in gudhi (why f_padinf/-f_padinf were removed)
     rng = np.random.default_rng(7)
