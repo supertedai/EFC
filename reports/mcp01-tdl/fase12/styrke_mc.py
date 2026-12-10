@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Monte Carlo av hele domsregelen i PREREG_fase12 §3.3, paa syntetiske kurver. Ingen data.
+
+Sann kurve f = c + C h^p (C = 1), c = crel * f(61). Maalt f_i = f_true_i (1 + eps z_i),
+z ~ N(0, 1) uavhengig. Regelen kjoeres slik §3.3 staar:
+
+  1. vekter 1/(eps f_i)^2 med den maalte f_i, faste;
+  2. tilpasningen er det globale minimum av chi2 over p i (0, 6]: profil i p
+     (for fast p er c og C lineaere), deretter gyllent snitt rundt beste gitterpunkt;
+     minimum paa gitterets ytterpunkt = p paa en grense = trinn 2 feilet;
+  3. chi2 over 1 %-grensen (9.21 for 5 pkt) -> DROPP-21 paa N = 31-61 (grense 6.63);
+     feiler den ogsaa -> MODELLBRUDD;
+  4. dom fra den tilpasningen som besto trinn 2, med f(61) som skala:
+     KONSTANT hvis c - 2s > 0, ellers NULL-FORENLIG hvis c + 2s < 0.25 f(61), ellers UAVKLART.
+  s = sigma_c fra den lineariserte kovariansen inv(J^T W J), J = [1, h^p, C h^p ln h].
+
+Bruk: python3 styrke_mc.py [--n 20000] [--seed 20261210]
+Utdata: tabellene i §3.5 (stdout) og styrke_mc.json ved siden av skriptet.
+"""
+import argparse
+import json
+import os
+from concurrent.futures import ProcessPoolExecutor
+
+import numpy as np
+from scipy.stats import chi2 as chi2dist
+
+NS = np.array([21, 31, 41, 51, 61])
+H = 20.0 / (NS - 1)
+P_GRID = np.linspace(0.005, 6.0, 241)
+GRENSE5 = float(chi2dist.ppf(0.99, 2))  # 9.21
+GRENSE4 = float(chi2dist.ppf(0.99, 1))  # 6.63
+DOMMER = ("KONSTANT", "NULL-FORENLIG", "UAVKLART", "MODELLBRUDD")
+
+
+def _lin(fo, w, hp):
+    """Vektet minste kvadrater for f = c + C hp ved fast p. fo, w: (n, k); hp: (k,) eller (n, k)."""
+    hp = np.broadcast_to(hp, fo.shape)
+    s0, s1, s2 = w.sum(1), (w * hp).sum(1), (w * hp * hp).sum(1)
+    t0, t1 = (w * fo).sum(1), (w * fo * hp).sum(1)
+    det = s0 * s2 - s1 * s1
+    c = (s2 * t0 - s1 * t1) / det
+    C = (s0 * t1 - s1 * t0) / det
+    r = fo - c[:, None] - C[:, None] * hp
+    return c, C, (w * r * r).sum(1)
+
+
+def tilpass(fo, eps, h):
+    """Globalt chi2-minimum over p i (0, 6]. Returnerer c, sigma_c, p, chi2, grensetreff."""
+    w = 1.0 / (eps * fo) ** 2
+    lnh = np.log(h)
+    hp = h[None, :] ** P_GRID[:, None]  # (G, k)
+    wf = w * fo
+    s0, t0 = w.sum(1)[:, None], wf.sum(1)[:, None]
+    s1, s2, t1 = w @ hp.T, w @ (hp * hp).T, wf @ hp.T  # (n, G)
+    det = s0 * s2 - s1 * s1
+    c = (s2 * t0 - s1 * t1) / det
+    C = (s0 * t1 - s1 * t0) / det
+    x2 = (wf * fo).sum(1)[:, None] - c * t0 - C * t1
+    k = np.argmin(x2, 1)
+    grense = (k == 0) | (k == P_GRID.size - 1)
+    a = P_GRID[np.clip(k - 1, 0, None)]
+    b = P_GRID[np.clip(k + 1, None, P_GRID.size - 1)]
+    g = (np.sqrt(5) - 1) / 2
+    for _ in range(30):
+        x1, x3 = b - g * (b - a), a + g * (b - a)
+        f1 = _lin(fo, w, h[None, :] ** x1[:, None])[2]
+        f3 = _lin(fo, w, h[None, :] ** x3[:, None])[2]
+        lo = f1 < f3
+        b = np.where(lo, x3, b)
+        a = np.where(lo, a, x1)
+    p = 0.5 * (a + b)
+    hp = h[None, :] ** p[:, None]
+    c, C, x2min = _lin(fo, w, hp)
+    J = np.stack([np.ones_like(hp), hp, C[:, None] * hp * lnh[None, :]], 2)
+    A = np.einsum("nki,nk,nkj->nij", J, w, J)
+    cov = np.linalg.pinv(A)
+    sc = np.sqrt(np.abs(cov[:, 0, 0]))
+    return c, sc, p, x2min, grense
+
+
+def dom(c, sc, ff):
+    return np.where(c - 2 * sc > 0, 0, np.where(c + 2 * sc < 0.25 * ff, 1, 2))
+
+
+def regel(fo, eps):
+    """Hele §3.3 paa fem punkter. Returnerer domskode per drag og om DROPP-21 ble brukt."""
+    c5, s5, _, x5, g5 = tilpass(fo, eps, H)
+    ok5 = (~g5) & (x5 <= GRENSE5)
+    c4, s4, _, x4, g4 = tilpass(fo[:, 1:], eps, H[1:])
+    ok4 = (~g4) & (x4 <= GRENSE4)
+    ff = fo[:, -1]  # f(61), det fineste maalte punktet, i begge tilpasningene
+    d = np.where(ok5, dom(c5, s5, ff), np.where(ok4, dom(c4, s4, ff), 3))
+    return d, (~ok5) & ok4
+
+
+def kjoer(p, crel, eps, n, rng):
+    ff = H[-1] ** p / (1 - crel)
+    ft = crel * ff + H ** p
+    fo = ft[None, :] * (1 + eps * rng.standard_normal((n, H.size)))
+    d, brukt21 = regel(fo, eps)
+    return np.bincount(d, minlength=4) / n, brukt21.mean()
+
+
+def _kurve(arg):
+    p, e, CR, n, frø = arg
+    rng = np.random.default_rng(frø)
+    return [[float(cr)] + [float(x) for x in fr] + [float(b21)]
+            for cr in CR for fr, b21 in [kjoer(p, cr, e, n, rng)]]
+
+
+def demo_dropp21(faktor=1.9):
+    """Gjennomgangens type eksempel: c = 0, p = 1, eps = 3e-3, N = 21-punktet for hoeyt, ingen stoey."""
+    eps = 3e-3
+    fo = (H ** 1.0)[None, :].copy()
+    fo[0, 0] *= faktor
+    ff = fo[0, -1]
+    ut = {"faktor_N21": faktor}
+    for navn, sl, gr in (("fem_punkter", slice(None), GRENSE5), ("dropp21", slice(1, None), GRENSE4)):
+        c, s, p, x, g = tilpass(fo[:, sl], eps, H[sl])
+        ut[navn] = {"c/f61": float(c[0] / ff), "2s/f61": float(2 * s[0] / ff), "p": float(p[0]),
+                    "chi2": float(x[0]), "grense": gr, "p_paa_grense": bool(g[0]),
+                    "dom_hvis_denne_brukes": DOMMER[int(dom(c, s, ff)[0])]}
+    ut["regelens_dom"] = DOMMER[int(regel(fo, eps)[0][0])]
+    return ut
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n", type=int, default=20000)
+    ap.add_argument("--seed", type=int, default=20261210)
+    a = ap.parse_args()
+    PS, EPS = (0.5, 0.7, 1.0, 1.5, 2.0), (1e-3, 3e-3, 1e-2)
+    CR = np.round(np.arange(0.0, 0.96, 0.01), 2)
+    ut = {"n": a.n, "seed": a.seed, "grenser": [GRENSE5, GRENSE4],
+          "kolonner": ["c/f61", "KONSTANT", "NULL-FORENLIG", "UAVKLART", "MODELLBRUDD", "DROPP-21 brukt"],
+          "kurver": {}}
+    jobber = [(p, e) for p in PS for e in EPS]
+    frø = np.random.SeedSequence(a.seed).spawn(len(jobber))
+    with ProcessPoolExecutor() as ex:
+        res = ex.map(_kurve, [(p, e, CR, a.n, f) for (p, e), f in zip(jobber, frø)])
+        for (p, e), rad in zip(jobber, res):
+            ut["kurver"]["%g|%g" % (p, e)] = rad
+    ut["demo_dropp21"] = demo_dropp21()
+
+    def intervall(rad, mal):
+        over = [r[0] for r in rad if r[1] >= mal]
+        mx = max(rad, key=lambda r: r[1])
+        if not over:
+            return "uoppn. (maks %d %% ved %.2f)" % (round(100 * mx[1]), mx[0])
+        lo, hi = min(over), max(over)
+        return "%.2f–%s" % (lo, "%.2f" % hi if hi < CR[-1] else "")
+
+    print("c = 0: andel falsk KONSTANT / NULL-FORENLIG / DROPP-21 brukt, per eps")
+    for p in PS:
+        print(p, ["%.3f/%.3f/%.3f" % (r[1], r[2], r[5]) for r in
+                  (ut["kurver"]["%g|%g" % (p, e)][0] for e in EPS)])
+    for mal in (0.5, 0.8):
+        print("P(KONSTANT) >= %d %%: c/f61 der det holder, per eps" % (100 * mal))
+        for p in PS:
+            print(p, [intervall(ut["kurver"]["%g|%g" % (p, e)], mal) for e in EPS])
+    print("DROPP-21-demo:", json.dumps(ut["demo_dropp21"], indent=1, ensure_ascii=False))
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "styrke_mc.json"), "w") as fh:
+        json.dump(ut, fh, indent=1, ensure_ascii=False)
+
+
+if __name__ == "__main__":
+    main()

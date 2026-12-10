@@ -10,6 +10,15 @@ Forgjenger: fase 1.1 (`t_3f251f83`; rapporten oppdatert i EFC#732)
 > målt før fila ble skrevet, står i §1.4. Endres en regel etter at et tall
 > foreligger, er det en ny forhåndsregistrering med egen hash, ikke en
 > retting i denne.
+>
+> **Revisjon 2 (2026-12-10, etter Opus-review `t_3c701cbc`, BLOCK).** To
+> blokkerende funn rettet, fortsatt ulåst: (1) §3.3 trinn 4 navngir nå
+> tilpasningen som gir dommen etter en godkjent `DROPP-21`, og tilpasningen er
+> definert som det globale χ²-minimum med faste vekter fra de målte verdiene,
+> så ett datasett gir én dom; (2) §3.5 tabell B og C er regnet på nytt med en
+> Monte Carlo av hele regelen (`styrke_mc.py`) i stedet for lineariseringen, og
+> cellene der 80 % styrke ikke kan nås, er merket uoppnåelig. Funn 3–12 i
+> reviewet er ikke behandlet her.
 
 ---
 
@@ -97,8 +106,8 @@ Rettelsen av RAPPORT_fase11 §3.4 hører i et eget tillegg (kort `t_3164a874`).
 2. Røyktest av et ekte kuledomene: `sphere_r`, `R = 9`, `N = 11` (ikke i
    stigen), centred edge. Konvergerte på 14 iterasjoner; største aktive `r` er
    8.94. **`coexact_fraction` ble ikke regnet ut.**
-3. Styrkeberegningen i §3.5 (`fase12/styrke.py`). Den er regnet på syntetiske
-   kurver, ikke på data.
+3. Styrkeberegningen i §3.5 (`fase12/styrke.py` og `fase12/styrke_mc.py`).
+   Den er regnet på syntetiske kurver, ikke på data.
 4. Kildevolumet til den binære kula med `r < 2` ved N = 21–61 (§3.1), talt
    på gitteret. Ingen løsning.
 5. Fil-hasher (§2).
@@ -116,6 +125,7 @@ Rettelsen av RAPPORT_fase11 §3.4 hører i et eget tillegg (kort `t_3164a874`).
 | `pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py` | `79b44572d56f47247d1d286dfbef78664f318ced82664bc1ea539c2713ca07a4` |
 | `pipelines/efc/native_v2_graph/kernel/aqual.py` | `a68997ce25d76e008d91cd9552f8bccb271b4bab28d90f09e2fa311bb83c0444` |
 | `reports/mcp01-tdl/fase12/styrke.py` | hashes ved låsing, sammen med denne fila |
+| `reports/mcp01-tdl/fase12/styrke_mc.py` og `styrke_mc.json` | hashes ved låsing, sammen med denne fila |
 | `reports/mcp01-tdl/fase11/PREREG_fase11.md` | `5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f` |
 
 Faste parametre, som i fase 1.1: `box_side = 20`, `M = 50`, `G = 1`,
@@ -166,8 +176,14 @@ rapporten.
 ### 3.3 Dommen per arm
 
 Vektet minste kvadraters tilpasning av `f = c + C·h^p` (tre parametre) til
-punktene ved N = 21–61, med vekt `1/(ε·f)²`. Usikkerheten `σ_c` på `ĉ` tas fra
-den lineariserte kovariansen (jakobianen `[1, h^p, C·h^p·ln h]` i optimum).
+punktene ved N = 21–61, med vekt `1/(ε·f_i)²`, der `f_i` er den målte verdien
+(vektene er faste og itereres ikke). Tilpasningen er det **globale** minimum av
+χ² over `p ∈ (0, 6]`: for fast `p` er `c` og `C` lineære og løses eksakt, så
+χ² profileres over `p` (gitter 0.005–6 med steg 0.025) og minimum etterpoleres
+lokalt rundt beste gitterpunkt. Dermed avhenger `ĉ` ikke av startverdier eller
+optimeringsrutine. Usikkerheten `σ_c` på `ĉ` tas fra den lineariserte
+kovariansen (jakobianen `[1, h^p, C·h^p·ln h]` i optimum), uten skalering med
+χ².
 
 En rad med `converged = False` regnes som manglende.
 
@@ -183,7 +199,12 @@ En rad med `converged = False` regnes som manglende.
    Feiler trinn 2 på N = 21–61, tilpasses N = 31–61 én gang, merket
    `DROPP-21` (1 frihetsgrad, grense 6.63). Feiler også den, eller er N = 61
    borte: `MODELLBRUDD`. Reserven og `DROPP-21` kombineres ikke.
-4. **Dom**, i denne rekkefølgen:
+4. **Dom**, fra **den tilpasningen som besto trinn 2**: femtpunktstilpasningen
+   (eller `RESERVE`), eller `DROPP-21`-tilpasningen når trinn 3 ble brukt og
+   besto. En tilpasning som har feilet trinn 2, brukes aldri til dom, til
+   `c_max` (§3.4) eller til tallene i §7; `ĉ`, `σ_c`, `p̂` og χ² kommer alltid
+   fra den samme, godkjente tilpasningen. `f(fineste)` er `f(61)`, også etter
+   `DROPP-21`, og `f(51)` i `RESERVE`. Reglene, i denne rekkefølgen:
    - `KONSTANT` hvis `ĉ − 2σ_c > 0`.
    - ellers `NULL-FORENLIG` hvis `ĉ + 2σ_c < 0.25·f(fineste)`.
    - ellers `UAVKLART`.
@@ -192,9 +213,18 @@ En rad med `converged = False` regnes som manglende.
 og kan være korrelert mellom N. Vernet mot det er χ²-testen i trinn 2, ikke
 `σ_c`.
 
-Startverdier for tilpasningen: `c = 0`, `p` fra de to groveste punktene, `C`
-deretter. `p` begrenses til `(0, 6]`. Konvergerer tilpasningen ikke, eller
-treffer `p` en grense, behandles det som at trinn 2 feilet.
+`p` begrenses til `(0, 6]`. Ligger det globale minimum på en av gitterets
+ytterpunkter (`p = 6` eller `p = 0.005`, det vil si `p → 0`), eller lar
+tilpasningen seg ikke regne ut (singulær kovarians), behandles det som at
+trinn 2 feilet for den tilpasningen.
+
+Hvorfor trinn 4 må navngi tilpasningen: etter en godkjent `DROPP-21` finnes to
+tilpasninger, og de kan gi motsatt dom. Eksempel uten støy (`c = 0`, `p = 1`,
+ε = 3e‑3, N = 21-punktet 90 % for høyt): femtpunktstilpasningen feiler trinn 2
+med χ² ≈ 10³ og ville gitt `KONSTANT`, fordi det dårlige grove punktet tvinger
+en stor `p̂` og en kunstig liten `σ_c`; `DROPP-21` gir χ² = 0 og
+`NULL-FORENLIG`. Regelen over gir `NULL-FORENLIG` (tallene i
+`fase12/styrke_mc.json`, `demo_dropp21`).
 
 ### 3.4 Deteksjonsgrensen rapporteres alltid
 
@@ -203,10 +233,19 @@ som ikke blir `NULL-FORENLIG`. En konstant under `c_max` kan designet ikke se.
 
 ### 3.5 Styrke (regnet på syntetiske kurver før måling)
 
-`fase12/styrke.py`: linearisert vektet tilpasning, uavhengig relativ støy ε.
-Grensene er skalert mot det fineste punktet i tilpasningen.
+To beregninger, begge på syntetiske kurver `f = c + C·h^p` med uavhengig
+relativ støy ε på hvert punkt, ingen data. Grensene er skalert mot det fineste
+punktet i tilpasningen.
 
-**A. Minste `c_max/f(fineste)`**, altså `2σ_c` når den sanne konstanten er 0:
+- `fase12/styrke.py`: linearisert kovarians. Gir bare tabell A.
+- `fase12/styrke_mc.py`: Monte Carlo av **hele regelen i §3.3** (global
+  tilpasning, χ²-port, `DROPP-21`, dom fra den godkjente tilpasningen),
+  20 000 trekk per punkt, sann `c/f(61)` i steg på 0.01 fra 0 til 0.95, frø
+  20261210. Tallene står i `fase12/styrke_mc.json`. Tabell B og C og alle
+  sannsynligheter i teksten kommer herfra, ikke fra lineariseringen.
+
+**A. Minste `c_max/f(fineste)`**, altså `2σ_c` når den sanne konstanten er 0
+(linearisert):
 
 | sann `p` | ε = 1e‑3 | 3e‑3 | 1e‑2 | `RESERVE` (/f(51)), ε = 3e‑3 | `DROPP-21`, ε = 3e‑3 |
 |---|---|---|---|---|---|
@@ -216,28 +255,58 @@ Grensene er skalert mot det fineste punktet i tilpasningen.
 | 1.5 | 0.013 | 0.040 | 0.133 | 0.054 | 0.082 |
 | 2.0 | 0.009 | 0.028 | 0.093 | 0.037 | 0.053 |
 
-**B. Minste sanne `c/f(61)` som gir `KONSTANT`**, fem punkter. «50 %» er
-`c > 2σ_c` i forventning; «80 %» er `c > 2.84σ_c`.
+**B. Sanne `c/f(61)` som gir `KONSTANT` med minst 50 % og minst 80 %
+sannsynlighet** (Monte Carlo, fem punkter). «fra x» betyr fra x og opp til
+0.95, det øverste som er regnet. «x–y» betyr at styrken faller under grensen
+igjen over y. «uoppnåelig» betyr at **ingen** `c` gir den styrken; største
+målte styrke og hvor den ligger står i parentes.
 
 | sann `p` | 50 %, ε = 1e‑3 | 3e‑3 | 1e‑2 | 80 %, ε = 1e‑3 | 3e‑3 | 1e‑2 |
 |---|---|---|---|---|---|---|
-| 0.5 | 0.08 | 0.22 | 0.64 | 0.11 | 0.30 | 0.86 |
-| 0.7 | 0.05 | 0.13 | 0.38 | 0.06 | 0.17 | 0.52 |
-| 1.0 | 0.03 | 0.07 | 0.22 | 0.04 | 0.10 | 0.31 |
-| 1.5 | 0.02 | 0.04 | 0.13 | 0.02 | 0.06 | 0.18 |
-| 2.0 | 0.01 | 0.03 | 0.09 | 0.02 | 0.04 | 0.13 |
+| 0.5 | fra 0.08 | fra 0.22 | fra 0.64 | fra 0.11 | 0.36–0.89 | **uoppnåelig** (maks 61 % ved 0.90) |
+| 0.7 | fra 0.05 | fra 0.13 | fra 0.38 | fra 0.06 | fra 0.19 | **uoppnåelig** (maks 73 % ved 0.73) |
+| 1.0 | fra 0.03 | fra 0.07 | fra 0.22 | fra 0.04 | fra 0.11 | 0.35–0.94 |
+| 1.5 | fra 0.02 | fra 0.04 | fra 0.13 | fra 0.02 | fra 0.06 | fra 0.19 |
+| 2.0 | fra 0.01 | fra 0.03 | fra 0.09 | fra 0.02 | fra 0.04 | fra 0.13 |
 
-Lesning: ved ε = 3e‑3 og `p = 0.7` finner designet en konstant på 17 % av
-`f(61)` med omtrent 75–80 % sannsynlighet (en Monte Carlo-sjekk av regelen
-ga 75 %; lineariseringen overvurderer litt), og det utelukker en på 25 % når den
-sanne er null. Ved ε = 1e‑2 og `p ≤ 0.7` kan det ingen av delene, og
-`UAVKLART` er da det forventede utfallet, ikke et funn. Hvilken rad som
-gjelder, avgjøres av ε i §3.2 og skal stå i rapporten før dommene.
+Styrken er ikke monoton i `c`. Med relativ støy vokser den absolutte støyen på
+de grove punktene når `c` vokser, så kurven `h^p` blir vanskeligere å skille
+fra konstanten, og styrken topper seg og faller igjen. «Minste `c`» betyr
+derfor ikke «alle `c` over». 50 %-kolonnene stemmer med lineariseringen
+(`c > 2σ_c`); 80 %-kolonnene ligger høyere enn lineariseringen (`c > 2.84σ_c`)
+ga i den svake enden (ε = 1e‑2, eller `p = 0.5`), og i de to cellene som er
+merket uoppnåelig, finnes ikke noe designpunkt med 80 % styrke.
 
-**Falsk alarm.** Ved `c = 0` gir `ĉ − 2σ_c > 0` omtrent 2.5 % falsk
-`KONSTANT` per arm i femtpunktstilpasningen (`DROPP-21` ga 4.4 % i samme
-sjekk). Med to centred-armer er sjansen omtrent 5 % for at
-kontrollen i §4.1 feiler av tilfeldighet alene.
+**C. Når den sanne konstanten er 0** (Monte Carlo, fem punkter): andelen
+falsk `KONSTANT` / andelen `NULL-FORENLIG`, i prosent per arm.
+
+| sann `p` | ε = 1e‑3 | 3e‑3 | 1e‑2 |
+|---|---|---|---|
+| 0.5 | 3.1 / 96.4 | 4.4 / 64.9 | 7.8 / 0.0 |
+| 0.7 | 2.9 / 96.7 | 3.4 / 96.1 | 5.4 / 2.8 |
+| 1.0 | 2.6 / 97.0 | 3.1 / 96.5 | 4.1 / 55.0 |
+| 1.5 | 2.4 / 97.1 | 2.6 / 96.9 | 3.3 / 96.2 |
+| 2.0 | 2.6 / 96.9 | 2.7 / 96.9 | 3.2 / 96.3 |
+
+Under riktig modell går 0.3–0.6 % av trekkene via `DROPP-21`, og 0.4–0.8 %
+ender som `MODELLBRUDD`.
+
+Lesning: ved ε = 3e‑3 og `p = 0.7` finner designet en konstant på 19 % av
+`f(61)` eller mer med minst 80 % sannsynlighet (på 17 %: 75 %), og når den
+sanne konstanten er null, blir arma `NULL-FORENLIG` i 96 % av tilfellene. Ved
+ε = 1e‑2 og `p ≤ 0.7` finnes det ingen konstant designet finner med 80 %
+sannsynlighet, og en null-konstant blir `NULL-FORENLIG` i høyst 3 % av
+tilfellene. `UAVKLART` er da det forventede utfallet, ikke et funn. Hvilken
+celle som gjelder, avgjøres av ε i §3.2 og den tilpassede `p̂`, og skal stå i
+rapporten før dommene. Ligger den i en celle merket uoppnåelig, skal
+rapporten si at designet ikke hadde 80 % styrke for noen `c` i den arma.
+
+**Falsk alarm.** Andelen falsk `KONSTANT` per arm er ikke fast. Den er
+2.4–3.1 % ved ε = 1e‑3, men vokser når ε vokser og `p` minker, opp til 7.8 %
+(tabell C). Med to centred-armer er sjansen for at kontrollen i §4.1 feiler av
+tilfeldighet alene derfor omtrent 5–6 % ved ε ≤ 3e‑3 og `p ≥ 0.7`, og opp mot
+15 % i den svakeste cellen. Den samme andelen gjelder en falsk `KONSTANT` i en
+dipole-arm, altså i den retningen som støtter H_mek.
 
 Beregningen antar at modellen holder over hele `h ∈ [0.33, 1]`. Boks-rekka
 (§1.1) hadde en lokal eksponent som steg med N. Gjør kule-rekka det samme, skal
