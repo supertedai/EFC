@@ -1,0 +1,1566 @@
+{
+  "register": "EFC working-register identifier register (T8 extension)",
+  "schema_version": "1.0",
+  "base_revision": "bbe78fc0a9b66538b0df1bc006ec0e21371c0ab6",
+  "built_by": "t_520964f8 (researcher), 2026-12-03",
+  "status": "proposal - not adopted, nothing renamed anywhere",
+  "extends": {
+    "register": "MCP-01 T8 symbol register",
+    "location": "ekstern:/home/morten/hermes-filer/mcp01-fryst-20261202/symbol_register.json",
+    "relationship": "additive extension: T8 covers the symbols of the physics; this register covers the identifiers of the work register (cards, file names, prose). No T8 row is revised, renamed or re-scored. Rows that T8 already owns carry t8_ref."
+  },
+  "identity_form": {
+    "pattern": "<SCOPE>.<AREA>.<OBJECT>[.<STEP>]",
+    "regex": "^[A-Z][A-Z0-9]*\\.[A-Z][A-Z0-9_]*\\.[A-Z][A-Z0-9_]*(\\.[A-Z][A-Z0-9_]*)?$",
+    "rules": [
+      "SCOPE is the owner of the list or axis, never the document the token happens to be written in. A term that travels between documents keeps its owner's scope.",
+      "AREA is a closed, declared vocabulary per scope (see 'areas').",
+      "OBJECT names what the object is. It is never an ordinal and never a bare glyph.",
+      "STEP is an ordinal and is legal only when the row declares list_frozen and list_version. A slot in an unfrozen list is not an identity.",
+      "The legacy token (C1, T2, P2, L2, S, R, A, Gamma) is an alias, never an identity. It is written bare only while exactly one row in this register carries it.",
+      "ASCII only in identifiers. The card's form wrote OMRADE with the letter A-ring; identifiers travel through file names, grep, URLs and case-sensitive tooling, and the repository already runs a language gate over scripts/ and tests/."
+    ],
+    "why_scope_is_the_owner": "The measured defect is that a term moved between documents (MCP-00 renamed L1-L3 to C1-C3, and MCP-05's card kept L1-L3 for the same axis). If scope named the document, the same axis would get two identities, and the register would reproduce the error it exists to prevent."
+  },
+  "scopes": {
+    "MCP00": "MCP-00, the programme methodology standard (proposal, not adopted)",
+    "MCP01": "MCP-01, mathematical closure",
+    "MCP02": "MCP-02, Graph-AQUAL",
+    "MCP03": "MCP-03, relativistic sector",
+    "MCP04": "MCP-04, regime architecture and axis contract",
+    "MCP04B": "MCP-04b, rate-dependent regime boundaries",
+    "MCP05": "MCP-05, cosmological engine",
+    "MCP06": "MCP-06, prediction and pre-registration",
+    "EFC": "the EFC repository itself (symbols with a source in this tree)",
+    "KANBAN": "the board (fields that belong to a card)"
+  },
+  "areas": {
+    "MCP00": [
+      "COVERAGE"
+    ],
+    "MCP01": [
+      "BRIDGE",
+      "NORM",
+      "CONSISTENCY",
+      "STATUS"
+    ],
+    "MCP03": [
+      "ADM",
+      "PERT",
+      "PREDICTION"
+    ],
+    "MCP04": [
+      "CONTRACT",
+      "AXIS",
+      "REGIME",
+      "THEORY_INTERFACE"
+    ],
+    "MCP05": [
+      "EPISTEMIC"
+    ],
+    "MCP06": [
+      "NORM",
+      "PREREG"
+    ],
+    "EFC": [
+      "PHEN",
+      "RESP",
+      "PERT",
+      "COSMO",
+      "ACTION",
+      "GRID",
+      "SCREEN",
+      "REGIME",
+      "ARCH",
+      "CLASS_SIGN"
+    ],
+    "KANBAN": [
+      "PRIORITY"
+    ]
+  },
+  "identity_statuses": {
+    "distinct": "the two rows are different objects; a discriminator is stated and checkable in the source",
+    "label_only": "the labels are separated by namespace, but no measurement shows the objects differ. The namespace did work on the name, not on the identity",
+    "undetermined": "the identity is not established. A named gate decides, and this register does not guess",
+    "contradicted": "the corpus asserts sameness in one place and proves difference in another. Namespacing cannot repair this; one of the two claims must be adjudicated",
+    "same_object": "one object under two names; the two spellings belong in one row's locations",
+    "variant_of": "a declared form or variant of another object; recorded on the row, not as a pair"
+  },
+  "rows": [
+    {
+      "id": "MCP00.COVERAGE.C1_ROUND_COVERAGE",
+      "family": "C1_C3",
+      "aliases": [
+        "C1"
+      ],
+      "meaning": "review coverage: what this round actually investigated; lifetime one round",
+      "kind": "epistemic_level",
+      "owner": "MCP-00 (programme standard)",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP-00_metodestandard_dekning_og_kunnskapsstatus_v0.2.md:44"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP-00_metodestandard_dekning_og_kunnskapsstatus_v0.2.md:44"
+      ],
+      "source_status": "definition, MCP-00 v0.2 section 3",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "lifetime: reset per round; no physical referent"
+    },
+    {
+      "id": "MCP00.COVERAGE.C2_CUMULATIVE_EVIDENCE",
+      "family": "C1_C3",
+      "aliases": [
+        "C2"
+      ],
+      "meaning": "cumulative evidence: what earlier rounds documented; append-only",
+      "kind": "epistemic_level",
+      "owner": "MCP-00 (programme standard)",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP-00_metodestandard_dekning_og_kunnskapsstatus_v0.2.md:45"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP-00_metodestandard_dekning_og_kunnskapsstatus_v0.2.md:45"
+      ],
+      "source_status": "definition, MCP-00 v0.2 section 3",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "lifetime: append-only, never deleted"
+    },
+    {
+      "id": "MCP00.COVERAGE.C3_CURRENT_STATUS",
+      "family": "C1_C3",
+      "aliases": [
+        "C3"
+      ],
+      "meaning": "current epistemic status: what is known now and how strongly; moved by evidence only",
+      "kind": "epistemic_level",
+      "owner": "MCP-00 (programme standard)",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP-00_metodestandard_dekning_og_kunnskapsstatus_v0.2.md:46"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP-00_metodestandard_dekning_og_kunnskapsstatus_v0.2.md:46"
+      ],
+      "source_status": "definition, MCP-00 v0.2 section 3",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "moved only by evidence; vocabulary uavklart/forelopig/settled/falsified/inconclusive"
+    },
+    {
+      "id": "MCP03.ADM.STEP.C1",
+      "family": "C1_C3",
+      "aliases": [
+        "C1"
+      ],
+      "meaning": "ADM decomposition of the mini-superspace action, derived exactly",
+      "kind": "computation_step",
+      "owner": "MCP-03 (Dirac/ADM chain)",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:14"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:14"
+      ],
+      "source_status": "definition; C4-C6 declared not executed (section 5)",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C6, MCP03-C-DIRAC-FASE1 section 5 (C4-C6 not executed)",
+      "discriminator": "position in the Dirac/ADM constraint chain"
+    },
+    {
+      "id": "MCP03.ADM.STEP.C2",
+      "family": "C1_C3",
+      "aliases": [
+        "C2"
+      ],
+      "meaning": "Hessian of (a-dot, phi-dot, lambda-dot): rank 2 of 3, lambda has no canonical momentum",
+      "kind": "computation_step",
+      "owner": "MCP-03 (Dirac/ADM chain)",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:27"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:27"
+      ],
+      "source_status": "definition; C4-C6 declared not executed (section 5)",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C6, MCP03-C-DIRAC-FASE1 section 5 (C4-C6 not executed)",
+      "discriminator": "position in the Dirac/ADM constraint chain"
+    },
+    {
+      "id": "MCP03.ADM.STEP.C3",
+      "family": "C1_C3",
+      "aliases": [
+        "C3"
+      ],
+      "meaning": "equation structure: lambda-equation fixes phi-ddot, phi-equation solves lambda algebraically",
+      "kind": "computation_step",
+      "owner": "MCP-03 (Dirac/ADM chain)",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:54"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:54"
+      ],
+      "source_status": "definition; C4-C6 declared not executed (section 5)",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C6, MCP03-C-DIRAC-FASE1 section 5 (C4-C6 not executed)",
+      "discriminator": "position in the Dirac/ADM constraint chain"
+    },
+    {
+      "id": "MCP03.ADM.STEP.C4",
+      "family": "C1_C3",
+      "aliases": [
+        "C4"
+      ],
+      "meaning": "tertiary constraint (C-dot with phi-ddot and lambda eliminated) - NOT computed",
+      "kind": "computation_step",
+      "owner": "MCP-03 (Dirac/ADM chain)",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:69"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:69"
+      ],
+      "source_status": "definition; C4-C6 declared not executed (section 5)",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C6, MCP03-C-DIRAC-FASE1 section 5 (C4-C6 not executed)",
+      "discriminator": "position in the Dirac/ADM constraint chain"
+    },
+    {
+      "id": "MCP03.ADM.STEP.C5",
+      "family": "C1_C3",
+      "aliases": [
+        "C5"
+      ],
+      "meaning": "degree-of-freedom count after Dirac reduction - NOT computed",
+      "kind": "computation_step",
+      "owner": "MCP-03 (Dirac/ADM chain)",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:69"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:69"
+      ],
+      "source_status": "definition; C4-C6 declared not executed (section 5)",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C6, MCP03-C-DIRAC-FASE1 section 5 (C4-C6 not executed)",
+      "discriminator": "position in the Dirac/ADM constraint chain"
+    },
+    {
+      "id": "MCP03.ADM.STEP.C6",
+      "family": "C1_C3",
+      "aliases": [
+        "C6"
+      ],
+      "meaning": "reduced kinetic Hamiltonian and its semidefiniteness - NOT computed",
+      "kind": "computation_step",
+      "owner": "MCP-03 (Dirac/ADM chain)",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:69"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:69"
+      ],
+      "source_status": "definition; C4-C6 declared not executed (section 5)",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C6, MCP03-C-DIRAC-FASE1 section 5 (C4-C6 not executed)",
+      "discriminator": "position in the Dirac/ADM constraint chain"
+    },
+    {
+      "id": "MCP04.CONTRACT.RULE.C1",
+      "family": "C1_C3",
+      "aliases": [
+        "C1"
+      ],
+      "meaning": "one label belongs to exactly one axis",
+      "kind": "normative_rule",
+      "owner": "MCP-04 (axis contract)",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:123"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:123"
+      ],
+      "source_status": "draft contract, v0.1, not adopted",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C8, MCP04-03 section 7",
+      "discriminator": "normative rule on label use; has no numerical value"
+    },
+    {
+      "id": "MCP04.CONTRACT.RULE.C2",
+      "family": "C1_C3",
+      "aliases": [
+        "C2"
+      ],
+      "meaning": "a statement carries at most one label per axis, and must state the axis",
+      "kind": "normative_rule",
+      "owner": "MCP-04 (axis contract)",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:124"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:124"
+      ],
+      "source_status": "draft contract, v0.1, not adopted",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C8, MCP04-03 section 7",
+      "discriminator": "normative rule on label use; has no numerical value"
+    },
+    {
+      "id": "MCP04.CONTRACT.RULE.C3",
+      "family": "C1_C3",
+      "aliases": [
+        "C3"
+      ],
+      "meaning": "no cross-axial inference without a named theorem",
+      "kind": "normative_rule",
+      "owner": "MCP-04 (axis contract)",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:125"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:125"
+      ],
+      "source_status": "draft contract, v0.1, not adopted",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C8, MCP04-03 section 7",
+      "discriminator": "normative rule on label use; has no numerical value"
+    },
+    {
+      "id": "MCP04.CONTRACT.RULE.C4",
+      "family": "C1_C3",
+      "aliases": [
+        "C4"
+      ],
+      "meaning": "labels are predicates, not regions; intervals in z are written as intervals",
+      "kind": "normative_rule",
+      "owner": "MCP-04 (axis contract)",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:126"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:126"
+      ],
+      "source_status": "draft contract, v0.1, not adopted",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C8, MCP04-03 section 7",
+      "discriminator": "normative rule on label use; has no numerical value"
+    },
+    {
+      "id": "MCP04.CONTRACT.RULE.C5",
+      "family": "C1_C3",
+      "aliases": [
+        "C5"
+      ],
+      "meaning": "E labels attach to claims, never to systems",
+      "kind": "normative_rule",
+      "owner": "MCP-04 (axis contract)",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:127"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:127"
+      ],
+      "source_status": "draft contract, v0.1, not adopted",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C8, MCP04-03 section 7",
+      "discriminator": "normative rule on label use; has no numerical value"
+    },
+    {
+      "id": "MCP04.CONTRACT.RULE.C6",
+      "family": "C1_C3",
+      "aliases": [
+        "C6"
+      ],
+      "meaning": "O labels attach to channels, never to epochs",
+      "kind": "normative_rule",
+      "owner": "MCP-04 (axis contract)",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:128"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:128"
+      ],
+      "source_status": "draft contract, v0.1, not adopted",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C8, MCP04-03 section 7",
+      "discriminator": "normative rule on label use; has no numerical value"
+    },
+    {
+      "id": "MCP04.CONTRACT.RULE.C7",
+      "family": "C1_C3",
+      "aliases": [
+        "C7"
+      ],
+      "meaning": "A labels attach to organisation phases, never to validity",
+      "kind": "normative_rule",
+      "owner": "MCP-04 (axis contract)",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:129"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:129"
+      ],
+      "source_status": "draft contract, v0.1, not adopted",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C8, MCP04-03 section 7",
+      "discriminator": "normative rule on label use; has no numerical value"
+    },
+    {
+      "id": "MCP04.CONTRACT.RULE.C8",
+      "family": "C1_C3",
+      "aliases": [
+        "C8"
+      ],
+      "meaning": "every cross-axial theorem has a falsifier",
+      "kind": "normative_rule",
+      "owner": "MCP-04 (axis contract)",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:130"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:130"
+      ],
+      "source_status": "draft contract, v0.1, not adopted",
+      "verified": "direct",
+      "t8_ref": null,
+      "list_frozen": true,
+      "list_version": "C1-C8, MCP04-03 section 7",
+      "discriminator": "normative rule on label use; has no numerical value"
+    },
+    {
+      "id": "MCP01.BRIDGE.MU_ETA_SIGMA_DERIVATION",
+      "family": "T_SLOT",
+      "aliases": [
+        "T1"
+      ],
+      "meaning": "the bridge: derive mu, eta, Sigma from EFC's base variables, or prove the published formulation forbids it",
+      "kind": "task_slot",
+      "owner": "MCP-01",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-01/EFC_Mathematical_Closure_Specification_Gate0_v0.5.md:414"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-01/EFC_Mathematical_Closure_Specification_Gate0_v0.5.md:414"
+      ],
+      "source_status": "task-list entry T1 in Gate0 section 6; list not frozen",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "slot T1 in the MCP-01 task list (Gate0 v0.5 section 6)"
+    },
+    {
+      "id": "MCP01.NORM.C_DEFINITION_OF_RECORD",
+      "family": "T_SLOT",
+      "aliases": [
+        "T2"
+      ],
+      "meaning": "normalisation of C: derive C from the graph operator with an explicit measurement convention; decide whether 2.32 and 1.16 are the same estimand",
+      "kind": "task_slot",
+      "owner": "MCP-01",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-01/EFC_Mathematical_Closure_Specification_Gate0_v0.5.md:416"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-01/EFC_Mathematical_Closure_Specification_Gate0_v0.5.md:416"
+      ],
+      "source_status": "task-list entry T2 in Gate0 section 6; list not frozen",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "slot T2 in the MCP-01 task list (Gate0 v0.5 section 6)"
+    },
+    {
+      "id": "MCP01.CONSISTENCY.MU_TRIPLET_SELECTION",
+      "family": "T_SLOT",
+      "aliases": [
+        "T3"
+      ],
+      "meaning": "consistency: pick the authoritative mu, recompute the triplet, decide whether the eta-boost branch is connected or forbidden",
+      "kind": "task_slot",
+      "owner": "MCP-01",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-01/EFC_Mathematical_Closure_Specification_Gate0_v0.5.md:415"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-01/EFC_Mathematical_Closure_Specification_Gate0_v0.5.md:415"
+      ],
+      "source_status": "task-list entry T3 in Gate0 section 6; list not frozen",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "slot T3 in the MCP-01 task list (Gate0 v0.5 section 6)"
+    },
+    {
+      "id": "MCP04.REGIME.CONTINUITY",
+      "family": "T_SLOT",
+      "aliases": [
+        "T1"
+      ],
+      "meaning": "continuity of phi, not smoothness: phi-dot jumps where chi jumps; measured 1.62e-8 against analytic 1.70e-8",
+      "kind": "finding",
+      "owner": "MCP-04",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-01_regimebeskrivelse_v0.4.md:58"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-01_regimebeskrivelse_v0.4.md:58"
+      ],
+      "source_status": "finding T1 in MCP04-01 v0.4 section 3",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "slot T1 in the MCP-04 finding list"
+    },
+    {
+      "id": "MCP04.REGIME.RATE_DEPENDENCE",
+      "family": "T_SLOT",
+      "aliases": [
+        "T2"
+      ],
+      "meaning": "rate dependence: outside the adiabatic regime the response is not a function of chi alone; requires (chi, chi-dot)",
+      "kind": "finding",
+      "owner": "MCP-04",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-01_regimebeskrivelse_v0.4.md:113"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-01_regimebeskrivelse_v0.4.md:113"
+      ],
+      "source_status": "finding T2 in MCP04-01 v0.4 section 5",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "slot T2 in the MCP-04 finding list"
+    },
+    {
+      "id": "MCP04.THEORY_INTERFACE.MCP03_BOUNDARY",
+      "family": "T_SLOT",
+      "aliases": [
+        "T3"
+      ],
+      "meaning": "interface requirements on the transition functions towards MCP-03; not a proof",
+      "kind": "finding",
+      "owner": "MCP-04",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-01_regimebeskrivelse_v0.4.md:175"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-01_regimebeskrivelse_v0.4.md:175"
+      ],
+      "source_status": "finding T3 in MCP04-01 v0.4 section 8",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "slot T3 in the MCP-04 finding list"
+    },
+    {
+      "id": "EFC.PHEN.R_GRID",
+      "family": "R",
+      "aliases": [
+        "R"
+      ],
+      "meaning": "grid resistance R(S, rho); c_eff = (1+R)^-1; codomain [0, R_max], R_max = 0.01",
+      "kind": "field_quantity",
+      "owner": "MCP-01 T8 (PHEN-04)",
+      "locations": [
+        "repo:theory/formal/efc-formal-spec/index.tex:64"
+      ],
+      "sources": [
+        "repo:theory/formal/efc-formal-spec/index.tex:64",
+        "repo:efc_inference/core/sound_horizon.py:65"
+      ],
+      "source_status": "definition; function R = R(S, rho) not given",
+      "verified": "direct",
+      "t8_ref": "PHEN-04",
+      "discriminator": "bounded dimensionless resistance entering c_eff = 1/(1+R)"
+    },
+    {
+      "id": "EFC.RESP.R_REGIME_RESPONSE",
+      "family": "R",
+      "aliases": [
+        "R"
+      ],
+      "meaning": "regime response surface R(k,S); mu = 1 + R",
+      "kind": "response_surface",
+      "owner": "MCP-01 T8 (RESP-01)",
+      "locations": [
+        "repo:docs/papers/efc/R_k_S__as_a_Regime_Response_Surface_in_Energy_Flow_Cosmology/R_kS_paper.tex:166"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/R_k_S__as_a_Regime_Response_Surface_in_Energy_Flow_Cosmology/R_kS_paper.tex:166"
+      ],
+      "source_status": "phenomenological response surface",
+      "verified": "direct",
+      "t8_ref": "RESP-01",
+      "discriminator": "function of (k, S) entering mu = 1 + R"
+    },
+    {
+      "id": "EFC.PERT.R_STIFFNESS",
+      "family": "R",
+      "aliases": [
+        "R"
+      ],
+      "meaning": "stiffness R(k,z) proportional to k^-4 in the quasi-static sub-horizon sector",
+      "kind": "stiffness",
+      "owner": "MCP-01 T8 (PERT-08)",
+      "locations": [
+        "repo:docs/papers/efc/efc_perturbation_sector/efc_perturbation_sector.tex:182"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/efc_perturbation_sector/efc_perturbation_sector.tex:182",
+        "repo:efc_inference/engine/mu_kz.py:107"
+      ],
+      "source_status": "not stated; unit convention absent (T4)",
+      "verified": "direct",
+      "t8_ref": "PERT-08",
+      "discriminator": "k^-4 stiffness from (Gamma')^2; dimension unsettled"
+    },
+    {
+      "id": "MCP03.ADM.R_RICCI_SCALAR",
+      "family": "R",
+      "aliases": [
+        "R"
+      ],
+      "meaning": "Ricci scalar of the 4-metric, computed in mini-superspace as 6(N a a-ddot + N a-dot^2 - a N-dot a-dot)/(N^3 a^2)",
+      "kind": "curvature_scalar",
+      "owner": "MCP-03",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:14"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:14",
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:18"
+      ],
+      "source_status": "definition, derived and checked against the N=1 standard form",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "curvature scalar with dimension L^-2; enters the action as F(phi) R"
+    },
+    {
+      "id": "EFC.COSMO.R8_SMOOTHING",
+      "family": "R",
+      "aliases": [
+        "R8",
+        "R_8"
+      ],
+      "meaning": "the standard top-hat smoothing scale R_8 = 8 h^-1 Mpc",
+      "kind": "scale",
+      "owner": "EFC (cosmology)",
+      "locations": [
+        "repo:docs/papers/efc/R_k_S__as_a_Regime_Response_Surface_in_Energy_Flow_Cosmology/R_kS_paper.tex:128"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/R_k_S__as_a_Regime_Response_Surface_in_Energy_Flow_Cosmology/R_kS_paper.tex:128",
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-06/NORMALISERING-v4-20261202.md:33"
+      ],
+      "source_status": "definition; the same object written R_8 in the paper and R=8 in the MCP-06 probe",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "fixed length scale, not a variable"
+    },
+    {
+      "id": "EFC.PHEN.S_ENTROPY_FIELD",
+      "family": "S",
+      "aliases": [
+        "S"
+      ],
+      "meaning": "entropy field with codomain [0,1]",
+      "kind": "scalar_field",
+      "owner": "MCP-01 T8 (PHEN-01)",
+      "locations": [
+        "repo:theory/formal/efc-formal-spec/index.tex:61"
+      ],
+      "sources": [
+        "repo:theory/formal/efc-formal-spec/index.tex:61"
+      ],
+      "source_status": "definition",
+      "verified": "direct",
+      "t8_ref": "PHEN-01",
+      "discriminator": "codomain [0,1]"
+    },
+    {
+      "id": "EFC.RESP.S_STRUCTURAL_MATURITY",
+      "family": "S",
+      "aliases": [
+        "S"
+      ],
+      "meaning": "structural maturity S(z) = ln[sigma^2(R_8,z) / sigma^2_lin(R_8,z)]; S ~ 0 in L1, S > 1 in late L2",
+      "kind": "state_variable",
+      "owner": "EFC (R(k,S) paper)",
+      "locations": [
+        "repo:docs/papers/efc/R_k_S__as_a_Regime_Response_Surface_in_Energy_Flow_Cosmology/R_kS_paper.tex:126"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/R_k_S__as_a_Regime_Response_Surface_in_Energy_Flow_Cosmology/R_kS_paper.tex:126"
+      ],
+      "source_status": "definition in the paper that defines R(k,S)",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "codomain is all of R (unbounded log-ratio); takes values above 1"
+    },
+    {
+      "id": "EFC.ACTION.S_ACTION_FUNCTIONAL",
+      "family": "S",
+      "aliases": [
+        "S"
+      ],
+      "meaning": "the action functional S = integral dt N a^3 [ M^2 F(phi) R / 2 - K - V - lambda (Box phi - Gamma(rho)) ]",
+      "kind": "functional",
+      "owner": "MCP-03",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:23"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:23"
+      ],
+      "source_status": "definition",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "functional of the field configuration; dimension of an action"
+    },
+    {
+      "id": "EFC.COSMO.S8_AMPLITUDE",
+      "family": "S",
+      "aliases": [
+        "S8",
+        "S_8"
+      ],
+      "meaning": "the amplitude S_8",
+      "kind": "observable",
+      "owner": "MCP-01 T8 (COSMO-01)",
+      "locations": [
+        "repo:docs/public/EFC_Atlas.html:538"
+      ],
+      "sources": [
+        "repo:docs/public/EFC_Atlas.html:538"
+      ],
+      "source_status": "sealed 0.847+-0.015 vs robust 0.82 (K-05)",
+      "verified": "direct",
+      "t8_ref": "COSMO-01",
+      "discriminator": "always written with the subscript 8; qualified by construction"
+    },
+    {
+      "id": "KANBAN.PRIORITY.P2",
+      "family": "P2",
+      "aliases": [
+        "P2"
+      ],
+      "meaning": "board priority level 2 (the card field 'Prioritet')",
+      "kind": "board_field",
+      "owner": "kanban (board)",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/kanban.db#tasks.body 'Prioritet: P1' / 'p2'"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/kanban.db#tasks.body 'Prioritet: P1' / 'p2'"
+      ],
+      "source_status": "observed in card bodies on the energy-flow-cosmology board",
+      "verified": "direct",
+      "t8_ref": null
+    },
+    {
+      "id": "MCP03.PREDICTION.P2_SEALED_SLIP",
+      "family": "P2",
+      "aliases": [
+        "P2"
+      ],
+      "meaning": "the sealed prediction P2 in DOI 31876324: mu(k,z) < 1 while Sigma(k,z) > 1",
+      "kind": "sealed_prediction",
+      "owner": "MCP-03",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-PREMISS-2026-12-02.md:70"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-PREMISS-2026-12-02.md:70"
+      ],
+      "source_status": "sealed; robustness classified 0 percent in the source's own table",
+      "verified": "direct",
+      "t8_ref": null
+    },
+    {
+      "id": "MCP06.PREREG.P2_GATE_MONOTONICITY",
+      "family": "P2",
+      "aliases": [
+        "P2"
+      ],
+      "meaning": "P2 of JWST-HMF pre-registration v4 section 2: 'g(a) monotonic in a' (direction not stated)",
+      "kind": "prereg_item",
+      "owner": "MCP-06",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-06/ADDENDUM-01-monotonicitet-20261202.md:16"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-06/ADDENDUM-01-monotonicitet-20261202.md:16"
+      ],
+      "source_status": "sealed pre-registration DOI 32149654, item P2",
+      "verified": "direct",
+      "t8_ref": null
+    },
+    {
+      "id": "EFC.CLASS_SIGN.P2_NO_POSITIVE_DELTA_E2",
+      "family": "P2",
+      "aliases": [
+        "P2"
+      ],
+      "meaning": "P2 of the EFCLASS sign note: with E(0)=1 closure, Delta E^2(z) = A[g(z)-g(0)] is non-positive for all z>0 when A>0 and g is monotone",
+      "kind": "proposition",
+      "owner": "EFC (CLASS sign note)",
+      "locations": [
+        "repo:docs/papers/efc/EFCLASS_Technical_Note_Sign_structure_of_an_additive_gate-function_modification_to_the_Friedmann_equation/README.md:26"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/EFCLASS_Technical_Note_Sign_structure_of_an_additive_gate-function_modification_to_the_Friedmann_equation/README.md:26"
+      ],
+      "source_status": "published technical note",
+      "verified": "direct",
+      "t8_ref": null
+    },
+    {
+      "id": "MCP01.STATUS.A_ASSUMED",
+      "family": "A",
+      "aliases": [
+        "A"
+      ],
+      "meaning": "evidence status A = antatt (assumed) in the five-link chain Premisser-Ultedning-Mellomledd-Prediksjon-Test",
+      "kind": "evidence_status",
+      "owner": "MCP-01",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-01/EFC_Mathematical_Closure_Specification_Gate0_v0.5.md:41"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-01/EFC_Mathematical_Closure_Specification_Gate0_v0.5.md:41",
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-01/EFC_Mathematical_Closure_Specification_Gate0_v0.5.md:44"
+      ],
+      "source_status": "definition, Gate0 v0.5 section 0.2",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "one of three statuses U/A/T on a link in the evidence chain"
+    },
+    {
+      "id": "MCP06.NORM.CONVENTION_A",
+      "family": "A",
+      "aliases": [
+        "A"
+      ],
+      "meaning": "normalisation convention A: same sigma8 today (D(1)=1 per model)",
+      "kind": "convention_label",
+      "owner": "MCP-06",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-06/NORMALISERING-v4-20261202.md:69"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-06/NORMALISERING-v4-20261202.md:69"
+      ],
+      "source_status": "operational reading of Eq. (6); frozen as primary reading",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "one of two named readings of the normalisation; sign of the EFC/LCDM ratio flips between A and B"
+    },
+    {
+      "id": "MCP06.NORM.CONVENTION_B",
+      "family": "A",
+      "aliases": [
+        "B"
+      ],
+      "meaning": "normalisation convention B: same early amplitude (one common D norm)",
+      "kind": "convention_label",
+      "owner": "MCP-06",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-06/NORMALISERING-v4-20261202.md:80"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-06/NORMALISERING-v4-20261202.md:80"
+      ],
+      "source_status": "the reading the implementation actually performs, not the declared one",
+      "verified": "direct",
+      "t8_ref": null
+    },
+    {
+      "id": "EFC.CLASS_SIGN.GATE_AMPLITUDE_A",
+      "family": "A",
+      "aliases": [
+        "A"
+      ],
+      "meaning": "amplitude A in the additive gate Delta E^2(z) = A[g(z) - g(0)]",
+      "kind": "amplitude",
+      "owner": "EFC (CLASS sign note)",
+      "locations": [
+        "repo:docs/papers/efc/EFCLASS_Technical_Note_Sign_structure_of_an_additive_gate-function_modification_to_the_Friedmann_equation/README.md:19"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/EFCLASS_Technical_Note_Sign_structure_of_an_additive_gate-function_modification_to_the_Friedmann_equation/README.md:19"
+      ],
+      "source_status": "published technical note; A ~ 0.10 +- 0.05 in the ledger forecast",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "positive dimensional amplitude multiplying the gate"
+    },
+    {
+      "id": "MCP04.AXIS.ARCHITECTURE_PHASE",
+      "family": "A",
+      "aliases": [
+        "A"
+      ],
+      "meaning": "the architecture axis A0-A3 (latent / stable active / complex active / residual)",
+      "kind": "axis",
+      "owner": "MCP-04",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-A_arkitektonisk_regimedefinisjon_v0.2.md:48"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-A_arkitektonisk_regimedefinisjon_v0.2.md:48",
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-01_regimebeskrivelse_v0.4.md:52"
+      ],
+      "source_status": "candidate definition v0.2, not adopted",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "axis of organisation phases; written A0-A3 when qualified"
+    },
+    {
+      "id": "MCP04.REGIME.VALIDITY_LEVEL",
+      "family": "L",
+      "aliases": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "meaning": "dynamic validity regime: which physical description is valid (predicate on states)",
+      "kind": "predicate_axis",
+      "owner": "MCP-04",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:29"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-03_aksakonsistensmatrise_v0.1.md:29",
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-01_regimebeskrivelse_v0.4.md:52"
+      ],
+      "source_status": "locked namespace, axis L in quarantine rows",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "predicate on physical states; cannot be an epistemic status"
+    },
+    {
+      "id": "MCP05.EPISTEMIC.LEGACY_KNOWLEDGE_LEVEL",
+      "family": "L",
+      "aliases": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "meaning": "legacy knowledge levels: L1 round coverage, L2 cumulative, L3 current status",
+      "kind": "epistemic_level",
+      "owner": "MCP-05 (card t_16b31076)",
+      "locations": [
+        "ekstern:ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/kanban.db#t_16b31076"
+      ],
+      "sources": [
+        "ekstern:ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/kanban.db#t_16b31076"
+      ],
+      "source_status": "the old vocabulary, still in use on the card after MCP-00 v0.2 renamed it to C1-C3",
+      "verified": "direct",
+      "t8_ref": null
+    },
+    {
+      "id": "EFC.ARCH.MISLABELLED_PHASE_LEVEL",
+      "family": "L",
+      "aliases": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "meaning": "architecture phases written as L0_Latent .. L3_Residual (mislabelled L for A)",
+      "kind": "implementation_enum",
+      "owner": "EFC (Foundations package)",
+      "locations": [
+        "repo:docs/papers/efc/Foundations_of_Energy_Flow_Cosmology__EFC___Regime_Architecture_and_Methodological_Principles_of_Entropy_Bounded_Empiricism/src/efc_foundations.py:32"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/Foundations_of_Energy_Flow_Cosmology__EFC___Regime_Architecture_and_Methodological_Principles_of_Entropy_Bounded_Empiricism/src/efc_foundations.py:32"
+      ],
+      "source_status": "code; classified D1/D2 in MCP04-01, mapped to A in MCP04-02 section 3",
+      "verified": "direct",
+      "t8_ref": null
+    },
+    {
+      "id": "EFC.REGIME.Z_INTERVAL_LEGACY",
+      "family": "L",
+      "aliases": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "meaning": "L0-L3 used as redshift intervals: z > 1100 / 30 < z < 1100 / 0.5 < z < 30 / z ~ 0",
+      "kind": "legacy_label",
+      "owner": "EFC (Kill Test v6 and citing documents)",
+      "locations": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-01_regimebeskrivelse_v0.4.md:157"
+      ],
+      "sources": [
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-01_regimebeskrivelse_v0.4.md:157"
+      ],
+      "source_status": "measured in MCP04-01 section 6.1 row 4",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "an interval in z, which the contract forbids writing as an L label"
+    },
+    {
+      "id": "EFC.REGIME.SCALE_LEVEL_LEGACY",
+      "family": "L",
+      "aliases": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "meaning": "L0-L3 used as scales: Planck/Sub-Planck, Quantum/Early, Classical/Structure, Cosmological/Horizon",
+      "kind": "legacy_label",
+      "owner": "EFC (EFC-v1.2 Foundational Framework)",
+      "locations": [
+        "repo:docs/papers/efc/EFC-v1.2-Foundational-Framework/src/efc_foundational.py:106"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/EFC-v1.2-Foundational-Framework/src/efc_foundational.py:106",
+        "ekstern:/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2/MCP04-01_regimebeskrivelse_v0.4.md:158"
+      ],
+      "source_status": "measured in MCP04-01 section 6.1 row 5; the fifth table",
+      "verified": "direct",
+      "t8_ref": null
+    },
+    {
+      "id": "EFC.PHEN.C_CAPACITY",
+      "family": "C",
+      "aliases": [
+        "C"
+      ],
+      "meaning": "information capacity C = C_0 (1 - S), unit N (declared)",
+      "kind": "capacity",
+      "owner": "MCP-01 T8 (PHEN-06)",
+      "locations": [
+        "repo:theory/formal/efc-formal-spec/index.tex:82"
+      ],
+      "sources": [
+        "repo:theory/formal/efc-formal-spec/index.tex:82",
+        "repo:schema/efc_master.json:51"
+      ],
+      "source_status": "definition",
+      "verified": "direct",
+      "t8_ref": "PHEN-06",
+      "discriminator": "information count, depends on S"
+    },
+    {
+      "id": "EFC.GRID.C_AQUAL_PREFACTOR",
+      "family": "C",
+      "aliases": [
+        "C"
+      ],
+      "meaning": "graph deep-MOND prefactor 2.32 (C_AQUAL)",
+      "kind": "calibration_constant",
+      "owner": "MCP-01 T8 (GRID-01)",
+      "locations": [
+        "repo:docs/papers/efc/Discrete_Entropic_Gravity_on_a_Cubic_Graph_Emergent_Newton_and_MOND_Regimes_with_Λ-Locked_Screening/README.md:15"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/Discrete_Entropic_Gravity_on_a_Cubic_Graph_Emergent_Newton_and_MOND_Regimes_with_Λ-Locked_Screening/README.md:15"
+      ],
+      "source_status": "conjecture / measured calibration (K-01)",
+      "verified": "direct",
+      "t8_ref": "GRID-01",
+      "discriminator": "dimensionless prefactor at deep-MOND on the cubic graph"
+    },
+    {
+      "id": "EFC.GRID.C_KT6_CALIBRATION",
+      "family": "C",
+      "aliases": [
+        "C"
+      ],
+      "meaning": "KT6 A/B/C/D calibration 1.16",
+      "kind": "calibration_constant",
+      "owner": "MCP-01 T8 (GRID-02)",
+      "locations": [
+        "repo:adr/ADR-EFC-GRAPHAQUAL-NORMALIZATION-2026-11-16/05-verification.md:42"
+      ],
+      "sources": [
+        "repo:adr/ADR-EFC-GRAPHAQUAL-NORMALIZATION-2026-11-16/05-verification.md:42"
+      ],
+      "source_status": "measured; the source declares it 'not a physical EFC C'",
+      "verified": "direct",
+      "t8_ref": "GRID-02",
+      "discriminator": "fixed-box AQUAL calibration constant"
+    },
+    {
+      "id": "MCP03.ADM.C_CONSTRAINT",
+      "family": "C",
+      "aliases": [
+        "C"
+      ],
+      "meaning": "the Dirac constraint C = Box phi - Gamma, whose time derivative is the tertiary constraint",
+      "kind": "constraint_expression",
+      "owner": "MCP-03",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:69"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-03/MCP03-C-DIRAC-FASE1-2026-12-02.md:69"
+      ],
+      "source_status": "defined in section 5; C-dot not computed",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "an operator expression on phi, not a constant"
+    },
+    {
+      "id": "EFC.SCREEN.C_PHASE_GAIN",
+      "family": "C",
+      "aliases": [
+        "C"
+      ],
+      "meaning": "phase gain C = k/a_G connecting galactic and cosmological scales",
+      "kind": "dimensionless_ratio",
+      "owner": "EFC (screening track)",
+      "locations": [
+        "repo:docs/papers/efc/Energy-Flow_Cosmology_Empirical_Validation_of_the_EFC_Screening_Model_Track_1/src/efc_screening.py:73"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/Energy-Flow_Cosmology_Empirical_Validation_of_the_EFC_Screening_Model_Track_1/src/efc_screening.py:73"
+      ],
+      "source_status": "docstring and dataclass in code; not in the T8 register",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "ratio of a wavenumber exponent to a coupling; fitted, C = 4.4 +- 0.6"
+    },
+    {
+      "id": "EFC.GRID.GAMMA_EFF_RESPONSE",
+      "family": "GAMMA",
+      "aliases": [
+        "Γ"
+      ],
+      "meaning": "effective response Gamma(rho) = dS/drho",
+      "kind": "response_function",
+      "owner": "MCP-01 T8 (GRID-03)",
+      "locations": [
+        "repo:docs/papers/efc/EFC_Model_Family_Reconciliation/EFC_Model_Family_Reconciliation.tex:128"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/EFC_Model_Family_Reconciliation/EFC_Model_Family_Reconciliation.tex:128"
+      ],
+      "source_status": "provenance-controlled; forms A/B/C declared, not demonstrated",
+      "verified": "direct",
+      "t8_ref": "GRID-03",
+      "discriminator": "derivative of entropy with respect to density"
+    },
+    {
+      "id": "MCP03.PERT.GAMMA_SOURCE_TERM",
+      "family": "GAMMA",
+      "aliases": [
+        "Γ"
+      ],
+      "meaning": "the source term in Box phi = Gamma(rho) in the relativistic action",
+      "kind": "source_term",
+      "owner": "MCP-01 T8 (PERT-06)",
+      "locations": [
+        "repo:docs/papers/efc/efc_perturbation_sector/efc_perturbation_sector.tex:99"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/efc_perturbation_sector/efc_perturbation_sector.tex:99"
+      ],
+      "source_status": "not stated",
+      "verified": "direct",
+      "t8_ref": "PERT-06",
+      "discriminator": "inhomogeneous term of the field equation"
+    },
+    {
+      "id": "EFC.GRID.GAMMA_GRID_ACTION",
+      "family": "GAMMA",
+      "aliases": [
+        "Γ"
+      ],
+      "meaning": "Gamma as it appears in the gradient-coupled grid action (R-02)",
+      "kind": "action_term",
+      "owner": "MCP-01 (R-02)",
+      "locations": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-01/EFC_Mathematical_Closure_Specification_Gate0_v0.5.md:383"
+      ],
+      "sources": [
+        "ekstern:/home/morten/.hermes/projects/EFC - MCP-01/EFC_Mathematical_Closure_Specification_Gate0_v0.5.md:383",
+        "repo:docs/papers/efc/EFC_Gradient_Coupled_Grid_Action/README.md"
+      ],
+      "source_status": "named in R-02 and in T8's collision note; NOT located in the grid-action README at this revision",
+      "verified": "partial",
+      "t8_ref": null,
+      "discriminator": "term of the grid action"
+    },
+    {
+      "id": "MCP03.PERT.GAMMA_PRIME_PER_MODE",
+      "family": "GAMMA",
+      "aliases": [
+        "Γ"
+      ],
+      "meaning": "Gamma' = dGamma/drho as it enters the per-mode couplings eps_F, eps_lambda, eps_K and the stiffness R(k,z)",
+      "kind": "derivative",
+      "owner": "MCP-03 / MCP-01",
+      "locations": [
+        "repo:docs/papers/efc/efc_perturbation_sector/efc_perturbation_sector.tex:177"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/efc_perturbation_sector/efc_perturbation_sector.tex:177",
+        "repo:efc_inference/engine/mu_kz.py:16"
+      ],
+      "source_status": "dimensions 'fixed by the flow condition'; which Gamma it differentiates is not stated",
+      "verified": "direct",
+      "t8_ref": null,
+      "discriminator": "a derivative; per-mode factor a^2/k^2"
+    },
+    {
+      "id": "EFC.GRID.GAMMA_FORM_A",
+      "family": "GAMMA",
+      "aliases": [
+        "Γ_A"
+      ],
+      "meaning": "Gamma_A = rho/(rho+rho_crit)",
+      "kind": "realised_form",
+      "owner": "EFC (model family)",
+      "locations": [
+        "repo:docs/papers/efc/EFC_Model_Family_Reconciliation/EFC_Model_Family_Reconciliation.tex:135"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/EFC_Model_Family_Reconciliation/EFC_Model_Family_Reconciliation.tex:135"
+      ],
+      "source_status": "declared form; B carries a residual dimension sqrt([rho])",
+      "verified": "direct",
+      "t8_ref": null,
+      "variant_of": "EFC.GRID.GAMMA_EFF_RESPONSE"
+    },
+    {
+      "id": "EFC.GRID.GAMMA_FORM_B",
+      "family": "GAMMA",
+      "aliases": [
+        "Γ_B"
+      ],
+      "meaning": "Gamma_B = rho^(3/2)/(rho+rho_crit)",
+      "kind": "realised_form",
+      "owner": "EFC (model family)",
+      "locations": [
+        "repo:docs/papers/efc/EFC_Model_Family_Reconciliation/EFC_Model_Family_Reconciliation.tex:137"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/EFC_Model_Family_Reconciliation/EFC_Model_Family_Reconciliation.tex:137"
+      ],
+      "source_status": "declared form; B carries a residual dimension sqrt([rho])",
+      "verified": "direct",
+      "t8_ref": null,
+      "variant_of": "EFC.GRID.GAMMA_EFF_RESPONSE"
+    },
+    {
+      "id": "EFC.GRID.GAMMA_FORM_C",
+      "family": "GAMMA",
+      "aliases": [
+        "Γ_C"
+      ],
+      "meaning": "Gamma_C = sqrt(rho/rho_crit)/(1+sqrt(rho/rho_crit))",
+      "kind": "realised_form",
+      "owner": "EFC (model family)",
+      "locations": [
+        "repo:docs/papers/efc/EFC_Model_Family_Reconciliation/EFC_Model_Family_Reconciliation.tex:139"
+      ],
+      "sources": [
+        "repo:docs/papers/efc/EFC_Model_Family_Reconciliation/EFC_Model_Family_Reconciliation.tex:139"
+      ],
+      "source_status": "declared form; B carries a residual dimension sqrt([rho])",
+      "verified": "direct",
+      "t8_ref": null,
+      "variant_of": "EFC.GRID.GAMMA_EFF_RESPONSE"
+    }
+  ],
+  "families": [
+    {
+      "id": "C1_C3",
+      "label": "C1/C2/C3 - coverage levels, Dirac/ADM steps, contract rules",
+      "glyphs": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "rule": {
+        "status": "distinct",
+        "basis": "three document scopes with disjoint definitions, no shared equation and no shared referent",
+        "discriminator": "coverage level: epistemic axis value with lifetime; ADM step: position in the Dirac constraint chain; contract rule: normative constraint on label use, no numerical value"
+      },
+      "overrides": [],
+      "note": "The card listed C1-C3. The Dirac chain is C1-C6 and the contract is C1-C8, so the overlap is C1-C6 - six glyphs, not three. Measured in the same two documents the card cites."
+    },
+    {
+      "id": "T_SLOT",
+      "label": "T1/T2/T3 - two task lists",
+      "glyphs": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "rule": {
+        "status": "distinct",
+        "basis": "two independent lists, MCP-01 (Gate0 v0.5 section 6, T1-T11) and MCP-04 (MCP04-01 sections 3, 5, 8)",
+        "discriminator": "the list the slot belongs to; the slot number is not an identity and both lists are unfrozen"
+      },
+      "overrides": [],
+      "note": "The card measured T2. T1 and T3 collide identically: T1 is the bridge in MCP-01 and continuity in MCP-04; T3 is consistency in MCP-01 and the MCP-03 interface in MCP-04."
+    },
+    {
+      "id": "R",
+      "label": "R - grid resistance, response surface, stiffness, Ricci scalar, smoothing scale",
+      "glyphs": [
+        "R"
+      ],
+      "rule": {
+        "status": "label_only",
+        "basis": "T8 separated R_grid, R_resp and R_stiff by namespace. No measurement in the corpus shows that they are different objects; T4 (dimension closure of R) is open and owns the question",
+        "discriminator": "arguments and codomain differ (bounded resistance, response surface over k, k^-4 stiffness), but the functional relationship is not established"
+      },
+      "overrides": [
+        {
+          "a": "EFC.PHEN.R_GRID",
+          "b": "MCP03.ADM.R_RICCI_SCALAR",
+          "status": "distinct",
+          "basis": "curvature scalar of the 4-metric with dimension L^-2, entering the action as F(phi) R"
+        },
+        {
+          "a": "EFC.RESP.R_REGIME_RESPONSE",
+          "b": "MCP03.ADM.R_RICCI_SCALAR",
+          "status": "distinct",
+          "basis": "curvature scalar versus response surface; different dimension and different role"
+        },
+        {
+          "a": "EFC.PERT.R_STIFFNESS",
+          "b": "MCP03.ADM.R_RICCI_SCALAR",
+          "status": "distinct",
+          "basis": "curvature scalar versus k^-4 stiffness term"
+        }
+      ],
+      "note": "Falsifier test: R_8 is written R_8 in the R(k,S) paper and R=8 in the MCP-06 probe, and both name the same 8 h^-1 Mpc smoothing scale. That pair is NOT a collision but an identification, so it is one row with two locations - which is what the register is for. The three pairs T8 separated are a different matter: they are label_only, because T8 separated the names and left the identity to T4."
+    },
+    {
+      "id": "S",
+      "label": "S - entropy field, structural maturity, action functional",
+      "glyphs": [
+        "S"
+      ],
+      "rule": {
+        "status": "distinct",
+        "basis": "a bounded scalar field, a log-ratio state variable and a functional are three kinds of object",
+        "discriminator": "kind and codomain"
+      },
+      "overrides": [
+        {
+          "a": "EFC.PHEN.S_ENTROPY_FIELD",
+          "b": "EFC.RESP.S_STRUCTURAL_MATURITY",
+          "status": "contradicted",
+          "basis": "MCP04-01 section 2 and MCP04-03 section 1 lock the state variable as S in [0,1] and call it 'strukturmodenhet'. The paper that defines R(k,S) defines structural maturity as S(z) = ln[sigma^2/sigma^2_lin], which is unbounded and takes values above 1 (its own table: S > 1 in late L2). By codomain the two cannot be the same object, yet two of our own documents assert that they are.",
+          "gate": "author-gated: either R(k,S) is evaluated on a different S (then it needs its own identity, e.g. S_LN), or the [0,1] reading of 'strukturmodenhet' in MCP04-01 section 2 is wrong. This register does not decide it."
+        }
+      ],
+      "note": "This is the falsifier test applied. It did not find a collision that was really one object; it found the opposite - one name for two objects, asserted to be the same by the governance documents."
+    },
+    {
+      "id": "P2",
+      "label": "P2 - board priority, sealed prediction, pre-registration item, technical-note proposition",
+      "glyphs": [
+        "P2"
+      ],
+      "rule": {
+        "status": "distinct",
+        "basis": "four scopes, four kinds: a board field, a sealed prediction in a DOI, an item in a sealed pre-registration, a proposition in a technical note",
+        "discriminator": "the document that owns the numbered list, and the kind of object the number labels"
+      },
+      "overrides": [],
+      "note": "The card listed three. A fourth was measured in the EFCLASS sign note, whose P2 is the non-positivity of Delta E^2. The dangerous pair is MCP-03's and MCP-06's P2: both are 'P2 in a pre-registration', and only one of them is the sealed slip prediction."
+    },
+    {
+      "id": "A",
+      "label": "A - evidence status, normalisation convention, gate amplitude, architecture axis",
+      "glyphs": [
+        "A"
+      ],
+      "rule": {
+        "status": "distinct",
+        "basis": "an evidence status, a named reading of a normalisation, a dimensional amplitude and an axis of organisation phases",
+        "discriminator": "kind: status / convention label / amplitude / axis"
+      },
+      "overrides": [],
+      "note": "The card's third meaning bundled 'amplitude A / A(z) / A-akse'. Amplitude and axis are two different objects, so the family has four members, not three."
+    },
+    {
+      "id": "L",
+      "label": "L0-L3 - five tables and two vocabularies",
+      "glyphs": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "rule": {
+        "status": "distinct",
+        "basis": "MCP04-01 section 6.1 measured five L-tables; the knowledge levels are a sixth use and are the one MCP-00 v0.2 renamed to C1-C3",
+        "discriminator": "predicate on states / epistemic level / implementation enum / z-interval / scale; each has a different referent"
+      },
+      "overrides": [],
+      "note": "MCP04-02 section 3 already maps three of these; this register cites that mapping instead of repeating it. The residual defect is measured: MCP-05's card still writes L1/L2/L3 for the knowledge levels."
+    },
+    {
+      "id": "C",
+      "label": "C - capacity, two calibration constants, Dirac constraint, phase gain",
+      "glyphs": [
+        "C"
+      ],
+      "rule": {
+        "status": "distinct",
+        "basis": "an information count, two measured prefactors, an operator expression and a fitted ratio",
+        "discriminator": "kind and dimension"
+      },
+      "overrides": [
+        {
+          "a": "EFC.GRID.C_AQUAL_PREFACTOR",
+          "b": "EFC.GRID.C_KT6_CALIBRATION",
+          "status": "undetermined",
+          "basis": "T8 recorded them as two rows (GRID-01, GRID-02), but whether 2.32 and 1.16 are the same estimand is exactly the open question T2 asks ('avgjor om 2,32 og 1,16 er samme estimand'). T8 gave them different names; it did not show they are different objects",
+          "gate": "MCP01.NORM.C_DEFINITION_OF_RECORD (Gate0 v0.5 section 6, T2)"
+        }
+      ],
+      "note": "C_AQUAL and C_KT6 are the one pair in the whole register where T8 looks like it decided an identity question and did not. Its own rows say the two are different calibrations; the open task T2 asks whether the two numbers are the same estimand. A namespace cannot settle that, and this register does not pretend it did."
+    },
+    {
+      "id": "GAMMA",
+      "label": "Gamma - effective response, field-equation source, grid-action term, per-mode derivative",
+      "glyphs": [
+        "Γ"
+      ],
+      "rule": {
+        "status": "undetermined",
+        "basis": "EFC_Model_Family_Reconciliation.tex states that whether the effective response dS/drho, the source in Box phi = Gamma(rho) and the grid-action Gamma are the same normalized physical object is NOT established, and that the identification is author-gated. Gamma' adds a fourth: which Gamma it differentiates is not stated anywhere in the corpus",
+        "discriminator": "none available at this revision"
+      },
+      "overrides": [],
+      "note": "This family is the clearest case for the falsifier's distinction: it is not a collision to be renamed away, it is a missing identification. Namespacing Gamma would make the corpus look resolved while leaving the physics unidentified."
+    }
+  ],
+  "sweep_surfaces": [
+    {
+      "id": "repo_register_sources",
+      "kind": "repo_paths",
+      "paths": [
+        "theory/formal/efc-formal-spec",
+        "theory/formal/efc-c0-model",
+        "theory/formal/efc-d-model",
+        "theory/formal/efc-s-model",
+        "docs/papers/efc/R_k_S__as_a_Regime_Response_Surface_in_Energy_Flow_Cosmology",
+        "docs/papers/efc/efc_perturbation_sector",
+        "docs/papers/efc/EFC_Model_Family_Reconciliation",
+        "docs/papers/efc/EFC_Gradient_Coupled_Grid_Action",
+        "docs/papers/efc/EFC_vs_LCDM_Kill_Test_v6_final",
+        "docs/papers/efc/Discrete_Entropic_Gravity_on_a_Cubic_Graph_Emergent_Newton_and_MOND_Regimes_with_Λ-Locked_Screening",
+        "docs/papers/efc/Foundations_of_Energy_Flow_Cosmology__EFC___Regime_Architecture_and_Methodological_Principles_of_Entropy_Bounded_Empiricism",
+        "docs/papers/efc/EFCLASS_Technical_Note_Sign_structure_of_an_additive_gate-function_modification_to_the_Friedmann_equation",
+        "docs/papers/efc/Energy-Flow_Cosmology_Empirical_Validation_of_the_EFC_Screening_Model_Track_1",
+        "efc_inference"
+      ],
+      "extensions": [
+        "md",
+        "tex",
+        "py"
+      ],
+      "note": "the packages the register cites, plus the engine. The rest of the corpus is NOT measured and is reported as unmeasured, not as clean"
+    },
+    {
+      "id": "mcp_projects",
+      "kind": "external_dir",
+      "path": "/home/morten/.hermes/projects",
+      "extensions": [
+        "md"
+      ],
+      "note": "the six MCP project folders and the programme workbase"
+    },
+    {
+      "id": "mcp_workspaces",
+      "kind": "external_dir",
+      "path": "/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/workspaces/t_51fae2d2",
+      "extensions": [
+        "md"
+      ],
+      "note": "the MCP-04 working documents (MCP-00 v0.2, MCP04-01/02/03, MCP04-A)"
+    },
+    {
+      "id": "mcp01_frozen",
+      "kind": "external_dir",
+      "path": "/home/morten/hermes-filer/mcp01-fryst-20261202",
+      "extensions": [
+        "md",
+        "json"
+      ],
+      "note": "the frozen MCP-01 deliverable, including the T8 register"
+    },
+    {
+      "id": "kanban_cards",
+      "kind": "kanban_db",
+      "path": "/opt/hermes-tavle/kanban/boards/energy-flow-cosmology/kanban.db",
+      "filter": "MCP",
+      "note": "titles and bodies of the cards on energy-flow-cosmology whose title or body mentions MCP"
+    }
+  ],
+  "counts": {
+    "rows": 58,
+    "families": 9,
+    "distinct_alias_tokens": 29,
+    "colliding_alias_tokens": [
+      "A",
+      "C",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "L0",
+      "L1",
+      "L2",
+      "L3",
+      "P2",
+      "R",
+      "S",
+      "T1",
+      "T2",
+      "T3",
+      "Γ"
+    ],
+    "collision_pairs": 62,
+    "rows_with_t8_ref": 10,
+    "rows_pending_identification": 7
+  },
+  "validation_errors": []
+}
