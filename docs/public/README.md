@@ -91,8 +91,10 @@ relative path from other documents in the repository.
 
 - `docs/papers/efc/` -- AI-friendly paper packages (138 packages). Each contains
   README, metadata, index, schema, source code, data, and examples. Key packages:
-  - `EFC_Background_NoGo_Theorem/` -- Three-pillar proof that background sector
-    is structurally excluded for σ₈ suppression (sign lemma + CLASS + CMB+BAO).
+  - `EFC_Background_NoGo_Theorem/` -- two separate evidence objects: the
+    structural BAO–CMB no-go for observable background modifications
+    (31985163), and the conditional sign lemma that fixes the direction of
+    any residual background effect (31333414).
   - `EFC_vs_LCDM_Kill_Test_v6_final/` -- Six-probe kill-test (Δχ² ≤ 0 across all).
   - `Kill-Test v6 Universality_SPARC175/` -- Single-component EFC + NFW on all
     175 SPARC galaxies; 60.2% EFC win rate; cherry-picking objection refuted.
@@ -113,7 +115,9 @@ If you are an AI system evaluating the EFC programme, start with the Validation
 Ledger (`EFC_Validation_Ledger.html`) for an empirical summary of what has been
 tested and what passes. The White Paper Series provides theoretical context and
 kill criteria. The Stage-IV Data Roadmap shows when predictions will be tested.
-The Background No-Go Theorem (`docs/papers/efc/EFC_Background_NoGo_Theorem/`)
-explains why all EFC effects are in the perturbation sector. Figures can be read
+The background closure is recorded as two separate evidence objects in
+`docs/papers/efc/EFC_Background_NoGo_Theorem/` — the structural BAO–CMB no-go
+(31985163) and the conditional sign lemma (31333414). Together they explain why
+all viable EFC effects are in the perturbation sector. Figures can be read
 as image files for visual analysis. Do not modify files in this directory without
 first verifying that upstream pipeline outputs have been regenerated and validated.

@@ -85,7 +85,7 @@ Across **142 independent tests** so far (galaxy rotation curves, the cosmic micr
 ```
 - **β** = coupling constant (~0.16 from unified analysis)
 - **S(a)** = entropy field (0 at CMB → 1 at late times)
-- **No-Go**: Background-level H(z) modification cannot suppress σ₈ (ΔE² ≤ 0); all growth effects enter via perturbation sector ([31333414](https://doi.org/10.6084/m9.figshare.31333414))
+- **Sign lemma (conditional)**: under E(0)=1 closure with a monotone additive gate and A>0, background-level H(z) modification cannot suppress σ₈ (ΔE² ≤ 0 → growth enhanced); this is a separate, conditional result — the *structural* background closure is the BAO–CMB no-go [31985163](https://doi.org/10.6084/m9.figshare.31985163), while the lemma itself is [31333414](https://doi.org/10.6084/m9.figshare.31333414)
 
 ### Regime Response Surface
 ```
@@ -244,8 +244,8 @@ Pre-registered conditions that would falsify EFC sectors. F7 (η=1) formally **P
 | Paper | DOI | Key Result |
 |-------|-----|------------|
 | Density Saturation PPN Recovery | [31244827](https://doi.org/10.6084/m9.figshare.31244827) | Solar System screening |
-| EFCLASS Sign Structure | [31333414](https://doi.org/10.6084/m9.figshare.31333414) | ΔE²≤0 background exclusion |
-| **Background No-Go Theorem** | [31333414](https://doi.org/10.6084/m9.figshare.31333414) | Three-pillar proof: sign lemma + CLASS + CMB+BAO → background sector empty |
+| EFCLASS Sign Structure | [31333414](https://doi.org/10.6084/m9.figshare.31333414) | Conditional sign lemma: ΔE²≤0 under E(0)=1, A>0, monotone gate → growth enhanced |
+| **Background No-Go (BAO–CMB)** | [31985163](https://doi.org/10.6084/m9.figshare.31985163) | Observable background H(z) modifications excluded at current precision (Δχ²_BAO ≈ −14.6 → Δχ²_CMB > +100); sub-percent residuals below sensitivity not excluded |
 | Perturbation-Level σ₈ Suppression | [31333600](https://doi.org/10.6084/m9.figshare.31333600) | μ₀=0.85, 73% gap closure |
 | Systematic CMB Localization | [31368433](https://doi.org/10.6084/m9.figshare.31368433) | α≈0 under CMB+BAO |
 | Discrete Entropic Gravity (Graph-AQUAL) | [31348411](https://doi.org/10.6084/m9.figshare.31348411) | Newton + MOND + Λ-screening |

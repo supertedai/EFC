@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """
-Verify the EFC Background No-Go Theorem.
+Verify the conditional sign lemma and print the stored reference growth values.
 
-Reproduces the sign lemma verification and growth enhancement computation.
+The sign lemma is computed. The fσ₈ values printed under "growth enhancement"
+are stored CLASS reference values (hardcoded in full_diagnostic); this script
+only evaluates the percentage ratio between them. It does not solve the growth
+equation.
 No external dependencies required (pure stdlib).
 
 Usage:
@@ -19,7 +22,7 @@ from src.background_nogo import BackgroundNoGo
 
 def main():
     print("=" * 65)
-    print("EFC Background No-Go Theorem — Verification")
+    print("EFC Background Sign Lemma — Verification")
     print("=" * 65)
 
     # Create instance with CLASS-verified parameters
@@ -45,7 +48,7 @@ def main():
     print(f"All signs correct: {'YES' if all_ok else 'NO — CHECK!'}")
 
     # --- Growth Enhancement ---
-    print("\n2. Growth Enhancement at BOSS DR12 Redshifts")
+    print("\n2. Stored reference fσ₈ at BOSS DR12 (CLASS values; ratio only)")
     print("-" * 60)
     print(f"{'z':>6}  {'fσ₈(ΛCDM)':>10}  {'fσ₈(EFC)':>10}  {'Change':>8}")
     print("-" * 60)
@@ -61,15 +64,16 @@ def main():
         print(f"{z:6.2f}  {fl:10.4f}  {fe:10.4f}  +{pct:.2f}%")
 
     print("-" * 60)
-    print("Growth is ENHANCED — opposite direction from σ₈ suppression.")
+    print("Stored reference values give Δfσ₈ > 0 — opposite direction from σ₈ suppression.")
+    print("(Ratio of two stored CLASS values; no growth equation is solved here.)")
 
     # --- Full Diagnostic ---
     print("\n3. Full Diagnostic")
     print("-" * 50)
     result = nogo.full_diagnostic()
     print(f"All signs OK:          {result['all_signs_ok']}")
-    print(f"All growth enhanced:   {result['all_growth_enhanced']}")
-    print(f"Verdict:               {result['verdict']}")
+    print(f"All stored Δfσ₈ > 0:  {result['all_growth_enhanced']}")
+    print(f"Verdict (lemma + stored values): {result['verdict']}")
 
     # --- Architectural Summary ---
     print("\n" + "=" * 65)
@@ -85,6 +89,9 @@ Perturbation channel (Poisson + lensing):
   Σ ≈ 1.05 → ENHANCES lensing (via anisotropic stress)
   η ≈ 1.10 → gravitational slip (most discriminating)
   → ACTIVE channel for all EFC effects
+
+Note: the perturbative values above are stated parameters from the
+referenced work, not computed by this script.
 """)
 
 

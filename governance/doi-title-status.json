@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0",
+  "_about": "Machine-readable companion to CITATION.cff. YAML comments are discarded by any parser, so the disclosure that most descriptions are working labels must live in structured data. Every DOI in CITATION.cff appears here with its CFF description, the authoritative DataCite title, and a status.",
+  "status_values": {
+    "authoritative": "cff description equals the registered DataCite title",
+    "working-label": "cff description is a short label, NOT the authoritative title; do not cite it as one",
+    "authoritative-but-mismatched": "a DOI that this change intended to fix no longer matches — a defect, not a label"
+  },
+  "measured": {
+    "source": "https://api.datacite.org/dois/<doi>",
+    "at": "2026-12-02T21:13:35+00:00",
+    "doi_count": 30,
+    "authoritative": 2,
+    "working_label": 28,
+    "fetch_errors": []
+  },
+  "tracked_in": "kanban t_bb62f112",
+  "entries": [
+    {
+      "doi": "10.6084/m9.figshare.30656828",
+      "cff_description": "AUTH Layer - Origin and Provenance",
+      "datacite_title": "AUTH Layer: Origin, Provenance and Structural Signature of Energy-Flow Cosmology",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.30563738",
+      "cff_description": "EFC v1.2 Foundational Framework",
+      "datacite_title": "Energy–Flow Cosmology v1.2: Foundational Framework and Cross-Field Continuity",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.30530156",
+      "cff_description": "EFC v2.2 Cross-Field Integration",
+      "datacite_title": "Applied Energy-Flow Cosmology v2.2 – Cross-Field Integration Summary (2025)",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.30630500",
+      "cff_description": "EFC Formal Master Specification",
+      "datacite_title": "Energy-Flow Cosmology — Formal Master Specification v1.0",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31940469",
+      "cff_description": "EFC Screening Model (Track 1)",
+      "datacite_title": "Energy-Flow Cosmology Empirical Validation of the EFC Screening Model Against the Radial Acceleration Relation",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31940505",
+      "cff_description": "EFC-C Cognitive Entropy (Track 2)",
+      "datacite_title": "EFC-C A Thermodynamic Framework for Cognitive Entropy and Psychiatric Biomarkers",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31940535",
+      "cff_description": "RLHF Thermodynamic Isomorphism (Track 3)",
+      "datacite_title": "Reinforcement Learning from Human Feedback as Thermodynamic Entropy Minimisation: A Formal Isomorphism and Testable Predictions",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31940547",
+      "cff_description": "Cross-Domain Bridge Equations",
+      "datacite_title": "Cross-Domain Bridge Equations for the EFC Framework: Connecting Cosmology, Neural Entropy, and RLHF via Dissipative Gradient-Flow Dynamics",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31940604",
+      "cff_description": "Homo Fluxus v2.0",
+      "datacite_title": "HOMO FLUXUS: A Civilization Map Through Energy-Flow Cosmology",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31941465",
+      "cff_description": "EFC Gradient-Coupled Grid Action",
+      "datacite_title": "Gradient-Coupled Grid Action: Derivation of E ∝ √g from First Principles",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31941543",
+      "cff_description": "EFC Regime Transition Test",
+      "datacite_title": "Consistency of Scale-Dependent Gravitational Response in EFC",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31942677",
+      "cff_description": "Void ISW Sign-Flip",
+      "datacite_title": "Density-Dependent Gravitational Coupling Predicts ISW Sign-Flip in Deep Voids: A Testable Signature of Energy-Flow Cosmology",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31942731",
+      "cff_description": "Cosmic Dipole Working Note",
+      "datacite_title": "The Cosmic Dipole Anomaly as Regime-Dependent Anisotropy in Energy-Flow Cosmology",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31942734",
+      "cff_description": "Entropy Budget Working Note",
+      "datacite_title": "The Cosmic Entropy Budget as Constraint on the EFC S-Field",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31942800",
+      "cff_description": "Density of States Grid Modes",
+      "datacite_title": "Density of States of Gravitationally Active Grid Modes: Derivation of Deff(ρ) and Completion of the Γ(ρ) Bridge",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31942821",
+      "cff_description": "Entropy Production Γ(ρ) Derivation",
+      "datacite_title": "Derivation of the Entropy Production Function Γ(ρ) from Grid-Mode Bose–Einstein Statistics",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31943361",
+      "cff_description": "ΛCDM as a Special Case of EFC",
+      "datacite_title": "ΛCDM as a Special Case of Entropy-Flow Cosmology",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31954125",
+      "cff_description": "WP4 BOSS DR12 Transfer Validation (EFC-VAL-2026-002)",
+      "datacite_title": "Cross-Survey Parameter Transfer Validation of Energy-Flow Cosmology: DESI DR2 Parameters Applied to BOSS/eBOSS BAO Without Refitting",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31955871",
+      "cff_description": "Multi-epoch fσ8 Growth Rate Test (EFC-VAL-2026-003)",
+      "datacite_title": "Multi-epoch Growth Rate Test of EFC Perturbation-Sector Coupling: fσ₈(z) from BOSS DR12, eBOSS DR16, and DESI DR1",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31963668",
+      "cff_description": "Bullet Cluster Under EFC (EFC-VAL-2026-004)",
+      "datacite_title": "The Bullet Cluster Under EFC: Confronting Entropy-Gradient Gravity with JWST-Era Mass Reconstructions",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31963821",
+      "cff_description": "KT3b Cross-Regime Measurement Failure (EFC-VAL-2026-005)",
+      "datacite_title": "Cross-Regime Measurement Failure in the KT3b Environmental Test",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31964847",
+      "cff_description": "EFC vs ΛCDM Kill-Test v6 (EFC-VAL-2026-006)",
+      "datacite_title": "EFC vs ΛCDM: Regime-Corrected Kill-Test",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31969983",
+      "cff_description": "EFC Consciousness Bridge (EFC-VAL-2026-007)",
+      "datacite_title": "Closing the EFC Consciousness Bridge: Dimensionless, Scale-Invariant Unification of Entropy, Dynamics, and Awareness",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31970886",
+      "cff_description": "EFC White Paper Part 1: Recovery Conditions and the LCDM Limit",
+      "datacite_title": "White Paper - Part 1 of 4 - Energy-Flow Cosmology: Recovery Conditions and the ΛCDM Limit",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31970898",
+      "cff_description": "EFC White Paper Part 2: Field Equations and Observable Mapping",
+      "datacite_title": "White Paper - Part 2 of 4 - Energy-Flow Cosmology, Part 2: Field Equations and Observable Mapping",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31970904",
+      "cff_description": "EFC White Paper Part 3: Validation Ledger and Falsification Protocol",
+      "datacite_title": "White Paper - Part 3 of 4 - Energy-Flow Cosmology, Part 3: Data, Validation Ledger, and Falsification Protocol",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31970907",
+      "cff_description": "EFC White Paper Part 4: Regime Susceptibility and Cross-Scale Mapping",
+      "datacite_title": "White Paper - Part 4 of 4 - Energy-Flow Cosmology, Part 4: Regime Susceptibility and Cross-Scale Mapping",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31985313",
+      "cff_description": "Scale-Localised Modified Gravity: E_G(k,z) Forecast",
+      "datacite_title": "Scale-Localised Modified Gravity from the EFC Action: A Single-Parameter Forecast via EG(k,z)",
+      "status": "working-label"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31333414",
+      "cff_description": "EFCgate Technical Note I: Sign structure of an additive gate-function modification to the Friedmann equation in CLASS",
+      "datacite_title": "EFCgate Technical Note I: Sign structure of an additive gate-function modification to the Friedmann equation in CLASS",
+      "status": "authoritative"
+    },
+    {
+      "doi": "10.6084/m9.figshare.31985163",
+      "cff_description": "No-Go for Observable EFC Background Modifications from BAO–CMB Joint Constraints",
+      "datacite_title": "No-Go for Observable EFC Background Modifications from BAO–CMB Joint Constraints",
+      "status": "authoritative"
+    }
+  ]
+}

@@ -142,7 +142,8 @@ grid-microphysics: src/grid_microphysics.py, doi:31878760, classes: BoseEinstein
 covariant-eft: src/covariant_eft.py, doi:31878334, classes: CovEFT, GravWaveSpeed
 relativistic-action: src/efc_relativistic_action.py, doi:31876324
 cmb-localization: src/cmb_localization.py, doi:31368433
-background-nogo: src/background_nogo.py, doi:31333414, classes: SignLemma, BackgroundNoGo, result: ΔE²≤0 → background sector empty → perturbation only
+background-sign-lemma: src/background_nogo.py, doi:31333414, classes: BackgroundNoGo, status: conditional (additive gate, monotone g(a), A>0, closure E(0)=1), result: ΔE²≤0 → reduced Hubble friction → growth enhanced → background-only EFC cannot suppress σ8. NOT a structural no-go.
+background-nogo-baocmb: no module, doi:31985163, status: structural, result: observable background H(z) modifications excluded at current precision (Δχ²_BAO≈−14.6 bought with Δχ²_CMB>+100); sub-percent residuals below sensitivity not excluded
 scale-localised-gravity: src/scale_localised_gravity.py, doi:31985313, band-pass R(k,a), mu<1, eta>1, Sigma>1, E_G bump ~7% at k_c=0.05 h/Mpc, eps_tot∈[0.38,0.42]
 discrete-gravity: src/discrete_gravity.py, doi:31348411, classes: GraphAQUAL
 
