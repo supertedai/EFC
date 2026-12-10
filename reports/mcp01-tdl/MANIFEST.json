@@ -300,9 +300,9 @@
     },
     {
       "path": "regnepool/manifest.json",
-      "bytes": 4868,
-      "sha256": "f1e9ad4d8b45ed0da275c937aaf1f4929fb06e18c4e6715ea47953eddc4dba92",
-      "note": "pool job registration; jobs merged in PR #728-#730; tdl11_gudhi description updated 2026-12-10 (card t_cf84613a)"
+      "bytes": 6762,
+      "sha256": "7a062fc4bd42f35817eb92f1c3c95798f99791c09d60e8652c986157cb79643e",
+      "note": "pool job registration; jobs merged in PR #728-#730; tdl11_gudhi description updated 2026-12-10 (card t_cf84613a); job tdl12_fluks added 2026-12-10 (card t_6f7ae030, fase 1.2)"
     },
     {
       "path": "fase11/out/lokal_gudhi/n32.json",
@@ -359,6 +359,18 @@
         "sha256": "48ebe929f2ca6c123423cbf02017ef1f0c1b2db4ed6bdf7f70b6ef6194e24cb8"
       }
     ],
-    "note": "MANIFEST.json otherwise describes the phase 1.1 deliverable set; this key only records the phase 1.2 pre-registration lock. WARNING: make_manifest.py rewrites MANIFEST.json and SHA256SUMS from scratch and would drop this key and the fase12 lines; the lock itself also stands in fase12/PREREG_fase12.sha256 and in git."
+    "note": "MANIFEST.json otherwise describes the phase 1.1 deliverable set; this key only records the phase 1.2 pre-registration lock. WARNING: make_manifest.py rewrites MANIFEST.json and SHA256SUMS from scratch and would drop this key and the fase12 lines; the lock itself also stands in fase12/PREREG_fase12.sha256 and in git.",
+    "analysis_code": [
+      {
+        "path": "pool_fluks12.py",
+        "sha256": "acb46b04e921cefcdc8a6b8f5c8192314283383172405c0b40dc3b411218bb26",
+        "note": "one row per job; written after the lock; needs an independent review PASS before the quarantine starts (PREREG \u00a76)"
+      },
+      {
+        "path": "fase12/analyse_fase12.py",
+        "sha256": "221f3fae747591274976aa5f880cdb2001fdb52f8485fc4d321d345df290a44c",
+        "note": "imports regel_full from fase12/styrke_mc.py after checking the \u00a72 hashes"
+      }
+    ]
   }
 }
