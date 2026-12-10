@@ -226,6 +226,12 @@ ytterpunktene (`p = 6.0` eller `p = 0.005`, det vil si `p → 0`), eller er
 `JᵀWJ` singulær (kondisjonstall over 1e12, eller ikke-endelige tall), behandles
 det som at trinn 2 feilet for den tilpasningen.
 
+Hele tilpasningen regnes på `f / f(fineste, målt)`, og `ĉ` og `σ_c` skaleres
+tilbake etterpå. Dermed er dommen, χ², `p̂` og singulærregelen uavhengige av
+enheten til `f` (kontrollert: å gange alle `f` med 1e‑4, 1e‑3, 100 eller 1e3
+endrer dommen i høyst 3 av 20 000 trekk, bare der avrunding i siste siffer
+flytter et datasett som ligger på en domsgrense).
+
 Hvorfor trinn 4 må navngi tilpasningen: etter en godkjent `DROPP-21` finnes to
 tilpasninger, og de kan gi motsatt dom. Eksempel uten støy (`c = 0`, `p = 1`,
 ε = 3e‑3, N = 21-punktet 90 % for høyt): femtpunktstilpasningen feiler trinn 2

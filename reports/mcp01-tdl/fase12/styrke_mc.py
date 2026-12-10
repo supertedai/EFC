@@ -13,7 +13,8 @@ z ~ N(0, 1) uavhengig. Regelen kjoeres slik §3.3 staar:
   4. dom fra den tilpasningen som besto trinn 2, med f(61) som skala:
      KONSTANT hvis c - 2s > 0, ellers NULL-FORENLIG hvis c + 2s < 0.25 f(61), ellers UAVKLART.
   s = sigma_c fra den lineariserte kovariansen inv(J^T W J), J = [1, h^p, C h^p ln h];
-  kondisjonstall for J^T W J over 1e12 = singulaer = trinn 2 feilet.
+  kondisjonstall for J^T W J over 1e12 = singulaer = trinn 2 feilet. Alt regnes
+  paa f / maalt f(fineste), saa regelen er uavhengig av enheten til f.
 
 Funksjonene tilpass() og regel() er den normative implementasjonen av §3.3:
 analyseskriptet skal importere og bruke dem uendret (filen hashes ved laasing).
@@ -50,7 +51,14 @@ def _lin(fo, w, hp):
 
 
 def tilpass(fo, eps, h):
-    """Globalt chi2-minimum over p i (0, 6]. Returnerer c, sigma_c, p, chi2, grensetreff."""
+    """Globalt chi2-minimum over p i (0, 6]. Returnerer c, sigma_c, p, chi2, grensetreff.
+
+    Enhetsuavhengig: f deles paa den maalte f(fineste) foer tilpasningen, og c og
+    sigma_c skaleres tilbake. Dom, chi2, p og singulaerflagg endres ikke naar alle
+    f ganges med en konstant.
+    """
+    skala = fo[:, -1:].copy()
+    fo = fo / skala
     w = 1.0 / (eps * fo) ** 2
     lnh = np.log(h)
     hp = h[None, :] ** P_GRID[:, None]  # (G, k)
@@ -85,7 +93,7 @@ def tilpass(fo, eps, h):
         cov = np.linalg.inv(np.where(singul[:, None, None], np.eye(3), A))
         sc = np.sqrt(cov[:, 0, 0])
     singul |= ~np.isfinite(sc) | ~np.isfinite(c)
-    return c, sc, p, x2min, grense | singul
+    return c * skala[:, 0], sc * skala[:, 0], p, x2min, grense | singul
 
 
 def dom(c, sc, ff):
