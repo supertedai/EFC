@@ -15,7 +15,8 @@
     "gudhi": null,
     "pool_used": false,
     "pool_note": "ADR-132: a new job must stand on main for six hours after a human merge. The two jobs are written and registered in regnepool/manifest.json but NOT merged and NOT run.",
-    "pool_note_2026_12_10": "Addendum: the jobs are merged and have run. Valid pool records in fase11/out/pool/: 1bd56625cef4 (gudhi), ff0ee38c6190 (N=41), a04c62b80632 (N=51, aborted on the script's own 6300 s budget after 3 of 4 rows). The ff0ee38c6190 record carries P3a FAIL x2 and P3c PASS from the older pool_fluks.py driver (blob 857beb90), which evaluated P3a on a single point; the two P3a verdicts are void. P3c is computed correctly (face > edge at N=41 for both sources) but is not set as a pre-registered verdict. The 21-51 sweep in one job has not run. No new pre-registered verdict is set."
+    "pool_note_2026_12_10": "Addendum: the jobs are merged and have run. Valid pool records in fase11/out/pool/: 1bd56625cef4 (gudhi), ff0ee38c6190 (N=41), a04c62b80632 (N=51, aborted on the script's own 6300 s budget after 3 of 4 rows). The ff0ee38c6190 record carries P3a FAIL x2 and P3c PASS from the older pool_fluks.py driver (blob 857beb90), which evaluated P3a on a single point; the two P3a verdicts are void. P3c is computed correctly (face > edge at N=41 for both sources) but is not set as a pre-registered verdict. The 21-51 sweep in one job has not run. No new pre-registered verdict is set.",
+    "pool_note_2026_12_10_kveld": "Addendum (card t_cf84613a): the top_dimensional_cells encodings are classified. f and -f are type (b), the dual T-construction, reported as expected_difference; f_padinf and -f_padinf were type (a), a +inf border is a no-op in gudhi, and are replaced by two binding Alexander-duality checks with a -inf border. Run locally with gudhi 3.13.0 at 32/64/128 (not in the pool, not blind): vertices and both dual checks identical (max_dev 0.0), no DEVIATION. Output fase11/out/lokal_gudhi/."
   },
   "source_pins": {
     "efc_repo_head_at_start": "e45c777cfc759842d39b662684e174b29e925ff9",
@@ -108,14 +109,14 @@
     "coexact_residual": "DERIVED from the pinned solver",
     "flux": "DERIVED, static; not measured, no time dependence",
     "time_series": "BLOCKED (no documented spatial evolution law in the inspected corpus)",
-    "gudhi_comparison": "PASS in pool 2026-12-10: job 1bd56625cef4, mini14, gudhi 3.13.0, EFC 8372b03a, n_grid 64; vertices (lower-star) encoding identical to ours (max_dev 0.0) in H0 and H1 for ring, smooth, white after dropping zero-length pairs. Not blind: outcome known from a pre-run on .12. Runs 18f97ce52260 (old comparison), 185544e2c2c3 and e141cf7f391e (old code via quarantine) are invalid.",
+    "gudhi_comparison": "PASS in pool 2026-12-10: job 1bd56625cef4, mini14, gudhi 3.13.0, EFC 8372b03a, n_grid 64; vertices (lower-star) encoding identical to ours (max_dev 0.0) in H0 and H1 for ring, smooth, white after dropping zero-length pairs. Not blind: outcome known from a pre-run on .12. Runs 18f97ce52260 (old comparison), 185544e2c2c3 and e141cf7f391e (old code via quarantine) are invalid. Addendum 2026-12-10 evening: two duality checks (T(-f) and T(f) with a -inf border) added to the verdict; they pass locally at 32/64/128 with max_dev 0.0. The direct top-cell encodings are a documented type-(b) difference. The changed job has not run in the pool yet.",
     "overall": "forelopig - no independent party has run the code, no peer review"
   },
   "deliverables": [
     {
       "path": "RAPPORT_fase11.md",
-      "bytes": 45810,
-      "sha256": "5faf08386799cfb5d5a39ea9eba96c56dcfb452b5d02c5295afc6148395f4f8c"
+      "bytes": 48858,
+      "sha256": "103d5cd831c665ce9f82506a94c1697474fb5ca01f1f96392743596fc91e2a34"
     },
     {
       "path": "fase11/PREREG_fase11.md",
@@ -294,14 +295,29 @@
     },
     {
       "path": "pool_persistens.py",
-      "bytes": 6582,
-      "sha256": "ed4c431b2b662c608e9df04c835b1283b5ca0b427d55f637772904ad52e835af"
+      "bytes": 16971,
+      "sha256": "f446208adf9035ae235884926d188723a35bdcc3e479809d5ec5ce8919365902"
     },
     {
       "path": "regnepool/manifest.json",
-      "bytes": 4673,
-      "sha256": "fec1a5af24126f68c6ad72fb7c95ef6075c5e557f49cf498d2b289c77ee76809",
-      "note": "pool job registration; merged (PR #728-#730)"
+      "bytes": 4868,
+      "sha256": "f1e9ad4d8b45ed0da275c937aaf1f4929fb06e18c4e6715ea47953eddc4dba92",
+      "note": "pool job registration; jobs merged in PR #728-#730; tdl11_gudhi description updated 2026-12-10 (card t_cf84613a)"
+    },
+    {
+      "path": "fase11/out/lokal_gudhi/n32.json",
+      "bytes": 15473,
+      "sha256": "0b7b17cc85a19556d70c4ff9216a40ecc8d0b8df859243a7d7f09976696e79ae"
+    },
+    {
+      "path": "fase11/out/lokal_gudhi/n64.json",
+      "bytes": 15504,
+      "sha256": "95e0568634acc139d5db804d28e6d2327c7c43bfd11c6003e62fb8815c61d364"
+    },
+    {
+      "path": "fase11/out/lokal_gudhi/n128.json",
+      "bytes": 15600,
+      "sha256": "b9478f928d7a04e4e3f4e43134f9a670b35322984ff3a1dfaf2983cefbe7e1cd"
     }
   ],
   "not_committed": {

@@ -73,7 +73,7 @@
       "tidsavbrudd_s": 6600
     },
     "tdl11_gudhi": {
-      "beskrivelse": "MCP-01/02 TDL fase 1.1: independent persistent-homology implementation check. Compares the phase-1 GF(2) lower-star diagram against gudhi.CubicalComplex on the same fields under the four principled convention mappings, and reports which one matches exactly.",
+      "beskrivelse": "MCP-01/02 TDL fase 1.1: independent persistent-homology implementation check. Compares the phase-1 GF(2) lower-star diagram against gudhi.CubicalComplex on the same fields: vertices=f (must be identical) and two Alexander-duality checks with top_dimensional_cells and a -inf border (must be identical under (b,d)->(-d,-b), H0<->H1) decide the verdict; the direct top-cell encodings are reported as a documented expected difference. Includes a selftest.",
       "skript": "reports/mcp01-tdl/pool_persistens.py",
       "filer": [
         "reports/mcp01-tdl/fase11/lib_tdl.py"
