@@ -623,8 +623,9 @@ Tre gyldige kjøringer står i `fase11/out/pool/`: `1bd56625cef4` (gudhi, §1.3)
 `ff0ee38c6190` (N = 41) og `a04c62b80632` (N = 51, tre av fire rader, §3.2). Den
 fulle N-sveipen 21–51 i én jobb (`tdl11_fluks` med `nmax=51`) er **ikke** kjørt.
 N = 51-jobben ble stoppet av skriptets eget budsjett på 6300 s, på cpu11, med
-≈ 1600 s per rad. På cpu11 får fire N = 51-rader alene knapt plass, og den fulle
-sveipen gjør det ikke. På mini14 tok en N = 41-rad ≈ 380 s. Hvor lang tid en
+≈ 1600 s per rad. På cpu11 tok tre rader 4814 s, så fire rader alene
+blir ≈ 6400 s. Det er under poolens grense på 6600 s, men over skriptets budsjett
+på 6300 s, og derfor ble kjøringen stoppet. Den fulle sveipen får ikke plass der. På mini14 tok en N = 41-rad ≈ 380 s. Hvor lang tid en
 N = 51-rad tar der, er ikke målt, så om den fulle sveipen får plass innenfor
 poolens grense på 6600 s på den noden, er uavklart. Teksten under beskriver
 tilstanden 2026-12-08 og står uendret.
@@ -712,9 +713,10 @@ python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_fluks --param nma
    null, P3b er forenlig med begge. Krever N = 41 og 51 — pool.
    *Tillegg 2026-12-10:* N = 41 og 51 er målt (§3.2, N = 51 uten dipole face).
    Ingen arm flater ut, og den lokale `p` øker med N. Ingen forhåndsregistrert
-   dom er satt på de nye punktene. P3a-`FAIL` og P3c-`PASS` i N = 41-posten
-   kommer fra en ugyldig ettpunkts-evaluering (§3.2). Vurderingen er
-   forskerens.
+   dom er satt på de nye punktene. De to P3a-`FAIL` i N = 41-posten kommer fra
+   en ugyldig ettpunkts-evaluering (§3.2). P3c-`PASS` i samme post er riktig
+   regnet (face > edge ved N = 41 for begge kilder), men er ikke satt som
+   forhåndsregistrert dom her. Vurderingen er forskerens.
 
 **Fire ting jeg ville gjort annerledes i en fase 2:**
 
