@@ -41,3 +41,5 @@ The reviewer verified the round-1 fixes, then identified the remaining owner-req
 - Focused suite 23/23; full suite 1327 passed; repository validation gates passed (see `05-verification.md`).
 
 At the time of this entry, the changes were verified locally but not yet committed/pushed. The code/data commit `6960e31d3ba82e096acedb553438fb2d3bbd2fb3` has since been pushed; its immediate PR readback was OPEN/DRAFT with `verify=SUCCESS`, `mergeState=CLEAN`, and no merge. Request a fresh independent review on the final exact pushed PR head; do not self-approve or merge.
+
+**Resolved (2026-11-18):** the round-3 contract-lens review (run 863) and the separate read-only delegation `deleg_e42ef3fa` both returned **APPROVE** with no findings on exact head `1dae6a82aaa585dc7c45dfea58191fa7387681fc`. The owner then merged PR #657 as `25d29435e`. See `08-closeout.md` → «Post-landing readback».
