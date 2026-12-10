@@ -32,10 +32,13 @@ connected (8-connectivity).  T is a different complex from V.
     {f <= t} of V(f) is, cell for cell, the dual T-complex of the pixels with
     -f < -t, plus the unbounded outside.  The outside is a border of pixels
     that is present from the start, i.e. padded with **-inf**.  Then
-        V(f) H0 finite (b, d)  <->  T H1 (-d, -b)
-        V(f) H1        (b, d)  <->  T H0 finite (-d, -b)
-    and the essential classes have no partner (reduced homology): V has one
-    essential H0 at min f, T has one essential H0 at -inf and no essential H1.
+        V(f) H0 (b, d)  <->  T H1 (-d, -b)
+        V(f) H1 (b, d)  <->  T H0 finite (-d, -b)
+    including V's essential H0 class (min f, inf), whose partner is the T H1
+    class (-inf, -min f): the border ring encloses the interior from the
+    start and is filled when the last pixel enters.  T's own essential H0
+    class (born at -inf, the outside) is the only class without a partner.
+    Neither side has an essential H1 class.
     This is a second, independent check of our pairing, and decides the
     verdict together with ``vertices``.
     Cf. Bleile, Garin, Heiss, Maggs & Robins (2022), "The persistent homology
@@ -144,29 +147,38 @@ def _finite(diag):
     return [(b, d) for b, d in diag if np.isfinite(b) and np.isfinite(d)]
 
 
-def _dual_map(diag):
-    """(b, d) -> (-d, -b) for the finite pairs of a T diagram."""
-    return [(-d, -b) for b, d in _finite(diag)]
+def _dual_map(diag, finite_only=True):
+    """(b, d) -> (-d, -b); -(-inf) = inf, so (-inf, x) maps to (-x, inf)."""
+    src = _finite(diag) if finite_only else diag
+    return [(-d, -b) for b, d in src]
 
 
 def compare_dual(ours_v, theirs_t, tol=TOL):
     """V(g) against T(-g) padded with -inf, under Alexander duality.
 
-    V H0 finite <-> T H1 (-d,-b);  V H1 <-> T H0 finite (-d,-b).
-    Essential classes: V exactly one H0 and no H1; T exactly one H0 born at
-    -inf and no H1.  ``match`` requires all of it.
+    V H0 <-> T H1 (-d,-b), essential class included: V (min, inf) <-> T
+    (-inf, -min);  V H1 <-> T H0 finite (-d,-b).  Besides that: V exactly
+    one essential H0 and no essential H1; T exactly one essential H0, born at
+    -inf, no essential H1, and no other T H0 pair with a non-finite end.
+    ``match`` requires all of it.
     """
     v0, v1 = ours_v.get(0, []), ours_v.get(1, [])
-    h0 = compare(_finite(v0), _dual_map(theirs_t[1]), tol)
+    h0 = compare(v0, _dual_map(theirs_t[1], finite_only=False), tol)
     h1 = compare(v1, _dual_map(theirs_t[0]), tol)
     ess_v0 = [b for b, d in v0 if not np.isfinite(d)]
     ess_v1 = [b for b, d in v1 if not np.isfinite(d)]
     ess_t0 = [b for b, d in theirs_t[0] if not np.isfinite(d)]
     ess_t1 = [b for b, d in theirs_t[1] if not np.isfinite(d)]
+    # T H0 pairs with a non-finite end other than the one essential class
+    # cannot occur for finite input; flag them instead of letting _finite
+    # drop them silently
+    odd = sum(1 for b, e in theirs_t[0]
+              if not (np.isfinite(b) and np.isfinite(e))) - len(ess_t0)
     ess_ok = (len(ess_v0) == 1 and not ess_v1 and not ess_t1
-              and len(ess_t0) == 1 and ess_t0[0] == -np.inf)
+              and len(ess_t0) == 1 and ess_t0[0] == -np.inf and odd == 0)
     ess = {"ours_H0": len(ess_v0), "ours_H1": len(ess_v1),
-           "gudhi_H0": len(ess_t0), "gudhi_H1": len(ess_t1), "ok": ess_ok}
+           "gudhi_H0": len(ess_t0), "gudhi_H1": len(ess_t1),
+           "gudhi_H0_other_nonfinite": odd, "ok": ess_ok}
     return {"H0": h0, "H1": h1, "essential": ess,
             "match": bool(h0["match"] and h1["match"] and ess_ok)}
 
@@ -260,12 +272,15 @@ def selftest():
           informative(gudhi_top(f)[0])[0] == [])
 
     # 2. hand-computed loop: a 3x3 ring of 0 around a centre of 1.  V(f) has
-    #    one H1 class (0, 1); its dual is a T H0 pair (-1, 0) of -f.
+    #    one H1 class (0, 1); its dual is a T H0 pair (-1, 0) of -f.  V's
+    #    essential H0 (0, inf) is dual to the T H1 class (-inf, -0).
     f = np.zeros((3, 3)); f[1, 1] = 1.0
     ours = T.persistence(T.cubical_cells(f.shape), f)
     check("hand_V_loop", informative(ours[1])[0] == [(0.0, 1.0)])
     t = gudhi_top(-f, -np.inf)
     check("hand_dual_loop_is_T_H0", _dual_map(t[0]) == [(0.0, 1.0)])
+    check("hand_dual_essential_is_T_H1",
+          _dual_map(t[1], finite_only=False) == [(0.0, np.inf)])
 
     # 3. +inf padding is a no-op in gudhi (why f_padinf/-f_padinf were removed)
     rng = np.random.default_rng(7)

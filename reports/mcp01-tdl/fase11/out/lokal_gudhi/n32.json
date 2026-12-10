@@ -60,10 +60,10 @@
      "H0": {
       "match": true,
       "max_dev": 0.0,
-      "n_essential_gudhi": 0,
-      "n_essential_ours": 0,
-      "n_gudhi": 19,
-      "n_ours": 19,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 20,
+      "n_ours": 20,
       "zero_dropped_gudhi": 0,
       "zero_dropped_ours": 1004
      },
@@ -80,6 +80,7 @@
      "decides_verdict": true,
      "essential": {
       "gudhi_H0": 1,
+      "gudhi_H0_other_nonfinite": 0,
       "gudhi_H1": 0,
       "ok": true,
       "ours_H0": 1,
@@ -93,10 +94,10 @@
      "H0": {
       "match": true,
       "max_dev": 0.0,
-      "n_essential_gudhi": 0,
-      "n_essential_ours": 0,
-      "n_gudhi": 4,
-      "n_ours": 4,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 5,
+      "n_ours": 5,
       "zero_dropped_gudhi": 0,
       "zero_dropped_ours": 1019
      },
@@ -113,6 +114,7 @@
      "decides_verdict": true,
      "essential": {
       "gudhi_H0": 1,
+      "gudhi_H0_other_nonfinite": 0,
       "gudhi_H1": 0,
       "ok": true,
       "ours_H0": 1,
@@ -238,10 +240,10 @@
      "H0": {
       "match": true,
       "max_dev": 0.0,
-      "n_essential_gudhi": 0,
-      "n_essential_ours": 0,
-      "n_gudhi": 19,
-      "n_ours": 19,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 20,
+      "n_ours": 20,
       "zero_dropped_gudhi": 0,
       "zero_dropped_ours": 1004
      },
@@ -258,6 +260,7 @@
      "decides_verdict": true,
      "essential": {
       "gudhi_H0": 1,
+      "gudhi_H0_other_nonfinite": 0,
       "gudhi_H1": 0,
       "ok": true,
       "ours_H0": 1,
@@ -271,10 +274,10 @@
      "H0": {
       "match": true,
       "max_dev": 0.0,
-      "n_essential_gudhi": 0,
-      "n_essential_ours": 0,
-      "n_gudhi": 19,
-      "n_ours": 19,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 20,
+      "n_ours": 20,
       "zero_dropped_gudhi": 0,
       "zero_dropped_ours": 1004
      },
@@ -291,6 +294,7 @@
      "decides_verdict": true,
      "essential": {
       "gudhi_H0": 1,
+      "gudhi_H0_other_nonfinite": 0,
       "gudhi_H1": 0,
       "ok": true,
       "ours_H0": 1,
@@ -420,10 +424,10 @@
      "H0": {
       "match": true,
       "max_dev": 0.0,
-      "n_essential_gudhi": 0,
-      "n_essential_ours": 0,
-      "n_gudhi": 208,
-      "n_ours": 208,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 209,
+      "n_ours": 209,
       "zero_dropped_gudhi": 0,
       "zero_dropped_ours": 815
      },
@@ -440,6 +444,7 @@
      "decides_verdict": true,
      "essential": {
       "gudhi_H0": 1,
+      "gudhi_H0_other_nonfinite": 0,
       "gudhi_H1": 0,
       "ok": true,
       "ours_H0": 1,
@@ -453,10 +458,10 @@
      "H0": {
       "match": true,
       "max_dev": 0.0,
-      "n_essential_gudhi": 0,
-      "n_essential_ours": 0,
-      "n_gudhi": 212,
-      "n_ours": 212,
+      "n_essential_gudhi": 1,
+      "n_essential_ours": 1,
+      "n_gudhi": 213,
+      "n_ours": 213,
       "zero_dropped_gudhi": 0,
       "zero_dropped_ours": 811
      },
@@ -473,6 +478,7 @@
      "decides_verdict": true,
      "essential": {
       "gudhi_H0": 1,
+      "gudhi_H0_other_nonfinite": 0,
       "gudhi_H1": 0,
       "ok": true,
       "ours_H0": 1,
@@ -556,6 +562,7 @@
   "hand_T_one_component": true,
   "hand_V_loop": true,
   "hand_V_two_components": true,
+  "hand_dual_essential_is_T_H1": true,
   "hand_dual_loop_is_T_H0": true,
   "hand_gudhi_vertices_agrees": true,
   "pass": true,

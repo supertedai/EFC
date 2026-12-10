@@ -199,7 +199,7 @@ var at 6-timerskarantenen gjelder hele filsettet, også `regnepool/manifest.json
 som PR #730 endret. De to kjøringene er ugyldige og siteres ikke.
 
 **Tillegg 2026-12-10 (kveld) — de diagnostiske kodingene klassifisert.** Kort
-`t_cf84613a` (pool-jobb `6d07df88cde4`, mini14) ba om en avgjørelse for hver koding
+`t_cf84613a` (pool-jobb `6d07df88cde4`, mini14, `n_grid` 32; posten ligger på kortet, ikke i `fase11/out/pool/`) ba om en avgjørelse for hver koding
 som fortsatt avvek fra gudhi: feil i vår kode (a) eller reell matematisk forskjell (b).
 
 | Koding (gammel) | Klasse | Hva det er | Nå i jobben |
@@ -212,16 +212,17 @@ Rettingen av (a): to nye **bindende** sjekker bygger på Alexander-dualitet
 (jf. Bleile, Garin, Heiss, Maggs & Robins 2022). Komplementet til
 sublevel-mengden av V(f) er den duale T-konstruksjonen av −f, pluss den ubegrensede
 utsiden, som er en kant som er til stede fra start (−∞). Da skal
-V(f) H0 endelig (b, d) ↔ T(−f) H1 (−d, −b), V(f) H1 ↔ T(−f) H0 endelig (−d, −b),
-og V har én essensiell H0-klasse og T én (født ved −∞), uten partner (redusert
-homologi). `dual_T(-f)_pad-inf` tester dette mot vår V(f); `dual_T(f)_pad-inf`
+V(f) H0 (b, d) ↔ T(−f) H1 (−d, −b) og V(f) H1 ↔ T(−f) H0 endelig (−d, −b). Den
+essensielle H0-klassen i V, (min f, ∞), har partner i T(−f) H1, (−∞, −min f):
+kantringen omslutter det indre fra start og fylles når den siste pikselen kommer
+inn. Bare T sin egen essensielle H0-klasse (født ved −∞, utsiden) er uten partner. `dual_T(-f)_pad-inf` tester dette mot vår V(f); `dual_T(f)_pad-inf`
 tester det samme mot vår V(−f) (superlevel). Dommen krever nå at `vertices` og
 begge dual-sjekkene stemmer, og at selvtesten passerer; de to direkte
 T-sammenligningene rapporteres som `expected_difference` og teller ikke som avvik.
 
-Ny `--selftest` (håndregnede 2×2- og 3×3-tilfeller der V og T skal skille seg,
+Ny `--selftest` (håndregnede 2×2- og 3×3-tilfeller der V og T skal skille seg, inkludert partneren til den essensielle klassen,
 at +∞-kant er no-op, og alle sjekker på små tilfeldige felt med og uten bånd i
-verdiene og med tilfeldig tie-break). Mutasjonsprøver: en forskjøvet død, +∞ i
+verdiene og med tilfeldig tie-break). Mutasjonsprøver (kjørt for hånd, ikke lagt i repoet): en forskjøvet død, +∞ i
 stedet for −∞ i dual-sjekken og manglende H0↔H1-bytte gir alle FAIL.
 
 Kjørt **lokalt** med gudhi 3.13.0 (ikke i poolen, ikke blindt), 32², 64², 128²:
