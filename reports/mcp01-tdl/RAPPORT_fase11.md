@@ -9,10 +9,14 @@ Forgjenger: fase 1 (`t_ae885840`, PR #726) og T1–T4 (`t_f1cfb3ee`, PR #725)
 | EFC `main`-head | `e45c777cfc759842d39b662684e174b29e925ff9` |
 | Miljø | `docker`, `/opt/venvs/t_123ed6d9` (CPython 3.12.13, numpy 2.5.3, scipy 1.18.1); **ingen gudhi**, **ingen pool** |
 | Råresultater | `fase11/out/*.json`, logger i `fase11/logs/`, feltcaser i `fase11/out/cases/` |
+| Pool-kjøringer (tillegg 2026-12-10) | `fase11/out/pool/<id>.json`: `1bd56625cef4` (gudhi, §1.3), `ff0ee38c6190` (N = 41) og `a04c62b80632` (N = 51, avbrutt på tidsbudsjett), §3.2 og §6. Alt annet i tabellen over gjelder den opprinnelige kjøringen 2026-12-08. |
 
 **Status på evidensnivå.** Alt her er `DERIVED` fra den pinnede løseren eller
 `VERIFIED` kun mot en uavhengig algoritme jeg selv har skrevet og kjørt — og den
 `VERIFIED`-en gjelder Betti-kurven, ikke fødsel–død-paringen (§1.1).
+*Tillegg 2026-12-10:* paringen er siden kryssjekket mot gudhi 3.13.0 i poolen
+for de tre testfeltene ved 64² (§1.3). Det er en uavhengig implementasjon, men
+kjørt av samme part.
 **Ingen `VERIFIED` i betydningen «en uavhengig part har kjørt koden».** Ingen
 fagfelle har sett dette. Fase 1- og fase 1.1-tallene er foreløpige.
 
@@ -54,7 +58,9 @@ samme, og sterkere: **en fast terskel på 0.25 på en min-max-normalisert skala
 er ikke en gyldig negativ kontroll for noe tilfeldig felt** — verken korrelert
 eller ukorrelert. Det er ikke en detalj om C3: det er grunnen til at
 C3-*kriteriet* ikke kan brukes som negativ kontroll, uavhengig av om paringen i
-implementasjonen er riktig (den er ikke uavhengig verifisert, §1.1).
+implementasjonen er riktig (den var ikke uavhengig verifisert da dette ble
+skrevet, §1.1; tillegget i §1.3 viser at gudhi gir samme diagram, også
+`longest_H1` = 0.4748 for hvit støy og 0.3961 for glatt felt).
 
 ---
 
@@ -92,6 +98,14 @@ full persistensimplementasjon (gudhi, §1.3) har kjørt på de samme feltene. De
 som *er* vist er at terskelen 0.25 er ugyldig som negativ kontroll (§1.2); det
 som *ikke* er vist er at paringen er riktig.
 
+*Tillegg 2026-12-10:* gudhi har nå kjørt på ring, glatt felt og hvit støy ved 64²
+(§1.3), og diagrammene er like, par for par (`max_dev` 0.0). For disse tre
+feltene er paringen dermed kryssjekket mot en uavhengig implementasjon.
+Sammenligningen var ikke blind (§1.2), og den dekker ikke EFC-potensialet eller
+fase-1-feltene. Tilbaketrekningen av «terskelen, ikke koden» står fortsatt: det
+som nå er vist, er at koden gir samme diagram som gudhi på disse feltene, ikke at
+C3-avvisningen i fase 1 skyldtes terskelen.
+
 Bemerk også: EFC-potensialet gir **nøyaktig null** positive H1-intervaller ved
 begge oppløsninger. Subnivåmengdene er kontraktible, som forventet for et
 sfærisk symmetrisk potensial — detektoren rapporterer ingen falske H1-trekk der.
@@ -116,9 +130,9 @@ uavhengig kontroll av koden.
 blindt er H1.1 (over — og bare for Betti-kurven). gudhi-sammenligningen (under)
 var ment som blind, men er **ikke lenger det**: den ble rettet etter at første
 pool-kjøring ga FAIL, og utfallet av den rettede versjonen er kjent fra en
-forhåndskjøring på .12.
+forhåndskjøring på .12. Pool-kjøringen 2026-12-10 ga det samme utfallet (§1.3).
 
-### 1.3 H1.4 gudhi: første pool-kjøring FAIL (sammenligningsfeil); rettet jobb ikke kjørt i poolen
+### 1.3 H1.4 gudhi: PASS i poolen (rettet jobb, 2026-12-10); første pool-kjøring FAIL var en sammenligningsfeil
 
 *Opprinnelig tilstand, erstattet av tillegget under:* `gudhi` finnes ikke på denne verten, og regnepoolen kan ikke ta nye jobber i
 denne kjøringen (§6). Sammenligningen er skrevet ferdig som pool-jobb
@@ -135,7 +149,7 @@ på det 4-sammenhengende rutenettet `lib_tdl.cubical_cells` bygger. De fire
 `top_dimensional_cells`-kodingene legger verdiene på rutene og filtrerer et dualt
 kompleks; ingen av dem er lower-star.
 
-**Konsekvens for status:** persistensresultatene i denne rapporten er merket
+**Konsekvens for status (erstattet av tillegget 2026-12-10 under):** persistensresultatene i denne rapporten er merket
 `egen implementasjon, verifisert mot uavhengig algoritme på Betti-kurven (H1.1) —
 paringen er ikke verifisert, og ikke mot gudhi`.
 
@@ -157,6 +171,32 @@ som diagnostikk. Forhåndskjørt med samme gudhi 3.13.0 på .12 (ikke i poolen):
 H1 ved 32², 64² og 128²; de fire andre stemmer ikke. **Den autoritative
 pool-kjøringen av den rettede jobben er ikke gjort.** Til den er det, gjelder
 statusen over uendret.
+
+**Tillegg 2026-12-10 — den rettede jobben i poolen: PASS.** Kjøring
+`1bd56625cef4` (mini14, gudhi 3.13.0, EFC `8372b03a`, `pool_persistens.py` blob
+`5d3122eb`, `n_grid` 64, 3.5 s). Hele posten står i
+`fase11/out/pool/1bd56625cef4.json`.
+
+| Felt | H0: vår = gudhi | H1: vår = gudhi | `max_dev` | nullpar droppet hos oss (H0 / H1) |
+|---|---|---|---|---|
+| ring | 36 = 36 | 1 = 1 | 0.0 / 0.0 | 4060 / 3968 |
+| smooth | 68 = 68 | 41 = 41 | 0.0 / 0.0 | 4028 / 3928 |
+| white | 861 = 861 | 436 = 436 | 0.0 / 0.0 | 3235 / 3533 |
+
+Antallene er par etter at nullparene er tatt bort; gudhi mistet ingen. Bare
+`vertices`-kodingen treffer; de fire diagnostiske kodingene treffer ikke, som i
+forhåndskjøringen. Utfallet er det samme som forhåndskjøringen på .12, så det er
+ikke et blindt resultat (§1.2).
+
+**Status nå:** `egen implementasjon; Betti-kurven verifisert mot uavhengig
+algoritme (H1.1); fødsel–død-diagrammet identisk med gudhi 3.13.0 for ring, glatt
+felt og hvit støy ved 64²`. Det sier ingenting om EFC-potensialet eller om andre
+oppløsninger i poolen. 32² og 128² er bare kjørt på .12, utenfor poolen.
+
+To tidligere bestillinger av samme jobb samme kveld (`185544e2c2c3` og
+`e141cf7f391e`) kjørte den **gamle** sammenligningen ved EFC `217edd30`. Grunnen
+var at 6-timerskarantenen gjelder hele filsettet, også `regnepool/manifest.json`,
+som PR #730 endret. De to kjøringene er ugyldige og siteres ikke.
 
 ### 1.4 Hva kontrollen nå er
 
@@ -309,6 +349,55 @@ kontinuumsverdi.
 randbetingelse (`tdl11_fluks` i poolen, ikke kjørt, §6). En rest som går mot null
 skal fortsette å falle med `h`; en konstant rest skal flate ut. Med tre punkter
 og N ≤ 31 kan de to ikke skilles, og ingen av dem er i dag avvist.
+
+**Tillegg 2026-12-10 — N = 41 og N = 51 fra poolen.** To separate pool-jobber,
+samme `box_side = 20`, `a₀ = 2.0`, samme randbetingelse. Radene regnes av
+`pool_fluks.py` med samme `lib_flux.py`, `lib_tdl.py` og `kernel/aqual.py`
+(blobene står i postenes `proveniens`, identiske i de to jobbene). Det er de
+samme bibliotekene som ga N ≤ 31 over, men gjennom en annen driver, og N ≤ 31 er
+ikke kjørt om i poolen.
+
+- `ff0ee38c6190`: N = 41, mini14, EFC `b256f9d4`, 1518 s, alle fire rader.
+- `a04c62b80632`: N = 51, cpu11, EFC `8372b03a`. Den ble **avbrutt** på skriptets
+  eget tidsbudsjett (6300 s) etter tre rader. Den fjerde raden, dipole face, ble
+  ikke ferdig (≈ 1600 s per rad). Radene som er levert, er hele og konvergerte.
+
+| N | h | kilde | modus | koeksakt (eukl.) | koeksakt (metrisk) | `max|∇·j|/max|j|` | iter. |
+|---|---|---|---|---|---|---|---|
+| 41 | 0.500 | centred | edge | 2.466e‑4 | 3.125e‑4 | 0.397 | 13 |
+| 41 | 0.500 | centred | face | 1.250e‑3 | 2.147e‑3 | 0.394 | 13 |
+| 41 | 0.500 | dipole | edge | 1.943e‑3 | 2.924e‑3 | 0.198 | 13 |
+| 41 | 0.500 | dipole | face | 2.341e‑3 | 3.651e‑3 | 0.197 | 13 |
+| 51 | 0.400 | centred | edge | 2.100e‑4 | 2.718e‑4 | 0.202 | 13 |
+| 51 | 0.400 | centred | face | 1.090e‑3 | 1.899e‑3 | 0.202 | 13 |
+| 51 | 0.400 | dipole | edge | 1.577e‑3 | 2.462e‑3 | 0.101 | 13 |
+| 51 | 0.400 | dipole | face | — ikke ferdig (avbrutt) | — | — | — |
+
+Armene videreført (euklidisk; lokal `p = ln(f₁/f₂)/ln(h₁/h₂)` mellom nabopunkter):
+
+| Arm | f(21) | f(31) | f(41) | f(51) | 31→41: endring, `p` | 41→51: endring, `p` |
+|---|---|---|---|---|---|---|
+| centred edge | 3.477e‑4 | 2.982e‑4 | 2.466e‑4 | 2.100e‑4 | 17.3 %, 0.66 | 14.9 %, 0.72 |
+| centred face | 1.513e‑3 | 1.445e‑3 | 1.250e‑3 | 1.090e‑3 | 13.5 %, 0.50 | 12.8 %, 0.62 |
+| dipole edge | 3.154e‑3 | 2.503e‑3 | 1.943e‑3 | 1.577e‑3 | 22.4 %, 0.88 | 18.9 %, 0.94 |
+| dipole face | 3.543e‑3 | 2.909e‑3 | 2.341e‑3 | — | 19.5 %, 0.75 | — |
+
+Hva tallene viser, uten dom:
+
+- Alle fire armene faller monotont fra N = 21 til det siste målte punktet. Det
+  gjelder også centred face, som var ikke-monoton bare på steget 15 → 21.
+- Den lokale `p` **øker** med N i alle armene som har tre steg (centred edge
+  0.38 → 0.66 → 0.72, dipole edge 0.57 → 0.88 → 0.94). En rest som nærmer seg en
+  konstant, skulle gitt `p` som synker mot null. Det er ikke observert i dette
+  vinduet.
+- P3a-face ble falsifisert på stigen 15–31, og den dommen står (§0). PREREG
+  definerer P3a på hele stigen, og ingen pool-jobb har kjørt 21–51 i én kjøring.
+  N = 51 er dessuten ufullstendig, så jobbene setter selv `IKKE EVALUERBAR` på
+  P3a–c. **Ingen ny forhåndsregistrert dom er satt her.** Om tallene over endrer
+  svaret på kortets spørsmål, er forskerens vurdering, ikke denne rapportens.
+- `max|∇·j|/max|j|` fortsetter å falle med N (centred edge 0.95 → 0.397 →
+  0.202 for N = 31, 41, 51). Det er en egen størrelse og ikke den koeksakte
+  resten (§3.2, under).
 
 Mekanismen som setter størrelsesordenen er den kontinuerlige identiteten
 `∇×(μ∇Φ) = ∇μ × ∇Φ`. Den er null når `μ` er konstant langs ekvipotensialene
@@ -521,6 +610,14 @@ slik i fase 2.
 
 ## 6. Beregning: hva som er kjørt hvor, og hva som er blokkert
 
+**Tillegg 2026-12-10 — poolen er brukt.** Manifestet er merget (PR #728–#730).
+Tre gyldige kjøringer står i `fase11/out/pool/`: `1bd56625cef4` (gudhi, §1.3),
+`ff0ee38c6190` (N = 41) og `a04c62b80632` (N = 51, tre av fire rader, §3.2). Den
+fulle N-sveipen 21–51 i én jobb (`tdl11_fluks` med `nmax=51`) er **ikke** kjørt.
+En N = 51-rad tar ≈ 1600 s, og fire rader går ikke innenfor poolens grense på
+6600 s, så den jobben får ikke plass slik den er definert. Teksten under beskriver
+tilstanden 2026-12-08 og står uendret.
+
 **Poolen er ikke brukt.** ADR-132 krever merge til `main` + 6 timers karantene,
 og merge er menneskeord. `regnepool/manifest.json` er utvidet med to jobber
 (`tdl11_fluks`, `tdl11_gudhi`), ferdig skrevet og testet så langt det går uten
@@ -573,16 +670,21 @@ python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_fluks --param nma
 
 - Ingenting om EFC som teori. Alt er egenskaper ved en diskret representasjon.
 - Ingenting om kontinuumsgrensen. `N = 31` er ikke en kontinuumgrense, og
-  `p`-ene er tilpasset tre punkter.
+  `p`-ene er tilpasset tre punkter. *Tillegg 2026-12-10:* det gjelder også
+  N = 51; de lokale `p`-ene i §3.2 er mellom nabopunkter, ikke tilpasninger.
 - Ingenting om at fluksen er «målt». Den er `DERIVED` og statisk.
-- Ingen `VERIFIED`: ingen uavhengig part har kjørt koden, og gudhi-kryssen
-  mangler. Fase 1- og 1.1-tallene er foreløpige og ikke fagfellevurdert.
+- Ingen `VERIFIED`: ingen uavhengig part har kjørt koden. gudhi-kryssen er
+  kjørt (§1.3, tillegg 2026-12-10), men av samme part og ikke blindt. Fase 1- og
+  1.1-tallene er foreløpige og ikke fagfellevurdert.
 
 **Uavklart (oppgitt som uavklart, ikke som funn):**
 
 1. Hvorfor edge-armen i den sfæriske domene-testen ikke er monoton
    (9.61e‑4 → 3.87e‑4 → 4.93e‑4). Jeg har ingen mekanisme, og jeg oppgir ingen.
 2. Om face-restens vekst med `N` fortsetter, eller metter. Krever N = 41+ — pool.
+   *Tillegg 2026-12-10:* veksten gjelder den sfæriske domene-testen (§3.4), og
+   den er ikke kjørt i poolen. I boks-domenet faller face-armen fra N = 21 til
+   N = 51 (§3.2). Spørsmålet om den sfæriske testen er fortsatt åpent.
 3. Om H1.2-mekanismen (hvorfor hvit støy gir *større* persistens enn glatt) kan
    gjøres kvantitativ. Jeg har en kvalitativ forklaring som stemmer med målingen,
    men jeg har ikke testet den; den står som hypotese.
@@ -597,6 +699,9 @@ python3 /opt/hermes-opus/efc-arbeid/regnepool.py bestill tdl11_fluks --param nma
 6. Om den koeksakte resten går mot null eller mot en konstant. Tre punkter
    (N ≤ 31) skiller ikke `h^p` fra `konstant + h^p`; P3a-edge er forenlig med
    null, P3b er forenlig med begge. Krever N = 41 og 51 — pool.
+   *Tillegg 2026-12-10:* N = 41 og 51 er målt (§3.2, N = 51 uten dipole face).
+   Ingen arm flater ut, og den lokale `p` øker med N. Ingen forhåndsregistrert
+   dom er satt på de nye punktene. Vurderingen er forskerens.
 
 **Fire ting jeg ville gjort annerledes i en fase 2:**
 
@@ -622,7 +727,8 @@ verktøyets egen manifestformat (én `sha256␠␠sti` per linje) og `MANIFEST.j
 med miljø, pinner, verdicts og de fire falsifiserte prediksjonene. Alle stiene i
 `SHA256SUMS` er relative til denne katalogen — også `../../regnepool/manifest.json`
 — så `sha256sum -c SHA256SUMS` går grønt i én kommando herfra (35 av 35 rader,
-også de tre nye scriptene og de tre nye loggene).
+også de tre nye scriptene og de tre nye loggene). *Tillegg 2026-12-10:* med de tre pool-postene i
+`fase11/out/pool/` er det 38 rader.
 
 `scripts/ingest_deliverables.py` er **ikke** kjørt, og skal ikke kjøres for dette
 settet: verktøyet henter *eksterne* arbeidskataloger inn i git, og dette settet
@@ -640,5 +746,8 @@ her, og det står her i stedet for å se ut som om det er gjort.
       `p4.json`, `p5.json` + logger i `logs/`, hasher i `MANIFEST.json`.
 - [x] `j` er merket `DERIVED` og statisk, ikke `MEASURED` (§2.1, forside).
 - [x] gudhi-sammenligningen er merket `IKKE KJØRT` med grunn (§1.3).
+      *Tillegg 2026-12-10:* nå kjørt i poolen, PASS (`1bd56625cef4`, §1.3).
+- [x] Pool-tallene har kjøring: `fase11/out/pool/<id>.json`, med EFC-commit og
+      kodeblober i `proveniens` (tillegg 2026-12-10).
 - [x] Den koeksakte andelen er merket indreprodukt-avhengig (§3.1, §3.3).
 - [x] Ingen ny fysikk, lov eller primitiv innført; punkt 4 er `BLOKKERT` (§4).

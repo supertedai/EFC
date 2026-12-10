@@ -14,7 +14,8 @@
     "scipy": "1.18.1",
     "gudhi": null,
     "pool_used": false,
-    "pool_note": "ADR-132: a new job must stand on main for six hours after a human merge. The two jobs are written and registered in regnepool/manifest.json but NOT merged and NOT run."
+    "pool_note": "ADR-132: a new job must stand on main for six hours after a human merge. The two jobs are written and registered in regnepool/manifest.json but NOT merged and NOT run.",
+    "pool_note_2026_12_10": "Addendum: the jobs are merged and have run. Valid pool records in fase11/out/pool/: 1bd56625cef4 (gudhi), ff0ee38c6190 (N=41), a04c62b80632 (N=51, aborted on the script's own 6300 s budget after 3 of 4 rows). The 21-51 sweep in one job has not run. No new pre-registered verdict is set."
   },
   "source_pins": {
     "efc_repo_head_at_start": "e45c777cfc759842d39b662684e174b29e925ff9",
@@ -107,14 +108,14 @@
     "coexact_residual": "DERIVED from the pinned solver",
     "flux": "DERIVED, static; not measured, no time dependence",
     "time_series": "BLOCKED (no documented spatial evolution law in the inspected corpus)",
-    "gudhi_comparison": "NOT RUN",
+    "gudhi_comparison": "PASS in pool 2026-12-10: job 1bd56625cef4, mini14, gudhi 3.13.0, EFC 8372b03a, n_grid 64; vertices (lower-star) encoding identical to ours (max_dev 0.0) in H0 and H1 for ring, smooth, white after dropping zero-length pairs. Not blind: outcome known from a pre-run on .12. Runs 18f97ce52260 (old comparison), 185544e2c2c3 and e141cf7f391e (old code via quarantine) are invalid.",
     "overall": "forelopig - no independent party has run the code, no peer review"
   },
   "deliverables": [
     {
       "path": "RAPPORT_fase11.md",
-      "bytes": 37350,
-      "sha256": "a3fd8bc6487c2a5a3439ff3f0e1c1c01917ce6dc41c32692430531def9ca2935"
+      "bytes": 44579,
+      "sha256": "8c1829e28635139ed9d0f5be303a60887139ec53786ab86e1eadc0e190b8291b"
     },
     {
       "path": "fase11/PREREG_fase11.md",
@@ -227,6 +228,21 @@
       "sha256": "e8b2fe20f8a9944acdcd3ec9e86115e59e0beda9cfee0fd6508a962467a3caca"
     },
     {
+      "path": "fase11/out/pool/1bd56625cef4.json",
+      "bytes": 11065,
+      "sha256": "64d99db29e74ebbb2cd626391325766eea0faecb286f24083d2721fe89ef3736"
+    },
+    {
+      "path": "fase11/out/pool/a04c62b80632.json",
+      "bytes": 4354,
+      "sha256": "a3a9ad029e45df85a85a6af51572d852485b84b940d2eb042f05a5b02e7adc5b"
+    },
+    {
+      "path": "fase11/out/pool/ff0ee38c6190.json",
+      "bytes": 4986,
+      "sha256": "835c66f54f97c29483f477c59251529e473815d13285088dc1a67209b7907d23"
+    },
+    {
       "path": "fase11/p1_persistens.py",
       "bytes": 7967,
       "sha256": "524a2acbc4f40c24207601e1b2362304ef011e8887dc904373d81a88c4bb96cb"
@@ -285,7 +301,7 @@
       "path": "regnepool/manifest.json",
       "bytes": 4673,
       "sha256": "fec1a5af24126f68c6ad72fb7c95ef6075c5e557f49cf498d2b289c77ee76809",
-      "note": "pool job registration; the change is NOT merged"
+      "note": "pool job registration; merged (PR #728-#730)"
     }
   ],
   "not_committed": {
