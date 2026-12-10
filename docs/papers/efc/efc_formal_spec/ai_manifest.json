@@ -8,7 +8,7 @@
   "license": "CC-BY-4.0",
   "package_type": "ai-friendly-paper",
   "schema_version": "1.0",
-  "generated": "2026-09-06",
+  "generated": "2026-12-04",
   "track": "Spor general",
   "regimes": [],
   "primary_pdf": "efc_formal_spec.pdf",
@@ -50,7 +50,7 @@
     },
     {
       "path": "examples/demo_formal.py",
-      "bytes": 4085
+      "bytes": 4109
     },
     {
       "path": "index.json",
@@ -70,7 +70,7 @@
     },
     {
       "path": "src/efc_formal.py",
-      "bytes": 9556
+      "bytes": 10618
     }
   ],
   "n_files": 15,
