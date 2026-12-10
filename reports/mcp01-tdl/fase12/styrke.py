@@ -3,6 +3,8 @@
 
 Linearisert vektet minste kvadrater, uavhengig relativ stoey eps per punkt.
 Grensene skaleres mot det fineste punktet i tilpasningen (f61, i reserven f51).
+Gir bare tabell A. Styrken (tabell B og C) regnes av styrke_mc.py, som kjoerer hele
+regelen i §3.3; lineariseringen er for optimistisk i den svake enden.
 """
 import numpy as np
 
@@ -22,13 +24,6 @@ def sig_c_rel(p, crel, eps, h):
     return np.sqrt(cov[0, 0]) / ff
 
 
-def min_c(p, eps, h, k):
-    for cr in np.arange(0.01, 0.99, 0.01):
-        if cr - k * sig_c_rel(p, cr, eps, h) > 0:
-            return "%.2f" % cr
-    return ">0.98"
-
-
 PS = (0.5, 0.7, 1.0, 1.5, 2.0)
 EPS = (1e-3, 3e-3, 1e-2)
 fem, reserve, dropp21 = H_ALLE, H_ALLE[:4], H_ALLE[1:]
@@ -38,9 +33,3 @@ for p in PS:
     print(p, ["%.3f" % (2 * sig_c_rel(p, 0.0, e, fem)) for e in EPS],
           "%.3f" % (2 * sig_c_rel(p, 0.0, 3e-3, reserve)),
           "%.3f" % (2 * sig_c_rel(p, 0.0, 3e-3, dropp21)))
-print("B. minste c/f61 med ~50 % styrke (c > 2 sigma_c), 5 pkt")
-for p in PS:
-    print(p, [min_c(p, e, fem, 2.0) for e in EPS])
-print("C. minste c/f61 med ~80 % styrke (c > 2.84 sigma_c), 5 pkt")
-for p in PS:
-    print(p, [min_c(p, e, fem, 2.84) for e in EPS])
