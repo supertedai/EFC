@@ -2,7 +2,8 @@
 """Analysis of MCP-01/02 TDL fase 1.2 (PREREG_fase12.md, locked, sha256 db21ee71...).
 
     python3 reports/mcp01-tdl/fase12/analyse_fase12.py --rader <fil|mappe> [...] \
-        [--n61-bestilt-paa-nytt centred:edge ...] [--ut fase12/out/analyse]
+        [--n61-bestilt-paa-nytt centred:edge=<pool-id-1>,<pool-id-2> ...] \
+        [--eps-proeve-gjentatt centred:face ...] [--ut fase12/out/analyse]
 
 Reads rows produced by ``reports/mcp01-tdl/pool_fluks12.py``: pool records
 (JSON with a ``resultat`` object, as in ``fase11/out/pool/``), log files with
@@ -19,16 +20,32 @@ script adds is bookkeeping that the PREREG fixes in words:
         eps_R   = largest |f(R) - f(9)| / f(9) for R = 9 -+ h/4.
   §3.3  a row with converged = False counts as missing; five points required;
         RESERVE only if N = 61 alone is missing after one re-order (pass
-        --n61-bestilt-paa-nytt for that arm), otherwise IKKE EVALUERBAR.
+        --n61-bestilt-paa-nytt arm=<id first try>,<id re-order>; both pool ids
+        go into the report), otherwise IKKE EVALUERBAR.  Until then the arm is
+        VENTER, which is not a PREREG outcome: a report with VENTER is marked
+        not final.
   §3.4  c_max uncut, c_max/f, 2 sigma_c/f, flag NEGATIV GRENSE.
   §4.1  the pattern, with the centred arms as control.
   §4.2  Q1-Q3, with the V1 = A guard: a confirmation *via UAVKLART* counts as
         "ikke testet" when 2 sigma_c / f(fineste) >= 0.25.
   §3.6  box rows: a table, no fit, no verdict.
 
+NOT PRE-REGISTERED (reported as such under "Avvik"): the PREREG does not say
+what happens when an epsilon probe of §3.2 is missing or does not converge.
+This script then puts the arm in VENTER and asks for the probe to be run once
+more, as §6 does for a row that times out.  If it is still missing (pass
+--eps-proeve-gjentatt for that arm), the arm is IKKE EVALUERBAR with the reason
+"ε ikke målbar", and the report lists that as a rule the PREREG did not fix.
+
+§4.1: when a centred arm is KONSTANT the control has failed and the dipole
+verdicts are not read; Q2 is then reported as "ikke lest (kontrollen feilet)",
+neither confirmed nor falsified.
+
 Refusals (exit non-zero, nothing written): a hash in PREREG §2 that does not
 match; a row from a different PREREG or a different pool_fluks12.py; a smoke
-row (``roeyktest``); two different results for the same configuration.
+row (``roeyktest``); a pool record with exit != 0 or another job; a row whose
+self-reported N, tol, a0, R or boundary_margin is outside what §3.1-§3.2
+allow; two different results for the same configuration.
 """
 from __future__ import annotations
 
@@ -100,20 +117,26 @@ def _rows_from_file(path):
         obj = None
     if isinstance(obj, dict) and isinstance(obj.get("resultat"), dict):
         r = dict(obj["resultat"])
+        if obj.get("exit") != 0 or obj.get("jobb") != "tdl12_fluks":
+            raise SystemExit(f"poolpost med exit={obj.get('exit')} jobb={obj.get('jobb')}: {path}")
         r["_kilde"] = f"pool:{obj.get('id')} ({os.path.basename(path)})"
-        r["_pool_exit"] = obj.get("exit")
         return [r]
     if isinstance(obj, dict) and obj.get("job") == "tdl12_fluks":
         obj["_kilde"] = path
         return [obj]
+    if isinstance(obj, (dict, list)):
+        return []          # some other JSON file (e.g. this script's own output)
     for k, line in enumerate(text.splitlines(), 1):
         line = line.strip()
         if line.startswith("RESULTAT_JSON "):
             line = line[len("RESULTAT_JSON "):]
         if not line.startswith("{"):
             continue
-        r = json.loads(line)
-        if r.get("job") == "tdl12_fluks":
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(r, dict) and r.get("job") == "tdl12_fluks":
             r["_kilde"] = f"{path}:{k}"
             out.append(r)
     return out
@@ -152,6 +175,22 @@ def validate(rows, script_sha):
             raise SystemExit(f"rad uten pins_ok: {r['_kilde']}")
         if r["domene"] == "kule" and float(r["boundary_margin"]) != float(r["R"]):
             raise SystemExit(f"boundary_margin != R: {r['_kilde']}")
+        N, tol = int(r["N"]), float(r["tol"])
+        if N not in LADDER or float(r.get("a0", -1)) != 2.0 or tol not in (1e-4, 1e-5):
+            raise SystemExit(f"N, tol eller a0 utenfor PREREG: {r['_kilde']}")
+        if r["domene"] == "kule":
+            h = 20.0 / (N - 1)
+            lov = {"nominell": R_NOM, "minus_h4": R_NOM - h / 4, "pluss_h4": R_NOM + h / 4}
+            if r.get("R_type") not in lov or abs(float(r["R"]) - lov[r["R_type"]]) > 1e-9:
+                raise SystemExit(f"R stemmer ikke med R_type: {r['_kilde']}")
+            probe = r["R_type"] != "nominell" or tol != 1e-4
+            if probe and (N not in (21, 31) or (r["R_type"] != "nominell" and tol != 1e-4)):
+                raise SystemExit(f"ε-probe utenfor §3.2: {r['_kilde']}")
+        elif r["domene"] == "boks":
+            if tol != 1e-4 or r.get("boundary_kind") != "dirichlet_shell":
+                raise SystemExit(f"boks-rad som ikke er fase 1.1-konfigurasjonen: {r['_kilde']}")
+        else:
+            raise SystemExit(f"ukjent domene: {r['_kilde']}")
         k = key(r)
         if k in clean:
             a, b = clean[k], r
@@ -194,7 +233,7 @@ def epsilon(rows, source, mode):
 # --------------------------------------------------------------------------
 #  power cell (§3.5): reporting only, never an input to a verdict
 # --------------------------------------------------------------------------
-def styrkecelle(mc, eps, p_hat, reserve):
+def styrkecelle(mc, eps, p_hat, reserve, dropp21=False):
     """Grid cell used for reporting: the smallest tabulated eps >= measured eps
     and the largest tabulated p <= p_hat (both conservative)."""
     ps, es = (0.5, 0.7, 1.0, 1.5, 2.0), (1e-3, 3e-3, 1e-2)
@@ -209,10 +248,13 @@ def styrkecelle(mc, eps, p_hat, reserve):
     mx = max(kurve, key=lambda r: r[1])
     if over:
         hi = max(over)
-        styrke80 = "%.2f–%s" % (min(over), "%.2f" % hi if hi < kurve[-1][0] else "")
+        styrke80 = ("%.2f–%.2f" % (min(over), hi) if hi < kurve[-1][0]
+                    else "fra %.2f" % min(over))
     else:
         styrke80 = "uoppnåelig (maks %d %% ved %.2f)" % (round(100 * mx[1]), mx[0])
-    return {"celle": {"p": p, "eps": e, "tabell": "D (RESERVE)" if reserve else "B/C"},
+    tabell = ("D (RESERVE)" if reserve else
+              "B/C (fem punkter; DROPP-21 har ingen egen Monte Carlo)" if dropp21 else "B/C")
+    return {"celle": {"p": p, "eps": e, "tabell": tabell},
             "c_over_f_for_80pct": styrke80,
             "c0_falsk_KONSTANT": kurve[0][1], "c0_NULL_FORENLIG": kurve[0][2]}
 
@@ -220,7 +262,7 @@ def styrkecelle(mc, eps, p_hat, reserve):
 # --------------------------------------------------------------------------
 #  verdict per arm (§3.3, via regel_full)
 # --------------------------------------------------------------------------
-def arm(rows, source, mode, n61_paa_nytt, regel, mc):
+def arm(rows, source, mode, n61_paa_nytt, eps_gjentatt, regel, mc):
     eps, epsdet, epsmangler = epsilon(rows, source, mode)
     nom = {N: rows.get(("kule", source, mode, N, "nominell", 1e-4)) for N in LADDER}
     ok = {N: r for N, r in nom.items() if r and r["converged"]}
@@ -230,17 +272,25 @@ def arm(rows, source, mode, n61_paa_nytt, regel, mc):
           "kilder": {N: (r["_kilde"] if r else None) for N, r in nom.items()},
           "f_metrisk_udoemt": {N: (r["coexact_metric_1_over_w"] if r else None)
                                for N, r in nom.items()}}
+    navn = f"{source}:{mode}"
     if eps is None:
-        ut.update(dom="IKKE EVALUERBAR", hvorfor=f"ε kan ikke regnes ut: {'; '.join(epsmangler)}")
+        if navn in eps_gjentatt:
+            ut.update(dom="IKKE EVALUERBAR", avvik=True,
+                      hvorfor=(f"ε ikke målbar etter ny kjøring av proben: "
+                               f"{'; '.join(epsmangler)} (regel ikke forhåndsregistrert)"))
+        else:
+            ut.update(dom="VENTER", hvorfor=(f"ε-probe mangler: {'; '.join(epsmangler)}; "
+                                             "kjør proben én gang til (--eps-proeve-gjentatt)"))
         return ut
     missing = [N for N in LADDER if N not in ok]
     if not missing:
         fo, reserve = np.array([[ok[N]["coexact_euclidean"] for N in LADDER]]), False
     elif missing == [61]:
-        if f"{source}:{mode}" not in n61_paa_nytt:
+        if navn not in n61_paa_nytt:
             ut.update(dom="VENTER", hvorfor="bare N = 61 mangler; §3.3 trinn 1 krever én ny "
                                             "bestilling før RESERVE (--n61-bestilt-paa-nytt)")
             return ut
+        ut["n61_pool_id"] = n61_paa_nytt[navn]
         fo, reserve = np.array([[ok[N]["coexact_euclidean"] for N in LADDER[:4]]]), True
     else:
         ut.update(dom="IKKE EVALUERBAR", hvorfor=f"mangler N = {missing} (§3.3 trinn 1)")
@@ -259,7 +309,7 @@ def arm(rows, source, mode, n61_paa_nytt, regel, mc):
         "c_max": cmax, "c_max_over_f": cmax / ff if math.isfinite(cmax) else float("nan"),
         "presisjon_2sigma_over_f": 2 * s / ff if math.isfinite(s) else float("nan"),
         "negativ_grense": bool(r["negativ_grense"][0]),
-        "styrke": styrkecelle(mc, eps, p, reserve),
+        "styrke": styrkecelle(mc, eps, p, reserve, str(r["brukt"][0]) == "dropp21"),
     })
     return ut
 
@@ -290,11 +340,20 @@ def q_arm(a, q):
 
 
 def samle(utfall):
+    """Collective outcome; never 'delvis' (§7.5): the per-arm outcomes carry the detail."""
+    n = len(utfall)
     if any(u == "falsifisert" for u in utfall):
         return "falsifisert"
     if all(u == "bekreftet" for u in utfall):
         return "bekreftet"
-    return "ikke testet" if not any(u == "bekreftet" for u in utfall) else "delvis ikke testet"
+    if all(u.startswith("ikke lest") for u in utfall):
+        return utfall[0]
+    k = sum(u != "bekreftet" for u in utfall)
+    return f"ikke testet i {k} av {n} armer"
+
+
+def kontroll_feilet(arms):
+    return any(a["dom"] == "KONSTANT" for a in arms if a["arm"].startswith("centred"))
 
 
 def prediksjoner(arms):
@@ -305,8 +364,13 @@ def prediksjoner(arms):
              "Q2": "Dipole, begge operatorer: ikke NULL-FORENLIG",
              "Q3": "Ingen arm trenger DROPP-21 eller får MODELLBRUDD (forutsetning)"}
     out = {}
+    feilet = kontroll_feilet(arms)
     for q, navn in spec.items():
-        per = {n: q_arm(by[n], q) for n in navn}
+        if q == "Q2" and feilet:
+            per = {n: ("ikke lest (kontrollen feilet, §4.1)", f"{by[n]['dom']}; en centred-arm er KONSTANT")
+                   for n in navn}
+        else:
+            per = {n: q_arm(by[n], q) for n in navn}
         out[q] = {"prediksjon": tekst[q], "utfall": samle([u for u, _ in per.values()]),
                   "per_arm": {n: {"utfall": u, "grunn": g} for n, (u, g) in per.items()}}
     return out
@@ -323,7 +387,7 @@ def moenster(arms):
     cen = [by["centred edge"], by["centred face"]]
     dip = [by["dipole edge"], by["dipole face"]]
     linjer = []
-    if any(a["dom"] == "KONSTANT" for a in cen):
+    if kontroll_feilet(arms):
         return {"kontroll": "FEILET",
                 "lesning": ("En centred-arm er KONSTANT. Begge hypotesene sier c = 0 der, så "
                             "instrumentet eller premisset er galt, og dipole-dommene leses ikke "
@@ -368,13 +432,23 @@ def markdown(res):
     L = ["# TDL fase 1.2 — analyse etter PREREG_fase12 (låst, sha256 `%s`)" % PREREG_SHA256, "",
          "Primærmål: `coexact_euclidean` (euklidsk indreprodukt). Det metriske indreproduktet "
          "rapporteres udømt (PREREG §2). Status: DERIVED.", "",
-         "## 1. Prediksjoner (falsifiserte først)", "",
-         "| Q | Prediksjon | Utfall | Per arm |", "|---|---|---|---|"]
-    order = sorted(res["prediksjoner"].items(),
-                   key=lambda kv: (kv[1]["utfall"] != "falsifisert", kv[0]))
-    for q, v in order:
-        per = "; ".join(f"{n}: {d['utfall']} ({d['grunn']})" for n, d in v["per_arm"].items())
-        L.append(f"| {q} | {v['prediksjon']} | **{v['utfall']}** | {per} |")
+         ]
+    if any(a["dom"] == "VENTER" for a in res["armer"]):
+        L += ["> **IKKE ENDELIG.** Minst én arm står i VENTER, som ikke er et utfall i PREREG. "
+              "Se §5.", ""]
+    L += ["## 1. Prediksjoner", ""]
+    for tittel, velg in (("Falsifiserte", lambda v: v["utfall"] == "falsifisert"),
+                         ("Øvrige", lambda v: v["utfall"] != "falsifisert")):
+        sub = [(q, v) for q, v in sorted(res["prediksjoner"].items()) if velg(v)]
+        L += [f"**{tittel}**", ""]
+        if not sub:
+            L += ["Ingen.", ""]
+            continue
+        L += ["| Q | Prediksjon | Utfall | Per arm |", "|---|---|---|---|"]
+        for q, v in sub:
+            per = "; ".join(f"{n}: {d['utfall']} ({d['grunn']})" for n, d in v["per_arm"].items())
+            L.append(f"| {q} | {v['prediksjon']} | **{v['utfall']}** | {per} |")
+        L.append("")
     L += ["", "## 2. Støygulvet ε per arm (§3.2) og styrkecelle (§3.5)", "",
           "Styrkecellen er minste tabellerte ε ≥ målt ε og største tabellerte p ≤ p̂. "
           "Den rapporteres, den inngår ikke i dommen.", "",
@@ -422,8 +496,12 @@ def markdown(res):
     if not spes:
         L.append("Ingen.")
     for a in spes:
+        ekstra = f", N = 61 pool-id {a['n61_pool_id']}" if a.get("n61_pool_id") else ""
         L.append(f"- {a['arm']}: {a['dom']}, tilpasning {a.get('tilpasning', '—')}, "
-                 f"{a.get('aarsak_per_tilpasning', a.get('hvorfor', ''))}")
+                 f"{a.get('aarsak_per_tilpasning', a.get('hvorfor', ''))}{ekstra}")
+    avvik = [a for a in res["armer"] if a.get("avvik")]
+    L += ["", "**Avvik fra PREREG (regler den ikke fastsatte):**", ""]
+    L += [f"- {a['arm']}: {a['hvorfor']}" for a in avvik] or ["Ingen."]
     L += ["", "## 6. Boks-rekka (beskrivende, ingen dom, §3.6)", "",
           "| Arm | " + " | ".join(f"N={N}" for N in LADDER) + " |",
           "|---|" + "---|" * len(LADDER)]
@@ -439,7 +517,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--rader", nargs="+", required=True)
     ap.add_argument("--n61-bestilt-paa-nytt", nargs="*", default=[],
-                    help="armer (kilde:modus) der N = 61 er bestilt én gang til (§3.3 trinn 1)")
+                    help="kilde:modus=<pool-id første forsøk>,<pool-id ny bestilling> (§3.3 trinn 1)")
+    ap.add_argument("--eps-proeve-gjentatt", nargs="*", default=[],
+                    help="kilde:modus der en manglende ε-probe er kjørt én gang til (ikke forhåndsregistrert)")
     ap.add_argument("--ut", default=os.path.join(HERE, "out", "analyse"))
     a = ap.parse_args(argv)
 
@@ -450,7 +530,14 @@ def main(argv=None):
     script_sha = sha256(os.path.join(TDL, "pool_fluks12.py"))
     rows = validate(read_rows(a.rader), script_sha)
 
-    arms = [arm(rows, s, m, set(a.n61_bestilt_paa_nytt), regel, mc) for s, m in ARMS]
+    n61 = {}
+    for spec in a.n61_bestilt_paa_nytt:
+        navn, _, ids = spec.partition("=")
+        ids = [x for x in ids.split(",") if x]
+        if len(ids) != 2:
+            raise SystemExit(f"--n61-bestilt-paa-nytt {spec!r}: oppgi begge pool-id-ene")
+        n61[navn] = ids
+    arms = [arm(rows, s, m, n61, set(a.eps_proeve_gjentatt), regel, mc) for s, m in ARMS]
     boks, boks_k = {}, {}
     for s, m in ARMS:
         fs = {N: rows[k]["coexact_euclidean"] for N in LADDER

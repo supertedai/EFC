@@ -165,6 +165,9 @@ def build_kule(N, source, mode, R, tol):
     }
 
 
+KJENTE = {"N", "source", "mode", "domene", "R", "tol"}
+
+
 def parse(argv):
     a = {}
     i = 0
@@ -182,6 +185,12 @@ def parse(argv):
             i += 2
         else:
             raise SystemExit(f"ukjent argument {s!r}")
+    ukjent = set(a) - KJENTE - {"roeyktest"}
+    if ukjent:
+        raise SystemExit(f"ukjente argumenter {sorted(ukjent)}; kjente: {sorted(KJENTE)}")
+    mangler = {"N", "source", "mode", "domene"} - set(a)
+    if mangler:
+        raise SystemExit(f"mangler argumenter {sorted(mangler)}")
     return a
 
 
@@ -214,6 +223,11 @@ def main(argv=None):
         rtype = next((k for k, v in lov.items() if abs(R - v) <= 1e-9), None)
         if rtype is None:
             raise SystemExit(f"R = {R} er verken 9.0 eller 9 ± h/4 (h = {h})")
+        probe = rtype != "nominell" or abs(tol - 1e-4) > 1e-12
+        if probe and N not in (21, 31) and not roeyk:
+            raise SystemExit("ε-prober (R = 9 ± h/4 eller tol = 1e-5) kjøres bare ved N = 21 og 31 (§3.2)")
+        if rtype != "nominell" and abs(tol - 1e-4) > 1e-12:
+            raise SystemExit("R-probe og tol-probe kombineres ikke (§3.2)")
         case = build_kule(N, source, mode, R, tol)
         if case["boundary_margin"] != R:
             raise SystemExit("boundary_margin i resultatet er ikke R")

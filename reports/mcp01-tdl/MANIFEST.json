@@ -363,12 +363,12 @@
     "analysis_code": [
       {
         "path": "pool_fluks12.py",
-        "sha256": "fbf43ab1379c12877d1d562fbc8a86dc3bd6ebe6187dacabcc55ef2adeacf547",
+        "sha256": "acb46b04e921cefcdc8a6b8f5c8192314283383172405c0b40dc3b411218bb26",
         "note": "one row per job; written after the lock; needs an independent review PASS before the quarantine starts (PREREG \u00a76)"
       },
       {
         "path": "fase12/analyse_fase12.py",
-        "sha256": "939df146aa13345908e86e1f6515aa1065b8eed9e20dc1a73fbdaebf77be69b4",
+        "sha256": "221f3fae747591274976aa5f880cdb2001fdb52f8485fc4d321d345df290a44c",
         "note": "imports regel_full from fase12/styrke_mc.py after checking the \u00a72 hashes"
       }
     ]
