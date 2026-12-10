@@ -51,7 +51,14 @@ def _lin(fo, w, hp):
 
 
 def tilpass(fo, eps, h):
-    """Globalt chi2-minimum over p i (0, 6]. Returnerer c, sigma_c, p, chi2, grensetreff.
+    """Globalt chi2-minimum over p i (0, 6]. Returnerer c, sigma_c, p, chi2, feil
+    (feil = p paa grense eller singulaer; se tilpass_full for aarsaken)."""
+    c, sc, p, x2, grense, singul = tilpass_full(fo, eps, h)
+    return c, sc, p, x2, grense | singul
+
+
+def tilpass_full(fo, eps, h):
+    """Globalt chi2-minimum over p i (0, 6]. Returnerer c, sigma_c, p, chi2, p-grense, singulaer.
 
     Enhetsuavhengig: f deles paa den maalte f(fineste) foer tilpasningen, og c og
     sigma_c skaleres tilbake. Dom, chi2, p og singulaerflagg endres ikke naar alle
@@ -93,37 +100,85 @@ def tilpass(fo, eps, h):
         cov = np.linalg.inv(np.where(singul[:, None, None], np.eye(3), A))
         sc = np.sqrt(cov[:, 0, 0])
     singul |= ~np.isfinite(sc) | ~np.isfinite(c)
-    return c * skala[:, 0], sc * skala[:, 0], p, x2min, grense | singul
+    singul &= ~grense  # p paa grense rapporteres som det, selv om kovariansen ogsaa er daarlig
+    return c * skala[:, 0], sc * skala[:, 0], p, x2min, grense, singul
+
+
+# Aarsakskoder for en tilpasning; rapporteres med hvert MODELLBRUDD (§3.3)
+AARSAKER = ("ok", "chi2", "p-grense", "singulaer")
+
+
+def _vurder(fo, eps, h, chi2grense):
+    c, sc, p, x2, gr, si = tilpass_full(fo, eps, h)
+    kode = np.where(gr, 2, np.where(si, 3, np.where(x2 <= chi2grense, 0, 1)))
+    return c, sc, p, x2, kode
 
 
 def dom(c, sc, ff):
     return np.where(c - 2 * sc > 0, 0, np.where(c + 2 * sc < 0.25 * ff, 1, 2))
 
 
+def regel_full(fo, eps):
+    """Hele §3.3. fo har fem kolonner (N = 21-61) eller fire (RESERVE, N = 21-51).
+
+    Returnerer en dict med arrays: dom (indeks i DOMMER), tilpasning brukt
+    ("fem", "dropp21", "reserve" eller "ingen"), aarsakskode for hver tilpasning
+    (indeks i AARSAKER, -1 = ikke regnet), og c, sigma_c, p, chi2 og f(fineste)
+    fra den tilpasningen som gir dommen (nan ved MODELLBRUDD), samt
+    c_max = c + 2 sigma_c uklippet og flagget negativ_grense (c_max < 0, §3.4).
+    """
+    n, k = fo.shape
+    ff = fo[:, -1]  # maalt f(fineste): f(61), ogsaa etter DROPP-21; f(51) i RESERVE
+    nan = np.full(n, np.nan)
+    if k == 4:
+        c, s, p, x, a = _vurder(fo, eps, H[:4], GRENSE4)
+        ok = a == 0
+        brukt = np.where(ok, "reserve", "ingen")
+        aarsak = {"reserve": a}
+        cu, su, pu, xu = (np.where(ok, v, nan) for v in (c, s, p, x))
+    elif k == 5:
+        c5, s5, p5, x5, a5 = _vurder(fo, eps, H, GRENSE5)
+        c4, s4, p4, x4, a4 = _vurder(fo[:, 1:], eps, H[1:], GRENSE4)
+        ok5, ok4 = a5 == 0, a4 == 0
+        a4 = np.where(ok5, -1, a4)  # DROPP-21 regnes bare naar femtpunkt feiler
+        brukt = np.where(ok5, "fem", np.where(ok4, "dropp21", "ingen"))
+        aarsak = {"fem": a5, "dropp21": a4}
+
+        def velg(v5, v4):
+            return np.where(ok5, v5, np.where(ok4, v4, nan))
+        cu, su, pu, xu = velg(c5, c4), velg(s5, s4), velg(p5, p4), velg(x5, x4)
+        ok = ok5 | ok4
+    else:
+        raise ValueError("forventer 5 punkter (N = 21-61) eller 4 (RESERVE)")
+    d = np.where(ok, dom(np.nan_to_num(cu), np.nan_to_num(su), ff), 3)
+    cmax = cu + 2 * su
+    return {"dom": d, "brukt": brukt, "aarsak": aarsak, "c": cu, "sigma_c": su, "p": pu,
+            "chi2": xu, "f_fineste": ff, "c_max": cmax,
+            "negativ_grense": ok & (cmax < 0)}
+
+
 def regel(fo, eps):
-    """Hele §3.3 paa fem punkter. Returnerer domskode per drag og om DROPP-21 ble brukt."""
-    c5, s5, _, x5, g5 = tilpass(fo, eps, H)
-    ok5 = (~g5) & (x5 <= GRENSE5)
-    c4, s4, _, x4, g4 = tilpass(fo[:, 1:], eps, H[1:])
-    ok4 = (~g4) & (x4 <= GRENSE4)
-    ff = fo[:, -1]  # f(61), det fineste maalte punktet, i begge tilpasningene
-    d = np.where(ok5, dom(c5, s5, ff), np.where(ok4, dom(c4, s4, ff), 3))
-    return d, (~ok5) & ok4
+    """Kort form av regel_full paa fem punkter: domskode per drag og om DROPP-21 ble brukt."""
+    r = regel_full(fo, eps)
+    return r["dom"], r["brukt"] == "dropp21"
 
 
-def kjoer(p, crel, eps, n, rng):
-    ff = H[-1] ** p / (1 - crel)
-    ft = crel * ff + H ** p
-    fo = ft[None, :] * (1 + eps * rng.standard_normal((n, H.size)))
-    d, brukt21 = regel(fo, eps)
-    return np.bincount(d, minlength=4) / n, brukt21.mean()
+def kjoer(p, crel, eps, n, rng, reserve=False):
+    """reserve=False: fem punkter, crel mot f(61). reserve=True: N = 21-51, crel mot f(51)."""
+    h = H[:4] if reserve else H
+    ff = h[-1] ** p / (1 - crel)
+    ft = crel * ff + h ** p
+    fo = ft[None, :] * (1 + eps * rng.standard_normal((n, h.size)))
+    r = regel_full(fo, eps)
+    return (np.bincount(r["dom"], minlength=4) / n, (r["brukt"] == "dropp21").mean(),
+            r["negativ_grense"].mean())
 
 
 def _kurve(arg):
-    p, e, CR, n, frø = arg
+    p, e, CR, n, frø, reserve = arg
     rng = np.random.default_rng(frø)
-    return [[float(cr)] + [float(x) for x in fr] + [float(b21)]
-            for cr in CR for fr, b21 in [kjoer(p, cr, e, n, rng)]]
+    return [[float(cr)] + [float(x) for x in fr] + [float(b21), float(neg)]
+            for cr in CR for fr, b21, neg in [kjoer(p, cr, e, n, rng, reserve)]]
 
 
 def demo_dropp21(faktor=1.9):
@@ -150,14 +205,20 @@ def main():
     PS, EPS = (0.5, 0.7, 1.0, 1.5, 2.0), (1e-3, 3e-3, 1e-2)
     CR = np.round(np.arange(0.0, 0.96, 0.01), 2)
     ut = {"n": a.n, "seed": a.seed, "grenser": [GRENSE5, GRENSE4],
-          "kolonner": ["c/f61", "KONSTANT", "NULL-FORENLIG", "UAVKLART", "MODELLBRUDD", "DROPP-21 brukt"],
+          "kolonner": ["c/f61", "KONSTANT", "NULL-FORENLIG", "UAVKLART", "MODELLBRUDD", "DROPP-21 brukt",
+                      "negativ grense (c_max < 0)"],
           "kurver": {}}
     jobber = [(p, e) for p in PS for e in EPS]
     frø = np.random.SeedSequence(a.seed).spawn(len(jobber))
+    frø_r = np.random.SeedSequence(a.seed + 1).spawn(len(jobber))
+    ut["reserve"] = {}
     with ProcessPoolExecutor() as ex:
-        res = ex.map(_kurve, [(p, e, CR, a.n, f) for (p, e), f in zip(jobber, frø)])
+        res = ex.map(_kurve, [(p, e, CR, a.n, f, False) for (p, e), f in zip(jobber, frø)])
+        res_r = ex.map(_kurve, [(p, e, CR, a.n, f, True) for (p, e), f in zip(jobber, frø_r)])
         for (p, e), rad in zip(jobber, res):
             ut["kurver"]["%g|%g" % (p, e)] = rad
+        for (p, e), rad in zip(jobber, res_r):
+            ut["reserve"]["%g|%g" % (p, e)] = rad
     ut["demo_dropp21"] = demo_dropp21()
 
     def intervall(rad, mal):
@@ -168,14 +229,16 @@ def main():
         lo, hi = min(over), max(over)
         return "%.2f–%s" % (lo, "%.2f" % hi if hi < CR[-1] else "")
 
-    print("c = 0: andel falsk KONSTANT / NULL-FORENLIG / DROPP-21 brukt, per eps")
-    for p in PS:
-        print(p, ["%.3f/%.3f/%.3f" % (r[1], r[2], r[5]) for r in
-                  (ut["kurver"]["%g|%g" % (p, e)][0] for e in EPS)])
-    for mal in (0.5, 0.8):
-        print("P(KONSTANT) >= %d %%: c/f61 der det holder, per eps" % (100 * mal))
+    for navn in ("kurver", "reserve"):
+        print("==", navn)
+        print("c = 0: andel falsk KONSTANT / NULL-FORENLIG / DROPP-21 brukt / negativ grense, per eps")
         for p in PS:
-            print(p, [intervall(ut["kurver"]["%g|%g" % (p, e)], mal) for e in EPS])
+            print(p, ["%.3f/%.3f/%.3f/%.3f" % (r[1], r[2], r[5], r[6]) for r in
+                      (ut[navn]["%g|%g" % (p, e)][0] for e in EPS)])
+        for mal in (0.5, 0.8):
+            print("P(KONSTANT) >= %d %%: c/f(fineste) der det holder, per eps" % (100 * mal))
+            for p in PS:
+                print(p, [intervall(ut[navn]["%g|%g" % (p, e)], mal) for e in EPS])
     print("DROPP-21-demo:", json.dumps(ut["demo_dropp21"], indent=1, ensure_ascii=False))
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "styrke_mc.json"), "w") as fh:
         json.dump(ut, fh, indent=1, ensure_ascii=False)

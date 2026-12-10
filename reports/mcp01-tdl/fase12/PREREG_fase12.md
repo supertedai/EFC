@@ -18,8 +18,17 @@ Forgjenger: fase 1.1 (`t_3f251f83`; rapporten oppdatert i EFC#732)
 > med `styrke_mc.py` (`tilpass`, `regel`) som normativ implementasjon, så ett
 > datasett gir én dom; (2) §3.5 tabell B og C er regnet på nytt med en
 > Monte Carlo av hele regelen (`styrke_mc.py`) i stedet for lineariseringen, og
-> cellene der 80 % styrke ikke kan nås, er merket uoppnåelig. Funn 3–12 i
-> reviewet er ikke behandlet her.
+> cellene der 80 % styrke ikke kan nås, er merket uoppnåelig. Morten valgte
+> 2026-12-10 at `DROPP-21` dømmer.
+>
+> **Revisjon 3 (2026-12-10).** Funn 3–12 i det samme reviewet er behandlet:
+> §4.2-vakten (3), Q3 som forutsetning (4), 25 %-linja (5), årsakskoder for
+> `MODELLBRUDD` (6), falsk bekreftelse (7, allerede i revisjon 2), uklippet
+> `c_max` med formflagg (8), `margin=9.0` i kallet (9), låseorden (10),
+> review-port for `pool_fluks12.py` (11), indreproduktet (12), og konsekvensen
+> av §1.3 (13). `RESERVE` har fått egen Monte Carlo (§3.5, tabell D). **Fire av
+> rettingene er vitenskapelige valg; de står med alternativer i §9 og må
+> avgjøres av Morten før låsing.** Utkastet bruker anbefalingen inntil da.
 
 ---
 
@@ -35,9 +44,9 @@ innenfor modellen `f = c + C·h^p` med konstant `p` (§3.3), og bare der:
 | Utfall | Betydning |
 |---|---|
 | `KONSTANT` | Den tilpassede konstanten `ĉ` er signifikant positiv. Størrelsen `ĉ/f(61)` rapporteres. |
-| `NULL-FORENLIG` | Ikke `KONSTANT`, og en konstant på minst en fjerdedel av `f(61)` er utelukket (øvre grense `c_max`, §3.4). *Ikke* «f går mot null». |
+| `NULL-FORENLIG` | Ikke `KONSTANT`, og en konstant på minst en fjerdedel av `f(61)` er utelukket (øvre grense `c_max`, §3.4; med formflagget `NEGATIV GRENSE` bare `c ≥ 0.25·f(61)`). *Ikke* «f går mot null». |
 | `UAVKLART` | Ingen av de to. |
-| `MODELLBRUDD` | Modellen beskriver ikke punktene (§3.3, trinn 2). `ĉ` rapporteres, men dømmes ikke. |
+| `MODELLBRUDD` | Ingen tilpasning besto trinn 2 (§3.3). Årsaken for hver tilpasning står alltid ved siden av: `chi2` (χ² over grensen), `p-grense` (globalt minimum på `p → 0` eller `p = 6`) eller `singulær` (kovariansen kan ikke regnes ut). Årsakene betyr ulike ting: `chi2` kan være feil modell *eller* for lav ε (§3.2); `p-grense` kan i de svake cellene komme av en stor konstant (§3.5). `ĉ` fra en forkastet tilpasning kan stå som beskrivelse, merket forkastet, men dømmes ikke. |
 | `IKKE EVALUERBAR` | For få rader (§3.3, trinn 1). |
 
 Status på alt som kommer ut: `DERIVED` fra den pinnede løseren. Ingen
@@ -135,7 +144,11 @@ stoppkriterium er den relative endringen `max|Δφ|/max|φ|` i den dempede
 iterasjonen, ikke avstanden til fikspunktet.
 
 Primærmål: `coexact_euclidean` (`lib_tdl.coexact_fraction`, `w_metric=None`).
-`coexact_metric_1_over_w` rapporteres ved siden av og dømmes ikke.
+`coexact_metric_1_over_w` rapporteres ved siden av og dømmes ikke. Grunnen er
+den samme som i `PREREG_fase11.md` §3: den konstitutive loven gir en metrikk
+der `j` er eksakt per konstruksjon, så den euklidske andelen er en egenskap ved
+`j` *og* valget av indreprodukt, ikke ved `j` alene. Dommene i §3.3 gjelder
+derfor bare det euklidske indreproduktet, og det skal stå i hver tabell (§7).
 
 Endres en pinnet fil før kjøringen, er pinnen brutt og kjøringen ugyldig mot
 denne fila.
@@ -148,7 +161,7 @@ denne fila.
 
 | | |
 |---|---|
-| Rand | `boundary_kind="sphere_r"`, `R = 9.0`. `R < 10`, så hele randen er Dirichlet, og domenet går mot en kule med fast radius. |
+| Rand | `boundary_kind="sphere_r", margin=9.0`, altså `R = 9.0`. `R < 10`, så hele randen er Dirichlet, og domenet går mot en kule med fast radius. I `lib_flux` er `margin` *radien* når `boundary_kind="sphere_r"` (`boundary_mask`: `lat.r > margin`), og standardverdien er `MARGIN = 1.5`. Et kall uten `margin=9.0` gir derfor en kule med radius 1.5, samme feilklasse som `R = 15`-kallet i §1.3. Pool-skriptet skal sende `margin=9.0` eksplisitt, kreve `9.0 < box_side/2` og sjekke at `boundary_margin == 9.0` i hver rads utdata, ellers er raden ugyldig. |
 | Kilde | **Volumvektet kule**, radius 2.0, fast. Hver node får vekten `v` = andelen av cella `[x ± h/2]³` som ligger inne i kula, estimert med 8³ delpunkter. `ρ = M·v / (Σv·h³)`, så massen er nøyaktig `M` (dipolen: to kuler i `(±4, 0, 0)`, `M/2` hver). Den binære kula fra fase 1.1 er byttet ut fordi volumet hopper med N (−19.4 %, −7.2 %, −6.4 %, −6.2 % og +0.2 % mot en ideell kule ved N = 21, 31, 41, 51, 61; målt ved å telle noder med `r < 2`). Kontinuumproblemet er det samme: en jevn kule med masse M. |
 | Armer | `centred` og `dipole` × `edge` og `face` |
 | Stige | `N ∈ {21, 31, 41, 51, 61}`, `h` = 1.0, 0.667, 0.5, 0.4, 0.333 |
@@ -158,7 +171,7 @@ Med fast R og fast, volumvektet kilde forfines rekka mot ett problem.
 Kilden krever ny kode. Den skrives i det nye pool-skriptet (§6), ikke i
 `lib_flux.py`, slik at pinnene over står.
 
-### 3.2 Støygulvet ε (måles før pool-radene, lokalt)
+### 3.2 Støygulvet ε (måles lokalt, etter låsing og før pool-radene)
 
 Per arm, ved N = 21 og N = 31:
 
@@ -186,8 +199,9 @@ nabopunktene til beste gitterpunkt, 30 iterasjoner. Usikkerheten `σ_c` på `ĉ`
 tas fra den lineariserte kovariansen (jakobianen `[1, h^p, C·h^p·ln h]` i
 optimum), uten skalering med χ².
 
-**Normativ implementasjon.** Funksjonene `tilpass` og `regel` i
-`fase12/styrke_mc.py` er regelen i dette avsnittet, og analyseskriptet (§6)
+**Normativ implementasjon.** Funksjonene `tilpass_full` og `regel_full` (med
+kortformene `tilpass` og `regel`) i `fase12/styrke_mc.py` er regelen i dette
+avsnittet, også `RESERVE` (fire punkter) og årsakskodene for `MODELLBRUDD`, og analyseskriptet (§6)
 skal importere og bruke dem uendret. Fila hashes ved låsing (§2). Er teksten og
 koden uenige, gjelder koden, og uenigheten skal stå i rapporten. Dermed
 avhenger dommen ikke av startverdier, optimeringsrutine eller
@@ -210,7 +224,7 @@ En rad med `converged = False` regnes som manglende.
 4. **Dom**, fra **den tilpasningen som besto trinn 2**: femtpunktstilpasningen
    (eller `RESERVE`), eller `DROPP-21`-tilpasningen når trinn 3 ble brukt og
    besto. En tilpasning som har feilet trinn 2, brukes aldri til dom, til
-   `c_max` (§3.4) eller til tallene i §7; `ĉ`, `σ_c`, `p̂` og χ² kommer alltid
+   `c_max` (§3.4) eller til de dømte tallene i §7 (bare som merket beskrivelse); `ĉ`, `σ_c`, `p̂` og χ² kommer alltid
    fra den samme, godkjente tilpasningen. `f(fineste)` er den **målte**
    `f(61)`, også etter `DROPP-21`, og den målte `f(51)` i `RESERVE`. Reglene, i denne rekkefølgen:
    - `KONSTANT` hvis `ĉ − 2σ_c > 0`.
@@ -242,8 +256,19 @@ en stor `p̂` og en kunstig liten `σ_c`; `DROPP-21` gir χ² = 0 og
 
 ### 3.4 Deteksjonsgrensen rapporteres alltid
 
-`c_max = max(ĉ + 2σ_c, 0)` og `c_max/f(fineste)` står for hver arm, også de
-som ikke blir `NULL-FORENLIG`. En konstant under `c_max` kan designet ikke se.
+For hver arm, også de som ikke blir `NULL-FORENLIG`, står:
+
+- `c_max = ĉ + 2σ_c`, **uklippet**, og `c_max/f(fineste)`. En konstant under
+  `c_max` kan designet ikke se.
+- `2σ_c/f(fineste)`, designets presisjon i arma. Den avhenger ikke av `ĉ` og
+  brukes av vakten i §4.2.
+
+**Formflagget `NEGATIV GRENSE`.** Er `c_max < 0`, er `ĉ` signifikant negativ,
+noe `f ≥ 0` ikke tillater i grensen. Modellformen er da tvilsom selv om χ²
+består. Arma får dommen etter §3.3 med flagget ved siden av, og en
+`NULL-FORENLIG` leses da bare som at `c ≥ 0.25·f(fineste)` er utelukket, ikke
+`c ≥ c_max` (§4.1). Ved sann `c = 0` skjer det i 0–2.5 % av armene (fem
+punkter, `styrke_mc.json`, siste kolonne). Valget er V4 i §9.
 
 ### 3.5 Styrke (regnet på syntetiske kurver før måling)
 
@@ -251,9 +276,9 @@ To beregninger, begge på syntetiske kurver `f = c + C·h^p` med uavhengig
 relativ støy ε på hvert punkt, ingen data. Grensene er skalert mot det fineste
 punktet i tilpasningen.
 
-- `fase12/styrke.py`: linearisert kovarians. Gir bare tabell A. `RESERVE`- og
-  `DROPP-21`-kolonnene der er bare linearisert og dermed optimistiske i den
-  svake enden, slik tabell B viser for femtpunktstilpasningen.
+- `fase12/styrke.py`: linearisert kovarians. Gir bare tabell A. `DROPP-21`-
+  kolonnen der er bare linearisert og dermed optimistisk i den svake enden;
+  `RESERVE` er regnet med Monte Carlo i tabell D.
 - `fase12/styrke_mc.py`: Monte Carlo av **hele regelen i §3.3** (global
   tilpasning, χ²-port, `DROPP-21`, dom fra den godkjente tilpasningen),
   20 000 trekk per punkt, sann `c/f(61)` i steg på 0.01 fra 0 til 0.95, frø
@@ -331,9 +356,31 @@ tilfeldighet alene derfor omtrent 5–7 % ved ε ≤ 3e‑3 og `p ≥ 0.7`, og o
 15 % i den svakeste cellen. Den samme andelen gjelder en falsk `KONSTANT` i en
 dipole-arm, altså i den retningen som støtter H_mek.
 
+**D. `RESERVE`** (N = 21–51, fire punkter, én frihetsgrad, skala `f(51)`;
+Monte Carlo, eget frø 20261211). Sanne `c/f(51)` som gir `KONSTANT` med minst
+80 % sannsynlighet, og ved `c = 0` andelen falsk `KONSTANT` / `NULL-FORENLIG`
+i prosent:
+
+| sann `p` | 80 %, ε = 1e‑3 | 3e‑3 | 1e‑2 | `c = 0`, ε = 1e‑3 | 3e‑3 | 1e‑2 |
+|---|---|---|---|---|---|---|
+| 0.5 | fra 0.17 | **uoppnåelig** (maks 78 % ved 0.67) | **uoppnåelig** (maks 49 % ved 0.82) | 3.1 / 96.0 | 4.9 / 17.7 | 9.9 / 0.0 |
+| 0.7 | fra 0.09 | 0.28–0.92 | **uoppnåelig** (maks 59 % ved 0.77) | 2.6 / 96.4 | 3.9 / 85.4 | 6.3 / 0.0 |
+| 1.0 | fra 0.05 | fra 0.15 | 0.55–0.82 | 2.5 / 96.4 | 3.1 / 95.9 | 4.5 / 20.0 |
+| 1.5 | fra 0.03 | fra 0.08 | fra 0.26 | 2.3 / 96.6 | 2.7 / 96.2 | 3.4 / 82.9 |
+| 2.0 | fra 0.02 | fra 0.06 | fra 0.18 | 2.1 / 96.8 | 2.6 / 96.4 | 2.8 / 96.1 |
+
+`RESERVE` er altså klart svakere enn femtpunktstilpasningen, og ved ε = 3e‑3
+og `p = 0.5` når den ikke 80 % for noen `c`. En arm som ender i `RESERVE`, skal
+rapporteres med cellen fra tabell D, ikke fra B.
+
 Beregningen antar at modellen holder over hele `h ∈ [0.33, 1]`. Boks-rekka
 (§1.1) hadde en lokal eksponent som steg med N. Gjør kule-rekka det samme, skal
-χ²-testen se det.
+χ²-testen se det. Regelen brukt på de tre målte boks-armene (N = 21–51, som
+`RESERVE`) gir `MODELLBRUDD` med årsak `p-grense` (minimum på `p → 0`, `ĉ`
+mellom −88 og −220 ganger `f(51)`) i alle tre, uansett om ε er 3e‑3, 1e‑2
+eller 3e‑2. Det er ikke en test av kula (boksen forfines ikke mot ett problem,
+§1.3), men det er den eneste målte stigen, og formen `c + C·h^p` har aldri
+passet en stige i dette programmet. Se Q3 i §4.2.
 
 ### 3.6 Boks-rekka er beskrivende
 
@@ -341,6 +388,13 @@ Boksen forfines ikke mot ett problem (§1.3), så den får ingen dom. De fem
 manglende boks-radene (N = 61 × 4 og N = 51 dipole face, pinnet kode, binær
 kilde som i fase 1.1) bestilles sist. De rapporteres som en forlengelse av
 tabellen i §1.1, uten tilpasning og uten hypotese.
+
+Konsekvensen skal stå åpent: §1.3 ble funnet mens utkastet ble skrevet, etter
+at N = 41- og 51-tallene for boksen forelå. Flyttingen av dommen fra boks til
+kule holder dermed den eneste målte trenden i programmet (alle boks-armer
+faller fra N = 31, og den lokale eksponenten stiger, §1.1) utenfor dommen.
+Flyttingen er begrunnet i geometrien (§1.3), ikke i tallene, men leseren skal
+vite at den har den virkningen.
 
 ---
 
@@ -360,8 +414,22 @@ tabellen i §1.1, uten tilpasning og uten hypotese.
 | dipole, edge og face | `c > 0` → `KONSTANT` hvis `c` er over grensen i §3.5, ellers `UAVKLART` eller `NULL-FORENLIG` med `c_max ≥ c` | `c = 0` → `NULL-FORENLIG` eller `UAVKLART` |
 
 `KONSTANT` i en dipole-arm passer bare med H_mek. `NULL-FORENLIG` i en
-dipole-arm utelukker H_mek med `c ≥ c_max`, men ikke H_mek med en mindre
-konstant. Centred-armene skiller ikke hypotesene. De er kontrollen: begge sier
+dipole-arm utelukker H_mek med `c ≥ c_max` (med flagget `NEGATIV GRENSE`:
+`c ≥ 0.25·f(61)`, §3.4), men ikke H_mek med en mindre konstant.
+
+**25 %-linja er en konvensjon, ikke et estimat.** Ingen har regnet ut hvor stor
+den koeksakte andelen i en dipol under `μ = x/√(1+x²)` er i kontinuum, så
+linja er ikke forankret i H_mek. For gitt `p̂` er kravet `ĉ < 0.25·f(61)`
+det samme som at hele fallet `f(21)/f(61)` er større enn `0.25 + 0.75·3^p`:
+
+| `p` | 0.5 | 0.7 | 1.0 |
+|---|---|---|---|
+| `f(21)/f(61)` må være over | 1.55 | 1.87 | 2.50 |
+
+De målte boks-stigene har `f(21)/f(51)` = 2.00 (dipole edge) og 1.66 (centred
+edge), altså nær linja. Om en dipole-arm havner på den ene eller andre siden,
+kan derfor avgjøres av tredje siffer i fallet, ikke av mekanismen. Valget er V3
+i §9. Centred-armene skiller ikke hypotesene. De er kontrollen: begge sier
 `c = 0`, og blir en centred-arm `KONSTANT`, er instrumentet eller premisset
 galt. Da leses ikke dipole-dommene som funn.
 
@@ -369,10 +437,15 @@ galt. Da leses ikke dipole-dommene som funn.
 
 Alle gjelder kula og er **BLINDE**: ingen kule-rekke er noen gang regnet ut.
 
-Q1 og Q2 vinner begge på `UAVKLART`. De regnes derfor som **ikke testet** for
-en arm der dens egen tilpassede `2σ_c/f(fineste)` (rapportert i §3.4) er
-`≥ 0.25`. Da kan designet ikke skille, og en «bekreftelse» er
-mangel på styrke, ikke data.
+Q1 og Q2 bekreftes begge av `UAVKLART`. En bekreftelse **via `UAVKLART`**
+regnes derfor som **ikke testet** for en arm der presisjonen `2σ_c/f(fineste)`
+(§3.4) er `≥ 0.25`. Da kunne designet ikke ha gitt det motsatte utfallet, og
+«bekreftelsen» er mangel på styrke, ikke data. En dom `KONSTANT` eller
+`NULL-FORENLIG` leses alltid, både som bekreftelse og som falsifisering, fordi
+den er en avgjørelse og ikke et fravær av en. Vakten og §3.4 måler dermed den
+samme størrelsen, og en arm kan ikke være «ikke testet» og samtidig
+`NULL-FORENLIG`. Følgen er at Q2 er en **betinget** prediksjon: den kan bare
+bekreftes av `UAVKLART` når dataene er presise nok. Valget er V1 i §9.
 
 - **Q1.** Centred, begge operatorer: ikke `KONSTANT`.
   Begrunnelse: kule, sfærisk rand og sfærisk kilde gir `∇μ ∥ ∇Φ` i kontinuum.
@@ -383,9 +456,19 @@ mangel på styrke, ikke data.
   Begrunnelse: H_mek gir `c > 0`. Prediksjonen er at `c` er stor nok til at
   designet ikke kan utelukke den på 25 %-nivået. Falsifiseres den, er H_mek
   med `c ≥ c_max` utelukket for denne representasjonen.
-- **Q3.** Ingen arm trenger `DROPP-21` eller får `MODELLBRUDD`. Det er en
-  prediksjon om at `c + C·h^p` beskriver kule-rekka fra N = 21. Feiler den,
-  gjelder ikke tabellene i §3.5 for den arma.
+- **Q3 (forutsetning, ikke prediksjon).** Ingen arm trenger `DROPP-21` eller
+  får `MODELLBRUDD`. Den sier at `c + C·h^p` beskriver kule-rekka fra N = 21.
+  Den har ingen målt støtte: på den eneste målte stigen (boksen) gir regelen
+  `MODELLBRUDD` i alle armer (§3.5, siste avsnitt), og porten tillater bare en
+  misfit på omtrent `1.36·ε` i RMS. Den registreres derfor som en forutsetning
+  for de andre dommene, ikke som en prediksjon med evidens bak. Feiler den i en
+  arm, gjelder ikke tabellene i §3.5 for den arma, og arma rapporteres med
+  årsaken (§0). **Feiler den i alle fire armer, svarer fase 1.2 ikke på
+  kortets spørsmål.** Det står da i rapporten som utfallet, ikke som et delvis
+  svar, og ingen ny modellform prøves etter at tallene foreligger. I de svake
+  cellene kan `MODELLBRUDD` også komme av en stor konstant (§3.5), så et
+  brudd er ikke alene et bevis mot formen. Valget om en forhåndsregistrert
+  reserveform er V2 i §9.
 
 **Hva som ikke kan leses ut, uansett utfall:** `NULL-FORENLIG` i alle armer
 skiller ikke H_disk fra H_mek med en konstant under `c_max`. Det er designets
@@ -405,8 +488,11 @@ grense, og den skal stå i rapporten med tallet.
 
 ## 6. Beregning
 
-- **Lokalt på Hermes (minutter):** støygulvet (§3.2) og kula ved N = 21 og 31.
-  N ≤ 31 tok under et minutt per rad i fase 1.1.
+- **Låseorden.** Ingen kule-rad, verken lokal eller i poolen, og ingen
+  ε-probe (§3.2) kjøres før fila er låst. Lokale rader er to av de fem
+  punktene dommen hviler på, og står under samme regel som pool-radene.
+- **Lokalt på Hermes (minutter), etter låsing:** støygulvet (§3.2) og kula ved
+  N = 21 og 31. N ≤ 31 tok under et minutt per rad i fase 1.1.
 - **Regnepoolen (ADR-132), én rad per jobb:** kula N = 41, 51, 61 × 4 armer
   (12 jobber, bestilles først), så boksen (5 jobber). Målt radtid:
   N = 41 ≈ 380 s (mini14), N = 51 ≈ 1600 s (cpu11). N = 61 har 3.3 ganger så
@@ -419,9 +505,17 @@ grense, og den skal stå i rapporten med tallet.
 - **Skript og manifest skrives etter låsing:** et nytt `pool_fluks12.py`
   (én rad: `--N --source --mode --domene {kule,boks} --R --tol`, med den
   volumvektede kilden for kula, og med samme vern som `lib_flux.build_case`
-  mot at kilden overlapper Dirichlet-randen) og en manifestoppføring. Begge pinnes med hash
-  i rapporten og står seks timer i karantene etter merge før første
-  bestilling. Ingen rad bestilles før denne fila er låst.
+  mot at kilden overlapper Dirichlet-randen, og med kontrollen av `margin` i
+  §3.1) og en manifestoppføring. Begge pinnes med hash i rapporten og står seks
+  timer i karantene etter merge før første bestilling. Ingen rad bestilles før
+  denne fila er låst.
+- **Review-port for analysekoden.** `pool_fluks12.py` og analyseskriptet
+  regner ut det som dømmes, og er den mest konsekvensrike koden i oppsettet.
+  Forfatter er claude-code. Analyseskriptet skal importere `regel_full` fra
+  `styrke_mc.py` og sjekke filens hash mot §2 ved oppstart. Begge skriptene
+  skal ha et uavhengig review (en reviewer som ikke skrev dem, som leser dem
+  mot denne fila) med `PASS` før karantenen begynner. Reviewer og verdikt står
+  i rapporten.
 
 ---
 
@@ -430,8 +524,10 @@ grense, og den skal stå i rapporten med tallet.
 1. Falsifiserte prediksjoner først, i egen tabell (Q1–Q3).
 2. Støygulvet ε per arm, med de målte variasjonene, og hvilken styrkerad i
    §3.5 det gir.
-3. Dommen per arm i §3.3, med `ĉ`, `σ_c`, `p̂`, `χ²`, `c_max` og
-   `c_max/f(61)`.
+3. Dommen per arm i §3.3, med `ĉ`, `σ_c`, `p̂`, `χ²`, hvilken tilpasning
+   dommen kom fra, `c_max` (uklippet), `c_max/f(61)`, `2σ_c/f(61)`, formflagget
+   og årsakskoden for hver tilpasning. Hver tabell merkes med indreproduktet
+   (euklidsk; det metriske rapporteres udømt, §2).
 4. Mønsteret i §4.1: hvilken hypotese det passer med, eller at det ikke passer
    med noen.
 5. `IKKE EVALUERBAR`, `MODELLBRUDD`, `RESERVE` og `DROPP-21` som egne rader, aldri som
@@ -440,12 +536,62 @@ grense, og den skal stå i rapporten med tallet.
 
 ## 8. Exit-check for rapporten
 
-- [ ] Fila er låst (hash i `MANIFEST.json`) før første pool-rad er bestilt.
+- [ ] Fila er låst (hash i `MANIFEST.json`) før første kule-rad, lokal eller i
+      poolen, og før første ε-probe.
+- [ ] Valgene V1–V4 i §9 er avgjort av Morten og står i fila før låsing.
+- [ ] `pool_fluks12.py` og analyseskriptet har uavhengig review `PASS`.
 - [ ] ε er målt og rapportert før dommene.
 - [ ] Hver kule-arm har dom etter §3.3, og `c_max` står for alle.
+- [ ] Hvert `MODELLBRUDD` har årsakskode for hver tilpasning.
 - [ ] Q1–Q3 står med utfall, også de som feilet.
 - [ ] Hvert tall har kjøring (pool-id eller loggsti) og hash.
 - [ ] Ingen utsagn om at `f` «går mot null»; bare `NULL-FORENLIG` med grense.
 - [ ] Boks-rekka har ingen dom.
 - [ ] Ingen ny fysikk, lov eller primitiv er innført. (Den volumvektede kilden
       er en ny diskretisering av den samme kula, ikke ny fysikk.)
+
+---
+
+## 9. Valg som Morten tar før låsing
+
+Revisjon 3 rettet funn 3–12 i Opus-reviewet `t_3c701cbc`. Fire av rettingene
+er vitenskapelige valg. Utkastet bruker anbefalingen (A) inntil Morten har
+valgt. Når valget er tatt, skrives det inn her med hans ord og dato, og først
+da kan fila låses.
+
+**V1 — hva vakten i §4.2 måler (funn 3).**
+- **A (utkastet, anbefalt):** vakten gjelder bare en bekreftelse via
+  `UAVKLART` og bruker presisjonen `2σ_c/f(fineste)`. `KONSTANT` og
+  `NULL-FORENLIG` leses alltid. Vakten og §3.4 rapporterer samme tall.
+- **B (reviewerens forslag):** vakten bruker `c_max/f(fineste)`. Ulempe: en
+  klar `KONSTANT` i en dipole-arm har stor `ĉ` og dermed `c_max/f ≥ 0.25`,
+  og blir «ikke testet» for Q2 akkurat når den er avgjørende.
+- **C:** vakten bruker styrken fra §3.5 ved målt ε og `p̂` (under 80 % ⇒
+  ikke testet). Avhenger av en modellberegning i tillegg til dataene.
+
+**V2 — reserveform når Q3 feiler (funn 4).**
+- **A (utkastet, anbefalt):** ingen reserveform. Q3 er en forutsetning; fire
+  `MODELLBRUDD` betyr at fase 1.2 ikke svarer, og det rapporteres som utfallet.
+- **B:** forhåndsregistrer `c + C₁·h^p + C₂·h^{2p}` med samme domsregel når
+  begge tilpasningene i §3.3 feiler. Ulempe: fire parametre på fem punkter gir
+  én frihetsgrad (null etter `DROPP-21`), så χ²-porten blir nesten tannløs;
+  formen velges etter at boks-misfiten er sett; og den krever en ny
+  styrkeberegning før låsing.
+
+**V3 — 25 %-linja i `NULL-FORENLIG` (funn 5).**
+- **A (utkastet, anbefalt nå):** behold 25 % og skriv at den er en konvensjon
+  (§4.1, med tabellen over hvilket fall den svarer til).
+- **B:** regn ut kontinuumverdien av den koeksakte andelen for dipolen før
+  låsing, analytisk eller numerisk på et kontinuumproblem, og sett linja ut
+  fra den. Eget kort; en boks-kjøring ved N = 81/101 ville være en måling av
+  en beslektet størrelse før låsing og bør i så fall avklares eksplisitt.
+
+**V4 — lesning av `NULL-FORENLIG` når `c_max < 0` (funn 8).**
+- **A (utkastet, anbefalt):** dommen står, flagget `NEGATIV GRENSE` står ved
+  siden av, og bare `c ≥ 0.25·f(fineste)` regnes som utelukket.
+- **B:** en arm med flagget regnes som `UAVKLART`. Strengere, men kaster en
+  χ²-godkjent tilpasning fordi den er for presis i feil retning.
+
+De øvrige rettingene i revisjon 3 er presiseringer uten faglig valg:
+årsakskoder for `MODELLBRUDD` (funn 6), `margin=9.0` (9), låseorden (10),
+review-port (11), indreproduktet (12), konsekvensen av §1.3 (13) og tabell D.
