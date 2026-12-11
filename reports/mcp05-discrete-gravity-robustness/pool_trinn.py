@@ -26,6 +26,7 @@ import io
 import json
 import os
 import runpy
+import shutil
 import sys
 import tempfile
 import time
@@ -46,6 +47,21 @@ TRINN = {
     "s6c_fine":          ("s6c_fine.py",          "results_s6c_fine.json"),
     "s6d_record":        ("s6d_record.py",        "results_s6_mass.json"),
     "s7_scale":          ("s7_scale.py",          "results_s7_scale.json"),
+    # S8 (PREREG_s8_p_begge.md): the paper's own operator, eq. (4)-(6),
+    # next to normalized. s8 = both arms under identical conditions, s8b =
+    # the paper's operator without source normalisation, s8c = the study's
+    # own refinement series behind a known-answer gate.
+    "s8_p_begge":        ("s8_p_begge.py",        "results_s8_p_begge.json"),
+    "s8b_p_raw":         ("s8b_p_raw.py",         "results_s8b_p_raw.json"),
+    "s8c_kjent_svar":    ("s8c_kjent_svar.py",    "results_s8c_kjent_svar.json"),
+}
+
+# Reference files a stage reads from its working directory. They are copied
+# from the fetched tree into the temporary directory, so the stage scripts
+# stay byte-identical to the pre-registered versions. Each file must also be
+# listed in `filer` in regnepool/manifest.json, or it is absent on the node.
+INNDATA = {
+    "s8c_kjent_svar": ("results_s6c_fine.json", "results_s1_s2.json"),
 }
 
 
@@ -67,6 +83,8 @@ def main(argv=None) -> int:
     t0 = time.time()
     fra = os.getcwd()
     with tempfile.TemporaryDirectory(prefix=f"mcp05-{a.trinn}-") as tmp:
+        for navn in INNDATA.get(a.trinn, ()):
+            shutil.copyfile(HER / navn, Path(tmp) / navn)
         os.chdir(tmp)
         try:
             logg = io.StringIO()
