@@ -1,0 +1,84 @@
+# Pre-registration S8: the mass exponent `p` for both operators
+
+**Card:** `t_a9a74d1e` (parent `t_927a118c`, ADR-142 D6 item 2, K3 MCP-05 as the bridge round).
+**Morten's word:** «Ja, mål begge».
+**Author:** claude-code (Opus). **Date:** 2026-12-11.
+**Status:** this file and `s8_p_begge.py` are committed **before** the script
+has been run. The commit that adds `results_s8_p_begge.json` must come after
+this one. Any change to §2–§4 after the first run is an amendment. It is added
+as a dated section at the end and does not overwrite what stands here.
+
+## §1 Why
+
+Every `p` measurement in `REPORT.md` (s6c, s6d, s3b, s4b) uses
+`rule="normalized"`. The operator the paper writes down, eq. (4)–(6) of
+DOI 10.6084/m9.figshare.31348411 (`rule="published"`), has never been run for
+`p`. The published `0.18 ± 0.03` comes with no description of how it was
+measured (step-1 comment on `t_927a118c`). This run measures `p` for both
+operators under identical conditions, so the one remaining difference is the
+operator. It does not try to reproduce `0.18` and does not try to confirm
+`0.50`.
+
+## §2 Locked design
+
+| item | value | same for both arms |
+|---|---|---|
+| box | side `L = 6`, spherical Dirichlet `Φ = 0` at `R_bc = 3` | yes |
+| units | `a₀ = 1`, `G = 1`, point source at the centre node | yes |
+| resolutions | `h = 0.25, 0.125, 0.0625` (`N = 25, 49, 97`) | yes |
+| masses | six, `r_M = geomspace(0.65, 1.8, 6)`, `M = r_M²`, identical at every `h` (fixes the s6c confound where the mass range changed with `h`) | yes |
+| source | both arms solve `Σ_j w_ij(Φ_j−Φ_i) = 4πGρ_i h²` with `Σρ h³ = M`. The published arm is given `ρ h²` (lattice units); without that its Gauss flux is `4πGM/h²` (Lean `gauss_law_published_flux`), a constant factor on `M` at fixed `h` | yes |
+| weight | **the only difference.** `published`: `μ(|Φ_i−Φ_j|/(a₀h))`; `normalized`: `μ(|ḡ_face|/a₀)` | no, by design |
+| `μ` | `x/√(1+x²)`, floor 0 | yes |
+| solver | `aqual3d.solve_field`, Anderson depth 8, `tol = 1e-9` on the relative residual, `maxiter = 200`, **start from the linear (Newtonian) solution** (`initial="linear"`, not the continuum profile) | yes |
+| shells | 20 radii `geomspace(max(1.5h, 0.35 r_M), 0.92 R_bc)`, width `±0.1 r` (minimum `0.6h`) | yes |
+| primary observable | centred gradient `|∇Φ|`, shell mean, `r_trans` where it equals `a₀` (log-log interpolation, `common.find_crossing`) | yes |
+| secondary observable | six-neighbour sum (`g_six`, the paper's historical observable), crossing at `a₀` | yes |
+| fit | OLS of `ln r_trans` on `ln M` over converged rows with a finite crossing. Reported: `p`, `SE(p)` (slope standard error), `scatter` (residual RMS, the quantity `REPORT.md` writes as ±) and `n` | yes |
+| machine | local Mac (versions are recorded in the result file). Not a pool job | — |
+
+## §3 Hypotheses and tolerances (locked)
+
+Let `h* = 0.0625`, the finest resolution.
+
+* **H1 (normalized):** `|p_norm(h*) − 0.5| ≤ 0.01`.
+* **H2 (published):** `|p_pub(h*) − 0.5| ≤ 0.01`.
+* **H3 (difference):** `|p_pub(h*) − p_norm(h*)| ≤ 0.01`.
+
+Prediction (Opus, before the run): **H1, H2 and H3 all hold.** The reason is
+dimensional. In the continuum, both operators depend on `M` only through
+`r_M = √(GM/a₀)`, so `p = 1/2`. On the graph a deviation can only come from
+`h/r_M` and `R_bc/r_M`, and it should fall as `h` is refined. This argument
+has **not** been checked for the anisotropic edge weight, and that is
+precisely what is being tested.
+
+**Tolerance.** `0.01` is a fixed systematic tolerance and is not derived from
+the data. It is the scale of the box and resolution effects in `REPORT.md`
+(`0.50–0.53`). `SE(p)` and `scatter` are reported next to every `p`. The
+verdict uses the tolerance alone. If `SE(p) > 0.01` at `h*`, the arm is
+reported as **undecided**, not as a pass.
+
+**Convergence over resolution** is reported, not judged: `p(h)` for all three
+`h` in each arm. A monotone approach toward `0.5` is noted, and so is a drift
+away from it.
+
+## §4 What counts as a failure or an invalid run (locked)
+
+* A row with `converged = false` or no crossing (`NaN`) is dropped from the fit
+  and **reported** with its residual and iteration count. Nothing is re-run
+  with other settings.
+* If fewer than 4 of the 6 rows survive in an arm at `h*`, that arm is
+  **invalid** at `h*` and its hypothesis is undecided.
+* No parameter in §2 is changed to move `p` toward `0.18` or `0.50`. If the
+  design turns out to be infeasible (time, memory), the run is stopped. That
+  is reported, and a change is made only as a marked amendment.
+* Both arms' results are kept and committed whatever the outcome.
+
+## §5 Run
+
+```bash
+cd reports/mcp05-discrete-gravity-robustness
+python3 -u s8_p_begge.py | tee s8_p_begge.log    # -> results_s8_p_begge.json
+```
+
+Interpretation is Morten's. Nothing is written to the `efc` bank.
