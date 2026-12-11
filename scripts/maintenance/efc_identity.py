@@ -95,10 +95,10 @@ PAGES_PREFIX = "docs/"
 SKIP_DIRS = {".git", "node_modules", "__pycache__", "_archived"}
 NON_URI_POINTERS = {"kill_test_v6_universality", "kill_test_v6_universality_curves"}
 DOI_MAP_POINTER = "../schema/doi-map.schema.json"
-# docs/papers/efc/EFC-R-SPARC/ holds EFC-R-SPARC.jsonld AND efc-r-sparc.jsonld —
-# a case-colliding pair that a case-insensitive filesystem cannot edit
-# separately (kanban t_e505c64c). Both are skipped, by check and by rewrite.
-SKIP_FILES = {"docs/papers/efc/EFC-R-SPARC/EFC-R-SPARC.jsonld", "docs/papers/efc/EFC-R-SPARC/efc-r-sparc.jsonld"}
+# The EFC-R-SPARC case-colliding pair (kanban t_e505c64c) is resolved: one
+# file, EFC-R-SPARC.jsonld, and efc_verify C14 refuses a new pair. Nothing is
+# skipped any more.
+SKIP_FILES: set[str] = set()
 DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\"']+")
 CODEMETA_2_ONLY = ("contIntegration", "embargoDate")
 
@@ -268,7 +268,7 @@ def check(root: Path = ROOT, notes=None) -> list[str]:
         notes.append(f"{graphs} @graph document(s) exempt from a top-level @id (a named graph is a different thing)")
         named = [q.relative_to(root).as_posix() for q in schema_named_non_schemas(root)]
         notes.append(f"{len(named)} file(s) named *schema*.json are not schemas (no properties/required/$defs): {', '.join(named)}")
-        notes.append(f"{len(SKIP_FILES)} file(s) skipped: the EFC-R-SPARC case-colliding pair (t_e505c64c); _archived/ not maintained")
+        notes.append("_archived/ not maintained")
         if cff_note:
             notes.append(cff_note)
     return problems
