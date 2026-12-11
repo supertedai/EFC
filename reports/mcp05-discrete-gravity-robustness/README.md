@@ -36,7 +36,7 @@ analytic AQUAL before any number is reported.
 | `s7_scale.py` | `a₀` degeneracy (`(Φ,a₀,ρ) → (λΦ,λa₀,λρ)`) and the `a₀ = c²√Λ` arithmetic |
 | `s8_p_begge.py` | S8 (`PREREG_s8_p_begge.md`): `p` for the paper's operator (`published`, source `ρh²`) and `normalized` under identical conditions, `h = 0.25 → 0.0625` |
 | `s8b_p_raw.py` | S8b: the paper's operator without source normalisation (eq. 6 as written), reference arm |
-| `s8c_kjent_svar.py` | S8c: known-answer gate (s6c, S1a replayed), then the s6c series and `C(10 r_M)` for both operators; reads `results_s6c_fine.json` and `results_s1_s2.json` |
+| `s8c_kjent_svar.py` | S8c: known-answer gate (s6c, S1a replayed), then the s6c series and `C(10 r_M)` in three arms (`published`, `published_raw`, `normalized` control); reads `results_s6c_fine.json` and `results_s1_s2.json` |
 | `pool_trinn.py` | runs one stage as a compute-pool job (`regnepool/manifest.json`, job `mcp05_robusthet`) |
 | `summarize.py` | aggregates the result JSONs into `results_summary.json` |
 | `test_instrument.py` | fast pytest gate: exact Gauss law, the factor-2 observable, `C` vs the continuum value, the `a₀` degeneracy (`pytest -q test_instrument.py`, 5 passed, 9 s) |
