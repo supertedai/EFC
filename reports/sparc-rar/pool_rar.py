@@ -373,6 +373,7 @@ def main(argv=None):
                         "regime_baryon": sha256(BARYON_PREREG)},
         "utvalg": a.utvalg, "ydisk": a.ydisk, "ybul": a.ybul, "regime": a.regime,
         "regimekilde": a.regimekilde, "halvdel": a.halvdel, "bootstrap": a.bootstrap,
+        "regimefordeling": {r: sum(v == r for v in regimer.values()) for r in REGIMER[1:]},
         "sigma_y": "2 errV / Vobs", "gbar": "Vgas|Vgas| + Ydisk Vdisk^2 + Ybul Vbul^2",
         "n_gal": len(navn), "n_pts": int(len(y)), "n_droppet": droppet,
         **fit,

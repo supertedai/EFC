@@ -98,6 +98,7 @@ def test_holdout_med_baryonregime_lekker_ikke(kurver, monkeypatch, capsys):
     etter = R.main(argv)
     capsys.readouterr()
     assert foer["regimekilde"] == "baryon"
+    assert foer["regimefordeling"] == {"FLOW": 116, "TRANSITION": 53, "LATENT": 6}
     assert (foer["k"], foer["g_dagger"], foer["n_gal"]) == (etter["k"], etter["g_dagger"], etter["n_gal"])
     assert foer["holdout"]["nll_per_pkt"] != etter["holdout"]["nll_per_pkt"]
     flow = sum(r == "FLOW" for r in R.les_baryonregimer(syn).values())

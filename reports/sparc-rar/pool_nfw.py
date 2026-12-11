@@ -37,9 +37,24 @@ the whole selection. With ``holdout_ab`` k is fitted on half a, ``i_utvalget``
 scores half a and ``holdt_ute`` scores half b (``holdout_ba`` the reverse).
 NFW has no shared parameter, so it is fitted per galaxy in both sets.
 
-Points: V_obs > 0, errV > 0, R > 0, finite; galaxies with fewer than 5 such
-points are skipped and listed. Where V_bar^2 <= 0 (negative gas term) the EFC
-curve is 0 and the NFW curve is sqrt(max(V_bar^2 + V_NFW^2, 0)).
+Points: V_obs > 0, errV > 0, R > 0, finite, and V_bar^2 > 0 at the reference
+Y (ydisk, ybul), the same points the RAR fit keeps (it drops g_bar <= 0).
+Both models are scored on exactly these points. If a free Y in ``ups`` takes
+V_bar^2 to <= 0 at a kept point, the EFC curve is 0 there and the NFW curve
+sqrt(max(V_bar^2 + V_NFW^2, 0)). Galaxies with fewer than 5 kept points are
+not scored and are listed in ``hoppet_over``; their points still enter the k
+fit, which is the sparc_rar fit unchanged.
+
+Accounting: the per-galaxy dAIC, the verdicts, the win shares and the median
+carry only the per-galaxy parameters. The charge for k and g_dagger (2 x 2)
+is applied once, to ``sum_delta_aic`` of the set they were fitted on. It is an
+approximation: k and g_dagger are fitted by the RAR likelihood in ln g with Y
+fixed, not by the curve chi2.
+
+Limits: ``regime LATENT`` with the baryon map has 6 galaxies, too few for a
+half split, and stops with a message. With ``--regimekilde killtest`` and a
+regime other than ``alle`` the held-out galaxies are chosen by Kill-Test
+regimes, which come from fitting their own V_obs (see pool_rar.py).
 
 ``--selvtest`` replaces V_obs with synthetic curves built on the real baryons
 (one set drawn from the EFC form, one from NFW plus baryons) and checks that
@@ -70,9 +85,10 @@ GLOBALE_EFC = 2  # k and g_dagger
 DOMMER = ("EFC_decisive", "EFC", "tied", "LCDM", "LCDM_decisive")
 
 
-def kurvepunkter(c: dict) -> dict | None:
+def kurvepunkter(c: dict, ydisk: float = 0.5, ybul: float = 0.7) -> dict | None:
     ok = (c["Vobs"] > 0) & (c["errV"] > 0) & (c["R"] > 0)
     ok &= np.isfinite(c["Vobs"]) & np.isfinite(c["errV"]) & np.isfinite(c["R"])
+    ok &= vbar2(c, ydisk, ybul) > 0
     if int(ok.sum()) < MIN_PUNKTER:
         return None
     return {k: c[k][ok] for k in ("R", "Vobs", "errV", "Vgas", "Vdisk", "Vbul")}
@@ -142,7 +158,7 @@ def poeng(kt, kurver: dict, navn: list, k: float, gd: float, frihet: str,
     charged to this set: 2 where they were fitted, 0 where they are frozen."""
     rad, hoppet = {}, []
     for n in navn:
-        p = kurvepunkter(kurver[n])
+        p = kurvepunkter(kurver[n], ydisk, ybul)
         if p is None:
             hoppet.append(n)
             continue
@@ -174,10 +190,13 @@ def analyse(kurver, katalog, regimer, a, kt) -> dict:
     gbar, y, sy, _, droppet = R.punkter(kurver, tren, a.ydisk, a.ybul)
     fit = R.tilpass(gbar, y, sy)
     k, gd = fit["k"], fit["g_dagger"]
+    i_utvalget = poeng(kt, kurver, tren, k, gd, a.frihet, a.ydisk, a.ybul, GLOBALE_EFC)
+    if not i_utvalget["n_galakser"]:
+        raise SystemExit("ingen galakser å score i utvalget")
     ut = {"rar": {"n_gal": len(tren), "n_pts": int(len(y)), "n_droppet": droppet,
                   "k": k, "g_dagger": gd, "sigma_int_ln": fit["sigma_int_ln"],
                   "konvergert": fit["konvergert"]},
-          "i_utvalget": poeng(kt, kurver, tren, k, gd, a.frihet, a.ydisk, a.ybul, GLOBALE_EFC)}
+          "i_utvalget": i_utvalget}
     if holdout:
         test_h = "b" if tren_h == "a" else "a"
         test = R.velg(kurver, katalog, regimer, a.utvalg, a.regime, test_h)
@@ -188,16 +207,17 @@ def analyse(kurver, katalog, regimer, a, kt) -> dict:
     return ut
 
 
-def syntetiske(kurver: dict, navn: list, modell: str, kt, rng) -> dict:
-    """Synthetic V_obs on the real baryons (Y 0.5/0.7), 5 % errors, 3 % scatter."""
+def syntetiske(kurver: dict, navn: list, modell: str, kt, rng,
+               yd: float = 0.5, yb: float = 0.7) -> dict:
+    """Synthetic V_obs on the real baryons (Y yd/yb), 5 % errors, 3 % scatter."""
     ut = {}
     for n in navn:
         c = {k: v.copy() for k, v in kurver[n].items()}
         p = {**c}
         if modell == "efc":
-            v = efc_v(p, 0.5, 0.7, 0.4, 1.5e-10)
+            v = efc_v(p, yd, yb, 0.4, 1.5e-10)
         else:
-            v = nfw_v(kt, p, 0.5, 0.7, 120.0, 8.0)
+            v = nfw_v(kt, p, yd, yb, 120.0, 8.0)
         v = np.where(c["R"] > 0, v, 0.0)
         c["errV"] = np.maximum(0.05 * v, 1.0)
         c["Vobs"] = np.maximum(v * (1 + rng.normal(0, 0.03, len(v))), 0.0)
@@ -265,6 +285,7 @@ def main(argv=None):
         "utvalg": a.utvalg, "regime": a.regime, "regimekilde": a.regimekilde,
         "halvdel": a.halvdel, "frihet": a.frihet, "ydisk": a.ydisk, "ybul": a.ybul,
         "ups_grenser": list(UPS_GRENSER),
+        "regimefordeling": {r: sum(v == r for v in regimer.values()) for r in R.REGIMER[1:]},
         **analyse(kurver, katalog, regimer, a, kt),
     }
     row["seconds"] = round(time.time() - t0, 1)

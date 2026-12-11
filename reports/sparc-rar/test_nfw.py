@@ -140,3 +140,62 @@ def test_manifestet_for_sparc_nfw():
     assert tuple(p["regime"]["valg"]) == R.REGIMER
     assert tuple(p["utvalg"]["valg"]) == R.UTVALG
     assert {a.strip("{}") for a in j["argv"] if a.startswith("{")} == set(p)
+
+
+def test_fri_ups_brukes_av_begge(kt, grunnlag):
+    """Data drawn at Y_disk = 1.0 while the reference is 0.5: with ``ups`` the
+    EFC fit must find the disk value, and both models must fit no worse than
+    with Y fixed."""
+    kurver, _, navn = grunnlag
+    syn = N.syntetiske(kurver, navn[:6], "efc", kt, np.random.default_rng(6), yd=1.0)
+    funnet = []
+    for n in syn:
+        p = N.kurvepunkter(syn[n])
+        u = N.tilpass_galakse(kt, p, 0.4, 1.5e-10, "ups", 0.5, 0.7)
+        f = N.tilpass_galakse(kt, p, 0.4, 1.5e-10, "fast", 0.5, 0.7)
+        assert u["chi2_efc"] <= f["chi2_efc"] + 1e-6 and u["chi2_nfw"] <= f["chi2_nfw"] + 1e-6
+        funnet.append(u["ups_efc"][0])
+    assert np.median(funnet) == pytest.approx(1.0, abs=0.15)
+
+
+def test_holdout_lekker_ikke_med_ups(kt, grunnlag):
+    kurver, katalog, navn = grunnlag
+    syn = N.syntetiske(kurver, navn[:10], "nfw", kt, np.random.default_rng(7))
+    regimer = {n: "alle" for n in syn}
+    foer = N.analyse(syn, katalog, regimer, _arg(), kt)
+    endret = {n: ({**c, "Vobs": c["Vobs"] * 0.8} if R.halvdel_av(n) == "b" else c)
+              for n, c in syn.items()}
+    etter = N.analyse(endret, katalog, regimer, _arg(), kt)
+    assert foer["rar"] == etter["rar"] and foer["i_utvalget"] == etter["i_utvalget"]
+    assert foer["holdt_ute"]["per_galakse"] != etter["holdt_ute"]["per_galakse"]
+
+
+def test_punkter_med_negativ_vbar2_tas_ut_for_begge(grunnlag):
+    kurver, _, navn = grunnlag
+    c = {k: v.copy() for k, v in kurver[navn[0]].items()}
+    c["Vgas"][0] = -3.0 * np.sqrt(0.5 * c["Vdisk"][0] ** 2 + 0.7 * c["Vbul"][0] ** 2 + 1.0)
+    p = N.kurvepunkter(c)
+    assert len(p["R"]) == len(N.kurvepunkter(kurver[navn[0]])["R"]) - 1
+    assert np.all(N.vbar2(p, 0.5, 0.7) > 0)
+
+
+def test_for_faa_punkter_hoppes_over_og_listes(kt, grunnlag):
+    kurver, katalog, navn = grunnlag
+    syn = N.syntetiske(kurver, navn, "efc", kt, np.random.default_rng(8))
+    kort = next(n for n in syn if R.halvdel_av(n) == "b")
+    syn[kort] = {k: v[:3] for k, v in syn[kort].items()}
+    r = N.analyse(syn, katalog, {n: "alle" for n in syn}, _arg(frihet="fast"), kt)
+    assert r["holdt_ute"]["hoppet_over"] == [kort]
+    assert kort not in r["holdt_ute"]["per_galakse"]
+
+
+def test_raden_melder_regimefordelingen(kt, grunnlag, monkeypatch, capsys):
+    """The row reports the distribution of the regime source used. Kill-Test
+    regimes come from a static file, so a synthetic subset is enough."""
+    kurver, _, navn = grunnlag
+    syn = N.syntetiske(kurver, navn, "efc", kt, np.random.default_rng(9))
+    monkeypatch.setattr(N.R, "les_kurver", lambda *a: syn)
+    row = N.main(["--regimekilde", "killtest", "--halvdel", "alle", "--frihet", "fast"])
+    capsys.readouterr()
+    assert row["regimefordeling"] == {"FLOW": 71, "TRANSITION": 84, "LATENT": 16}
+    assert row["i_utvalget"]["n_galakser"] == len(navn)
