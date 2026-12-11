@@ -30,6 +30,27 @@
       "argv": ["--trinn", "{trinn}"],
       "tidsavbrudd_s": 3600
     },
+    "sparc_rar": {
+      "beskrivelse": "ADR-142 D6 point 2 (first open EFC question, Hetzner card t_c397f716): unbinned maximum-likelihood fit of the EFC screening form ln(g_obs/g_bar) = k ln(1 + g_dagger/g_bar) with intrinsic scatter to the SPARC rotation curves, one row per job. Every choice the published fit (EFC Phase 3, DOI 10.6084/m9.figshare.31224538) does not pin down is a parameter: catalogue cuts, disk and bulge mass-to-light, the Kill-Test v6 regime, a deterministic half split with held-out log-likelihood, and a galaxy-level bootstrap. Measures, does not judge.",
+      "skript": "reports/sparc-rar/pool_rar.py",
+      "filer": [
+        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/sparc-n175-extended/sparc_rotation_curves.dat",
+        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/sparc-n175-extended/sparc_catalog.dat",
+        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/results/sparc175_killtest_results.json"
+      ],
+      "krever": ["numpy", "scipy"],
+      "parametre": {
+        "utvalg": {"type": "valg", "valg": ["alle", "q12", "q12_inc30"], "standard": "alle"},
+        "ydisk": {"type": "float", "min": 0.1, "max": 1.5, "standard": 0.5},
+        "ybul": {"type": "float", "min": 0.1, "max": 1.5, "standard": 0.7},
+        "regime": {"type": "valg", "valg": ["alle", "FLOW", "TRANSITION", "LATENT"], "standard": "alle"},
+        "halvdel": {"type": "valg", "valg": ["alle", "a", "b", "holdout_ab", "holdout_ba"], "standard": "alle"},
+        "bootstrap": {"type": "int", "min": 0, "max": 1000, "standard": 0}
+      },
+      "argv": ["--utvalg", "{utvalg}", "--ydisk", "{ydisk}", "--ybul", "{ybul}", "--regime", "{regime}",
+               "--halvdel", "{halvdel}", "--bootstrap", "{bootstrap}"],
+      "tidsavbrudd_s": 3600
+    },
     "tdl11_fluks": {
       "beskrivelse": "MCP-01/02 TDL fase 1.1: authoritative N-sweep of the coexact residual of the constitutive flux. Runs the pinned Graph-AQUAL solver unchanged at resolutions that do not fit on Hermes, for a symmetric and an asymmetric source and both operator modes.",
       "skript": "reports/mcp01-tdl/pool_fluks.py",
