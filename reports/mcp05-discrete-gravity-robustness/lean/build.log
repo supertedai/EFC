@@ -1,0 +1,11 @@
+# lake build, 2026-12-11T12:37:18Z, Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release), mathlib rev fc4f59e577feb1a4956671bc04ac18aaaf8cd842, Darwin arm64
+⚠ [18250/18252] Built GaussLaw (8.3s)
+warning: GaussLaw.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: GaussLaw.lean:206:0: 'MCP05.gauss_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GaussLaw.lean:207:0: 'MCP05.gauss_law_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GaussLaw.lean:208:0: 'MCP05.gauss_law_published' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GaussLaw.lean:209:0: 'MCP05.gauss_law_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: GaussLaw.lean:210:0: 'MCP05.open_boundary_no_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [18251/18252] Ran GaussLaw:irArts
+warning: GaussLaw.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (18252 jobs).
