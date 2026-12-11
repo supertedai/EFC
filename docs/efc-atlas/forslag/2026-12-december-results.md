@@ -712,7 +712,7 @@ which **0** cross documents (unchanged from 0 of 56 857 in September).
 **Category.** Measurement, no verdict word. The ADR's own words: the verdict
 from §17.5 stands; the Hindsight graph has no explicit, evaluated relations
 between findings, and "is not a training basis for GNN" *(tr.)*
-(`ADR-083:1126-1128`). No training was run.
+(`ADR-083:1126-1129`). No training was run.
 
 **Origin flags.** None.
 
@@ -765,6 +765,9 @@ the run log (`analyse.log`) records the analysis as finished on 13 of 17. The
 four missing rows are all box rows at N = 61 (centred edge, centred face,
 dipole edge, dipole face). `pool_feilet/` holds eight records for them, each a
 timeout after 6600 s, two per row.
+
+What stands for those rows, from the preregistration and the commit history:
+
 * Per PREREG §3.6 the box rows get no verdict; they extend the table and are
   descriptive. A third order for the four N = 61 box rows, with the 4 h
   timeout, is outside PREREG §6 and descriptive only (commit `e2167130`; ledger
