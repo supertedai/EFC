@@ -9,7 +9,7 @@ Forgjenger: fase 1 (`t_ae885840`, PR #726) og T1–T4 (`t_f1cfb3ee`, PR #725)
 | EFC `main`-head | `e45c777cfc759842d39b662684e174b29e925ff9` |
 | Miljø | `docker`, `/opt/venvs/t_123ed6d9` (CPython 3.12.13, numpy 2.5.3, scipy 1.18.1); **ingen gudhi**, **ingen pool** |
 | Råresultater | `fase11/out/*.json`, logger i `fase11/logs/`, feltcaser i `fase11/out/cases/` |
-| Pool-kjøringer (tillegg 2026-12-10) | `fase11/out/pool/<id>.json`: `1bd56625cef4` (gudhi, §1.3), `ff0ee38c6190` (N = 41) og `a04c62b80632` (N = 51, avbrutt på tidsbudsjett), §3.2 og §6. Alt annet i tabellen over gjelder den opprinnelige kjøringen 2026-12-08. |
+| Pool-kjøringer (tillegg 2026-12-10) | `fase11/out/pool/<id>.json`: `1bd56625cef4` og `70374b9be322` (gudhi, §1.3), `ff0ee38c6190` (N = 41) og `a04c62b80632` (N = 51, avbrutt på tidsbudsjett), §3.2 og §6. Alt annet i tabellen over gjelder den opprinnelige kjøringen 2026-12-08. |
 
 **Status på evidensnivå.** Alt her er `DERIVED` fra den pinnede løseren eller
 `VERIFIED` kun mot en uavhengig algoritme jeg selv har skrevet og kjørt — og den
@@ -232,6 +232,30 @@ Utdata: `fase11/out/lokal_gudhi/n{32,64,128}.json`. Ingen feil i
 `lib_tdl.persistence` ble funnet; alle (a)-feilene lå i diagnostikken i
 `pool_persistens.py`. Den endrede jobben brukes av poolen først når filsettet har
 stått uendret på main i 6 timer.
+
+**Tillegg 2026-12-11 — den endrede jobben i poolen: PASS.** Kjøring
+`70374b9be322` (bestilt 2026-12-11 00:45 UTC, mini14, arm64 Darwin 25.5.0,
+gudhi 3.13.0, EFC `fdfa126f`, `pool_persistens.py` blob `21791705`, `lib_tdl.py`
+blob `8976d3cf`, `n_grid` 64, 5.2 s, exit 0). Hele posten står i
+`fase11/out/pool/70374b9be322.json`. Verdict `PASS`, selvtest `pass` (alle ni
+punktene sanne), ingen `DEVIATION`.
+
+| Sjekk | Avgjør dommen | ring | smooth | white |
+|---|---|---|---|---|
+| `vertices` | ja | match | match | match |
+| `dual_T(-f)_pad-inf` | ja | match | match | match |
+| `dual_T(f)_pad-inf` | ja | match | match | match |
+| `direct_T(f)` | nei | expected_difference | expected_difference | expected_difference |
+| `direct_T(-f)` | nei | expected_difference | expected_difference | expected_difference |
+
+Alle `match` har `max_dev` 0.0 i både H0 og H1, med samme antall par og samme
+antall essensielle klasser på begge sider. `vertices`-tallene er de samme som i
+`1bd56625cef4`. Utfallet var kjent fra de lokale kjøringene, så kjøringen er
+**ikke blind**. Den sier bare at sammenligningen med gudhi går i poolen slik den
+gikk lokalt. Den sier ingenting om EFC.
+
+Første bestilling samme natt (`9264e382f19c`, EFC `4d816372`) kjørte den gamle
+bloben `5d3122eb` fordi karantenen ikke var ute. Den er ugyldig og siteres ikke.
 
 ### 1.4 Hva kontrollen nå er
 
