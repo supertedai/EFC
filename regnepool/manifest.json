@@ -153,7 +153,7 @@
       "tidsavbrudd_s": 3600
     },
     "tdl12_fluks": {
-      "beskrivelse": "MCP-01/02 TDL fase 1.2 (reports/mcp01-tdl/fase12/PREREG_fase12.md, locked, sha256 db21ee71...): ONE row of the coexact residual, one row per job (PREREG §6). domene=kule: Dirichlet outside the fixed radius R = 9.0 and a volume-weighted source ball of radius 2.0; domene=boks: the pinned fase 1.1 configuration, descriptive only (§3.6). R and tol are fixed to the nominal values here; the epsilon probes of §3.2 are run locally, not in the pool. The script refuses N outside the ladder and checks the PREREG §2 pins. Pool rows: kule N = 41, 51, 61 x 4 arms first, then boks N = 61 x 4 and N = 51 dipole face. N = 61 is unmeasured; a row that times out is re-ordered once with the same code (§6).",
+      "beskrivelse": "MCP-01/02 TDL fase 1.2 (reports/mcp01-tdl/fase12/PREREG_fase12.md, locked, sha256 db21ee71...): ONE row of the coexact residual, one row per job (PREREG §6). domene=kule: Dirichlet outside the fixed radius R = 9.0 and a volume-weighted source ball of radius 2.0; domene=boks: the pinned fase 1.1 configuration, descriptive only (§3.6). R and tol are fixed to the nominal values here; the epsilon probes of §3.2 are run locally, not in the pool. The script refuses N outside the ladder and checks the PREREG §2 pins. Pool rows: kule N = 41, 51, 61 x 4 arms first, then boks N = 61 x 4 and N = 51 dipole face. N = 61 is unmeasured; a row that times out is re-ordered once with the same code (§6). The four boks N = 61 rows timed out at 6600 s on all four nodes, twice; on Morten's word (2026-12-11) the pool cap was raised to 4 h (Hetzner ADR-132) and they are ordered a third time with the same code. That run is outside §6 and descriptive only (§3.6).",
       "skript": "reports/mcp01-tdl/pool_fluks12.py",
       "filer": [
         "reports/mcp01-tdl/fase11/lib_flux.py",
@@ -174,7 +174,7 @@
       },
       "argv": ["--N", "{n}", "--source", "{source}", "--mode", "{mode}", "--domene", "{domene}",
                "--R", "9.0", "--tol", "1e-4"],
-      "tidsavbrudd_s": 6600
+      "tidsavbrudd_s": 14400
     }
   }
 }
