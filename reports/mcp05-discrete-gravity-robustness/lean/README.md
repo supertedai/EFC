@@ -9,7 +9,8 @@ not a fit") for the discrete field equation `Σ_j w_ij (Φ_j − Φ_i) = rhs_i`.
 | `gauss_law` | if the equation holds on `S` and `w` is symmetric, cut flux = summed source |
 | `gauss_law_residual` | with residuals `≤ ε` instead, the Gauss defect is `≤ |S|·ε` |
 | `wPublished_symm`, `wNormalized_symm` | symmetry of the weights is derived for eq. (4) and for the `normalized` chain |
-| `gauss_law_published` | paper eq. (4)–(6): cut sum `= 4πG Σρ_i`; with `ρ = M/h³` the physical flux is `4πGM/h²` (`= 4πGM` only at `h = 1`) |
+| `gauss_law_published` | paper eq. (4)–(6): cut sum `= 4πG Σρ_i` |
+| `gauss_law_published_flux` | paper rule with `M = h³Σρ`, `h ≠ 0`: `h · cut = 4πGM/h²` (`= 4πGM` only when `h² = 1`) |
 | `gauss_law_normalized` | `normalized` chain: `h · cut = 4πGM` exactly |
 | `open_boundary_no_solution` | no pinned node ("open" boundary as zero flux) and `G ≠ 0`, `Σρ ≠ 0` ⇒ eq. (6) has no solution |
 
@@ -25,9 +26,10 @@ solver residual (`gauss_law_residual`).
 
 ## Status of the check
 
-Checked **locally** on a Mac with `lake build` (toolchain and Mathlib pinned
-in `lean-toolchain` and `lakefile.toml`, Mathlib from its official prebuilt
-cache). This is **not** an ADR-141 verdict: the pool's `lean` kind, the
+Checked **locally** on a Mac with `lake build` (toolchain pinned in
+`lean-toolchain`; Mathlib tag `v4.36.0` in `lakefile.toml`, commit pinned in
+`lake-manifest.json`; `.olean` from Mathlib's official prebuilt cache). The
+run is recorded in `build.log`. This is **not** an ADR-141 verdict: the pool's `lean` kind, the
 `regnesandkasse:lean-1` image and the independent kernel re-check (§4.1) are
 not built, so the word "verifisert" does not apply.
 

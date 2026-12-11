@@ -24,6 +24,8 @@ HYPOTHESES (all explicit below)
 * H2  the weights are symmetric, `w i j = w j i` (derived, not assumed, for
       both rules in §2: from `|Φ_i − Φ_j| = |Φ_j − Φ_i|` and from
       `g_i + g_j = g_j + g_i`);
+* H2' the neighbour relation is symmetric, `adj i j ↔ adj j i` (an
+      assumption about the graph, used to derive H2 in §2);
 * H3  the field equation holds exactly at every node of `S` (pinned
       Dirichlet nodes are simply not in `S`; §1b gives the version with a
       residual);
@@ -157,14 +159,26 @@ theorem wNormalized_symm {E : Type*} [AddCommGroup E] [Module ℝ E]
 /-! ## §3 V5 for each rule, with its own source normalisation -/
 
 /-- Paper, eq. (4)–(6): `Σ_j w_ij (Φ_j − Φ_i) = 4πGρ_i`, no `h²`. The cut sum
-equals `4πG Σ_{i∈S} ρ_i`. With a point mass `ρ = M/h³` at one node, the
-physical flux `h · cut` is `4πGM/h²`: it equals `4πGM` only at `h = 1`. -/
+equals `4πG Σ_{i∈S} ρ_i`. The physical flux with `M = h³ Σρ` is in
+`gauss_law_published_flux`. -/
 theorem gauss_law_published (adj : V → V → Prop) [DecidableRel adj]
     (hadj : ∀ i j, adj i j ↔ adj j i) (μ : ℝ → ℝ) (a₀ a G : ℝ)
     (Φ ρ : V → ℝ) (S : Finset V)
     (heq : ∀ i ∈ S, opLHS (wPublished adj μ a₀ a Φ) Φ i = 4 * Real.pi * G * ρ i) :
     cutFlux (wPublished adj μ a₀ a Φ) Φ S = 4 * Real.pi * G * ∑ i ∈ S, ρ i := by
   rw [gauss_law _ (wPublished_symm adj hadj μ a₀ a Φ) Φ _ S heq, Finset.mul_sum]
+
+/-- Paper rule with the node measure made explicit: if the mass inside `S` is
+`M = h³ Σ_{i∈S} ρ_i` and `h ≠ 0`, the physical flux is `h · cut = 4πGM/h²`.
+It equals `4πGM` only when `h² = 1`. -/
+theorem gauss_law_published_flux (adj : V → V → Prop) [DecidableRel adj]
+    (hadj : ∀ i j, adj i j ↔ adj j i) (μ : ℝ → ℝ) (a₀ a G h M : ℝ)
+    (Φ ρ : V → ℝ) (S : Finset V) (hh : h ≠ 0)
+    (heq : ∀ i ∈ S, opLHS (wPublished adj μ a₀ a Φ) Φ i = 4 * Real.pi * G * ρ i)
+    (hM : h ^ 3 * ∑ i ∈ S, ρ i = M) :
+    h * cutFlux (wPublished adj μ a₀ a Φ) Φ S = 4 * Real.pi * G * M / h ^ 2 := by
+  rw [gauss_law_published adj hadj μ a₀ a G Φ ρ S heq, ← hM]
+  field_simp
 
 /-- `normalized` chain: source `4πGρ_i h²`, node measure `h³`. If the mass
 inside `S` is `M = h³ Σ_{i∈S} ρ_i`, the physical flux `h · cut` is exactly
@@ -206,5 +220,6 @@ end MCP05
 #print axioms MCP05.gauss_law
 #print axioms MCP05.gauss_law_residual
 #print axioms MCP05.gauss_law_published
+#print axioms MCP05.gauss_law_published_flux
 #print axioms MCP05.gauss_law_normalized
 #print axioms MCP05.open_boundary_no_solution
