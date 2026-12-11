@@ -60,7 +60,8 @@ codemeta.json: @context is https://w3id.org/codemeta/3.0 with no 2.0-only
   codemeta @type is REPORTED, not enforced: which of the two files is right
   about the work is a human word, not this script's.
 Not maintained, by declaration: _archived/ (its manifests would drift
-otherwise) and the EFC-R-SPARC case-colliding pair (t_e505c64c).
+otherwise). The EFC-R-SPARC case-colliding pair (t_e505c64c) is resolved
+and checked like every other file.
 
 Modes
 -----
