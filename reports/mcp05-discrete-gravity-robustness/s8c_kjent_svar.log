@@ -1,0 +1,25 @@
+K p  h=0.5    p=0.5299 ref=0.5299 delta=+1.11e-16
+K p  h=0.25   p=0.5059 ref=0.5059 delta=-4.44e-16
+K p  h=0.125  p=0.5015 ref=0.5015 delta=+1.11e-16
+K C  h=0.5    C=0.92506 ref=0.92506 delta=+0.00e+00
+K C  h=0.25   C=0.96883 ref=0.96883 delta=+2.22e-16
+K C  h=0.125  C=0.99621 ref=0.99621 delta=+4.44e-16
+P normalized_linear  h=0.5    p=0.5299 SE=0.0331 scatter=0.0180 n=6 nan=0 unconverged=0 flux=-1.0000
+P normalized_linear  h=0.25   p=0.5059 SE=0.0037 scatter=0.0063 n=6 nan=0 unconverged=0 flux=-1.0000
+P normalized_linear  h=0.125  p=0.5015 SE=0.0007 scatter=0.0013 n=6 nan=0 unconverged=0 flux=-1.0000
+P published          h=0.5    p=0.4890 SE=0.0207 scatter=0.0113 n=6 nan=0 unconverged=0 flux=-1.0000
+P published          h=0.25   p=0.4884 SE=0.0050 scatter=0.0084 n=6 nan=0 unconverged=0 flux=-1.0000
+P published          h=0.125  p=0.4960 SE=0.0010 scatter=0.0019 n=6 nan=0 unconverged=0 flux=-1.0000
+P published_raw      h=0.5    p=nan SE=nan scatter=nan n=0 nan=6 unconverged=0 flux=-4.0000
+P published_raw      h=0.25   p=nan SE=nan scatter=nan n=0 nan=6 unconverged=0 flux=-16.0000
+P published_raw      h=0.125  p=nan SE=nan scatter=nan n=0 nan=6 unconverged=0 flux=-64.0000
+C normalized_linear  h=0.5    C(10rM)=0.92506 C_six=1.85011 res=7.4e-10 conv=True flux=-1.0000
+C normalized_linear  h=0.25   C(10rM)=0.96883 C_six=1.93766 res=8.4e-10 conv=True flux=-1.0000
+C normalized_linear  h=0.125  C(10rM)=0.99621 C_six=1.99242 res=6.7e-11 conv=True flux=-1.0000
+C published          h=0.5    C(10rM)=1.13898 C_six=2.27797 res=7.1e-11 conv=True flux=-1.0000
+C published          h=0.25   C(10rM)=1.17067 C_six=2.34134 res=3.0e-10 conv=True flux=-1.0000
+C published          h=0.125  C(10rM)=1.20782 C_six=2.41564 res=9.8e-10 conv=True flux=-1.0000
+C published_raw      h=0.5    C(10rM)=2.29281 C_six=4.58562 res=6.7e-11 conv=True flux=-4.0000
+C published_raw      h=0.25   C(10rM)=4.80519 C_six=9.61038 res=6.3e-10 conv=True flux=-16.0000
+C published_raw      h=0.125  C(10rM)=10.77357 C_six=21.54715 res=5.0e-10 conv=True flux=-64.0000
+-> results_s8c_kjent_svar.json
