@@ -5,6 +5,15 @@
   "period_days": 7,
   "changes": [
     {
+      "date": "2026-12-11",
+      "sha": "d20eb7a5463b",
+      "summary": "papers: løs case-kollisjonen i EFC-R-SPARC, og C14 stopper nye",
+      "categories": {
+        "papers": 4
+      },
+      "id": "d20eb7a5463b"
+    },
+    {
       "date": "2026-11-16",
       "sha": "461662149e46",
       "summary": "fix(public): anchor model-comparison perturbation-sector derivation to its DOI (32037990)",
@@ -531,7 +540,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "461662149e46c2417483ff89959f98bd617f0e74",
+    "last_processed_sha": "d20eb7a5463bb24ed7640faa437e49af7886d0e7",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
