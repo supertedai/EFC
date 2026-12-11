@@ -82,3 +82,37 @@ python3 -u s8_p_begge.py | tee s8_p_begge.log    # -> results_s8_p_begge.json
 ```
 
 Interpretation is Morten's. Nothing is written to the `efc` bank.
+
+## Amendment A1, 2026-12-11, written while S8 was running and before any of its output was read
+
+Morten's word: «Ja, lås begge» (both operators locked to the same physical
+source and flux). Three clarifications are added. §2–§4 stand unchanged for
+the two arms already running.
+
+1. **`h²` is applied once.** In the code `normalized` already multiplies the
+   source by `h²` (`rhs = 4πGρh²`). S8 does not multiply it again: only the
+   published arm is given `ρh²`, so both solve the same `rhs`. Both arms have
+   the same physical mass `M = h³Σρ`, the same initial condition (linear
+   start) and the same `r_trans` measurement.
+2. **The claim "a constant factor on `M` at fixed `h` leaves `p` unchanged"**
+   in §2 and in the docstring of `s8_p_begge.py` is withdrawn as an
+   assumption. On a finite lattice in a finite box it does not hold a priori,
+   because the effective `r_M` moves relative to `h` and `R_bc`. It is now
+   a hypothesis to be measured:
+   * **H4:** at every `h` where both arms are valid (§4),
+     `|p_raw(h) − p_pub(h)| ≤ 0.01`.
+3. **A third arm, `published_raw`,** runs the paper's operator exactly as
+   eq. (6) is written: `rhs = 4πGρ_i` with `Σρh³ = M`, with no `h²` and the
+   same masses, box, shells, solver, start and fit (`s8b_p_raw.py`). It is the
+   reference for the unnormalised operator. Its Gauss flux is `4πGM/h²`, so
+   its effective `r_M` is `r_M/h`. At small `h` the crossing is therefore
+   expected to leave the box, and those rows give `NaN`. That outcome is
+   reported as it is, under the §4 rules, and nothing is changed to keep the
+   crossing inside.
+
+**Wording for the report (locked):** the normalised comparison (arms
+`normalized` and `published`) is a controlled study of the operator, isolating
+the edge weight against the face weight. It is **not** an exact reproduction of
+the paper. The paper's solver is not shipped, and its numerical setting for
+KT3 is not stated. `published_raw` is the closest reading of the written
+equation, and it is not a reproduction either.
