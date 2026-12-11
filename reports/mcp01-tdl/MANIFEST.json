@@ -109,14 +109,14 @@
     "coexact_residual": "DERIVED from the pinned solver",
     "flux": "DERIVED, static; not measured, no time dependence",
     "time_series": "BLOCKED (no documented spatial evolution law in the inspected corpus)",
-    "gudhi_comparison": "PASS in pool 2026-12-10: job 1bd56625cef4, mini14, gudhi 3.13.0, EFC 8372b03a, n_grid 64; vertices (lower-star) encoding identical to ours (max_dev 0.0) in H0 and H1 for ring, smooth, white after dropping zero-length pairs. Not blind: outcome known from a pre-run on .12. Runs 18f97ce52260 (old comparison), 185544e2c2c3 and e141cf7f391e (old code via quarantine) are invalid. Addendum 2026-12-10 evening: two duality checks (T(-f) and T(f) with a -inf border) added to the verdict; they pass locally at 32/64/128 with max_dev 0.0. The direct top-cell encodings are a documented type-(b) difference. The changed job has not run in the pool yet.",
+    "gudhi_comparison": "PASS in pool 2026-12-10: job 1bd56625cef4, mini14, gudhi 3.13.0, EFC 8372b03a, n_grid 64; vertices (lower-star) encoding identical to ours (max_dev 0.0) in H0 and H1 for ring, smooth, white after dropping zero-length pairs. Not blind: outcome known from a pre-run on .12. Runs 18f97ce52260 (old comparison), 185544e2c2c3 and e141cf7f391e (old code via quarantine) are invalid. Addendum 2026-12-10 evening: two duality checks (T(-f) and T(f) with a -inf border) added to the verdict; they pass locally at 32/64/128 with max_dev 0.0. The direct top-cell encodings are a documented type-(b) difference. Addendum 2026-12-11: the changed job ran in the pool as 70374b9be322 (mini14, gudhi 3.13.0, EFC fdfa126f, pool_persistens.py blob 21791705, n_grid 64): verdict PASS, selftest pass; vertices and both dual checks match with max_dev 0.0 in H0 and H1 for ring, smooth, white; direct_T(f) and direct_T(-f) are expected_difference. Not blind: outcome known from the local runs. The first order that night, 9264e382f19c, ran the old blob 5d3122eb via quarantine and is invalid.",
     "overall": "forelopig - no independent party has run the code, no peer review"
   },
   "deliverables": [
     {
       "path": "RAPPORT_fase11.md",
-      "bytes": 48858,
-      "sha256": "103d5cd831c665ce9f82506a94c1697474fb5ca01f1f96392743596fc91e2a34"
+      "bytes": 50216,
+      "sha256": "6e3ab064fd2468c417328ccca7fca04bd35b4e1beca5b57fd6360d6d9612454f"
     },
     {
       "path": "fase11/PREREG_fase11.md",
@@ -232,6 +232,11 @@
       "path": "fase11/out/pool/1bd56625cef4.json",
       "bytes": 11065,
       "sha256": "64d99db29e74ebbb2cd626391325766eea0faecb286f24083d2721fe89ef3736"
+    },
+    {
+      "path": "fase11/out/pool/70374b9be322.json",
+      "bytes": 16900,
+      "sha256": "7fd67e4ec822005d22c4112e001c60643044ba7a74a87f644be8fcb628b43b85"
     },
     {
       "path": "fase11/out/pool/a04c62b80632.json",
