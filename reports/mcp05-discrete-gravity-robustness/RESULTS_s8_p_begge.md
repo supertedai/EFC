@@ -1,8 +1,10 @@
 # S8 results: `p` for both operators
 
-Pre-registration: `PREREG_s8_p_begge.md`, §1–§5 plus amendments A1–A3. Its
-SHA-256 was written to the action ledger before any output was read (trace
-`adr142-d6-k3`).
+Pre-registration: `PREREG_s8_p_begge.md`, §1–§5 plus amendments A1–A3. The
+base text and the A1+A2 version were written to the action ledger (SHA-256,
+trace `adr142-d6-k3`) before any output was read. A3 was written after the
+first S8c run (see *Deviations*). Its version was not hashed to the ledger
+before the rerun; the ledger entry for it comes with this commit.
 
 Run on 2026-12-11 on a local Mac (arm64, Python 3.11.9, numpy 1.26.4, scipy
 1.16.3). This is not a pool job.
@@ -27,15 +29,20 @@ converged with residual `< 1e-9`.
 
 `L = 6`, `R_bc = 3`, `r_M = geomspace(0.65, 1.8, 6)`, linear start.
 
-| arm | `h` | `p` | `SE(p)` | scatter | `n` | NaN | flux | `p` (six-neighbour) |
+| arm | `h` | `p` | `SE(p)` | scatter | `n` | NaN | flux | `p` six-neighbour (SE / scatter, `n`) |
 |---|---|---|---|---|---|---|---|---|
-| normalized | 0.25 | 0.5059 | 0.0037 | 0.0063 | 6 | 0 | −1.0000 | 0.5091 ± 0.0037 |
-| normalized | 0.125 | 0.5023 | 0.0016 | 0.0028 | 6 | 0 | −1.0000 | 0.4997 ± 0.0002 |
-| normalized | 0.0625 | **0.5002** | 0.0005 | 0.0009 | 6 | 0 | −1.0000 | 0.4982 ± 0.0011 |
-| published (`ρh²`) | 0.25 | 0.4884 | 0.0050 | 0.0084 | 6 | 0 | −1.0000 | 0.4432 ± 0.0230 |
-| published (`ρh²`) | 0.125 | 0.4957 | 0.0013 | 0.0022 | 6 | 0 | −1.0000 | 0.4474 ± 0.0190 |
-| published (`ρh²`) | 0.0625 | **0.4937** | 0.0012 | 0.0021 | 6 | 0 | −1.0000 | 0.4433 ± 0.0186 |
+| normalized | 0.25 | 0.5059 | 0.0037 | 0.0063 | 6 | 0 | −1.0000 | 0.5091 (0.0037 / 0.0033, 4) |
+| normalized | 0.125 | 0.5023 | 0.0016 | 0.0028 | 6 | 0 | −1.0000 | 0.4997 (0.0002 / 0.0002, 4) |
+| normalized | 0.0625 | **0.5002** | 0.0005 | 0.0009 | 6 | 0 | −1.0000 | 0.4982 (0.0011 / 0.0010, 4) |
+| published (`ρh²`) | 0.25 | 0.4884 | 0.0050 | 0.0084 | 6 | 0 | −1.0000 | 0.4432 (0.0230 / 0.0209, 4) |
+| published (`ρh²`) | 0.125 | 0.4957 | 0.0013 | 0.0022 | 6 | 0 | −1.0000 | 0.4474 (0.0190 / 0.0173, 4) |
+| published (`ρh²`) | 0.0625 | **0.4937** | 0.0012 | 0.0021 | 6 | 0 | −1.0000 | 0.4433 (0.0186 / 0.0170, 4) |
 | published_raw (`s8b`) | 0.25 / 0.125 / 0.0625 | — | — | — | 0 | 6 / 6 / 6 | −16 / −64 / −256 (`= −1/h²`) | — |
+
+**Secondary observable, dropped rows (§4).** In every arm and at every `h`, the
+six-neighbour fit uses 4 of the 6 masses. For `M = 2.1558` and `M = 3.2400`,
+`g_six` stays above `a₀` on every shell up to `r = 0.92 R_bc`, so those two
+rows have no six-neighbour crossing. The primary fit (centred) uses all 6.
 
 ### Verdicts (§3, at `h* = 0.0625`, tolerance 0.01)
 
@@ -53,13 +60,13 @@ Convergence over `h` is reported, not judged (§3):
 * `normalized`: 0.5059 → 0.5023 → 0.5002, a monotone approach toward 0.5.
 * `published`: 0.4884 → 0.4957 → 0.4937, not monotone.
 
-### Why `published_raw` has no crossing
+### `published_raw`: no crossing in the measured shells
 
-Its Gauss flux is `4πGM/h²`. This is measured, and it is the Lean theorem
-`gauss_law_published_flux`. The effective `r_M` is therefore `r_M/h`, between
-2.6 and 28.8. The crossing `g = a₀` lies outside the box at every `h`, and no
-row has one. A1 anticipated this. Nothing was changed to keep the crossing
-inside the box.
+Measured: on every shell up to `r = 0.92 R_bc = 2.76`, the shell mean `g` is
+above `a₀` for every mass and every `h`. The smallest value is `1.254`, at
+`h = 0.25` and `M = 0.4225`. At `h = 0.0625` the smallest value is `13.8`.
+The Gauss flux is `4πGM/h²` (Lean: `gauss_law_published_flux`). Nothing was
+changed to bring a crossing into the box.
 
 ## S8c: the robustness study's own refinement series (`s8c_kjent_svar.py`, A2/A3)
 
@@ -86,9 +93,8 @@ to within `5e-16`:
 | published (`ρh²`) | 0.125 | 0.4960 | 0.0010 | 0.0019 | 6 | 0 | −1.0000 |
 | published_raw | 0.5 / 0.25 / 0.125 | — | — | — | 0 | 6 / 6 / 6 | −4 / −16 / −64 |
 
-The control arm starts linear and still reproduces the analytically
-warm-started s6c to four decimals. The warm start therefore does not carry
-`p`.
+Observed: the control arm starts linear and reproduces the analytically
+warm-started s6c `p` to four decimals at every `h`.
 
 ### C, `C(10 r_M)`
 
@@ -104,9 +110,8 @@ physical `M`.
 | published_raw, centred | 2.29281 | 4.80519 | 10.77357 | −4 / −16 / −64 |
 | published_raw, six-neighbour | 4.58562 | 9.61038 | 21.54715 | −4 / −16 / −64 |
 
-`published_raw` has the effective mass `M/h²`, while `C` is formed with the
-physical `M`. The row therefore measures the source normalisation as much as
-the operator. It is reported as computed.
+In `published_raw` the Gauss flux is `4πGM/h²` (the flux column), while `C`
+is formed with the physical `M`. It is reported as computed.
 
 ## Deviations from the pre-registration
 
