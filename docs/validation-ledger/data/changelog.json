@@ -5,6 +5,15 @@
   "period_days": 7,
   "changes": [
     {
+      "date": "2026-12-11",
+      "sha": "554d0e0a4262",
+      "summary": "papers: resolve the EFC-R-SPARC case collision; C14 refuses new ones",
+      "categories": {
+        "papers": 4
+      },
+      "id": "554d0e0a4262"
+    },
+    {
       "date": "2026-11-16",
       "sha": "461662149e46",
       "summary": "fix(public): anchor model-comparison perturbation-sector derivation to its DOI (32037990)",
@@ -531,7 +540,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "461662149e46c2417483ff89959f98bd617f0e74",
+    "last_processed_sha": "554d0e0a426210e51fcc98452bc248f4547ab4a4",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
