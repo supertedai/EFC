@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+"""EFC screening form against NFW with baryons, per galaxy, one row per job.
+
+    python3 reports/sparc-rar/pool_nfw.py --utvalg alle --regime alle \
+        --regimekilde baryon --halvdel holdout_ab --frihet ups --ydisk 0.5 --ybul 0.7
+
+K1 in the ADR-142 research loop (Hetzner cards t_927a118c, t_c397f716). The
+comparison Morten asked for on 2026-12-11: NFW as its own comparison, with
+baryons, with comparable degrees of freedom, and with AIC on the fitted
+galaxies kept apart from hits on held-out galaxies. It measures; it does not
+judge. The result is one ``RESULTAT_JSON {...}`` line.
+
+Steps:
+  1. k and g_dagger are fitted with pool_rar.tilpass on the training galaxies
+     (the same unbinned RAR fit as the job ``sparc_rar``, Y fixed at ydisk/ybul).
+  2. Every galaxy in the selection gets two curve fits to its V_obs:
+       EFC: V = V_bar sqrt(mu), mu = (1 + g_dagger/g_bar)^k, k and g_dagger frozen
+       NFW: V^2 = V_bar^2 + V_NFW(V200, c)^2, Kill-Test v6's parametrisation,
+            bounds and optimiser settings
+     V_bar is formed with the SAME baryon model for both.
+  3. Per galaxy AIC = chi2 + 2 n_free, dAIC = AIC_NFW - AIC_EFC (positive:
+     EFC preferred), and Kill-Test v6's verdict bands.
+
+``frihet`` sets the per-galaxy freedom, and it is the same baryon freedom for
+both models:
+  ups   both models fit Y_disk (and Y_bul if the galaxy has a bulge) per
+        galaxy, inside the same bounds [0.1, 1.5]. NFW adds V200 and c.
+        n_free: EFC = n_Y, NFW = n_Y + 2.
+  fast  Y fixed at ydisk/ybul for both. n_free: EFC = 0, NFW = 2.
+EFC's two shared parameters (k, g_dagger) are not per galaxy. They are charged
+once, 2 x 2 = 4, on the set they were fitted on (``i_utvalget``), and not on
+held-out galaxies, where they are frozen (``holdt_ute``). Both sets are
+reported apart and never summed.
+
+With ``halvdel alle`` there is no held-out set: k is fitted on, and scored on,
+the whole selection. With ``holdout_ab`` k is fitted on half a, ``i_utvalget``
+scores half a and ``holdt_ute`` scores half b (``holdout_ba`` the reverse).
+NFW has no shared parameter, so it is fitted per galaxy in both sets.
+
+Points: V_obs > 0, errV > 0, R > 0, finite; galaxies with fewer than 5 such
+points are skipped and listed. Where V_bar^2 <= 0 (negative gas term) the EFC
+curve is 0 and the NFW curve is sqrt(max(V_bar^2 + V_NFW^2, 0)).
+
+``--selvtest`` replaces V_obs with synthetic curves built on the real baryons
+(one set drawn from the EFC form, one from NFW plus baryons) and checks that
+the median held-out dAIC points to the model that made the data. It reads no real V_obs.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import sys
+import time
+
+import numpy as np
+from scipy.optimize import differential_evolution
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import pool_rar as R  # noqa: E402
+import pool_killtest as K  # noqa: E402
+
+FRIHET = ("ups", "fast")
+HALVDELER = ("alle", "holdout_ab", "holdout_ba")
+UPS_GRENSER = (0.1, 1.5)
+MIN_PUNKTER = 5
+GLOBALE_EFC = 2  # k and g_dagger
+DOMMER = ("EFC_decisive", "EFC", "tied", "LCDM", "LCDM_decisive")
+
+
+def kurvepunkter(c: dict) -> dict | None:
+    ok = (c["Vobs"] > 0) & (c["errV"] > 0) & (c["R"] > 0)
+    ok &= np.isfinite(c["Vobs"]) & np.isfinite(c["errV"]) & np.isfinite(c["R"])
+    if int(ok.sum()) < MIN_PUNKTER:
+        return None
+    return {k: c[k][ok] for k in ("R", "Vobs", "errV", "Vgas", "Vdisk", "Vbul")}
+
+
+def vbar2(p: dict, yd: float, yb: float) -> np.ndarray:
+    return p["Vgas"] * np.abs(p["Vgas"]) + yd * p["Vdisk"] ** 2 + yb * p["Vbul"] ** 2
+
+
+def har_bulge(p: dict) -> bool:
+    return bool(np.any(p["Vbul"] != 0))
+
+
+def efc_v(p: dict, yd: float, yb: float, k: float, gd: float) -> np.ndarray:
+    vb2 = vbar2(p, yd, yb)
+    pos = vb2 > 0
+    gbar = np.where(pos, vb2, 1.0) / p["R"] * R.KMS2_PER_KPC
+    return np.where(pos, np.sqrt(np.where(pos, vb2, 0.0)) * (1.0 + gd / gbar) ** (k / 2.0), 0.0)
+
+
+def nfw_v(kt, p: dict, yd: float, yb: float, v200: float, c: float) -> np.ndarray:
+    return np.sqrt(np.maximum(vbar2(p, yd, yb) + kt.nfw_velocity(p["R"], v200, c) ** 2, 0.0))
+
+
+def chi2(p: dict, v: np.ndarray) -> float:
+    return float(np.sum(((p["Vobs"] - v) / p["errV"]) ** 2))
+
+
+def de(f, grenser):
+    """Kill-Test v6's optimiser settings, used for both models."""
+    r = differential_evolution(f, grenser, seed=42, maxiter=500, tol=1e-8, polish=True,
+                               init="sobol")
+    return float(r.fun), [float(x) for x in r.x]
+
+
+def tilpass_galakse(kt, p: dict, k: float, gd: float, frihet: str,
+                    ydisk: float, ybul: float) -> dict:
+    nfw_g = [kt.NFW_BOUNDS["V200"], kt.NFW_BOUNDS["c"]]
+    if frihet == "fast":
+        ce = chi2(p, efc_v(p, ydisk, ybul, k, gd))
+        cn, xn = de(lambda x: chi2(p, nfw_v(kt, p, ydisk, ybul, *x)), nfw_g)
+        n_ups = 0
+        ups_e, ups_n = [ydisk, ybul], [ydisk, ybul]
+    else:
+        bulge = har_bulge(p)
+        n_ups = 2 if bulge else 1
+        ug = [UPS_GRENSER] * n_ups
+
+        def yy(x):
+            return (x[0], x[1]) if bulge else (x[0], ybul)
+
+        ce, xe = de(lambda x: chi2(p, efc_v(p, *yy(x), k, gd)), ug)
+        cn, xn = de(lambda x: chi2(p, nfw_v(kt, p, *yy(x[2:]), x[0], x[1])), nfw_g + ug)
+        ups_e, ups_n = list(yy(xe)), list(yy(xn[2:]))
+    fe, fn = n_ups, n_ups + 2
+    d = (cn + 2 * fn) - (ce + 2 * fe)
+    return {"n_pkt": int(len(p["R"])), "frie_efc": fe, "frie_nfw": fn,
+            "chi2_efc": round(ce, 4), "chi2_nfw": round(cn, 4),
+            "delta_aic": round(d, 4), "dom": kt.assign_verdict(d),
+            "ups_efc": [round(u, 4) for u in ups_e], "ups_nfw": [round(u, 4) for u in ups_n],
+            "nfw_v200_c": [round(xn[0], 4), round(xn[1], 4)]}
+
+
+def poeng(kt, kurver: dict, navn: list, k: float, gd: float, frihet: str,
+          ydisk: float, ybul: float, globale: int) -> dict:
+    """One set of galaxies. ``globale`` is the number of shared EFC parameters
+    charged to this set: 2 where they were fitted, 0 where they are frozen."""
+    rad, hoppet = {}, []
+    for n in navn:
+        p = kurvepunkter(kurver[n])
+        if p is None:
+            hoppet.append(n)
+            continue
+        rad[n] = tilpass_galakse(kt, p, k, gd, frihet, ydisk, ybul)
+    d = np.array([r["delta_aic"] for r in rad.values()])
+    doms = {v: sum(r["dom"] == v for r in rad.values()) for v in DOMMER}
+    m = max(len(rad), 1)
+    sum_d = float(d.sum()) if len(d) else 0.0
+    return {
+        "n_galakser": len(rad), "hoppet_over": hoppet,
+        "globale_efc_parametre_belastet": globale,
+        "dommer": doms,
+        "efc_seier_andel": round((doms["EFC_decisive"] + doms["EFC"]) / m, 4),
+        "nfw_seier_andel": round((doms["LCDM_decisive"] + doms["LCDM"]) / m, 4),
+        "median_delta_aic": round(float(np.median(d)), 4) if len(d) else None,
+        "sum_delta_aic": round(sum_d - 2 * globale, 3),
+        "sum_chi2_efc": round(sum(r["chi2_efc"] for r in rad.values()), 3),
+        "sum_chi2_nfw": round(sum(r["chi2_nfw"] for r in rad.values()), 3),
+        "per_galakse": rad,
+    }
+
+
+def analyse(kurver, katalog, regimer, a, kt) -> dict:
+    holdout = a.halvdel != "alle"
+    tren_h = {"holdout_ab": "a", "holdout_ba": "b"}.get(a.halvdel, "alle")
+    tren = R.velg(kurver, katalog, regimer, a.utvalg, a.regime, tren_h)
+    if len(tren) < 5:
+        raise SystemExit(f"for få galakser i utvalget ({len(tren)})")
+    gbar, y, sy, _, droppet = R.punkter(kurver, tren, a.ydisk, a.ybul)
+    fit = R.tilpass(gbar, y, sy)
+    k, gd = fit["k"], fit["g_dagger"]
+    ut = {"rar": {"n_gal": len(tren), "n_pts": int(len(y)), "n_droppet": droppet,
+                  "k": k, "g_dagger": gd, "sigma_int_ln": fit["sigma_int_ln"],
+                  "konvergert": fit["konvergert"]},
+          "i_utvalget": poeng(kt, kurver, tren, k, gd, a.frihet, a.ydisk, a.ybul, GLOBALE_EFC)}
+    if holdout:
+        test_h = "b" if tren_h == "a" else "a"
+        test = R.velg(kurver, katalog, regimer, a.utvalg, a.regime, test_h)
+        if not test:
+            raise SystemExit("ingen galakser i testhalvdelen")
+        ut["holdt_ute"] = poeng(kt, kurver, test, k, gd, a.frihet, a.ydisk, a.ybul, 0)
+        ut["holdt_ute"]["halvdel"] = test_h
+    return ut
+
+
+def syntetiske(kurver: dict, navn: list, modell: str, kt, rng) -> dict:
+    """Synthetic V_obs on the real baryons (Y 0.5/0.7), 5 % errors, 3 % scatter."""
+    ut = {}
+    for n in navn:
+        c = {k: v.copy() for k, v in kurver[n].items()}
+        p = {**c}
+        if modell == "efc":
+            v = efc_v(p, 0.5, 0.7, 0.4, 1.5e-10)
+        else:
+            v = nfw_v(kt, p, 0.5, 0.7, 120.0, 8.0)
+        v = np.where(c["R"] > 0, v, 0.0)
+        c["errV"] = np.maximum(0.05 * v, 1.0)
+        c["Vobs"] = np.maximum(v * (1 + rng.normal(0, 0.03, len(v))), 0.0)
+        ut[n] = c
+    return ut
+
+
+def selvtest(kt, n: int = 12, frihet: str = "ups") -> dict:
+    kurver, katalog = R.les_kurver(), R.les_katalog()
+    navn = [m for m in sorted(kurver) if kurvepunkter(kurver[m]) is not None][:n]
+    rng = np.random.default_rng(20261211)
+    a = argparse.Namespace(utvalg="alle", regime="alle", halvdel="holdout_ab",
+                           frihet=frihet, ydisk=0.5, ybul=0.7)
+    ut = {"selvtest": True, "n": len(navn), "frihet": frihet}
+    ok = True
+    for modell in ("efc", "nfw"):
+        syn = syntetiske(kurver, navn, modell, kt, rng)
+        regimer = {m: "alle" for m in syn}
+        r = analyse(syn, katalog, regimer, a, kt)
+        h = r["holdt_ute"]
+        md = h["median_delta_aic"]
+        ut[modell] = {"holdt_ute_efc_seier_andel": h["efc_seier_andel"],
+                      "holdt_ute_nfw_seier_andel": h["nfw_seier_andel"],
+                      "median_delta_aic": md, "k": r["rar"]["k"]}
+        ok = ok and md is not None and (md > 0 if modell == "efc" else md < 0)
+    ut["ok"] = bool(ok)
+    return ut
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--utvalg", choices=R.UTVALG, default="alle")
+    ap.add_argument("--regime", choices=R.REGIMER, default="alle")
+    ap.add_argument("--regimekilde", choices=R.REGIMEKILDER, default="baryon")
+    ap.add_argument("--halvdel", choices=HALVDELER, default="holdout_ab")
+    ap.add_argument("--frihet", choices=FRIHET, default="ups")
+    ap.add_argument("--ydisk", type=float, default=0.5)
+    ap.add_argument("--ybul", type=float, default=0.7)
+    ap.add_argument("--selvtest", action="store_true")
+    a = ap.parse_args(argv)
+    t0 = time.time()
+    kt = K.last_kt()
+
+    if a.selvtest:
+        row = selvtest(kt)
+        row["seconds"] = round(time.time() - t0, 1)
+        print("RESULTAT_JSON " + json.dumps(R.endelig(row), allow_nan=False), flush=True)
+        if not row["ok"]:
+            raise SystemExit(1)
+        return row
+
+    if not (0.1 <= a.ydisk <= 1.5 and 0.1 <= a.ybul <= 1.5):
+        raise SystemExit("ydisk og ybul må ligge i [0.1, 1.5]")
+    kurver, katalog = R.les_kurver(), R.les_katalog()
+    regimer = R.les_baryonregimer(kurver) if a.regimekilde == "baryon" else R.les_regimer()
+    row = {
+        "job": "sparc_nfw",
+        "script_sha256": R.sha256(os.path.abspath(__file__)),
+        "data_sha256": {"kurver": R.sha256(R.RC_PATH), "katalog": R.sha256(R.CAT_PATH),
+                        "killtest": R.sha256(R.KT_PATH),
+                        "regime_baryon": R.sha256(R.BARYON_PREREG),
+                        "killtest_skript": R.sha256(K.KT_SCRIPT),
+                        "pool_rar": R.sha256(R.__file__)},
+        "versjoner": {"numpy": np.__version__, "scipy": __import__("scipy").__version__},
+        "utvalg": a.utvalg, "regime": a.regime, "regimekilde": a.regimekilde,
+        "halvdel": a.halvdel, "frihet": a.frihet, "ydisk": a.ydisk, "ybul": a.ybul,
+        "ups_grenser": list(UPS_GRENSER),
+        **analyse(kurver, katalog, regimer, a, kt),
+    }
+    row["seconds"] = round(time.time() - t0, 1)
+    print("RESULTAT_JSON " + json.dumps(R.endelig(row), allow_nan=False), flush=True)
+    return row
+
+
+if __name__ == "__main__":
+    main()

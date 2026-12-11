@@ -2,7 +2,7 @@
 """SPARC radial acceleration relation: fit the EFC screening form, one row per job.
 
     python3 reports/sparc-rar/pool_rar.py --utvalg alle --ydisk 0.5 --ybul 0.7 \
-        --regime alle --regimekilde killtest --halvdel alle --bootstrap 0
+        --regime alle --regimekilde baryon --halvdel alle --bootstrap 0
 
 The job behind ADR-142 D6 point 2 (the first open EFC question in the research
 loop, Hetzner card t_c397f716). It measures; it does not judge. The pool runs
@@ -34,7 +34,9 @@ Parameters:
   ydisk      disk mass-to-light at 3.6 um
   ybul       bulge mass-to-light at 3.6 um
   regime     alle | FLOW | TRANSITION | LATENT
-  regimekilde killtest | baryon   where the regime comes from:
+  regimekilde baryon | killtest   where the regime comes from (default baryon,
+             Morten's decision for K1 on 2026-12-11; killtest is kept for the
+             historical comparison):
              killtest: per-galaxy regime from Kill-Test v6 Universality
              (sparc175_killtest_results.json, 171 galaxies). Any value other
              than ``alle`` keeps only galaxies that have a regime there. That
@@ -329,7 +331,7 @@ def main(argv=None):
     ap.add_argument("--ydisk", type=float, default=0.5)
     ap.add_argument("--ybul", type=float, default=0.7)
     ap.add_argument("--regime", choices=REGIMER, default="alle")
-    ap.add_argument("--regimekilde", choices=REGIMEKILDER, default="killtest")
+    ap.add_argument("--regimekilde", choices=REGIMEKILDER, default="baryon")
     ap.add_argument("--halvdel", choices=HALVDELER, default="alle")
     ap.add_argument("--bootstrap", type=int, default=0)
     ap.add_argument("--selvtest", action="store_true")
