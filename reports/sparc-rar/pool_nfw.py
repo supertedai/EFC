@@ -21,6 +21,18 @@ Steps:
   3. Per galaxy AIC = chi2 + 2 n_free, dAIC = AIC_NFW - AIC_EFC (positive:
      EFC preferred), and Kill-Test v6's verdict bands.
 
+K1 method, confirmed by Morten on 2026-12-11 (cards t_c397f716, t_25bd6175):
+  * Comparable degrees of freedom means the same baryon freedom for EFC and
+    NFW, not necessarily the same total number of free parameters. NFW keeps
+    its two halo parameters, and AIC charges them.
+  * K1 runs both variants, ``frihet fast`` and ``frihet ups``.
+  * The holdout tests global transferability: k and g_dagger are frozen
+    from the training half, while the per-galaxy parameters (Y in ``ups``,
+    and NFW's halo) are still fitted to each held-out galaxy's curve. It is
+    not a fully blind prediction.
+  * AIC is an approximation here, because k and g_dagger are fitted with a
+    different likelihood (see Accounting below).
+
 ``frihet`` sets the per-galaxy freedom, and it is the same baryon freedom for
 both models:
   ups   both models fit Y_disk (and Y_bul if the galaxy has a bulge) per
