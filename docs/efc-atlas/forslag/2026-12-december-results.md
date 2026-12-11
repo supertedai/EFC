@@ -1,0 +1,772 @@
+# Atlas proposals for the December 2026 results (O15)
+
+**Status: proposals for Morten to read. Nothing here is a decision.** The
+content of each proposal is Morten's to accept, amend or reject (Hetzner
+#2170 §12.4 and §12.5 point 5). This document chooses no scientific reading of
+any result. Where it names an atlas node, it names the node a result *would*
+touch. It does not say what the node should then say.
+
+What this change does **not** do:
+
+* It does not edit `schema/regime_nodes.jsonld` or any other atlas surface.
+* It does not touch a frozen result, a preregistration or a canonical file.
+  Every source below is cited by path, commit and sha256. None of them is
+  changed.
+* It does not use the atlas intake queue (`scripts/atlas_lesing.py --innta`,
+  `data/inntak/`). Where that queue should live is still open (ADR-134
+  open item 2, O6 in the Hetzner plan). Until it is decided, a proposal can
+  only reach the atlas as a PR that Morten reads.
+* It writes nothing to the `efc` or `ego` memory banks.
+
+Card: `t_ddac02ea` (board `default`). Plan:
+`docs/tdl-atlas-samlet-utviklingsplan-20261211.md` in supertedai/Hetzner (O15).
+
+## How to read a proposal
+
+Each proposal has the same fields:
+
+| Field | What it holds |
+|---|---|
+| Sources | path, the commit that last changed it, and its sha256, all read at EFC `7cf802d5e7b391383164283def24323873cf81f2` |
+| Preregistration | whether there was one, its hash, and what the result says about how it was fixed |
+| Assumptions | what the result itself states it assumed |
+| Code versions | scripts, commits, library versions and pool jobs, as recorded |
+| Status as stated | the result's own verdict words, with file and line |
+| Category | positive, negative or undecided. This is a sorting aid only. Where the result uses one of those words, it is copied. Otherwise the rule is mechanical: a verdict of PASS, ACCEPT or "holds" is positive; FALSIFISERT, REJECT, "not reproduced", "contradicted" or "negative" is negative; anything else (uavklart, UNRESOLVED, BLOCKED, undecided, provisional measurement) is undecided |
+| Limits stated | what the result says it does not show |
+| Origin flags | GPT involvement, and anything else Morten needs before he reads the content |
+| Atlas node | the node or nodes it would touch, as `atlas:<node-id>@<efc-sha>`, or "no node" |
+
+Verdict tokens are quoted verbatim in code font. Longer quotes from Norwegian
+sources are translated and marked *(tr.)*. The file and line point to the
+original.
+
+### The atlas this was read against
+
+`schema/regime_nodes.jsonld` at `7cf802d5`: 125 nodes, sha256
+`2a063e5aa5daa5fccca5d7fc5bd7659f10ed08a8d620a6fbe782eeea1c038fdf`. Every
+`atlas:` reference below uses that commit. Every node id was checked to exist
+in that file.
+
+**One finding about the atlas itself, before the proposals.** Searched by DOI
+in `schema/regime_nodes.jsonld` at that commit, **no node carries**:
+
+* DOI `10.6084/m9.figshare.31348411`, *Discrete Entropic Gravity on a Cubic
+  Graph: Emergent Newtonian and MOND Regimes with Λ-Locked Screening*. That is
+  the published object of MCP-02, of the MCP-05 robustness study and of S8,
+  and TDL phases 1 and 1.1 run on the same Graph-AQUAL operator.
+* DOI `31941465`, *EFC Gradient-Coupled Grid Action*, the source of MCP-05 E4.
+* DOI `31224538`, *EFC Phase 3: SPARC Validation*, the source of the SPARC jobs.
+
+So for most results below, the atlas has no node whose subject is the object
+the result is about. Hetzner #2170 §12.2 row 1 (confirmed as direction in
+§12.5) makes "no atlas node exists" a valid outcome: the result then becomes a
+placement proposal, not an error. The nearest existing nodes are named in each
+proposal. Whether a node for the Graph-AQUAL operator should exist, and what it
+would hold, is Morten's question, not this document's.
+
+MCP-02's own report marks the operator as a *postulated effective model* whose
+bridge to EFC's mechanism is `UNMAPPED`
+(`pipelines/efc/native_v2_graph/reconciliation/REPORT.md:614`). Any placement
+inherits that.
+
+## Summary
+
+| # | Result | Date | Category, as stated | Would touch |
+|---|---|---|---|---|
+| P1 | TDL phase 1 (MCP-01/02) | 2026-12-08 | mixed: 2 accepted, 4 expectations rejected, 1 blocked | no node; nearest `efc.grid_higgs` |
+| P2 | TDL phase 1.1 (MCP-01/02) | 2026-12-08 to 12-11 | mixed: 4 predictions falsified (one partly), 7 passed, residual undecided | no node; nearest `efc.grid_higgs`, `efc.grid_mikrofysikk` |
+| P3 | MCP-01/02 T1–T4 independent check | 2026-12-08 | mostly positive (`ACCEPT`), three `REVISE`, one part `REJECT` | no node identified |
+| P4 | MCP-02 reconciliation, DOI 31348411 vs KT6 | 2026-12-03/04 | undecided (`NUMERICALLY VERIFIED / UNRESOLVED`), with one negative part | no node; nearest `efc.grid_higgs`, `obs.rar` |
+| P5 | MCP-05 robustness of C and the exponent 0.18 | 2026-12-04/05 | negative (not reproduced) | no node; nearest `efc.grid_higgs`, `obs.rar` |
+| P6 | MCP-05 S8: the exponent p for both operators | 2026-12-11 | positive for H1–H3 (`holds`), undecided for H4 | no node; nearest `efc.grid_higgs` |
+| P7 | MCP-05 V5: discrete Gauss law in Lean 4 | 2026-12-11 | positive as a local build, explicitly not a verdict | no node |
+| P8 | MCP-05 pilot B1b: dust action and active FLRW | 2026-12-06 | negative, as the result says | `efc.efc_background_engine`, `efc.lensing_engine` |
+| P9 | MCP-05 deliverables 2026-12-04 | 2026-12-04 | E4.2 negative; P0b and P0c frozen as research steps; rest provisional | no node (DOI 31941465 not carried) |
+| P10 | ADR-142 D6 calibration round 1 | 2026-12-11 | positive as a reproduction | no node; same object as P2 |
+| P11 | ADR-139 D6 `tdl_trening` | 2026-12-11 | undecided ("no measurable difference") | no node (self-model, O11) |
+| P12 | ADR-083 GNN phase 1 re-measurement | 2026-12-10 | negative about the data | no node (self-model, O11) |
+| P13 | TDL phase 1.2 | in progress | **undecided, in progress** | none proposed |
+
+Not proposed, and why:
+
+* **SPARC jobs** (`sparc_rar`, `sparc_nfw`, `sparc_killtest`, merged 2026-12-11
+  in #743 and #745). Only code, tests, job definitions and a pinned regime file
+  are in the repo. No result row or verdict is committed. The
+  `sparc_killtest` manifest entry states a known answer to reproduce, not a
+  new result. There is nothing to propose until a result exists.
+* **ADR-EFC-EVIDENCE-STATUS-FRAMEWORK-2026-12-02.** It is a classification
+  framework, not a result. Its own status is "Proposed, pre-implementation"
+  and its closeout says "Not closed" until Morten accepts, amends or rejects it
+  (`00-charter.md:3`, `08-closeout.md:3`). Its vocabulary (`PROPOSED`,
+  `NUMERICALLY VERIFIED`, `STRUCTURALLY DERIVED`, `PHYSICALLY VALIDATED`, and
+  `RESOLVED`/`UNRESOLVED`, `03-decision.md:3-21`) is copied below where a result
+  uses it. It is not imposed on results that do not.
+
+---
+
+## P1. TDL phase 1 (MCP-01/02), 2026-12-08
+
+**Sources**
+
+| File | Last commit | sha256 |
+|---|---|---|
+| `docs/notes/MCP-01/2026-12-08-tdl-fase1/RAPPORT.md` | `0d272d09` | `b67aa12c673f44da1c1b5bb83411a979886c9615355f61941626eed8a8c3e83c` |
+| `docs/notes/MCP-01/2026-12-08-tdl-fase1/PREREG.md` | `0d272d09` | `bab1af4a41f823634d45953355ce0dbc0292a546d1597a2867ee2585122eb525` |
+
+Outputs and logs: `718d630c`, `665b9d50`, `b0a111fe`. Card `t_ae885840`.
+
+**Preregistration.** `PREREG.md`, stated as written before any test in the
+round (`RAPPORT.md:5`). It was committed in the same commit as the results, so
+the order is the report's word, not something git shows.
+
+**Assumptions.** Cubic lattice N = 21/31/41, `h = 20/(N−1)`, Dirichlet shell
+`Φ = 0` for `r > r_max − 1.5h` (`RAPPORT.md:171-175`).
+
+**Code versions.** Python 3.12.13, numpy 2.5.3, scipy 1.18.1; gudhi and ripser
+not used; no pool (`RAPPORT.md:12`, `:37-39`).
+
+**Status as stated.** F1a: 11 `ACCEPT`, 1 `REJECT`, 1 measurement
+(`RAPPORT.md:20`). F1a and F1c `ACCEPT`; four preregistered *expectations*
+`REJECT` (A8, B5, B7, C3); F1d `BLOCKED` (`RAPPORT.md:25-27`). C3 `REJECT`,
+0.396 > 0.25 (`:261`). B5 and B7 `REJECT` (`:334-336`). All eight files in the
+directory are marked `forelopig` (provisional) in its README.
+
+**Category.** Mixed. Negative for A8, B5, B7 and C3; positive for F1a and F1c;
+undecided for F1d.
+
+**Limits stated.** The report does not claim that EFC has or lacks
+circulation, that cells are needed, that Betti numbers are stable, or that the
+coexact share is physical (`RAPPORT.md:351-362`). `VERIFIED` is not used
+(`:372`).
+
+**Origin flags.** None found.
+
+**Atlas node.** No node carries the Graph-AQUAL operator (see "The atlas this
+was read against"). Nearest: `atlas:efc.grid_higgs@7cf802d5`. The
+instrument-side expectations (Betti, cells) concern the TDL engine, which has
+no node of its own; that would be a self-model node (O11 in the Hetzner plan).
+
+---
+
+## P2. TDL phase 1.1 (MCP-01/02), 2026-12-08 to 2026-12-11
+
+**Sources**
+
+| File | Last commit | sha256 |
+|---|---|---|
+| `reports/mcp01-tdl/RAPPORT_fase11.md` | `55ec9341` | `6e3ab064fd2468c417328ccca7fca04bd35b4e1beca5b57fd6360d6d9612454f` |
+| `reports/mcp01-tdl/fase11/PREREG_fase11.md` | `c4f33792` | `5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f` |
+| `reports/mcp01-tdl/MANIFEST.json` | `22db6c5f` | `06519046cb0b03a698ba282a836d11519cdaba63809cb694c431364201ca84ad` |
+| `reports/mcp01-tdl/SHA256SUMS` | `22db6c5f` | `42ca55484beb9e183a6459b6531f86e41c86d49ca227237fed3bea6b184f88d4` |
+
+First commit `c4f33792`; changes in between: `ee2be1aa`, `4daf3241`,
+`2e19267c`, `9d8259bd`, `08bea032`. Card `t_3f251f83`.
+
+**Preregistration.** sha256 `5432d82d…2265f`. The report says the timestamp is
+self-reported and that the hash order is documented, not attested
+(`RAPPORT_fase11.md:8`; `MANIFEST.json:8` says the same).
+
+**Assumptions.** The report calls its object the candidate representation
+"Graph-AQUAL on a cubic lattice with a solved potential" *(tr.)*
+(`RAPPORT_fase11.md:24`). Constitutive law `μ(x) = x/√(1+x²)`
+(`kernel/aqual.py:15-25`); flux `j_e = w_e·(Φ_j−Φ_i)/h` (`:275`). P2a: 20
+realisations at N = 21, convergence at `final_change < 1e-4`. H1.3: 32 GRF
+fields, σ = 2.0, 64², seeds 1001–1032. P3a: box side 20, a₀ = 2,
+N = 15/21/31.
+
+**Code versions.** Original run: CPython 3.12.13, numpy 2.5.3, scipy 1.18.1,
+no gudhi, no pool; EFC head at start `e45c777c` (`RAPPORT_fase11.md:9-10`).
+Pool records in `reports/mcp01-tdl/fase11/out/pool/`, each with EFC commit and
+code blob SHA-1s:
+
+| Pool job | Job name | Node | EFC commit | Code |
+|---|---|---|---|---|
+| `1bd56625cef4` | `tdl11_gudhi` | mini14 | `8372b03a` | `pool_persistens` `5d3122eb`, gudhi 3.13.0 |
+| `70374b9be322` | `tdl11_gudhi` | mini14 | `fdfa126f` | `pool_persistens` `21791705`, `lib_tdl` `8976d3cf`, gudhi 3.13.0 |
+| `ff0ee38c6190` | `tdl11_fluks` (N = 41) | mini14 | `b256f9d4` | `pool_fluks` `857beb90` |
+| `a04c62b80632` | `tdl11_fluks51` (N = 51) | cpu11 | `8372b03a` | `pool_fluks` `70046cec`, aborted at 6300.2 s |
+
+No pool record carries a container image.
+
+**Status as stated, one row per prediction.**
+
+| Prediction | Verdict as stated | Where |
+|---|---|---|
+| H1.1 Betti identity | `PASS` (9 683 levels, 0 mismatches) | `RAPPORT_fase11.md:69`, `:84` |
+| H1.2 | `FALSIFISERT` (white 0.4748 > smooth 0.3961) | `:38` |
+| H1.3 calibration | `PASS`, "calibration, not a blind test" *(tr.)* | `:113`, `:129` |
+| H1.4 gudhi | `PASS` in the pool (`70374b9be322`, self-test `pass`) | `:135`, `:240-241` |
+| P2a | `PASS` | `:281` |
+| P2b | a measurement, "does not count as a prediction" *(tr.)* | `:324` |
+| P2c | `FALSIFISERT` (`eight`: 0.385–0.390, threshold 0.5) | `:39`, `:326` |
+| P3a-edge | `PASS` (p = 1.51, r² = 0.82) | `:358` |
+| P3a-face | `FALSIFISERT` (p = −0.20) | `:40`, `:359` |
+| P3b | `PASS`, weak | `:361` |
+| P3c | `DELVIS FALSIFISERT` (partly falsified) | `:41`, `:365` |
+| P3d | `PASS` | `:331` |
+| Coexact residual, the question the card asked | `uavklart` (undecided); an earlier continuum claim is withdrawn | `:367`, `:374` |
+| N = 41 and N = 51 rows | added, no new preregistered verdict; the P3a FAIL verdicts in `ff0ee38c6190` are invalid; the N = 51 record is not evaluable | `:412-463` |
+| Post-hoc sphere test | hypothesis rejected; not preregistered | `:515`, `:525` |
+| Point 4, time series | `BLOKKERT` (blocked) | `:562` |
+| Point 5 | D1, D2 (instrument check), D3 `PASS`; D4 not triggered; called underpowered | `:623-660` |
+
+Overall: no `VERIFIED`; the phase 1 and 1.1 numbers are provisional
+(`RAPPORT_fase11.md:20-21`). `MANIFEST.json:113` gives the overall status as
+provisional, with no independent run and no peer review. Nothing in phase 1.1
+is labelled frozen.
+
+**Category.** Mixed. Negative: H1.2, P2c, P3a-face; P3c partly. Positive:
+H1.1, H1.3, H1.4, P2a, P3a-edge, P3b, P3d. Undecided: the coexact residual.
+
+**Limits stated.** Nothing about EFC as a theory; nothing about the continuum
+limit; the flux is derived and static, not measured; no `VERIFIED`
+(`RAPPORT_fase11.md:740-749`). The gudhi check is not blind and "says nothing
+about EFC" *(tr.)* (`:254-255`).
+
+**Two inconsistencies in the sources, reported, not fixed:**
+
+1. `MANIFEST.json:35` still records `H1.4_gudhi` as not run, while
+   `MANIFEST.json:112` and the report say `PASS`.
+2. `shasum -a 256 -c SHA256SUMS` in `reports/mcp01-tdl/` fails on one line:
+   `../../regnepool/manifest.json`. That file was changed after the sums were
+   written (last commit `e2167130`, 2026-12-11). Every other line passes.
+
+Both belong to whoever next edits the report. This PR does not touch them.
+
+**Origin flags.** None found.
+
+**Atlas node.** No node carries the operator. Nearest:
+`atlas:efc.grid_higgs@7cf802d5` (gravity in the Grid-Higgs frame) and
+`atlas:efc.grid_mikrofysikk@7cf802d5` (grid microphysics to the RAR). H1.x
+concern the instrument (the TDL engine), which has no node; that would be a
+self-model node (O11).
+
+What a proposal *could* carry, for Morten to choose or refuse: the falsified
+predictions as entries for `ville_falsifisere` or `open_questions` on whatever
+node holds the operator, and the undecided residual as an open question. This
+document does not choose.
+
+---
+
+## P3. MCP-01/02 T1–T4 independent check, 2026-12-08
+
+**Sources**
+
+| File | Last commit | sha256 |
+|---|---|---|
+| `docs/notes/MCP-01/2026-12-08/MCP01-T1-T4-UAVHENGIG-KONTROLL-2026-12-08.md` | `3172334c` | `4c673a0a7e66c5c2efc358306daee7bcdaa100dad41f1e6cec055110d6a1ca96` |
+
+The scripts and outputs (`t1_paritet.py`, `t2_t3_t4.py` and others) are pinned
+in the directory's `SHA256SUMS`. Card `t_f1cfb3ee` (board `morten`).
+
+**Preregistration.** None. Sources are pinned by hash instead
+(`…KONTROLL-2026-12-08.md:16-22`).
+
+**Assumptions.** Independent reproduction, proof check and exact rational
+arithmetic of the P4d.2 line. No new law, primitive, metric or rate coupling,
+and no change to the frozen update law `W` (`:4-7`). The continuous-time Markov
+chain in T2 is "reference, not EFC" *(tr.)* (`:246`).
+
+**Code versions.** Python 3.11.15, standard library only; numpy present but not
+used; deterministic, no RNG (`:373-375`). Executed by the researcher profile on
+model deepseek-flash (directory README).
+
+**Status as stated** (`:30-59`, `:433-439`). T1-1…6, 8, 9, 12 `ACCEPT`. T1-7
+`REVISE` (no identifiable referent). T1-10 `REVISE` (presentation). T1-11
+`REVISE` on the sketch, conclusion `ACCEPT` with the report's own proof. T2-1…4
+`ACCEPT`. T3-1…5 `ACCEPT`; T3-6 `DERIVED`. T3-7: not derivable `ACCEPT`, zero
+dynamic information measured, "required as carrier" `REJECT` (`:331-332`).
+T4-1…4 `ACCEPT`. Overall: T1 holds exactly; two text issues must be fixed
+before the note can be cited; neither changes the P4d.2 verdict. All 13 files
+are `forelopig`.
+
+**Category.** Mostly positive; three `REVISE` (undecided); one negative part
+(T3-7, "required as carrier").
+
+**Limits stated.** Novelty is not assessed (`:79`). `VERIFIED` is not used
+(`:10`, `:412`). Macro closure is not shown (`:364`).
+
+**Origin flags.** The tests and the mandate came from GPT, as data
+(`:16-22`: "GPT tests + mandate (DATA)", efc-bank raw document
+`f47a552a-…`). Hetzner #2170 §6.3 holds GPT-originated results out of the
+atlas feedback queue and leaves whether such a result may become a proposal to
+O7, which is not decided. This entry is listed so that nothing is hidden. It
+is **held** until Morten says whether it may count as a proposal.
+
+**Atlas node.** No node identified for the EFC-native P4d.2 line. Placement is
+Morten's.
+
+---
+
+## P4. MCP-02 reconciliation: DOI 31348411 vs KT6, 2026-12-03/04
+
+**Sources**
+
+| File | Last commit | sha256 |
+|---|---|---|
+| `pipelines/efc/native_v2_graph/reconciliation/REPORT.md` | `0d5807ff` | `0df8d17cc47f39631967e471049b155c495903c9b283a9916a5310416b566359` |
+| `pipelines/efc/native_v2_graph/reconciliation/00-PROTOCOL-FROZEN.md` | `9af091e4` | `4ff4a109a3a363334e3bbf659d61b5bc8b266f26ec920ae155815c561abd2bbb` |
+| `pipelines/efc/native_v2_graph/reconciliation/analysis_final.json` | `1ba58741` | `c6d0c912290bf09298b134e3bf4f33cadde98a9933f0608683b2443d9565367e` |
+
+Key commits: `0f4acabf` (prediction for N = 41 frozen), `560e899c`
+(prospective result), `e453413e` (Gate A split), `4e73efc2` and `0d5807ff`
+(independent review fixes).
+
+**Preregistration.** The protocol is frozen (`00-PROTOCOL-FROZEN.md`, pinned at
+`REPORT.md:9` and `:723`). The K(h) prediction for N = 41 was frozen at
+20:01:06Z, "before any N=41 legacy cell existed" (`REPORT.md:473-488`).
+
+**Assumptions.** Published artifact DOI 31348411 v1, PDF sha256 `558a6604…a64`;
+KT2 producer `63ce0de8`; KT6 producer PR #657 merge `25d29435`
+(`REPORT.md:7-16`). Three resolutions only, no continuum extrapolation.
+
+**Code versions.** `/opt/venvs/t_123ed6d9`, Python 3.12.13, numpy 2.5.3, scipy
+1.18.1; 15 tests passed (`REPORT.md:698`). Run window 2026-12-03T19:52:16Z to
+20:12:54Z.
+
+**Status as stated.**
+
+* Gate A (KT2) reproduces to about 1e-15, Gate B (KT6) to ≤ 4e-7; "the two
+  formulations are **not the same model**" (`REPORT.md:23-27`).
+* Operator gap: mean 17.73 % over six pairs, "numerically supported … not a
+  structural invariant" (`:31-33`).
+* The frozen N = 21 factor decomposition is "a **failed blind
+  generalisation** at N=31/41" (`:33-35`).
+* Prospective N = 41: K_pred 1.033469, K_measured 1.040190, +0.650 %, status
+  `NUMERICALLY VERIFIED / UNRESOLVED`, "one prospective point, not a general
+  derivation, not physical validation" (`:473-488`).
+* Gate A against the published table fails for the sphere at N = 21 and 31,
+  called a pre-existing code-vs-paper-table discrepancy (`:385`).
+* Continuum limit `UNRESOLVED`; empirical validation `NOT ASSESSED`
+  (`:634-641`).
+* Owner decision pending: "This report does not merge and does not close
+  MCP-02; the owner decides" (`:724`; also `:641`). No MCP-02 decision was
+  found elsewhere in the repo.
+
+**Category.** Undecided overall (`UNRESOLVED`, as stated). Negative for the
+blind generalisation of the N = 21 decomposition.
+
+**Limits stated** (`REPORT.md` §10, about `:655-675`). The process ends with
+SIGABRT after a clean completion; the geometry axis carries no information;
+legacy rows are confounded; the sector probe does not discriminate; no
+Λ-lock; `.npz` field snapshots are not committed.
+
+**Origin flags.** None found.
+
+**Atlas node.** No node carries DOI 31348411. Nearest:
+`atlas:efc.grid_higgs@7cf802d5` and `atlas:obs.rar@7cf802d5` (the paper's MOND
+regime is about the RAR). The report's own row at `:614` (operator is a
+postulated effective model; bridge to EFC `UNMAPPED`) bears directly on where
+it may be placed.
+
+---
+
+## P5. MCP-05: robustness of C and the mass-scaling exponent, 2026-12-04/05
+
+**Sources**
+
+| File | Last commit | sha256 |
+|---|---|---|
+| `reports/mcp05-discrete-gravity-robustness/REPORT.md` | `7408202b` | `3cb3c1e6395f1e1402eb0f0e4a0076385151925005e02f83c862c11c107b15d9` |
+
+First commit `a3bb481c` (2026-12-04); `7408202b` (2026-12-05) corrected the
+analytic baseline and narrowed five claims. Pinned EFC revision
+`bbe78fc0a9b66538b0df1bc006ec0e21371c0ab6` (`REPORT.md:12`). Target: DOI
+31348411.
+
+**Preregistration.** None named. The report states that `a₀`, `C`, `h`, the
+shell width and the observables are fixed before each scan
+(`REPORT.md:522`).
+
+**Assumptions.** The operator is re-implemented from the paper's eq. (4)–(6),
+because the package ships no solver (`REPORT.md:36`). Two conventions:
+`published` (edge-μ, no h²) and `normalized` (face-μ, ρh²) (`:53-56`).
+Spherical Dirichlet boundary; CG with Picard/Anderson (depth 8);
+`μ = x/√(1+x²)`.
+
+**Code versions.** numpy 2.5.5, scipy 1.18.1 in `/home/morten/.venvs/efc-mcp05`
+(`README.md:48-49`, `REPORT.md:505`).
+
+**Status as stated.**
+
+* Exponent: "**No — it is not reproduced by any configuration tested.**
+  `p = 0.5015 ± 0.0013` at `h = 0.125`" (`REPORT.md:27`); "`0.18 ± 0.03` is
+  **not** a property of the operator as specified" (`:350-351`).
+* `a₀`: "Is `a₀` an independent physical parameter? **No.**" (`:29`), narrowed
+  in review round 2: it "becomes measurable once the mass scale is fixed
+  externally" (`:397-400`, `:560`).
+* Sealed predictions: P1 "Not supported", P2 "Contradicted", P3 "Definitional,
+  not predictive" (`:475-477`).
+* After the independent review (`gpt-6-luna`, `BLOCK` 0.97, `:541`): "The three
+  headline conclusions are unchanged" (`:564-570`).
+
+**Category.** Negative, as stated, for the exponent and for P1 and P2.
+
+**Limits stated** (`REPORT.md:454-467`). Nothing about the physical mechanism
+of MOND, EFC's `μ(a)` or cosmology; not a replay of the paper's code; the
+r_t/r_M coefficient refined only to h = 0.125; an unreconciled 0.6 % gap;
+KT1, KT4, KT5 and P4 not re-measured.
+
+**Origin flags.** The independent review panel was GPT (`:541`). The result
+itself was produced on Morten's side.
+
+**Atlas node.** No node carries DOI 31348411. Nearest:
+`atlas:efc.grid_higgs@7cf802d5` and `atlas:obs.rar@7cf802d5`.
+
+---
+
+## P6. MCP-05 S8: the exponent p for both operators, 2026-12-11
+
+**Sources**
+
+| File | Last commit | sha256 |
+|---|---|---|
+| `reports/mcp05-discrete-gravity-robustness/PREREG_s8_p_begge.md` | `9d2b3fa0` | `b001609ac7c19f173b9bfa8027fb5cdfa6d26e84db2fd456252ea1c759465841` |
+| `reports/mcp05-discrete-gravity-robustness/RESULTS_s8_p_begge.md` | `1123691b` | `f0d6e21571d0edc71ec40be11f3d07fc4ca1de601d06c77dd6c96f32fb88923f` |
+
+Commits in order: `87ce2558` (prereg, before the run), `70499c8c` (A1, before
+results were read), `02d5aea0` (A2), `9d2b3fa0` (A3, script error fixed, failed
+run kept), `5593eff8` (results), `1123691b` (results after review round 1,
+interpretation removed). Ledger trace `adr142-d6-k3`.
+
+**Preregistration.** Committed before the script was run
+(`PREREG_s8_p_begge.md:6-9`). A1 and A2 were written while S8 ran and before
+output was read (`:86`, `:120`). A3 came after the first S8c run (`:159`).
+The base text and A1+A2 were hashed to the action ledger before any output was
+read; A3 was not (`RESULTS_s8_p_begge.md:3-7`).
+
+**Assumptions** (`PREREG_s8_p_begge.md:24-38`). L = 6, Dirichlet at R_bc = 3,
+a₀ = G = 1, point source; h = 0.25/0.125/0.0625; six masses; the arms differ
+only in edge versus face weight; Anderson depth 8, tol 1e-9; tolerance 0.01,
+"not derived from the data". A1 (`:113-118`): "**not** an exact reproduction
+of the paper".
+
+**Code versions.** Local Mac (arm64), Python 3.11.9, numpy 1.26.4, scipy
+1.16.3; "This is not a pool job" (`RESULTS_s8_p_begge.md:9-10`). The pool job
+`mcp05_robusthet` (`pool_trinn.py`, options added in `ba7a1c55`) exists in
+`regnepool/manifest.json`; nothing records that S8 ran on the pool.
+
+**Status as stated** (`RESULTS_s8_p_begge.md:51-54`, at h* = 0.0625).
+
+| Hypothesis | Measured | Verdict |
+|---|---|---|
+| H1 | 0.0002 | `holds` |
+| H2 | 0.0063 | `holds` |
+| H3 | 0.0065 | `holds` |
+| H4 | 0 of 6 valid rows | `undecided` (invalid per §4) |
+
+p_norm = 0.5002, p_pub = 0.4937 (`:36`, `:39`). The known-answer gate K
+passed (`:73`). The first-run `normalized_linear` numbers are invalid and must
+not be quoted (`PREREG_s8_p_begge.md:172-173`).
+
+**Category.** Positive for H1–H3, undecided for H4, as stated.
+
+**Limits stated.** "**Interpretation is Morten's.** … It contains no reading of
+what they mean" (`RESULTS_s8_p_begge.md:14-16`); not an exact reproduction of
+the paper (`:18-21`).
+
+**Origin flags.** None found.
+
+**Atlas node.** No node carries DOI 31348411. Nearest:
+`atlas:efc.grid_higgs@7cf802d5`.
+
+---
+
+## P7. MCP-05 V5: discrete Gauss law in Lean 4/Mathlib, 2026-12-11
+
+**Sources**
+
+| File | Last commit | sha256 |
+|---|---|---|
+| `reports/mcp05-discrete-gravity-robustness/lean/GaussLaw.lean` | `9b99ad48` | `a1a8faa7e3e5370c8e5282d56e98427978ad538b7c838b0beb5462c06e83769b` |
+| `reports/mcp05-discrete-gravity-robustness/lean/build.log` | `9b99ad48` | `9048a36233f2dfb6c78bfc197d80bee01020f915268652dd72eb25c85cef63ac` |
+| `reports/mcp05-discrete-gravity-robustness/lean/README.md` | `9b99ad48` | `926073eeed9f854f7c3667b21729c6af328b02240d3549152e60166c274fa85b` |
+
+First commit `32b6944c`.
+
+**Preregistration.** Not applicable (a proof).
+
+**Assumptions** (file header). Finite vertex set; symmetric weights (derived
+for both rules); symmetric adjacency (assumed); the equation holds exactly on
+S; w = 0 for non-neighbours.
+
+**Code versions.** Lean `v4.36.0` (commit `611c117b…`), Mathlib rev
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`; built 2026-12-11T12:39:50Z on
+arm64-apple-darwin.
+
+**Status as stated.** "Build completed successfully (18252 jobs)"
+(`build.log:12`); all six theorems depend only on `propext`,
+`Classical.choice` and `Quot.sound` (`build.log:4-9`). Checked locally. The
+README says this is **not** an ADR-141 verdict, because the pool's `lean` kind,
+the image and the independent kernel re-check are not built, "so the word
+'verifisert' does not apply" (`README.md:29-34`).
+
+**Category.** Positive as a local build. Not a verdict, as stated.
+
+**Limits stated** (`README.md:19-25`). Lean says nothing about whether a run
+satisfied the hypotheses, about gravity, or about `C ≈ 2.32` and
+`r_trans ∝ M^0.18`; V5 cannot distinguish the two discretisations or the
+interpolation function.
+
+**Origin flags.** None found.
+
+**Atlas node.** No node. The theorem is about the discrete operator of DOI
+31348411, which has no node.
+
+---
+
+## P8. MCP-05 pilot B1b: dust action and active FLRW, 2026-12-06
+
+**Sources**
+
+| File | Last commit | sha256 |
+|---|---|---|
+| `docs/notes/MCP-05/2026-12-06/B1B-STOV-FLRW-20261206.md` | `f36f2fd9` | `9f1445ce1052466c0600d35446168eb8b4834f5c74630000337397f275a72284` |
+
+Scripts, log and JSON are pinned in the directory's `SHA256SUMS`. Pinned source:
+`efc_weak_lensing_paper.tex:73-100` at `bbe78fc0`, with corrected equations
+(5′)/(6′) per `MCP05-BIANCHI-rev3-20261206.md` (`B1B-…md:4-5`).
+
+**Preregistration.** None stated.
+
+**Assumptions.** Dust is a conditional test fixture, not EFC ontology
+(`B1B-…md:7`). Units 8πG/3 = 1, ρ_c = 1, Γ(ρ) = Γ₀x^{3/2}/(1+x); κ_S = 1,
+κ_J = −1, γ = 0.5, m_S = 1, S₀ = 0.5, V₀ = 0.5, Γ₀ = 0.2, ρ_m(a=1) = 0.3
+(`:204-206`). The Hamilton constraint is imposed only at t₀ (`:200`).
+
+**Code versions.** sympy 1.14.0, numpy 2.5.5, scipy 1.18.1, Python 3.12
+(`B1B-…md:11`). Test log: 20 PASS, 0 FAIL.
+
+**Status as stated.** Directory README: "Result: negative, with a concrete
+contradiction; nothing here is settled." Five verdicts at `B1B-…md:17-23`; the
+fourth says a Q-exchange proposed earlier must be withdrawn; the fifth, marked
+measured, says the active FLRW branch does not close for `Σ ≠ 0`. The answer is
+negative with a named reason (`:25`). All six files `forelopig`.
+
+**Category.** Negative, as stated.
+
+**Limits stated.** Perturbations open; the λ-sector T_μν blocked on the owner;
+not proven that no other p exists (`:239-250`). Not a decision about A3, and
+not a claim that B1b is dead (`:256-260`).
+
+**Origin flags.** The pilot was proposed by GPT through the ADR-129 bridge and
+approved by Morten in triage (directory README). It ran on Morten's side.
+Whether a GPT-proposed, Morten-approved pilot may become an atlas proposal is
+for O7; listed here, held like P3.
+
+**Atlas node.** `atlas:efc.efc_background_engine@7cf802d5` (the background
+expansion, which the active FLRW branch concerns) and
+`atlas:efc.lensing_engine@7cf802d5` (the source is the weak-lensing paper).
+Both are candidates, not a choice.
+
+---
+
+## P9. MCP-05 deliverables, 2026-12-04
+
+**Sources**
+
+| File | Last commit | sha256 |
+|---|---|---|
+| `docs/notes/MCP-05/2026-12-04/README.md` | `7151644a` | `07476d6af867e825ff480cbaa332da3fcc2876d8634945b3555146af655a5791` |
+| `docs/notes/MCP-05/2026-12-04/SHA256SUMS` | `7151644a` | `7de4a1300cf8fec2183d4bf09a981192c5832b2f952fa786c720f4c609dba5d1` |
+| `docs/notes/MCP-05/2026-12-04/MCP05-E4-IMPLKONTROLL-STATUS-20261204.md` | `7151644a` | `dd39d4635f529841485b044d614aa8771c079e5acca1e5dc8d0f809f2b550130` |
+| `docs/notes/MCP-05/2026-12-04/MCP05-P0b-FROZEN-20261204.md` | `7151644a` | `94e10fe20529ab27c0407af0688eaf019fbf400093f3ba3eb5c059718b127fb7` |
+| `docs/notes/MCP-05/2026-12-04/MCP05-P0c-FROZEN-20261204.md` | `7151644a` | `123454403ec095124e748cd4732b2fbbc46464b0e13839e885cacf587794a37c` |
+
+Ingested 2026-12-04T20:43:05Z, card `t_16b31076`.
+
+**Preregistration.** None stated.
+
+**Assumptions.** E4 starts from the printed lattice dispersion in DOI
+31941465 §3.2 eq. (7) (`MCP05-E4-…md:12-30`).
+
+**Code versions.** The E4 run could not be executed: pytest and scipy were
+unavailable in the agent's environment (`MCP05-E4-…md`, Part B).
+
+**Status as stated.** README: "Status: working material. 32 of 34 files are
+`forelopig` and must not be cited as a settled result." Only P0b and P0c are
+settled, and settled means only that they are closed and frozen as research
+steps, "not a claim about EFC physics". E4: "E4.2 is reached. The result is
+negative" *(tr.)*, and "not verified as a solution of both declared
+equations, and not a physical EFC result" *(tr.)*.
+
+**Category.** Negative for E4.2; P0b and P0c frozen as steps; the rest
+provisional (undecided).
+
+**Limits stated.** No DOI, Figshare record, ledger entry or public page is
+created or changed (README).
+
+**Origin flags.** None found in the files read.
+
+**Atlas node.** No node carries DOI 31941465. Nearest:
+`atlas:efc.grid_mikro_engine@7cf802d5` (grid-mode microphysics, DOIs
+31942821/31942800), named only as nearest.
+
+---
+
+## P10. ADR-142 D6 calibration round 1, 2026-12-11
+
+This and the next two results live in supertedai/Hetzner and its action
+ledger, not in this repo. They are included because Hetzner #2170 §4 lists
+them as what the engines learned this month.
+
+**Sources.** Action ledger `/opt/opus-ledger/actions.jsonl` on Hermes:
+`2026-12-11T10:06:33Z` (commitment sha256
+`06b9754f5c5d6825c7295cc8b4ca4a4078ce86f42029a2b1471a45338721ad79` before
+ordering) and `2026-12-11T10:22:19Z` (result). Card `t_482b0e29`. Answer key:
+this repo's `reports/mcp01-tdl/fase11/out/p3.json`.
+
+**Preregistration.** The commitment above, made before the order, recomputed
+and matching after.
+
+**Assumptions.** Pool job `tdl11_fluks` with `nmin=21 nmax=31 a0=2.0`, ordered
+as morten, no GPT.
+
+**Code versions.** Pool job `6e42060334f8` on mini14, EFC `9488bc41`, exit 0,
+306 s, result sha256 `6834ed06…`.
+
+**Status as stated.** 8 of 8 rows within 2e-8 of `p3.json`, 5 of 5 P3 verdicts
+equal; "the prediction holds" *(tr.)*. One miss: `j_sha256` 0 of 8 bit-equal,
+so the answer key must be compared with a tolerance, not by hash.
+
+**Category.** Positive, as a reproduction.
+
+**Limits stated** (Hetzner #2170 §4). A reproduction: it shows that the loop
+can commit, order, compute and settle against a known answer, not that
+anything new was learned.
+
+**Origin flags.** None (ordered as morten, no GPT, as the ledger says).
+
+**Atlas node.** None of its own: it reproduces P2's P3 rows, so it would sit
+with P2.
+
+---
+
+## P11. ADR-139 D6 `tdl_trening`, 2026-12-11
+
+**Sources.** supertedai/Hetzner `adr/ADR-139-autonom-topologisk-dyplaering.md`
+at Hetzner `origin/main` `6049d879e`, last commit `88b2bf376`, sha256
+`70de2f0a5ff4d07779a5fe781dd19ff91ef091b6d517088fe4431bf1e755fd74`, lines
+410-414. Card `t_c3b609e9`.
+
+**Assumptions.** A synthetic b1 classification task with the answer known by
+construction; about 54 test examples; three seeds with default parameters.
+
+**Code versions.** Measured on `.13`; the torch-dependent test is skipped in CI
+and run there (`ADR-139:415-416`).
+
+**Status as stated.** SCNN 98–100 %, spectrum 100 %, baseline 91–100 %: "**no
+measurable difference** between topology and geometry on this task yet"
+*(tr.)* (`ADR-139:410-414`). Warm start on an unseen seed: 100 % before
+training against 33 % cold.
+
+**Category.** Undecided, as stated ("not yet").
+
+**Limits stated** (Hetzner #2170 §4). The task has no EFC or atlas content.
+
+**Origin flags.** The ledger entry for the pool run (`2026-12-11T08:54:43Z`)
+includes seed 12, which was GPT-ordered. This entry rests only on the ADR-139
+measurement on `.13`, not on that ledger line.
+
+**Atlas node.** No node. If it belongs anywhere, it is a self-model node for
+the TDL engine (O11 in the Hetzner plan), which does not exist.
+
+---
+
+## P12. ADR-083 GNN phase 1 re-measurement, 2026-12-10
+
+**Sources.** supertedai/Hetzner `adr/ADR-083-gnn-motoren.md` at `6049d879e`,
+last commit `8ca9efcdd`, sha256
+`c835b30421470fbd106e00ac47bf99d0b0ec7b7fec175531d6cfbc9db45d426e`, lines
+1108-1120. Ledger `2026-12-10T21:46:42Z`, trace `gnn-fase1-remaal`, card
+`t_ca4588ba`.
+
+**Assumptions.** Read-only against `hindsight-postgres` on `.12`, with the same
+instrument as in September (`hermes-opus/gnn/fase1_maaling.py`).
+
+**Status as stated.** 1 233 543 memory units, 113 782 `caused_by` edges, of
+which **0** cross documents (unchanged from 0 of 56 857 in September).
+
+**Category.** Negative, about the data: the graph does not carry the signal the
+GNN was meant to learn from. No training was run.
+
+**Origin flags.** None.
+
+**Atlas node.** No node. Self-model (O11), as P11.
+
+---
+
+## P13. TDL phase 1.2: undecided, in progress
+
+This entry is **not a proposal**. It records what stands, so that nobody reads
+its absence as an outcome.
+
+**Sources in this repo.**
+
+| File | Last commit | sha256 |
+|---|---|---|
+| `reports/mcp01-tdl/fase12/PREREG_fase12.md` | `51076ba6` | `db21ee71f8342b39bcfaf78faf9ee53cd73e4bcde55e491a43b17d888f128578` |
+| `reports/mcp01-tdl/fase12/analyse_fase12.py` | `7424fed3` | `221f3fae747591274976aa5f880cdb2001fdb52f8485fc4d321d345df290a44c` |
+| `reports/mcp01-tdl/pool_fluks12.py` | `7424fed3` | `acb46b04e921cefcdc8a6b8f5c8192314283383172405c0b40dc3b411218bb26` |
+
+The preregistration was locked on 2026-12-10 on Morten's word
+(`PREREG_fase12.md:6-9`, commit `51076ba6`). The job `tdl12_fluks` has a 4 h
+timeout from `e2167130`.
+
+**The analysis is not in this repo.** It was written on Hermes at
+`/opt/agent-work/tdl12-eps/analyse/` on 2026-12-11T18:45Z by the committed
+`analyse_fase12.py` (sha256 above, matching the analysis file's own footer):
+
+| File on Hermes | sha256 |
+|---|---|
+| `analyse_fase12.md` | `524a3cec5237b5ac4feae68a4d52a30471612078efd468d1784021830545f27a` |
+| `analyse_fase12.json` | `9f62a8b47c9b8bbc1539df20c21f2791389118547352165d52d4ca56cd71f4e1` |
+
+What that analysis says, quoted from its §4 and its run line, with no reading
+added:
+
+* The control (centred arms, PREREG §4.1): `FEILET` (failed). One centred arm
+  is `KONSTANT`; per §4.1 the dipole verdicts are therefore not read as
+  findings.
+* It was computed on 13 of 17 pool rows. The four missing rows are all box
+  rows at N = 61 (centred edge, centred face, dipole edge, dipole face). They
+  timed out at 6600 s twice.
+* Per PREREG §3.6 the box rows get no verdict; they extend the table and are
+  descriptive. A third order for the four N = 61 box rows, with the 4 h
+  timeout, is outside PREREG §6 and descriptive only (commit `e2167130`; ledger
+  `2026-12-11T22:56:44Z`, card `t_6f7ae030`).
+
+**Category.** Undecided, in progress. The analysis file uses verdict words for
+individual predictions; this document does not carry them forward, because the
+phase is not finished and its report is not written.
+
+**Atlas node.** None proposed.
+
+---
+
+## What Morten is asked
+
+For each of P1–P12: accept as an atlas proposal, amend, or reject. For P3 and
+P8: first, whether a GPT-originated or GPT-proposed result may become a
+proposal at all (O7). For the three DOIs without a node: whether the atlas
+should get a node for them, and if so, what it holds. Nothing in this document
+changes until he says so.
+
+## How to check the hashes
+
+From the repository root at `7cf802d5`:
+
+```
+shasum -a 256 \
+  reports/mcp01-tdl/RAPPORT_fase11.md \
+  reports/mcp01-tdl/fase11/PREREG_fase11.md \
+  pipelines/efc/native_v2_graph/reconciliation/REPORT.md \
+  reports/mcp05-discrete-gravity-robustness/REPORT.md \
+  reports/mcp05-discrete-gravity-robustness/RESULTS_s8_p_begge.md \
+  reports/mcp01-tdl/fase12/PREREG_fase12.md \
+  schema/regime_nodes.jsonld
+```
+
+The output must match the tables above. The Hermes-side files (P10–P13) are
+checked on Hermes.
