@@ -155,3 +155,23 @@ with `h`, because Morten asked for the same series). Three arms:
 
 H1–H4 are unchanged. Part P is **not** given a new hypothesis. It is
 reported, and interpretation is Morten's.
+
+## Amendment A3, 2026-12-11, written after the first S8c run: a script error, corrected
+
+In the first S8c run (A2) the control arm `normalized_linear` was given
+`ρ·h¹`. `ARMS` in `s8c_kjent_svar.py` set the extra power on the source to
+`1`, where `0` was intended, because `normalized` already carries `h²` inside
+`solve_field`. The arm therefore solved for the mass `M·h` and not `M`. The
+measured Gauss flux shows it: `flux/(4πGM) = −0.125 = −h` at `h = 0.125`,
+where the other arms give `−1.000`. That is the same check as the Lean
+theorem `gauss_law_normalized`. This is exactly the error Morten's
+clarification warned against («h² brukes én gang»).
+
+The run is kept as it was:
+`results_s8c_A2_feil_normalized_hpow1.json` and `.log`. Its numbers for
+`normalized_linear` (P and C) are **invalid** and must not be quoted. Part K
+(known answer, which does not go through `ARMS`) and the arms `published` and
+`published_raw` were not affected: their fluxes are `−1.000` and `4πGM/h²`.
+The correction is the single digit in `ARMS`. Nothing else is changed, and the
+whole of S8c is re-run. From now on every result table also reports
+`flux/(4πGM)`, so an error like this is visible.

@@ -29,8 +29,9 @@ import aqual3d as A
 import common as C
 from s8_p_begge import fit
 
-ARMS = (("normalized_linear", "normalized", 1), ("published", "published", 2),
-        ("published_raw", "published", 0))   # (name, rule, h-power on rho)
+ARMS = (("normalized_linear", "normalized", 0), ("published", "published", 2),
+        ("published_raw", "published", 0))   # (name, rule, extra h-power on rho;
+#  normalized already has h^2 inside solve_field, so its extra power is 0 - A3)
 
 
 def run(N, h, M, a0, radii, r_bc, dr_frac, rule, hpow, initial):
@@ -103,7 +104,8 @@ def main():
             nc = sum(1 for c in cases if not c["converged"])
             print(f"P {name:18s} h={h:<6g} p={f['p']:.4f} SE={f['se']:.4f} "
                   f"scatter={f['scatter']:.4f} n={f['n']} nan={nan} "
-                  f"unconverged={nc}", flush=True)
+                  f"unconverged={nc} flux={cases[0]['rows'][0]['flux_over_4piGM']:+.4f}",
+                  flush=True)
 
     # ---- Part C: C(10 r_M), S1a config, three arms
     for name, rule, hp in ARMS:
@@ -114,12 +116,14 @@ def main():
             row = next((r for r in case["rows"] if r["r"] == 1.0), None)
             c = row["C_meas"] if row else float("nan")
             c6 = row["C_six"] if row else float("nan")
-            out["C"][f"{name}_h{h:g}"] = {"C": c, "C_six": c6,
+            fl = row["flux_over_4piGM"] if row else float("nan")
+            out["C"][f"{name}_h{h:g}"] = {"C": c, "C_six": c6, "flux_over_4piGM": fl,
                                           "residual": case["residual"],
                                           "converged": case["converged"],
                                           "iters": case["iters"]}
             print(f"C {name:18s} h={h:<6g} C(10rM)={c:.5f} C_six={c6:.5f} "
-                  f"res={case['residual']:.1e} conv={case['converged']}", flush=True)
+                  f"res={case['residual']:.1e} conv={case['converged']} flux={fl:+.4f}",
+                  flush=True)
 
     out["seconds_total"] = round(time.time() - t0, 1)
     C.dump("results_s8c_kjent_svar.json", out)
