@@ -32,7 +32,7 @@ Each proposal has the same fields:
 | Assumptions | what the result itself states it assumed |
 | Code versions | scripts, commits, library versions and pool jobs, as recorded |
 | Status as stated | the result's own verdict words, with file and line |
-| Category | positive, negative or undecided. This is a sorting aid only. Where the result uses one of those words, it is copied. Otherwise the rule is mechanical: a verdict of PASS, ACCEPT or "holds" is positive; FALSIFISERT, REJECT, "not reproduced", "contradicted" or "negative" is negative; anything else (uavklart, UNRESOLVED, BLOCKED, undecided, provisional measurement) is undecided |
+| Category | positive, negative, undecided, or *measurement, no verdict*. This is a sorting aid only. Where the result uses one of those words, it is copied. Otherwise the rule is mechanical: a verdict of PASS, ACCEPT or "holds" is positive; FALSIFISERT, REJECT, "not reproduced", "not supported", "contradicted" or "negative" is negative; uavklart, UNRESOLVED, BLOCKED, REVISE or undecided is undecided; a result that reports a count, a build or a reproduction without a verdict word of its own is *measurement, no verdict*, with its own words quoted |
 | Limits stated | what the result says it does not show |
 | Origin flags | GPT involvement, and anything else Morten needs before he reads the content |
 | Atlas node | the node or nodes it would touch, as `atlas:<node-id>@<efc-sha>`, or "no node" |
@@ -74,18 +74,18 @@ inherits that.
 
 | # | Result | Date | Category, as stated | Would touch |
 |---|---|---|---|---|
-| P1 | TDL phase 1 (MCP-01/02) | 2026-12-08 | mixed: 2 accepted, 4 expectations rejected, 1 blocked | no node; nearest `efc.grid_higgs` |
+| P1 | TDL phase 1 (MCP-01/02) | 2026-12-08 | mixed: 2 accepted, 4 expectations rejected, 1 blocked. GPT sources, held | no node; nearest `efc.grid_higgs` |
 | P2 | TDL phase 1.1 (MCP-01/02) | 2026-12-08 to 12-11 | mixed: 4 predictions falsified (one partly), 7 passed, residual undecided | no node; nearest `efc.grid_higgs`, `efc.grid_mikrofysikk` |
 | P3 | MCP-01/02 T1–T4 independent check | 2026-12-08 | mostly positive (`ACCEPT`), three `REVISE`, one part `REJECT` | no node identified |
 | P4 | MCP-02 reconciliation, DOI 31348411 vs KT6 | 2026-12-03/04 | undecided (`NUMERICALLY VERIFIED / UNRESOLVED`), with one negative part | no node; nearest `efc.grid_higgs`, `obs.rar` |
 | P5 | MCP-05 robustness of C and the exponent 0.18 | 2026-12-04/05 | negative (not reproduced) | no node; nearest `efc.grid_higgs`, `obs.rar` |
 | P6 | MCP-05 S8: the exponent p for both operators | 2026-12-11 | positive for H1–H3 (`holds`), undecided for H4 | no node; nearest `efc.grid_higgs` |
-| P7 | MCP-05 V5: discrete Gauss law in Lean 4 | 2026-12-11 | positive as a local build, explicitly not a verdict | no node |
+| P7 | MCP-05 V5: discrete Gauss law in Lean 4 | 2026-12-11 | measurement, no verdict (local build; "not an ADR-141 verdict") | no node |
 | P8 | MCP-05 pilot B1b: dust action and active FLRW | 2026-12-06 | negative, as the result says | `efc.efc_background_engine`, `efc.lensing_engine` |
-| P9 | MCP-05 deliverables 2026-12-04 | 2026-12-04 | E4.2 negative; P0b and P0c frozen as research steps; rest provisional | no node (DOI 31941465 not carried) |
-| P10 | ADR-142 D6 calibration round 1 | 2026-12-11 | positive as a reproduction | no node; same object as P2 |
+| P9 | MCP-05 deliverables 2026-12-04 | 2026-12-04 | E4.2 negative (analytic); part B code findings; P0b and P0c frozen as research steps; rest provisional | no node for DOI 31941465; part B: `efc.efc_background_engine` |
+| P10 | ADR-142 D6 calibration round 1 | 2026-12-11 | positive, as stated ("the prediction holds"), a reproduction | no node; same object as P2 |
 | P11 | ADR-139 D6 `tdl_trening` | 2026-12-11 | undecided ("no measurable difference") | no node (self-model, O11) |
-| P12 | ADR-083 GNN phase 1 re-measurement | 2026-12-10 | negative about the data | no node (self-model, O11) |
+| P12 | ADR-083 GNN phase 1 re-measurement | 2026-12-10 | measurement, no verdict word (0 of 113 782; "not a training basis") | no node (self-model, O11) |
 | P13 | TDL phase 1.2 | in progress | **undecided, in progress** | none proposed |
 
 Not proposed, and why:
@@ -95,6 +95,9 @@ Not proposed, and why:
   are in the repo. No result row or verdict is committed. The
   `sparc_killtest` manifest entry states a known answer to reproduce, not a
   new result. There is nothing to propose until a result exists.
+* **Maintenance, not results:** the WordPress DOI drift audit (`fba77750`) and
+  the EFC-R-SPARC case-collision fix (`554d0e0a`). They change no research
+  result.
 * **ADR-EFC-EVIDENCE-STATUS-FRAMEWORK-2026-12-02.** It is a classification
   framework, not a result. Its own status is "Proposed, pre-implementation"
   and its closeout says "Not closed" until Morten accepts, amends or rejects it
@@ -140,7 +143,13 @@ circulation, that cells are needed, that Betti numbers are stable, or that the
 coexact share is physical (`RAPPORT.md:351-362`). `VERIFIED` is not used
 (`:372`).
 
-**Origin flags.** None found.
+**Origin flags.** The preregistration pins two GPT documents from the efc bank
+among its sources: "EFC-bank (GPT, moment/celle)" `f47a552a-…` and "EFC-bank
+(GPT, syntese)" `db1ca85b-…` (`PREREG.md:241-242`). `f47a552a` is the same
+document that P3 cites as its GPT mandate. The report's overall verdict is
+addressed to a GPT review (`RAPPORT.md:25`). Like P3 and P8, this entry is
+**held** until Morten decides under O7 whether such a result may become a
+proposal.
 
 **Atlas node.** No node carries the Graph-AQUAL operator (see "The atlas this
 was read against"). Nearest: `atlas:efc.grid_higgs@7cf802d5`. The
@@ -234,7 +243,10 @@ about EFC" *(tr.)* (`:254-255`).
 
 Both belong to whoever next edits the report. This PR does not touch them.
 
-**Origin flags.** None found.
+**Origin flags.** Neither `PREREG_fase11.md` nor `RAPPORT_fase11.md` names a GPT
+source or a GPT review. Phase 1.1 builds on phase 1, whose preregistration
+does (P1). Whether P2 inherits P1's flag is part of the same O7 decision; this
+document does not settle it.
 
 **Atlas node.** No node carries the operator. Nearest:
 `atlas:efc.grid_higgs@7cf802d5` (gravity in the Grid-Higgs frame) and
@@ -322,7 +334,7 @@ KT2 producer `63ce0de8`; KT6 producer PR #657 merge `25d29435`
 (`REPORT.md:7-16`). Three resolutions only, no continuum extrapolation.
 
 **Code versions.** `/opt/venvs/t_123ed6d9`, Python 3.12.13, numpy 2.5.3, scipy
-1.18.1; 15 tests passed (`REPORT.md:698`). Run window 2026-12-03T19:52:16Z to
+1.18.1 (`REPORT.md:698`); 15 tests passed (`:702`). Run window 2026-12-03T19:52:16Z to
 20:12:54Z.
 
 **Status as stated.**
@@ -337,7 +349,8 @@ KT2 producer `63ce0de8`; KT6 producer PR #657 merge `25d29435`
   `NUMERICALLY VERIFIED / UNRESOLVED`, "one prospective point, not a general
   derivation, not physical validation" (`:473-488`).
 * Gate A against the published table fails for the sphere at N = 21 and 31,
-  called a pre-existing code-vs-paper-table discrepancy (`:385`).
+  called a "pre-existing code-vs-paper-table discrepancy, not a reproduction
+  failure" (`:385`).
 * Continuum limit `UNRESOLVED`; empirical validation `NOT ASSESSED`
   (`:634-641`).
 * Owner decision pending: "This report does not merge and does not close
@@ -401,7 +414,7 @@ Spherical Dirichlet boundary; CG with Picard/Anderson (depth 8);
 * After the independent review (`gpt-6-luna`, `BLOCK` 0.97, `:541`): "The three
   headline conclusions are unchanged" (`:564-570`).
 
-**Category.** Negative, as stated, for the exponent and for P1 and P2.
+**Category.** Negative, as stated, for the exponent ("not reproduced"), sealed P1 ("not supported") and sealed P2 ("contradicted"). Sealed P3: undecided by the rule ("definitional, not predictive").
 
 **Limits stated** (`REPORT.md:454-467`). Nothing about the physical mechanism
 of MOND, EFC's `μ(a)` or cosmology; not a replay of the paper's code; the
@@ -502,7 +515,7 @@ README says this is **not** an ADR-141 verdict, because the pool's `lean` kind,
 the image and the independent kernel re-check are not built, "so the word
 'verifisert' does not apply" (`README.md:29-34`).
 
-**Category.** Positive as a local build. Not a verdict, as stated.
+**Category.** Measurement, no verdict: the build succeeded, and the README says in its own words that this is not a verdict.
 
 **Limits stated** (`README.md:19-25`). Lean says nothing about whether a run
 satisfied the hypotheses, about gravity, or about `C ≈ 2.32` and
@@ -578,20 +591,26 @@ Ingested 2026-12-04T20:43:05Z, card `t_16b31076`.
 
 **Preregistration.** None stated.
 
-**Assumptions.** E4 starts from the printed lattice dispersion in DOI
-31941465 §3.2 eq. (7) (`MCP05-E4-…md:12-30`).
+**Assumptions.** The status file has two parts. Part A (E4.2) is analytic: it
+starts from the printed lattice dispersion in DOI 31941465 §3.2 eq. (7)
+(`MCP05-E4-…md:9-30`). Part B is an implementation check of
+`efc_inference/engine/efc_background.py` (`:71` onwards).
 
-**Code versions.** The E4 run could not be executed: pytest and scipy were
-unavailable in the agent's environment (`MCP05-E4-…md`, Part B).
+**Code versions.** None recorded for E4.2, which is a derivation. Part B: the
+Γ-sensitivity run (card `t_223c16c5`) could not be executed, because pytest and
+scipy were unavailable in the agent's environment (`:125`).
 
 **Status as stated.** README: "Status: working material. 32 of 34 files are
 `forelopig` and must not be cited as a settled result." Only P0b and P0c are
 settled, and settled means only that they are closed and frozen as research
-steps, "not a claim about EFC physics". E4: "E4.2 is reached. The result is
-negative" *(tr.)*, and "not verified as a solution of both declared
-equations, and not a physical EFC result" *(tr.)*.
+steps, "not a claim about EFC physics". Part A: "E4.2 is reached. The result is
+negative" *(tr.)* (`MCP05-E4-…md:9`). Part B, about the code, not about E4.2:
+suitable for a code-level sensitivity study of its own ODE system with named
+caveats, "not verified as a solution of both declared equations, and not a
+physical EFC result" *(tr.)* (`:123`).
 
-**Category.** Negative for E4.2; P0b and P0c frozen as steps; the rest
+**Category.** Negative for E4.2, as stated. Part B: undecided by the rule (a
+qualified suitability verdict on code). P0b and P0c frozen as steps; the rest
 provisional (undecided).
 
 **Limits stated.** No DOI, Figshare record, ledger entry or public page is
@@ -599,9 +618,11 @@ created or changed (README).
 
 **Origin flags.** None found in the files read.
 
-**Atlas node.** No node carries DOI 31941465. Nearest:
+**Atlas node.** E4.2: no node carries DOI 31941465. Nearest:
 `atlas:efc.grid_mikro_engine@7cf802d5` (grid-mode microphysics, DOIs
-31942821/31942800), named only as nearest.
+31942821/31942800), named only as nearest. Part B concerns the code behind
+`atlas:efc.efc_background_engine@7cf802d5` (the node's engine is
+`efc_background`).
 
 ---
 
@@ -630,7 +651,7 @@ as morten, no GPT.
 equal; "the prediction holds" *(tr.)*. One miss: `j_sha256` 0 of 8 bit-equal,
 so the answer key must be compared with a tolerance, not by hash.
 
-**Category.** Positive, as a reproduction.
+**Category.** Positive, as stated ("the prediction holds"). The result is a reproduction.
 
 **Limits stated** (Hetzner #2170 §4). A reproduction: it shows that the loop
 can commit, order, compute and settle against a known answer, not that
@@ -688,8 +709,10 @@ instrument as in September (`hermes-opus/gnn/fase1_maaling.py`).
 **Status as stated.** 1 233 543 memory units, 113 782 `caused_by` edges, of
 which **0** cross documents (unchanged from 0 of 56 857 in September).
 
-**Category.** Negative, about the data: the graph does not carry the signal the
-GNN was meant to learn from. No training was run.
+**Category.** Measurement, no verdict word. The ADR's own words: the verdict
+from §17.5 stands; the Hindsight graph has no explicit, evaluated relations
+between findings, and "is not a training basis for GNN" *(tr.)*
+(`ADR-083:1126-1128`). No training was run.
 
 **Origin flags.** None.
 
@@ -723,23 +746,34 @@ timeout from `e2167130`.
 | `analyse_fase12.md` | `524a3cec5237b5ac4feae68a4d52a30471612078efd468d1784021830545f27a` |
 | `analyse_fase12.json` | `9f62a8b47c9b8bbc1539df20c21f2791389118547352165d52d4ca56cd71f4e1` |
 
-What that analysis says, quoted from its §4 and its run line, with no reading
-added:
+What the analysis says, from `analyse_fase12.md`, with no reading added. Its
+§1 prediction table, verbatim tokens:
 
-* The control (centred arms, PREREG §4.1): `FEILET` (failed). One centred arm
-  is `KONSTANT`; per §4.1 the dipole verdicts are therefore not read as
-  findings.
-* It was computed on 13 of 17 pool rows. The four missing rows are all box
-  rows at N = 61 (centred edge, centred face, dipole edge, dipole face). They
-  timed out at 6600 s twice.
+| Q | Prediction (tr.) | Outcome as written |
+|---|---|---|
+| Q1 | centred, both operators: not `KONSTANT` | `falsifisert`; centred edge `KONSTANT`; centred face not tested (`UAVKLART`, §4.2 guard) |
+| Q2 | dipole, both operators: not null-compatible | not read: the control failed (§4.1) |
+| Q3 | no arm needs DROPP-21 or gets MODELLBRUDD (a premise) | `bekreftet` (confirmed) |
+
+Its §4: the control (centred arms, PREREG §4.1) `FEILET` (failed). One centred
+arm is `KONSTANT`; per §4.1 the dipole verdicts are therefore not read as
+findings.
+
+From the run state on Hermes, not from the analysis file: the pool directory
+`/opt/agent-work/tdl12-eps/pool/` holds 13 result rows of the 17 ordered, and
+the run log (`analyse.log`) records the analysis as finished on 13 of 17. The
+four missing rows are all box rows at N = 61 (centred edge, centred face,
+dipole edge, dipole face). `pool_feilet/` holds eight records for them, each a
+timeout after 6600 s, two per row.
 * Per PREREG §3.6 the box rows get no verdict; they extend the table and are
   descriptive. A third order for the four N = 61 box rows, with the 4 h
   timeout, is outside PREREG §6 and descriptive only (commit `e2167130`; ledger
   `2026-12-11T22:56:44Z`, card `t_6f7ae030`).
 
-**Category.** Undecided, in progress. The analysis file uses verdict words for
-individual predictions; this document does not carry them forward, because the
-phase is not finished and its report is not written.
+**Category.** Undecided, in progress. The verdict words above are the
+analysis file's, quoted so that nothing is hidden. They are not carried into a
+proposal, because the phase is not finished, the box rows are outstanding,
+and no report is written.
 
 **Atlas node.** None proposed.
 
@@ -747,8 +781,8 @@ phase is not finished and its report is not written.
 
 ## What Morten is asked
 
-For each of P1–P12: accept as an atlas proposal, amend, or reject. For P3 and
-P8: first, whether a GPT-originated or GPT-proposed result may become a
+For each of P1–P12: accept as an atlas proposal, amend, or reject. For P1, P3 and
+P8 (and P2, if it inherits P1's flag): first, whether a GPT-originated or GPT-proposed result may become a
 proposal at all (O7). For the three DOIs without a node: whether the atlas
 should get a node for them, and if so, what it holds. Nothing in this document
 changes until he says so.
