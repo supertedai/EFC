@@ -100,12 +100,12 @@
       ],
       "krever": ["numpy", "scipy"],
       "parametre": {
-        "N": {"type": "valg", "valg": ["21", "31", "41", "51", "61"], "standard": "41"},
+        "n": {"type": "int", "min": 21, "max": 61, "standard": 41},
         "source": {"type": "valg", "valg": ["centred", "dipole"], "standard": "centred"},
         "mode": {"type": "valg", "valg": ["edge", "face"], "standard": "edge"},
         "domene": {"type": "valg", "valg": ["kule", "boks"], "standard": "kule"}
       },
-      "argv": ["--N", "{N}", "--source", "{source}", "--mode", "{mode}", "--domene", "{domene}",
+      "argv": ["--N", "{n}", "--source", "{source}", "--mode", "{mode}", "--domene", "{domene}",
                "--R", "9.0", "--tol", "1e-4"],
       "tidsavbrudd_s": 6600
     }
