@@ -116,3 +116,42 @@ the edge weight against the face weight. It is **not** an exact reproduction of
 the paper. The paper's solver is not shipped, and its numerical setting for
 KT3 is not stated. `published_raw` is the closest reading of the written
 equation, and it is not a reproduction either.
+
+## Amendment A2, 2026-12-11, written while S8 was running and before any of its output was read
+
+Morten's word: «Mål p for artikkelens egen operator i K3». He asks for the same
+refinement series as the robustness study, `p` with an uncertainty for each
+step, `C(10 r_M)` reported next to `normalized`, and a known-answer check
+first. Script: `s8c_kjent_svar.py`.
+
+**K, known answer (gate).** `s6c` and `S1a` are replayed with
+`rule="normalized"` exactly as the study ran them (`C.solve_case`, analytic
+warm start). Gate: `|p − p_s6c| ≤ 0.001` at each `h` (`0.5299 / 0.5059 /
+0.5015`), and `|C(10 r_M) − C_S1a| ≤ 0.0005` (`0.92506 / 0.96883 / 0.99621`).
+If the gate fails, P and C are still reported, marked **not trusted**, and
+nothing is tuned to make the gate pass.
+
+**P.** The s6c grid (`L = 6`, `R_bc = 3`, `h = 0.5, 0.25, 0.125`, the s6c masses
+for each `h`, i.e. **including** the s6c confound that the mass range changes
+with `h`, because Morten asked for the same series). Three arms:
+`published` (`ρh²`, «lås begge»), `published_raw` (eq. 6 as written) and a
+`normalized` control. All three start linear. For each `h` the report gives
+`p`, `SE(p)`, `scatter`, `n`, and the number of NaN and unconverged rows.
+
+**C.** S1a (`R_bc = 4`, `M = 0.01`, `a₀ = 1`, `r_M = 0.1`): `C` at `r = 1.0 =
+10 r_M`, for the same three arms at all three `h`.
+
+**Choices the paper does not fix** (written down because the operator is
+"as specified"):
+
+* Boundary: spherical Dirichlet. The paper's `"open"` has no solution, which
+  is a Lean theorem in PR #744.
+* Source: a point mass on one node, `Σρh³ = M`.
+* `g`: centred gradient, with the six-neighbour value reported next to it.
+* `r_trans`: log-log interpolation where the shell mean equals `a₀`.
+* Shell width: `±0.1 r`, minimum `0.6h`.
+* Solver: Anderson, `tol 1e-9` relative, `maxiter 200`.
+* Units: `a = h` in eq. (4).
+
+H1–H4 are unchanged. Part P is **not** given a new hypothesis. It is
+reported, and interpretation is Morten's.
