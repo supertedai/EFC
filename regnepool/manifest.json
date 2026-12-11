@@ -16,14 +16,20 @@
         "reports/mcp05-discrete-gravity-robustness/s4b_p_convergence.py",
         "reports/mcp05-discrete-gravity-robustness/s6c_fine.py",
         "reports/mcp05-discrete-gravity-robustness/s6d_record.py",
-        "reports/mcp05-discrete-gravity-robustness/s7_scale.py"
+        "reports/mcp05-discrete-gravity-robustness/s7_scale.py",
+        "reports/mcp05-discrete-gravity-robustness/s8_p_begge.py",
+        "reports/mcp05-discrete-gravity-robustness/s8b_p_raw.py",
+        "reports/mcp05-discrete-gravity-robustness/s8c_kjent_svar.py",
+        "reports/mcp05-discrete-gravity-robustness/results_s6c_fine.json",
+        "reports/mcp05-discrete-gravity-robustness/results_s1_s2.json"
       ],
       "krever": ["numpy", "scipy"],
       "parametre": {
         "trinn": {
           "type": "valg",
           "valg": ["validate", "s1_s2", "s2c_fixed_h", "s3_bc_source", "s3b_p_variants",
-                   "s4_convergence", "s4b_p_convergence", "s6c_fine", "s6d_record", "s7_scale"],
+                   "s4_convergence", "s4b_p_convergence", "s6c_fine", "s6d_record", "s7_scale",
+                   "s8_p_begge", "s8b_p_raw", "s8c_kjent_svar"],
           "standard": "validate"
         }
       },

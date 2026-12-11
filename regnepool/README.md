@@ -21,7 +21,7 @@ Rules the pool enforces, so you do not have to remember them:
 - The result is the tail of stdout plus one `RESULTAT_JSON {...}` line.
   The line is written by Python's `json`, so a `NaN` in a result stays a bare
   `NaN`: the pool reads it, but a strict JSON reader (jq, `JSON.parse`) does
-  not. Three MCP-05 stages (s3b, s6d, s6c) have such values.
+  not. Six MCP-05 stages (s3b, s6d, s6c, s8, s8b, s8c) have such values.
 
 Order a job from either Hermes door:
 
