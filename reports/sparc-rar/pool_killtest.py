@@ -25,6 +25,7 @@ import os
 import time
 
 import numpy as np
+import scipy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -93,6 +94,7 @@ def main() -> dict:
     row = {"job": "sparc_killtest",
            "script_sha256": sha256(os.path.abspath(__file__)),
            "data_sha256": {"kurver": sha256(RC_PATH), "killtest_skript": sha256(KT_SCRIPT)},
+           "versjoner": {"numpy": np.__version__, "scipy": scipy.__version__},
            "resultat": kjoer(last_kt())}
     row["seconds"] = round(time.time() - t0, 1)
     print("RESULTAT_JSON " + json.dumps(row, allow_nan=False), flush=True)

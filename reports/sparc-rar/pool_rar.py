@@ -156,10 +156,19 @@ def baryonregime_av(c: dict, prereg: dict) -> str:
     return "TRANSITION" if m < hoey * prereg["g_ref"] else "LATENT"
 
 
+# The definition behind regime_baryon.json, pinned in code so the file
+# cannot be redefined together with its map and still pass.
+BARYON_DEFINISJON = {"ydisk": 0.5, "ybul": 0.7, "g_ref": 2.51e-10,
+                     "grenser_i_g_ref": [0.1, 1.0]}
+
+
 def les_baryonregimer(kurver: dict, path: str = BARYON_PREREG) -> dict:
-    """The pre-registered map, after checking that the data reproduce it."""
+    """The pre-registered map, after checking its definition against the code
+    and that the data reproduce it."""
     with open(path) as f:
         prereg = json.load(f)
+    if {k: prereg.get(k) for k in BARYON_DEFINISJON} != BARYON_DEFINISJON:
+        raise SystemExit("regime_baryon.json har en annen definisjon enn BARYON_DEFINISJON")
     beregnet = {n: baryonregime_av(c, prereg) for n, c in kurver.items()}
     if beregnet != prereg["per_galakse"]:
         raise SystemExit("regime_baryon.json stemmer ikke med dataene")
@@ -373,6 +382,8 @@ def main(argv=None):
         test_h = "b" if tren_h == "a" else "a"
         tnavn = velg(kurver, katalog, regimer, a.utvalg, a.regime, test_h)
         tg, ty, tsy, _, tdropp = punkter(kurver, tnavn, a.ydisk, a.ybul)
+        if not len(ty):
+            raise SystemExit("ingen punkter i testhalvdelen")
         theta = [fit["k"], math.log(fit["g_dagger"]), math.log(fit["sigma_int_ln"])]
         row["holdout"] = {"halvdel": test_h, "n_gal": len(tnavn), "n_pts": int(len(ty)),
                           "n_droppet": tdropp,

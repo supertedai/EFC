@@ -60,9 +60,23 @@ def test_endret_forhaandsregistrering_avvises(kurver, tmp_path):
         R.les_baryonregimer(kurver, str(p))
 
 
+def test_endret_definisjon_avvises(kurver, tmp_path):
+    """Redefining the regime and recomputing its map must still be refused."""
+    with open(R.BARYON_PREREG) as f:
+        pre = json.load(f)
+    pre["grenser_i_g_ref"] = [0.12, 1.0]
+    pre["per_galakse"] = {n: R.baryonregime_av(c, pre) for n, c in kurver.items()}
+    p = tmp_path / "regime_baryon.json"
+    p.write_text(json.dumps(pre))
+    with pytest.raises(SystemExit, match="definisjon"):
+        R.les_baryonregimer(kurver, str(p))
+
+
 def test_holdout_med_baryonregime_lekker_ikke(kurver, monkeypatch, capsys):
-    """Synthetic V_obs. Doubling V_obs on every held-out (b) galaxy must leave
-    the fit on half a unchanged, and change the held-out score."""
+    """End-to-end run of a baryon-regime holdout on synthetic V_obs: the fit on
+    half a ignores half b's V_obs, the held-out score uses it, and training plus
+    test galaxies are exactly the pre-registered FLOW set. That a regime reading
+    V_obs is refused is shown by the map check and the V_obs test above."""
     rng = np.random.default_rng(5)
     syn = {}
     for n, c in kurver.items():
