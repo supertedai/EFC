@@ -1,0 +1,45 @@
+name: sparc_rar and sparc_killtest
+
+# K1 (SPARC-175) in the ADR-142 research loop. Runs the tests next to the two
+# pool jobs: sparc_rar never fits the real g_obs (commitment before
+# disclosure); sparc_killtest is run end to end against its published known
+# answer (171/175, 60.2 %, dAIC per galaxy).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'reports/sparc-rar/**'
+      - 'regnepool/manifest.json'
+      - 'docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/sparc-n175-extended/**'
+      - 'docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/scripts/sparc175_killtest_universality.py'
+      - 'docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/results/sparc175_killtest_results.json'
+      - 'docs/papers/efc/Kill-Test v6 Universality_SPARC175/**'
+      - '.github/workflows/sparc-rar.yml'
+  pull_request:
+    paths:
+      - 'reports/sparc-rar/**'
+      - 'regnepool/manifest.json'
+      - 'docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/sparc-n175-extended/**'
+      - 'docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/scripts/sparc175_killtest_universality.py'
+      - 'docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/results/sparc175_killtest_results.json'
+      - 'docs/papers/efc/Kill-Test v6 Universality_SPARC175/**'
+      - '.github/workflows/sparc-rar.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: python3 -m pip install --quiet "pytest>=8,<9" "numpy>=1.22,<3" "scipy>=1.8,<2"
+      - name: sparc_rar and sparc_killtest
+        run: python3 -m pytest reports/sparc-rar -q

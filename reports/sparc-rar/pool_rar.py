@@ -2,7 +2,7 @@
 """SPARC radial acceleration relation: fit the EFC screening form, one row per job.
 
     python3 reports/sparc-rar/pool_rar.py --utvalg alle --ydisk 0.5 --ybul 0.7 \
-        --regime alle --halvdel alle --bootstrap 0
+        --regime alle --regimekilde killtest --halvdel alle --bootstrap 0
 
 The job behind ADR-142 D6 point 2 (the first open EFC question in the research
 loop, Hetzner card t_c397f716). It measures; it does not judge. The pool runs
@@ -34,9 +34,18 @@ Parameters:
   ydisk      disk mass-to-light at 3.6 um
   ybul       bulge mass-to-light at 3.6 um
   regime     alle | FLOW | TRANSITION | LATENT
-             per-galaxy regime from Kill-Test v6 Universality
+  regimekilde killtest | baryon   where the regime comes from:
+             killtest: per-galaxy regime from Kill-Test v6 Universality
              (sparc175_killtest_results.json, 171 galaxies). Any value other
-             than ``alle`` keeps only galaxies that have a regime there.
+             than ``alle`` keeps only galaxies that have a regime there. That
+             regime is set by classify_regime(dAIC, chi2_red), i.e. by each
+             galaxy's own fit of V_obs, so with a holdout it reads the
+             held-out galaxies' data.
+             baryon: pre-registered in regime_baryon.json. Median g_bar
+             (Y_disk 0.5, Y_bul 0.7, fixed) against the published g_dagger
+             frozen as a constant: FLOW below 0.1 g_dagger, TRANSITION below
+             g_dagger, LATENT above. Reads no V_obs and no fit; the job
+             recomputes the map and refuses to run if it differs.
   halvdel    alle | a | b | holdout_ab | holdout_ba
              deterministic split by sha256(galaxy name) parity. ``holdout_ab``
              fits on half a and reports the mean log-likelihood per point on b
@@ -82,6 +91,8 @@ KMS2_PER_KPC = 1.0e6 / 3.0856775814913673e19
 UTVALG = ("alle", "q12", "q12_inc30")
 REGIMER = ("alle", "FLOW", "TRANSITION", "LATENT")
 HALVDELER = ("alle", "a", "b", "holdout_ab", "holdout_ba")
+REGIMEKILDER = ("killtest", "baryon")
+BARYON_PREREG = os.path.join(HERE, "regime_baryon.json")
 
 PUBLISERT = {
     "kilde": "EFC Phase 3: SPARC Validation, DOI 10.6084/m9.figshare.31224538",
@@ -128,6 +139,31 @@ def les_regimer(path: str = KT_PATH) -> dict:
     with open(path) as f:
         d = json.load(f)
     return {g["name"]: g["comparison"]["regime"] for g in d["per_galaxy_results"]}
+
+
+def baryonregime_av(c: dict, prereg: dict) -> str:
+    """Median g_bar of one galaxy against fixed bounds. Reads R, V_gas, V_disk
+    and V_bul only (fixed Y from the pre-registration), never V_obs."""
+    with np.errstate(divide="ignore", invalid="ignore"):
+        g = gbar_av(c, prereg["ydisk"], prereg["ybul"])
+    g = g[(c["R"] > 0) & np.isfinite(g) & (g > 0)]
+    if not len(g):
+        return "UTEN_PUNKTER"
+    lav, hoey = prereg["grenser_i_g_ref"]
+    m = float(np.median(g))
+    if m < lav * prereg["g_ref"]:
+        return "FLOW"
+    return "TRANSITION" if m < hoey * prereg["g_ref"] else "LATENT"
+
+
+def les_baryonregimer(kurver: dict, path: str = BARYON_PREREG) -> dict:
+    """The pre-registered map, after checking that the data reproduce it."""
+    with open(path) as f:
+        prereg = json.load(f)
+    beregnet = {n: baryonregime_av(c, prereg) for n, c in kurver.items()}
+    if beregnet != prereg["per_galakse"]:
+        raise SystemExit("regime_baryon.json stemmer ikke med dataene")
+    return beregnet
 
 
 def halvdel_av(navn: str) -> str:
@@ -284,6 +320,7 @@ def main(argv=None):
     ap.add_argument("--ydisk", type=float, default=0.5)
     ap.add_argument("--ybul", type=float, default=0.7)
     ap.add_argument("--regime", choices=REGIMER, default="alle")
+    ap.add_argument("--regimekilde", choices=REGIMEKILDER, default="killtest")
     ap.add_argument("--halvdel", choices=HALVDELER, default="alle")
     ap.add_argument("--bootstrap", type=int, default=0)
     ap.add_argument("--selvtest", action="store_true")
@@ -303,7 +340,8 @@ def main(argv=None):
     if not (a.bootstrap == 0 or 2 <= a.bootstrap <= 1000):
         raise SystemExit("bootstrap må være 0 eller ligge i [2, 1000]")
 
-    kurver, katalog, regimer = les_kurver(), les_katalog(), les_regimer()
+    kurver, katalog = les_kurver(), les_katalog()
+    regimer = les_baryonregimer(kurver) if a.regimekilde == "baryon" else les_regimer()
     mangler = sorted(set(kurver) - set(katalog))
     if mangler:
         raise SystemExit(f"galakser uten katalograd: {mangler[:5]}")
@@ -320,9 +358,10 @@ def main(argv=None):
         "job": "sparc_rar",
         "script_sha256": sha256(os.path.abspath(__file__)),
         "data_sha256": {"kurver": sha256(RC_PATH), "katalog": sha256(CAT_PATH),
-                        "killtest": sha256(KT_PATH)},
+                        "killtest": sha256(KT_PATH),
+                        "regime_baryon": sha256(BARYON_PREREG)},
         "utvalg": a.utvalg, "ydisk": a.ydisk, "ybul": a.ybul, "regime": a.regime,
-        "halvdel": a.halvdel, "bootstrap": a.bootstrap,
+        "regimekilde": a.regimekilde, "halvdel": a.halvdel, "bootstrap": a.bootstrap,
         "sigma_y": "2 errV / Vobs", "gbar": "Vgas|Vgas| + Ydisk Vdisk^2 + Ybul Vbul^2",
         "n_gal": len(navn), "n_pts": int(len(y)), "n_droppet": droppet,
         **fit,

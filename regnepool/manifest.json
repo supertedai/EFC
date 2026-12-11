@@ -31,12 +31,13 @@
       "tidsavbrudd_s": 3600
     },
     "sparc_rar": {
-      "beskrivelse": "ADR-142 D6 point 2 (first open EFC question, Hetzner card t_c397f716): unbinned maximum-likelihood fit of the EFC screening form ln(g_obs/g_bar) = k ln(1 + g_dagger/g_bar) with intrinsic scatter to the SPARC rotation curves, one row per job. Every choice the published fit (EFC Phase 3, DOI 10.6084/m9.figshare.31224538) does not pin down is a parameter: catalogue cuts, disk and bulge mass-to-light, the Kill-Test v6 regime, a deterministic half split with held-out log-likelihood, and a galaxy-level bootstrap. Measures, does not judge.",
+      "beskrivelse": "ADR-142 D6 point 2 (first open EFC question, Hetzner card t_c397f716): unbinned maximum-likelihood fit of the EFC screening form ln(g_obs/g_bar) = k ln(1 + g_dagger/g_bar) with intrinsic scatter to the SPARC rotation curves, one row per job. Every choice the published fit (EFC Phase 3, DOI 10.6084/m9.figshare.31224538) does not pin down is a parameter: catalogue cuts, disk and bulge mass-to-light, the regime (from Kill-Test v6, which is set by each galaxy's own fit, or pre-registered from baryons only), a deterministic half split with held-out log-likelihood, and a galaxy-level bootstrap. Measures, does not judge.",
       "skript": "reports/sparc-rar/pool_rar.py",
       "filer": [
         "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/sparc-n175-extended/sparc_rotation_curves.dat",
         "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/sparc-n175-extended/sparc_catalog.dat",
-        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/results/sparc175_killtest_results.json"
+        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/results/sparc175_killtest_results.json",
+        "reports/sparc-rar/regime_baryon.json"
       ],
       "krever": ["numpy", "scipy"],
       "parametre": {
@@ -44,12 +45,25 @@
         "ydisk": {"type": "float", "min": 0.1, "max": 1.5, "standard": 0.5},
         "ybul": {"type": "float", "min": 0.1, "max": 1.5, "standard": 0.7},
         "regime": {"type": "valg", "valg": ["alle", "FLOW", "TRANSITION", "LATENT"], "standard": "alle"},
+        "regimekilde": {"type": "valg", "valg": ["killtest", "baryon"], "standard": "killtest"},
         "halvdel": {"type": "valg", "valg": ["alle", "a", "b", "holdout_ab", "holdout_ba"], "standard": "alle"},
         "bootstrap": {"type": "int", "min": 0, "max": 1000, "standard": 0}
       },
       "argv": ["--utvalg", "{utvalg}", "--ydisk", "{ydisk}", "--ybul", "{ybul}", "--regime", "{regime}",
-               "--halvdel", "{halvdel}", "--bootstrap", "{bootstrap}"],
+               "--regimekilde", "{regimekilde}", "--halvdel", "{halvdel}", "--bootstrap", "{bootstrap}"],
       "tidsavbrudd_s": 3600
+    },
+    "sparc_killtest": {
+      "beskrivelse": "ADR-142 D6 pt 2, the known answer for K1 (Hetzner cards t_927a118c, t_25bd6175): re-runs Kill-Test v6 Universality on the 175 SPARC rotation curves with the published functions (a 3-parameter curve against halo-only NFW per galaxy, AIC). Known answer: 171/175 fitted, 60.2 % EFC wins, reproduced locally bit for bit. That analysis has no k; k = 0.415 +- 0.029 is EFC Phase 3 (sparc_rar).",
+      "skript": "reports/sparc-rar/pool_killtest.py",
+      "filer": [
+        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/sparc-n175-extended/sparc_rotation_curves.dat",
+        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/scripts/sparc175_killtest_universality.py"
+      ],
+      "krever": ["numpy", "scipy"],
+      "parametre": {},
+      "argv": [],
+      "tidsavbrudd_s": 1800
     },
     "tdl11_fluks": {
       "beskrivelse": "MCP-01/02 TDL fase 1.1: authoritative N-sweep of the coexact residual of the constitutive flux. Runs the pinned Graph-AQUAL solver unchanged at resolutions that do not fit on Hermes, for a symmetric and an asymmetric source and both operator modes.",
