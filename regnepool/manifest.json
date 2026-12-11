@@ -31,12 +31,13 @@
       "tidsavbrudd_s": 3600
     },
     "sparc_rar": {
-      "beskrivelse": "ADR-142 D6 point 2 (first open EFC question, Hetzner card t_c397f716): unbinned maximum-likelihood fit of the EFC screening form ln(g_obs/g_bar) = k ln(1 + g_dagger/g_bar) with intrinsic scatter to the SPARC rotation curves, one row per job. Every choice the published fit (EFC Phase 3, DOI 10.6084/m9.figshare.31224538) does not pin down is a parameter: catalogue cuts, disk and bulge mass-to-light, the Kill-Test v6 regime, a deterministic half split with held-out log-likelihood, and a galaxy-level bootstrap. Measures, does not judge.",
+      "beskrivelse": "ADR-142 D6 point 2 (first open EFC question, Hetzner card t_c397f716): unbinned maximum-likelihood fit of the EFC screening form ln(g_obs/g_bar) = k ln(1 + g_dagger/g_bar) with intrinsic scatter to the SPARC rotation curves, one row per job. Every choice the published fit (EFC Phase 3, DOI 10.6084/m9.figshare.31224538) does not pin down is a parameter: catalogue cuts, disk and bulge mass-to-light, the regime (pre-registered from baryons only, the default for K1; or from Kill-Test v6, which is set by each galaxy's own fit, kept for the historical comparison), a deterministic half split with held-out log-likelihood, and a galaxy-level bootstrap. The regime labels differ by source: from Kill-Test v6, FLOW means EFC won that galaxy; from baryons, FLOW means low median g_bar, and LATENT has 6 galaxies, too few for a half split. Measures, does not judge.",
       "skript": "reports/sparc-rar/pool_rar.py",
       "filer": [
         "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/sparc-n175-extended/sparc_rotation_curves.dat",
         "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/sparc-n175-extended/sparc_catalog.dat",
-        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/results/sparc175_killtest_results.json"
+        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/results/sparc175_killtest_results.json",
+        "reports/sparc-rar/regime_baryon.json"
       ],
       "krever": ["numpy", "scipy"],
       "parametre": {
@@ -44,11 +45,50 @@
         "ydisk": {"type": "float", "min": 0.1, "max": 1.5, "standard": 0.5},
         "ybul": {"type": "float", "min": 0.1, "max": 1.5, "standard": 0.7},
         "regime": {"type": "valg", "valg": ["alle", "FLOW", "TRANSITION", "LATENT"], "standard": "alle"},
+        "regimekilde": {"type": "valg", "valg": ["killtest", "baryon"], "standard": "baryon"},
         "halvdel": {"type": "valg", "valg": ["alle", "a", "b", "holdout_ab", "holdout_ba"], "standard": "alle"},
         "bootstrap": {"type": "int", "min": 0, "max": 1000, "standard": 0}
       },
       "argv": ["--utvalg", "{utvalg}", "--ydisk", "{ydisk}", "--ybul", "{ybul}", "--regime", "{regime}",
-               "--halvdel", "{halvdel}", "--bootstrap", "{bootstrap}"],
+               "--regimekilde", "{regimekilde}", "--halvdel", "{halvdel}", "--bootstrap", "{bootstrap}"],
+      "tidsavbrudd_s": 3600
+    },
+    "sparc_killtest": {
+      "beskrivelse": "ADR-142 D6 pt 2, the known answer for K1 (Hetzner cards t_927a118c, t_25bd6175): re-runs Kill-Test v6 Universality on the 175 SPARC rotation curves with the published functions (a 3-parameter curve against halo-only NFW per galaxy, AIC). Known answer: 171/175 fitted, 60.2 % EFC wins, reproduced locally bit for bit. That analysis has no k; k = 0.415 +- 0.029 is EFC Phase 3 (sparc_rar).",
+      "skript": "reports/sparc-rar/pool_killtest.py",
+      "filer": [
+        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/sparc-n175-extended/sparc_rotation_curves.dat",
+        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/scripts/sparc175_killtest_universality.py"
+      ],
+      "krever": ["numpy", "scipy"],
+      "parametre": {},
+      "argv": [],
+      "tidsavbrudd_s": 1800
+    },
+    "sparc_nfw": {
+      "beskrivelse": "K1 (Hetzner cards t_927a118c, t_c397f716): the EFC screening form against NFW with baryons, per galaxy, one row per job. k and g_dagger are fitted on the training galaxies (the sparc_rar fit), then both models are fitted to each galaxy's rotation curve with the same baryon model and the same baryon freedom (frihet ups: Y_disk, and Y_bul where there is a bulge, free per galaxy for both; fast: Y fixed for both). NFW adds V200 and c (Kill-Test v6 parametrisation). AIC on the fitted galaxies (k and g_dagger charged once) is reported apart from held-out galaxies (k and g_dagger frozen, any per-galaxy parameters - Y in ups, NFW's halo - still fitted: a test of global transferability, not a fully blind prediction), never summed. Comparable freedom means the same baryon freedom, not necessarily the same total count; K1 runs both frihet values. AIC is an approximation, since k and g_dagger are fitted with a different likelihood. Both models are scored on the same points (V_bar^2 > 0 at the reference Y, as in the RAR fit). With the baryon map, LATENT has 6 galaxies, too few for a half split. Measures, does not judge.",
+      "skript": "reports/sparc-rar/pool_nfw.py",
+      "filer": [
+        "reports/sparc-rar/pool_rar.py",
+        "reports/sparc-rar/pool_killtest.py",
+        "reports/sparc-rar/regime_baryon.json",
+        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/sparc-n175-extended/sparc_rotation_curves.dat",
+        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/sparc-n175-extended/sparc_catalog.dat",
+        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/results/sparc175_killtest_results.json",
+        "docs/papers/efc/Comprehensive-analysis-of-175-SPARC-galaxies-demonstrating-regime-dependent-validity-in-rotation-curve-modeling/scripts/sparc175_killtest_universality.py"
+      ],
+      "krever": ["numpy", "scipy"],
+      "parametre": {
+        "utvalg": {"type": "valg", "valg": ["alle", "q12", "q12_inc30"], "standard": "alle"},
+        "regime": {"type": "valg", "valg": ["alle", "FLOW", "TRANSITION", "LATENT"], "standard": "alle"},
+        "regimekilde": {"type": "valg", "valg": ["killtest", "baryon"], "standard": "baryon"},
+        "halvdel": {"type": "valg", "valg": ["alle", "holdout_ab", "holdout_ba"], "standard": "holdout_ab"},
+        "frihet": {"type": "valg", "valg": ["ups", "fast"], "standard": "ups"},
+        "ydisk": {"type": "float", "min": 0.1, "max": 1.5, "standard": 0.5},
+        "ybul": {"type": "float", "min": 0.1, "max": 1.5, "standard": 0.7}
+      },
+      "argv": ["--utvalg", "{utvalg}", "--regime", "{regime}", "--regimekilde", "{regimekilde}",
+               "--halvdel", "{halvdel}", "--frihet", "{frihet}", "--ydisk", "{ydisk}", "--ybul", "{ybul}"],
       "tidsavbrudd_s": 3600
     },
     "tdl11_fluks": {
