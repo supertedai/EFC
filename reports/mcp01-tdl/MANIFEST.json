@@ -300,9 +300,9 @@
     },
     {
       "path": "regnepool/manifest.json",
-      "bytes": 6762,
-      "sha256": "7a062fc4bd42f35817eb92f1c3c95798f99791c09d60e8652c986157cb79643e",
-      "note": "pool job registration; jobs merged in PR #728-#730; tdl11_gudhi description updated 2026-12-10 (card t_cf84613a); job tdl12_fluks added 2026-12-10 (card t_6f7ae030, fase 1.2)"
+      "bytes": 6741,
+      "sha256": "d9e1c29ddcebbd0c59b4694f186ee3f015e692cd2d8edef4b12846b4fffd1be9",
+      "note": "pool job registration; jobs merged in PR #728-#730; tdl11_gudhi description updated 2026-12-10 (card t_cf84613a); job tdl12_fluks added 2026-12-10 (card t_6f7ae030, fase 1.2); 2026-12-11: tdl12_fluks parameter key N renamed to n (the queue accepts only [a-z][a-z0-9_]* keys and rejected all 17 orders) and typed int in [21, 61], since the queue client turns n=41 into the integer 41, which the worker would not match against string choices; argv still passes --N {n}; pool_fluks12.py is unchanged and itself refuses N outside the ladder 21, 31, 41, 51, 61"
     },
     {
       "path": "fase11/out/lokal_gudhi/n32.json",
