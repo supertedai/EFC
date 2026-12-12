@@ -5,6 +5,16 @@
   "period_days": 7,
   "changes": [
     {
+      "date": "2026-12-12",
+      "sha": "c23c32d26435",
+      "summary": "fix(ledger): cite Chennu propofol EEG dataset as CAM.68959, not CAM.690",
+      "categories": {
+        "public_pages": 1,
+        "ledger_data": 3
+      },
+      "id": "c23c32d26435"
+    },
+    {
       "date": "2026-12-11",
       "sha": "554d0e0a4262",
       "summary": "papers: resolve the EFC-R-SPARC case collision; C14 refuses new ones",
@@ -540,7 +550,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "554d0e0a426210e51fcc98452bc248f4547ab4a4",
+    "last_processed_sha": "c23c32d2643545e3da2e793eebbf4fc60a25614e",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
