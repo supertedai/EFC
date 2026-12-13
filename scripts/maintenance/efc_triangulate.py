@@ -172,6 +172,47 @@ def validate_sources(sources) -> list[str]:
     return problems
 
 
+def source_payload(source: Source) -> dict:
+    """Serialise a Source losslessly.
+
+    Every field that has_provenance() and independence() read must survive the
+    write, or a correctly classified claim degrades to 'unsupported' the moment
+    it is persisted. Measured 2026-12-12: the previous writer stored only
+    external_id and supports, so two fully provenanced sources classified
+    replicated/independent/2 before the write and unsupported/unknown/0 after
+    the read-back.
+    """
+    return {
+        "external_id": source.external_id,
+        "system_derived": source.system_derived,
+        "supports": source.supports,
+        "data_lineage": sorted(source.data_lineage),
+        "code_lineage": sorted(source.code_lineage),
+        "citation_lineage": sorted(source.citation_lineage),
+        "authors": sorted(source.authors),
+        "organization": source.organization,
+        "retrieved_at": source.retrieved_at,
+    }
+
+
+def source_from_record(record: dict) -> Source:
+    """Rebuild a Source from a written record (inverse of source_payload)."""
+    def _fs(key: str) -> FrozenSet[str]:
+        return frozenset(record.get(key) or ())
+
+    return Source(
+        external_id=record.get("external_id", ""),
+        system_derived=bool(record.get("system_derived", False)),
+        supports=bool(record.get("supports", True)),
+        data_lineage=_fs("data_lineage"),
+        code_lineage=_fs("code_lineage"),
+        citation_lineage=_fs("citation_lineage"),
+        authors=_fs("authors"),
+        organization=record.get("organization", ""),
+        retrieved_at=record.get("retrieved_at", ""),
+    )
+
+
 def write_record(claim: Claim, classification: dict) -> Path:
     """Persist a claim's classification as an append-only record.
 
@@ -186,15 +227,29 @@ def write_record(claim: Claim, classification: dict) -> Path:
         "kind": claim.kind,
         "risk": claim.risk,
         **classification,
-        "sources": [
-            {"external_id": s.external_id, "supports": s.supports}
-            for s in claim.sources
-        ],
+        "sources": [source_payload(s) for s in claim.sources],
         "written_at": datetime.now(timezone.utc).isoformat(),
     }
     path = RECORD_DIR / f"{claim.claim_id}.json"
     path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
     return path
+
+
+def read_record(path: Path) -> tuple[Claim, dict]:
+    """Read a written record back into (Claim, stored classification).
+
+    The caller can re-run classify() on the claim and compare: a record that
+    does not reproduce its own stored classification is stale or hand-edited.
+    """
+    record = json.loads(path.read_text())
+    claim = Claim(
+        claim_id=record["claim_id"],
+        statement=record.get("statement", ""),
+        kind=record.get("kind", "scientific"),
+        risk=record.get("risk", "low"),
+        sources=tuple(source_from_record(s) for s in record.get("sources", [])),
+    )
+    return claim, record
 
 
 if __name__ == "__main__":
