@@ -98,8 +98,9 @@ Ingen av disse er avklart. De står som åpne punkter i §8.
 Tre ting må stå rett ut:
 
 - **ε_tol er liten overalt (~2e‑4)** — løsertoleransen bidrar nesten
-  ingenting. **ε_R dominerer ε i alle fire armer** (faktoren er 15–150×
-  ε_tol). Resten er altså sterkt følsom for den trappeformede randen; ved
+  ingenting. **ε_R dominerer ε i alle fire armer** (per-celle-faktoren er
+  72–632× ε_tol; per-arm-maksimum 150–632×). Resten er altså sterkt følsom
+  for den trappeformede randen; ved
   N = 21 flytter `R ± h/4` resten med 3–15 %. Ved N = 31 faller ε_R i tre av
   fire armer (0.015–0.029), men stiger i centred face (0.1515).
 - **Alle fire armer ligger utenfor styrketabellen i §3.5.** Tabellen dekker
@@ -217,12 +218,12 @@ Alle tall er uten tilpasning og uten dom (§3.6). Kilder per rad står i
 **Den manglende raden.** Boks N = 61 dipole edge gikk over tidsbudsjettet tre
 ganger: forsøk 1 og 2 på 6600 s (poolens daværende tak), forsøk 3 på 14400 s
 etter at Morten hevet taket («Ja, hev til 4 t», EFC#748). De tre andre
-boks N = 61-radene lyktes i forsøk 3 (8130.8 s, ≈ 8.3e3 s, 8412.3 s). De ni
+boks N = 61-radene lyktes i forsøk 3 (8130.8 s, 9278.2 s, 8412.3 s). De ni
 tidsavbruddene ligger i `fase12/out/pool_feilet/`.
 
 Kontraktsmessig: PREREG §6 krever **én** ny bestilling av en feilet rad.
 Forsøk 2 var den; forsøk 3 var utenfor §6 og ble kjørt på Mortens eksplisitte
-ord (`bestill_tredje.sh` sier det selv i headeren). Raden er beskrivende og
+ord (`fase12/logs/bestill_tredje.sh` sier det selv i headeren). Raden er beskrivende og
 bærer ingen dom, og §3.3 trinn 1 (RESERVE/IKKE EVALUERBAR) gjelder
 kule-stigen, som er komplett (5 av 5 punkter × 4 armer).
 
@@ -245,7 +246,7 @@ Changelog-steget), ikke som en endring av denne rapportens dommer.
   `fase12/out/rader.jsonl` (4 armer × 2 N × nominell/tol 1e‑5/R±h/4; de
   nominelle radene er stigens N = 21/31-punkter).
 - **Pool (ADR-132, én rad per jobb):** 17 bestilt i to bølger 2026-12-11
-  (12 kule, 5 boks; `bestill.log`). 16 vellykket: 12 kule
+  (12 kule, 5 boks; `fase12/logs/bestill.log`). 16 vellykket: 12 kule
   (N = 41/51/61 × 4) + 4 boks. Hver post bærer `pins_ok: true`,
   `prereg_sha256 = db21ee71…`, `script_sha256 = acb46b04…` og
   `boundary_margin = 9.0` (§3.1s krav). Postene viser to `efc_commit`-er:
@@ -255,6 +256,11 @@ Changelog-steget), ikke som en endring av denne rapportens dommer.
   (48 rader totalt; `fase12/analyse/kjoring.txt`). Skriptet importerer
   `regel_full` fra den hashede `styrke_mc.py` og sjekker §2-hashen ved
   oppstart (§6).
+- **Kopiforhold:** `analyse_fase12.json` sine `kilder` peker på
+  analysevertens stier (`/opt/agent-work/tdl12-eps/…:linje`). Linjenumrene
+  mapper én-til-én på de committede kopiene (`fase12/out/rader.jsonl`,
+  `fase12/out/pool/*.json`); innholdet er bit-identisk med vertsfilene
+  (sha256 står i `SHA256SUMS`).
 - **Pinnene, etterprøvd 2026-12-13:** alle §2-pinner matcher dagens main
   (sha256: lib_flux `d0f47d4e…`, lib_tdl `58e4614e…`, lib_chain `f517de54…`,
   controlled_matrix `79b44572…`, aqual `a68997ce…`, styrke `0e9d1820…`/

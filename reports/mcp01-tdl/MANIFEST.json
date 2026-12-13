@@ -409,8 +409,8 @@
     "files": [
       {
         "path": "RAPPORT_fase12.md",
-        "bytes": 18612,
-        "sha256": "40958161ae92049b5c2bbc6565e9959d405cbae66f8032fa84c84a74b5c57c57"
+        "bytes": 18995,
+        "sha256": "2326cd6e4ee1c553090b30cc1c74479f81d5ecd28a2e918f26c0dc92a84b2ced"
       },
       {
         "path": "fase12/analyse/analyse_fase12.md",
@@ -551,8 +551,23 @@
         "path": "fase12/out/pool_feilet/fc8a0a42d4a9.json",
         "bytes": 1902,
         "sha256": "e7f48410ddd429dc15f6dd2795f398e4d6e2d30b3a64a76127073f40ac5f7cd2"
+      },
+      {
+        "path": "fase12/analyse/kjoring.txt",
+        "bytes": 258,
+        "sha256": "fa7eb5a0dbab18700777c5893b7b4ca88beaaa94cd5119c3509fda609d2387f5"
+      },
+      {
+        "path": "fase12/logs/bestill.log",
+        "bytes": 3748,
+        "sha256": "2e5269cf2aafa5fe7102c91c1a1b232fc5774137b0c63f95d94ad1e279545b11"
+      },
+      {
+        "path": "fase12/logs/bestill_tredje.sh",
+        "bytes": 2125,
+        "sha256": "e86c26b60ee7a82e9b017b2cee6866959719eca7e9e0ac456434288595796b6d"
       }
     ],
-    "note": "Lagt til for h\u00e5nd etter analysen. make_manifest.py kjenner ikke fase 1.2 og SKAL IKKE kj\u00f8res: den omskriver MANIFEST.json/SHA256SUMS og ville droppet prereg_fase12 og fase12-linjene (se prereg_fase12.note). I samme PR ble SHA256SUMS-linjen for regnepool/manifest.json oppdatert til dagens hash (linjen var stale paa main etter EFC#738/#743/#745/#747/#748; sha256sum -c feilet paa clean main foer denne PR-en)."
+    "note": "Lagt til for h\u00e5nd etter analysen. make_manifest.py kjenner ikke fase 1.2 og SKAL IKKE kj\u00f8res: den omskriver MANIFEST.json/SHA256SUMS og ville droppet prereg_fase12 og fase12-linjene (se prereg_fase12.note). I samme PR ble SHA256SUMS-linjen for regnepool/manifest.json oppdatert til dagens hash (linjen var stale paa main etter EFC#738/#743/#745/#747/#748; sha256sum -c feilet paa clean main foer denne PR-en). 2026-12-13T19:45Z korrekturrunde (review runde 1, t_386fae78): fire funn rettet \u2014 \u00a72 \u03b5_R/\u03b5_tol-faktor korrigert til maalt 72\u2013632\u00d7 (per-arm 150\u2013632\u00d7); \u00a76 boks N=61 sekunder rettet til 8130.8/9278.2/8412.3 s; fase12/analyse/kjoring.txt, fase12/logs/bestill.log og fase12/logs/bestill_tredje.sh committet inn i evidenssettet (fantes paa analyseverten, referert men ikke committet)."
   }
 }
