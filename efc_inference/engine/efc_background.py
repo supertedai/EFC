@@ -333,7 +333,24 @@ class EFCBackgroundSolver:
 
         F E^2 - sigma alpha phi_dot E - X = 0,
         X = rho_m + K phi_dot^2/6 + V0 + rho_lambda/3.
-        The physical root (E > 0) is chosen. No real root -> NaN.
+
+        The PLUS branch, (b + sqrt(disk)) / (2 F), is returned — always.
+        The root choice is an ALGEBRAIC convention (the larger root when
+        F > 0), not a physical criterion: this function does NOT test
+        E > 0. For alpha == 0 the plus branch is also the non-negative
+        one, which is why the convention passes unnoticed; for alpha != 0
+        with b < 0 both roots can be negative, and the plus branch is then
+        returned as a negative E = H/H0 rather than as NaN (measured:
+        F = 1, b = -1, X = -0.1 gives -0.112702; pinned in
+        tests/test_efc_background.py).
+
+        No real root -> NaN (disk < 0), and F <= 0 -> NaN: those are
+        domain checks on the equation, not on the sign of the root.
+
+        E > 0 is enforced by the integrator (``_dy_dz`` raises
+        RuntimeError for E <= 0), not here. Whether THIS function should
+        also reject E <= 0 is an open behavioural decision — question (b)
+        in card t_2033975e — and must not be changed as a doc fix.
         """
         p, pr = self.params, self.nonminimal_sign
         x = _x_num(rho_m / p["omega_crit"])
@@ -350,6 +367,11 @@ class EFCBackgroundSolver:
         disk = b ** 2 + 4.0 * F * X
         if disk < 0.0:
             return np.nan
+        # The plus branch. The root choice is an ALGEBRAIC convention (the
+        # larger root for F > 0), not a physical criterion — it is not
+        # tested against E > 0 and may be negative. Pinned by
+        # tests/test_efc_background.py; changing it is the behavioural
+        # decision (b) in t_2033975e, not a doc fix.
         return (b + np.sqrt(disk)) / (2.0 * F)
 
     # -- the integration ---------------------------------------------------
