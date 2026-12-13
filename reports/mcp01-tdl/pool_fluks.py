@@ -26,8 +26,8 @@ Prints a ``RESULTAT_JSON`` line with every row plus the fitted exponents.
 Time budget.  The pool kills a job at ``tidsavbrudd_s`` (6600 s, the pool's
 maximum) and keeps nothing: the node's runner drops stdout on a timeout.  The
 first run (3803259e5aaf, 2026-12-09) died that way and delivered no row at
-all.  Every row is therefore computed in its own child process, and the parent
-stops a row that would cross ``--budsjett_s`` (default 6300 s), then prints
+all. Every row runs in its own child process; the POSIX parent uses SIGALRM
+to interrupt the receive at ``--budsjett_s`` (default and maximum 6300 s), then prints
 the rows it has, with ``"avbrutt": true`` and the tests evaluated on the
 resolutions that completed all four rows.  A cumulative ``RESULTAT_JSON``
 line is also printed after each completed resolution; the pool reads the last
@@ -38,6 +38,7 @@ from __future__ import annotations
 import json
 import multiprocessing as mp
 import os
+import signal
 import sys
 import time
 
@@ -64,7 +65,7 @@ BUDSJETT_S = 6300          # below the manifest's tidsavbrudd_s = 6600
 
 
 def compute_row(N, source, mode, a0):
-    t1 = time.time()
+    t1 = time.monotonic()
     case = F.build_case(N=N, source=source, a0=a0, mode=mode)
     lat = case["lat"]
     B1 = T.B1_from_edges(lat.n, lat.edge_i, lat.edge_j)
@@ -79,7 +80,7 @@ def compute_row(N, source, mode, a0):
         "converged": case["converged"],
         "iterations": case["iterations"],
         "j_sha256": case["j_sha256"],
-        "seconds": round(time.time() - t1, 1),
+        "seconds": round(time.monotonic() - t1, 1),
     }
 
 
@@ -92,29 +93,60 @@ def _row_worker(conn, N, source, mode, a0):
         conn.close()
 
 
-def run_row(ctx, N, source, mode, a0, timeout_s):
+class _BudgetExpired(Exception):
+    pass
+
+
+def _expire_budget(_signum, _frame):
+    raise _BudgetExpired
+
+
+def run_row(ctx, N, source, mode, a0, deadline):
     """Row in a child process.  Returns ("ok", row), ("error", msg) or
-    ("budget", None) if it did not finish within timeout_s."""
+    ("budget", None) at the shared monotonic deadline. The main thread of
+    this standalone job owns SIGALRM/ITIMER_REAL during the receive."""
+    if time.monotonic() >= deadline:
+        return ("budget", None)
     parent, child = ctx.Pipe(duplex=False)
     p = ctx.Process(target=_row_worker, args=(child, N, source, mode, a0))
-    p.start()
-    child.close()
     try:
-        if parent.poll(max(timeout_s, 0.0)):
+        p.start()
+        child.close()
+        previous = signal.signal(signal.SIGALRM, _expire_budget)
+        alarms = {signal.SIGALRM}
+        previous_mask = signal.pthread_sigmask(signal.SIG_BLOCK, alarms)
+        try:
+            signal.pthread_sigmask(signal.SIG_UNBLOCK, alarms)
+            # Charge process startup to the same budget; use a one-shot
+            # alarm so a partial pipe message cannot block past the deadline.
+            left = deadline - time.monotonic()
+            if left <= 0:
+                return ("budget", None)
             try:
+                signal.setitimer(signal.ITIMER_REAL, left)
                 return parent.recv()
-            except EOFError:
-                return ("error", f"worker exited with code {p.exitcode} "
-                                 "without a result")
-        return ("budget", None)
+            finally:
+                signal.setitimer(signal.ITIMER_REAL, 0)
+        except _BudgetExpired:
+            return ("budget", None)
+        except EOFError:
+            return ("error", "worker closed the pipe without a result")
+        finally:
+            # The receive timer is off. Restore the caller's signal state
+            # before touching the child, even if the launcher masked SIGALRM.
+            signal.signal(signal.SIGALRM, previous)
+            signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)
     finally:
-        if p.is_alive():
-            p.terminate()
-        p.join(10)
-        if p.is_alive():
-            p.kill()
-            p.join()
         parent.close()
+        child.close()
+        if p.pid is not None:
+            if p.is_alive():
+                p.terminate()
+            p.join(10)
+            if p.is_alive():
+                p.kill()
+                p.join()
+        p.close()
 
 
 def evaluate(res, done):
@@ -176,11 +208,12 @@ def evaluate(res, done):
 def emit(res, done, t0):
     evaluate(res, done)
     res["ns_completed"] = list(done)
-    res["seconds_total"] = round(time.time() - t0, 1)
+    res["seconds_total"] = round(time.monotonic() - t0, 1)
     print("RESULTAT_JSON " + json.dumps(res), flush=True)
 
 
 def main():
+    t0 = time.monotonic()
     args = {}
     argv = sys.argv[1:]
     i = 0
@@ -211,9 +244,13 @@ def main():
     if ladder[-1] != nmax:
         ladder.append(nmax)
 
-    budsjett = float(args.get("budsjett_s", BUDSJETT_S))
-
-    t0 = time.time()
+    try:
+        budsjett = float(args.get("budsjett_s", BUDSJETT_S))
+    except ValueError:
+        raise SystemExit("--budsjett_s must be a number") from None
+    if not 0 < budsjett <= BUDSJETT_S:
+        raise SystemExit(f"--budsjett_s must be in (0, {BUDSJETT_S}]")
+    deadline = t0 + budsjett
     res = {"job": "tdl11_fluks", "ns": ladder, "a0": a0, "rows": [], "tests": {},
            "prereg_sha256":
                "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f",
@@ -227,8 +264,7 @@ def main():
             for mode in ("edge", "face"):
                 if res["avbrutt"]:
                     break
-                left = budsjett - (time.time() - t0)
-                kind, val = run_row(ctx, N, source, mode, a0, left)
+                kind, val = run_row(ctx, N, source, mode, a0, deadline)
                 if kind == "ok":
                     res["rows"].append(val)
                     sys.stderr.write(
@@ -237,7 +273,7 @@ def main():
                 elif kind == "budget":
                     res["avbrutt"] = True
                     res["avbrutt_ved"] = {"N": N, "source": source, "mode": mode,
-                                          "seconds": round(time.time() - t0, 1)}
+                                          "seconds": round(time.monotonic() - t0, 1)}
                     complete = False
                     sys.stderr.write(f"budget {budsjett:.0f}s reached at N={N} "
                                      f"{source} {mode}\n")
