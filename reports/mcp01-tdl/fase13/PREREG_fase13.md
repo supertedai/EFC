@@ -199,7 +199,10 @@ relativt når h → 0. Face er også ikke-lineær. Derfor skiller ingen test i f
 ble f regnet på E_full. Kantene der begge endene ligger utenfor R, er med, og de
 har nullfluks. Ved N = 11 kommer omtrent 80 % av centred edge-f fra den
 konvensjonen (§1.3). Det er i seg selv en instrument- eller randeffekt. K7 sier
-at platået bor i `f_full − f_red`, og ikke i f_red.
+at en stor andel av f i fase 1.2 kommer fra konvensjonen: `κ = (f_full − f_red)/f_full`
+er stor. Den sier ikke alene at platået ligger utenfor f_red. Om f_red faller
+med N, og hvordan κ endrer seg over N = 21–61, rapporteres som beskrivelse ved
+siden av (§3.4b).
 
 K5 og K6 berører operatoren som `controlled_matrix.py` tilskriver DOI 31348411
 eq. 4. Et utfall `FORENLIG` er et utsagn om kontinuumgrensen eller
@@ -382,14 +385,15 @@ Verdiene står for a = 0 / a = 0.5.
 - `FALLENDE` i face er svært strengt. Ved sann c = 0 og 1 % vingling slår det
   bare til i 1–52 % av tilfellene, og nesten aldri ved p ≤ 1.
 - K5 `FORENLIG` krever både edge `KONSTANT` og face `FALLENDE`. Ved 1 %
-  vingling er sannsynligheten derfor i størrelsesorden 1–45 %, også når K5 er
+  vingling er sannsynligheten derfor omtrent 0.2–45 %, også når K5 er
   sann.
 - K4i `IKKE FORENLIG` (face `FALLENDE`) er like svak.
 - Ved 2 % vingling avviser vinglingsporten de flate kurvene, og
-  edge `KONSTANT` faller til 8–12 % ved c = 1.
-- **Med V10 A er det mest sannsynlige utfallet derfor at stoppregelen slår til
-  fordi testen mangler styrke, ikke fordi årsaken mangler.** Det står her før
-  låsing, og V10 og V11 velges med dette kjent.
+  edge `KONSTANT` faller til høyst 14 % ved c = 1.
+- **D1 alene gir derfor stort sett `IKKE SKILT` for K5 og K4i.** Om
+  stoppregelen under V10 A slår til, avhenger dermed i stor grad av K7 (og av RG
+  og K2), ikke av D1. Det står her før låsing, og V10 og V11 velges med dette
+  kjent.
 - Regelen gir også **én falsk `FALLENDE` av 20 ved c = 0.25 og 3 % vingling**
   (tabellen over).
 
@@ -446,7 +450,8 @@ Fjerner hoppet i randverdiene og ser om platået i centred edge forsvinner.
   mer enn 1e‑6 relativt (FORSLAG; poolnodene er ulike), står det i rapporten, og
   D3 sammenlignes likevel bare med D0.
 - **Leseregel (R1):** D0 rapporterer `f_full`, `f_red` og
-  `κ(N) = (f_full − f_red)/f_full` per modus og N. κ dømmer K7 (§4.2).
+  `κ(N) = (f_full − f_red)/f_full` per modus og N. κ(61) dømmer K7 (§4.2). Trenden
+  i κ over N = 21–61, og om f_red faller med N, står som beskrivelse.
 
 ### 3.5 D4 — binær kilde i kula (løst felt)
 
@@ -627,7 +632,7 @@ Dette er bindende for fase 1.4 og senere faser:
    - **A:** centred er `NULL-FORENLIG`.
    - **B:** centred er ikke `KONSTANT`, og presisjonen `2σ_c/f(61) < 0.25`.
 3. **Dipolen dømmes bare når kontrollen er ren** i samme fase og med samme
-   operator, rand og kilde.
+   operator, rand, kilde og kantmengde.
 4. Feiler kontrollen:
    - Dipole-dommene leses ikke, som i fase 1.2.
    - Ingen ny diagnose starter automatisk.
@@ -726,7 +731,7 @@ Rekkefølge:
 
 1. Stoppreglene i §4.3: slo noen til?
 2. Kandidater som ble `IKKE FORENLIG`.
-3. R1–R5 med utfall, også de som feilet.
+3. R1–R6 med utfall, også de som feilet.
 4. D1: hele stigen, Richardson-tallene (`p̂`, `u_k`) og vinglingen, per modus og variant.
 5. D0 (f_full, f_red, κ), D3 og D4: f og δ med kilde (pool-id eller loggsti).
 6. Utfall per kandidat etter §4.2, og kravene fra §4.3.
@@ -755,8 +760,9 @@ Terskler og valg som ikke følger av fase 1.2-protokollen. Utkastets forslag er 
 **V1 — omfang og rekkefølge.**
 - **A:** D1–D4 kjøres alle, uansett utfall av D1. Det hindrer at det som ble sett
   i D1, styrer hva som kjøres etterpå. Anbefalt.
-- **B:** D1 først, og D2–D4 bare hvis K5 ikke blir `FORENLIG`. Det er billigere,
-  men da blir RG og K2 `IKKE TESTET` hvis D1 avgjør, og det må stå på forhånd.
+- **B:** D1 og D0 først, og D2–D4 bare hvis K5 ikke blir `FORENLIG`. Det er
+  billigere, men da blir RG og K2 `IKKE TESTET` hvis D1 avgjør, og det må stå på
+  forhånd. D0 kjøres alltid, så K7 blir aldri `IKKE TESTET` av dette valget.
 
 **V2 — grunnverdier for RG.**
 - **A:** `t_B ≥ 0.10` og `T_B ≥ 0.50`.
@@ -778,6 +784,8 @@ Terskler og valg som ikke følger av fase 1.2-protokollen. Utkastets forslag er 
 - **A:** `W_max = 0.02`, `G_flat = 0.05`, `G_lo = 0.10`, `G_hi = 0.50`, og
   p-vinduet [0.3, 6].
 - **B:** andre verdier. Tabellen i §3.2 må da regnes ut på nytt før låsing.
+- V6 må bekreftes på nytt hvis V11 B eller V12 B velges, fordi tabellene og
+  styrken i §3.2 da endres.
 
 **V7 — «ren kontroll» i §4.4.**
 - **A:** centred `NULL-FORENLIG`. Strengt.
@@ -792,11 +800,12 @@ Terskler og valg som ikke følger av fase 1.2-protokollen. Utkastets forslag er 
   når `2·e₆₁ ≥ 0.25`.
 - **B:** andre faktorer eller en annen port.
 
-**V10 — bredden på stoppregelen i §4.3.** Med styrken i §3.2 er stopp under A
-det mest sannsynlige utfallet, også når en kandidat er sann.
-- **A:** fase 1.4 skrives ikke når ingen av K5, RG og K2 er `FORENLIG`, også når
+**V10 — bredden på stoppregelen i §4.3.** D1 alene gir stort sett `IKKE SKILT`
+(§3.2). Om stoppregelen slår til under A, avhenger derfor i stor grad av K7, RG
+og K2.
+- **A:** fase 1.4 skrives ikke når ingen av K5, RG, K2 og K7 er `FORENLIG`, også når
   noen er `IKKE SKILT`. Strengt, som i revisjon 1. Anbefalt.
-- **B:** fase 1.4 skrives ikke bare når alle tre er `IKKE FORENLIG`. Da kan fase
+- **B:** fase 1.4 skrives ikke bare når alle fire er `IKKE FORENLIG`. Da kan fase
   1.4 gå videre med kravene for `IKKE SKILT`.
 
 **V11 — face-kriteriet i D1** (R2).
