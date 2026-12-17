@@ -75,7 +75,7 @@ This may be correct if the framework is a chapter of the work. The works were no
 
 Verlinde 2017, Jacobson 1995, Milgrom 1983, Van Raamsdonk 2010, Easson–Frampton–Smoot 2011, Bianconi 2025,
 Colella–Overhauser–Werner 1975, Friston 2010 (`nrn2787`), Tononi et al. 2016 (`nrn.2016.44`),
-Chaisson 2008 (`cplx.20323`), Beggs & Plenz 2003.
+Chaisson 2011 (`cplx.20323`), Beggs & Plenz 2003.
 
 These should be registered as verified `:ExternalReference` nodes. Otherwise they reappear as anomalies on every run.
 

@@ -1,0 +1,322 @@
+{
+ "generated": "2026-12-11",
+ "source_audit": "docs/maintenance/wordpress-doi-audit-2026-12-10/README.md",
+ "status": "PROPOSAL - nothing has been written to WordPress. Each row needs Morten's approval before any change.",
+ "method": "Post content read via the public REST API (/wp-json/wp/v2/posts/<id>) on 2026-12-11; replacements checked against Crossref and DataCite the same day.",
+ "corrections": [
+  {
+   "n": 1,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    33,
+    196,
+    206
+   ],
+   "where": "body text (visible link text) + JSON-LD citation",
+   "current_doi": "10.6084/m9.figshare.27452213",
+   "finding": "does not exist (doi.org 404); own work",
+   "cited_as": "Magnusson (2025), EFC v2.1: Modular Synthesis Across Structure, Dynamics and Cognition",
+   "action": "replace",
+   "proposed_doi": "10.6084/m9.figshare.30478916",
+   "proposed_citation": "Magnusson, M. (2025). Energy-Flow Cosmology (EFC-v2.1): Unified Thermodynamic Framework across Structure, Dynamics, and Cognition. Figshare. https://doi.org/10.6084/m9.figshare.30478916",
+   "evidence": "DataCite verified 2026-12-11: title as above, creator ORCID 0009-0002-4860-5095, in ORCID canon. In posts 33 and 206 the href already points to 30478916; only the visible text and JSON-LD carry the dead DOI. Post 196 has an <a> with no href.",
+   "confidence": "high",
+   "morten": "Confirm that 30478916 is the intended EFC v2.1 work, and that the cited title should change to the DataCite title."
+  },
+  {
+   "n": 2,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    206
+   ],
+   "where": "body text x2 (paragraph in section 4 + reference list) + JSON-LD",
+   "current_doi": "10.3389/frai.2025.00045",
+   "finding": "does not exist (doi.org 404)",
+   "cited_as": "Frontiers in AI 2025, \"Recursive Modelling and Synthetic Theory of Mind\"",
+   "action": "remove",
+   "proposed_doi": null,
+   "proposed_citation": null,
+   "evidence": "Crossref search verified 2026-12-11 in Frontiers in Artificial Intelligence for the cited title: no match. The body text attributes a finding to this paper (\"researchers show that multi-agent systems...\").",
+   "confidence": "high that the DOI is wrong; no replacement source found",
+   "morten": "Editorial: the sentence in section 4 makes a claim backed only by this citation. Rewrite or remove the sentence; do not swap in another paper without reading it."
+  },
+  {
+   "n": 3,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    267
+   ],
+   "where": "JSON-LD citation",
+   "current_doi": "10.1088/0004-637X/xxx",
+   "finding": "placeholder, not a DOI",
+   "cited_as": "Riess, A. et al. (2025). Refining the Hubble Constant.",
+   "action": "replace_or_remove",
+   "proposed_doi": "10.3847/2041-8213/ac5c5b",
+   "proposed_citation": "Riess, A. G. et al. (2022). A Comprehensive Measurement of the Local Value of the Hubble Constant with 1 km/s/Mpc Uncertainty from the Hubble Space Telescope and the SH0ES Team. ApJL 934, L7.",
+   "evidence": "Crossref verified 2026-12-11. The cited 2025 title was not found; this is the standard SH0ES reference.",
+   "confidence": "medium (substitute work)",
+   "morten": "Choose: replace with Riess 2022, or remove the entry."
+  },
+  {
+   "n": 4,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    267
+   ],
+   "where": "JSON-LD citation",
+   "current_doi": "10.1088/1475-7516/xxx",
+   "finding": "placeholder, not a DOI",
+   "cited_as": "Abbott, T. et al. (2025). Reassessing the S8 Tension.",
+   "action": "replace_or_remove",
+   "proposed_doi": "10.1103/PhysRevD.105.023520",
+   "proposed_citation": "Abbott, T. M. C. et al. (DES) (2022). Dark Energy Survey Year 3 results: Cosmological constraints from galaxy clustering and weak lensing. PRD 105, 023520.",
+   "evidence": "Crossref verified 2026-12-11. The cited 2025 title was not found; DES Y3 is the standard S8 reference.",
+   "confidence": "medium (substitute work)",
+   "morten": "Choose: replace with DES Y3, or remove the entry."
+  },
+  {
+   "n": 5,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    267
+   ],
+   "where": "JSON-LD citation",
+   "current_doi": "10.1038/s41550-023-02024-9",
+   "finding": "does not exist (doi.org 404)",
+   "cited_as": "Harikane, Y. et al. (2023). Massive Galaxies in the Early Universe.",
+   "action": "replace",
+   "proposed_doi": "10.3847/1538-4365/acaaa9",
+   "proposed_citation": "Harikane, Y. et al. (2023). A Comprehensive Study of Galaxies at z ~ 9-16 Found in the Early JWST Data. ApJS 265, 5.",
+   "evidence": "Crossref verified 2026-12-11: first hit for Harikane + JWST z 9-16, 2023.",
+   "confidence": "high",
+   "morten": null
+  },
+  {
+   "n": 6,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    267
+   ],
+   "where": "JSON-LD citation",
+   "current_doi": "10.3847/2041-8213/acd2d2",
+   "finding": "does not exist (doi.org 404)",
+   "cited_as": "Finkelstein, S. et al. (2023). CEERS Early Galaxies at z > 10.",
+   "action": "replace",
+   "proposed_doi": "10.3847/2041-8213/acade4",
+   "proposed_citation": "Finkelstein, S. L. et al. (2023). CEERS Key Paper. I. An Early Look into the First 500 Myr of Galaxy Formation with JWST. ApJL 946, L13.",
+   "evidence": "Crossref verified 2026-12-11. Alternative if the z~12 candidate paper was meant: 10.3847/2041-8213/ac966e (Finkelstein 2022, ApJL 940, L55).",
+   "confidence": "high",
+   "morten": null
+  },
+  {
+   "n": 7,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    373
+   ],
+   "where": "JSON-LD citation",
+   "current_doi": "10.1038/s41583-019-0196-0",
+   "finding": "does not exist (doi.org 404)",
+   "cited_as": "Friston, K. (2019). The Free-Energy Principle in Biological Systems.",
+   "action": "replace_or_remove",
+   "proposed_doi": "10.1038/nrn2787",
+   "proposed_citation": "Friston, K. (2010). The free-energy principle: a unified brain theory? Nature Reviews Neuroscience 11, 127-138.",
+   "evidence": "Crossref search verified 2026-12-11: no Friston 2019 paper with this title. nrn2787 is already cited correctly elsewhere on the site (post 239).",
+   "confidence": "medium (substitute work)",
+   "morten": "Choose: replace with Friston 2010, or remove the entry."
+  },
+  {
+   "n": 8,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    336
+   ],
+   "where": "JSON-LD citation",
+   "current_doi": "10.1088/0264-9381/20/22/302",
+   "finding": "does not exist (doi.org 404)",
+   "cited_as": "Magueijo, J. (2003). New Varying Speed of Light Theories.",
+   "action": "replace",
+   "proposed_doi": "10.1088/0034-4885/66/11/R04",
+   "proposed_citation": "Magueijo, J. (2003). New varying speed of light theories. Reports on Progress in Physics 66, 2025-2068.",
+   "evidence": "Crossref verified 2026-12-11: exact title, author and year.",
+   "confidence": "high",
+   "morten": null
+  },
+  {
+   "n": 9,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    361
+   ],
+   "where": "JSON-LD citation",
+   "current_doi": "10.1093/oso/9780198817986.001.0001",
+   "finding": "does not exist (doi.org 404)",
+   "cited_as": "Rovelli, C. (2020). The Order of Time - Quantum and Thermodynamic Perspectives.",
+   "action": "remove identifier",
+   "proposed_doi": null,
+   "proposed_citation": "{\"@type\": \"Book\", \"name\": \"Rovelli, C. (2018). The Order of Time.\", \"publisher\": \"Riverhead Books\"}",
+   "evidence": "Crossref verified 2026-12-11: the book has no DOI; only reviews of it do. Published 2018 (English ed.), not 2020; the subtitle is not part of the title.",
+   "confidence": "high",
+   "morten": null
+  },
+  {
+   "n": 10,
+   "site": "magnusson.as",
+   "posts": [
+    305
+   ],
+   "where": "body text (href + link text)",
+   "current_doi": "10.1029/JA074i012p03017",
+   "finding": "does not exist (doi.org 404)",
+   "cited_as": "Penrose, R. (1969). \"Gravitational Collapse: The Role of General Relativity.\"",
+   "action": "replace",
+   "proposed_doi": "10.1023/A:1016578408204",
+   "proposed_citation": "Penrose, R. (1969). \"Gravitational Collapse: The Role of General Relativity.\" Riv. Nuovo Cimento 1, 252. Reprinted in Gen. Relativ. Gravit. 34, 1141-1165 (2002), doi:10.1023/A:1016578408204.",
+   "evidence": "Crossref verified 2026-12-11: the 1969 original has no DOI; the 2002 GRG \"Golden Oldie\" reprint does.",
+   "confidence": "high",
+   "morten": null
+  },
+  {
+   "n": 11,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    368
+   ],
+   "where": "JSON-LD citation",
+   "current_doi": "10.1002/pol.1978.130161013",
+   "finding": "exists, but is a book review of \"Polymer drugs\"",
+   "cited_as": "Prigogine, I., & Nicolis, G. (1977). Self-Organization in Non-Equilibrium Systems.",
+   "action": "remove identifier",
+   "proposed_doi": null,
+   "proposed_citation": "{\"@type\": \"Book\", \"name\": \"Nicolis, G., & Prigogine, I. (1977). Self-Organization in Nonequilibrium Systems.\", \"publisher\": \"Wiley\"}",
+   "evidence": "Crossref verified 2026-12-11: the book has no DOI. Post 455 already cites it this way. Note author order: Nicolis is first author.",
+   "confidence": "high",
+   "morten": null
+  },
+  {
+   "n": 12,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    368
+   ],
+   "where": "body text (href on \"Prigogine & Nicolis, 1977\")",
+   "current_doi": "10.1002/9780470142578",
+   "finding": "exists, but is the series Advances in Chemical Physics",
+   "cited_as": "Prigogine & Nicolis, 1977",
+   "action": "remove link",
+   "proposed_doi": null,
+   "proposed_citation": "Keep the link text \"Prigogine & Nicolis, 1977\" as it is; drop the href.",
+   "evidence": "Same book as no. 11; it has no DOI.",
+   "confidence": "high",
+   "morten": null
+  },
+  {
+   "n": 13,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    373,
+    368
+   ],
+   "where": "JSON-LD citation",
+   "current_doi": "10.1038/nrn3833",
+   "finding": "exists, but is \"Telling the truth, honestly...\"",
+   "cited_as": "Tononi, G., & Koch, C. (2015). Integrated Information Theory of Consciousness: An Updated Account.",
+   "action": "replace",
+   "proposed_doi": "10.1098/rstb.2014.0167",
+   "proposed_citation": "Tononi, G., & Koch, C. (2015). Consciousness: here, there and everywhere? Phil. Trans. R. Soc. B 370, 20140167.",
+   "evidence": "Crossref verified 2026-12-11. This is the Tononi & Koch 2015 paper; the cited title does not exist. (\"An updated account\" is Tononi 2012, Arch. Ital. Biol., not Koch.)",
+   "confidence": "high",
+   "morten": null
+  },
+  {
+   "n": 14,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    455
+   ],
+   "where": "JSON-LD citation",
+   "current_doi": "10.1038/s41583-019-0197-2",
+   "finding": "exists, but is \"Optical control of neuronal ion channels and receptors\"",
+   "cited_as": "Friston, K. (2019). The Free-Energy Principle in Biological Systems.",
+   "action": "replace_or_remove",
+   "proposed_doi": "10.1038/nrn2787",
+   "proposed_citation": "Friston, K. (2010). The free-energy principle: a unified brain theory? Nature Reviews Neuroscience 11, 127-138.",
+   "evidence": "Same nonexistent work as no. 7.",
+   "confidence": "medium (substitute work)",
+   "morten": "Same choice as no. 7."
+  },
+  {
+   "n": 15,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    455
+   ],
+   "where": "JSON-LD citation",
+   "current_doi": "10.1063/1.4918557",
+   "finding": "exists, but is a trimer self-assembly study",
+   "cited_as": "England, J. L. (2015). Statistical Physics of Self-Replication.",
+   "action": "replace",
+   "proposed_doi": "10.1063/1.4818538",
+   "proposed_citation": "England, J. L. (2013). Statistical physics of self-replication. J. Chem. Phys. 139, 121923.",
+   "evidence": "Crossref verified 2026-12-11: exact title and author. Year is 2013, not 2015.",
+   "confidence": "high",
+   "morten": null
+  },
+  {
+   "n": 16,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    239
+   ],
+   "where": "JSON-LD citation",
+   "current_doi": "10.3390/e21030239",
+   "finding": "exists, but is about high-entropy alloys",
+   "cited_as": "Chaisson, E. J. (2019). Energy-Rate Density as a Complexity Metric.",
+   "action": "replace",
+   "proposed_doi": "10.1002/cplx.20323",
+   "proposed_citation": "Chaisson, E. J. (2011). Energy rate density as a complexity metric and evolutionary driver. Complexity 16(3), 27-40.",
+   "evidence": "Crossref verified 2026-12-11: matching title by Chaisson. No Chaisson paper in Entropy 2019 was found. This DOI is already cited correctly in post 631.",
+   "confidence": "high",
+   "morten": null
+  },
+  {
+   "n": 17,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    469,
+    472,
+    476,
+    479
+   ],
+   "where": "JSON-LD citation",
+   "current_doi": "10.3390/e21121160",
+   "finding": "exists, but is Haun & Tononi, \"Why does space feel the way it does?\"",
+   "cited_as": "Chaisson, E. (2019). Energy Flow and Complexity in Nature. Entropy 21(12): 1160.",
+   "action": "replace_or_remove",
+   "proposed_doi": "10.1002/cplx.20323",
+   "proposed_citation": "Chaisson, E. J. (2011). Energy rate density as a complexity metric and evolutionary driver. Complexity 16(3), 27-40.",
+   "evidence": "Crossref search verified 2026-12-11: no Chaisson paper in Entropy 2019. The cited title does not exist; cplx.20323 is the closest real Chaisson paper on the same idea.",
+   "confidence": "medium (substitute work)",
+   "morten": "Choose: replace with Chaisson 2011, or remove the entry."
+  },
+  {
+   "n": 18,
+   "site": "energyflow-cosmology.com",
+   "posts": [
+    373,
+    368
+   ],
+   "where": "body text (href to frontiersin.org/articles/10.3389/fpsyg.2015.00200)",
+   "current_doi": "10.3389/fpsyg.2015.00200",
+   "finding": "exists, but is \"The mirror illusion...\"",
+   "cited_as": "Tononi & Koch, 2015 (368); Integrated Information Theory (IIT) (373)",
+   "action": "replace link",
+   "proposed_doi": "10.1098/rstb.2014.0167",
+   "proposed_citation": "href -> https://doi.org/10.1098/rstb.2014.0167",
+   "evidence": "Same work as no. 13.",
+   "confidence": "high",
+   "morten": null
+  }
+ ],
+ "confidence_rule": "high = a real work exists with the same author(s), year and topic, and only the cited title or DOI is garbled. medium = no such work exists, so a different real work is proposed as a substitute; Morten chooses replace or remove."
+}
