@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Richardson-dommen for D1 i fase 1.3, sjekket paa syntetiske kurver (PREREG_fase13 §3.2).
 
-To tripletter med fast doblingsforhold r = 1.5 i h = 20/(N-1):
+To tripletter med fast forfiningsforhold r = 1.5 i h = 20/(N-1):
     T1: N = 21, 31, 46   (h = 1, 0.667, 0.444)
     T2: N = 25, 37, 55   (h = 0.833, 0.556, 0.370)
 For en triplett (f1, f2, f3) fra grov til fin:
@@ -12,6 +12,9 @@ Dom per modus, fra u_k = c_hat_k / f3_k for k = T1, T2, etter vinglingsporten
     vingling(f) > W_max (stoerste relative avvik fra en ikke-stigende tilpasning
     over N = 21, 25, 31, 37, 41, 46, 51, 55, 61; FORSLAG W_max = 0.02) -> IKKE SKILT:
     ugyldig triplett (d1/d2 <= 1, eller p_hat > 6 eller < 0.3) -> IKKE SKILT
+    (p-vinduet [0.3, 6] er FORSLAG.  En stigende kurve som konvergerer, har
+    d1/d2 > 1 med begge negative og gir gyldig p_hat; det er med vilje: den
+    ekstrapolerte c_hat er da konstanten kurven stiger mot.)
     |u_1 - u_2| > G_lo                               -> IKKE SKILT (vingling)
     begge u_k >= G_hi                                -> KONSTANT
     begge u_k i [-G_lo, G_lo]                        -> FALLENDE
@@ -101,6 +104,29 @@ def kurve(c, p, a, w=0.0):
     return out
 
 
+def styrke(n=400, seed=20261218):
+    """Monte Carlo med tilfeldig relativ vingling (normalfordelt, sd = w) paa hvert punkt.
+    Edge-celler: andel KONSTANT for sann c i {0.5, 0.75, 0.9, 1.0}.
+    Face-celler: andel FALLENDE for sann c i {0, 0.05}.
+    P(K5 FORENLIG) ~ P(edge KONSTANT) * P(face FALLENDE) naar modusene er uavhengige."""
+    import random
+    rng = random.Random(seed)
+    ut = []
+    for w in (0.0, 0.005, 0.01, 0.02):
+        for p in (0.5, 1.0, 2.0):
+            for a in (0.0, 0.5):
+                for c in (0.0, 0.05, 0.5, 0.75, 0.9, 1.0):
+                    base = kurve(c, p, a)
+                    teller = {"KONSTANT": 0, "FALLENDE": 0, "IKKE SKILT": 0}
+                    for _ in range(n if w > 0 else 1):
+                        f = {k: v * (1 + w * rng.gauss(0, 1)) for k, v in base.items()}
+                        teller[dom(f)[0]] += 1
+                    tot = sum(teller.values())
+                    ut.append({"w": w, "p": p, "a": a, "c_rel": c,
+                               **{k: v / tot for k, v in teller.items()}})
+    return ut
+
+
 def main():
     rader = []
     for w in (0.0, 0.01, 0.03):
@@ -110,9 +136,12 @@ def main():
                     d, det = dom(kurve(c, p, a, w))
                     rader.append({"vingling": w, "p": p, "a": a, "c_rel": c, "dom": d,
                                   "u": det.get("u"), "p_hat": det.get("p")})
+    st = styrke()
     with open(os.path.join(HERE, "richardson13.json"), "w") as fh:
         json.dump({"T1": T1, "T2": T2, "r": R, "G_lo": G_LO, "G_hi": G_HI, "G_flat": G_FLAT,
-                   "rader": rader}, fh, indent=1, ensure_ascii=False)
+                   "W_max": W_MAX, "rader": rader, "styrke": st}, fh, indent=1, ensure_ascii=False)
+    for r in st:
+        print("S", r["w"], r["p"], r["a"], r["c_rel"], round(r["KONSTANT"], 3), round(r["FALLENDE"], 3))
     from collections import Counter
     for w in (0.0, 0.01, 0.03):
         for c in (0.0, 0.05, 0.1, 0.25, 0.5, 0.75, 1.0):

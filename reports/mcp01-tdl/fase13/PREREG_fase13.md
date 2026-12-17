@@ -12,6 +12,19 @@ Mandat: Morten, 2026-12-17, ordrett «ja, skriv fase 1.3 med diagnose først»
 > terskler som ikke følger av fase 1.2-protokollen, er merket FORSLAG og avgjøres
 > av Morten før låsing (§9).**
 >
+> **Revisjon 4 (2026-12-17), etter runde 3 av det uavhengige reviewet: BLOCK på
+> `6cd5f379`** (`review_PREREG_fase13_6cd5f379.md`). Reviewet anbefalte å gjøre
+> de to blokkerende funnene til valg for Morten i stedet for å designe D1 om
+> igjen. Det er gjort:
+> - R1: konvensjonen E_full er selv en kandidat, **K7**. D0 har fått en
+>   leseregel på begge konvensjonene, og RG kan ikke frikjenne randen på E_full
+>   (§4.2, §4.3).
+> - R2: styrken til D1-regelen mot vingling står nå i §3.2. Svak styrke er lagt
+>   fram for Morten som V10 og V11.
+> - Middels og lave funn: p-vinduet er FORSLAG, toleransen i D0 er 1e‑6,
+>   triplettvalget er V12, den falske `FALLENDE` står ved reglene, og det er en
+>   vakt på `rprobe`.
+>
 > **Revisjon 3 (2026-12-17), etter runde 2 av det uavhengige reviewet: BLOCK på
 > `f82afb5b`** (`review_PREREG_fase13_f82afb5b.md`). Rettet:
 > - N1: å nulle de ytre kantene gjør at den lineære delen ikke lenger er en
@@ -182,6 +195,12 @@ relativt når h → 0. Face er også ikke-lineær. Derfor skiller ingen test i f
 1.3 K6 fra K1 eller K3. **K1, K3 og K6 behandles som én gruppe, «randgruppen»
 (RG).**
 
+**K7, kantmengdekonvensjonen (post hoc, fra runde 3 av reviewet).** I fase 1.2
+ble f regnet på E_full. Kantene der begge endene ligger utenfor R, er med, og de
+har nullfluks. Ved N = 11 kommer omtrent 80 % av centred edge-f fra den
+konvensjonen (§1.3). Det er i seg selv en instrument- eller randeffekt. K7 sier
+at platået bor i `f_full − f_red`, og ikke i f_red.
+
 K5 og K6 berører operatoren som `controlled_matrix.py` tilskriver DOI 31348411
 eq. 4. Et utfall `FORENLIG` er et utsagn om kontinuumgrensen eller
 randoppførselen til den diskrete representasjonen. Hva det betyr for modellen,
@@ -196,7 +215,10 @@ er Mortens vurdering.
   (§3.2, §3.6). De bruker bare syntetiske kurver og ingen data.
 - Reviewet i runde 2 regnet ut et leketøy, ikke en D-rad: w ≡ 1, Φ = r, N = 11
   og 15, med nullede ytre kanter. Det ga en koeksakt andel på 0.030 og 0.017.
-  Det er grunnen til E_red i §3.1. Reviewet målte også tiden for
+  Det er grunnen til E_red i §3.1. I runde 3 løste reviewet konfigurasjonen fra
+  fase 1.2 ved **N = 11**, som er utenfor stigen. Centred edge ga
+  f = 4.98e‑3 på E_full og 1.00e‑3 på E_red. Centred face ga 4.05e‑4 og 1.78e‑4.
+  Disse tallene var kjent før låsing, og de er grunnen til K7. Reviewet målte også tiden for
   `coexact_fraction`: 7.8 s ved N = 31, 37 s ved N = 41 og 211 s / 5.6 GB ved
   N = 51.
 
@@ -338,6 +360,39 @@ Regelen er konservativ. Den gir aldri `KONSTANT` for c ≤ 0.25. Den gir én fal
 `FALLENDE` av 20 ved c = 0.25 og 3 % vingling. Vanligste utfall er `IKKE SKILT`.
 `IKKE SKILT` er derfor et forventet utfall, ikke et funn.
 
+**Styrke mot tilfeldig vingling (R2)** (`richardson13.json`, `styrke`). Det er
+400 trekk per celle, med normalfordelt relativ vingling med standardavvik w på
+hvert punkt, og frø 20261218. Hver celle viser andelen `KONSTANT` for edge ved
+sann c/f = 0.75, 0.90 og 1.00, og andelen `FALLENDE` for face ved sann c = 0.
+Verdiene står for a = 0 / a = 0.5.
+
+| w | p | edge `KONSTANT`, c = 0.75 | c = 0.90 | c = 1.00 | face `FALLENDE`, c = 0 |
+|---|---|---|---|---|---|
+| 0.005 | 0.5 | 0.22 / 0.61 | 0.36 / 0.47 | 1.00 / 1.00 | 0.03 / 0.00 |
+| 0.005 | 1 | 0.52 / 0.83 | 0.57 / 0.85 | 1.00 / 1.00 | 0.34 / 0.02 |
+| 0.005 | 2 | 0.78 / 0.86 | 0.98 / 1.00 | 1.00 / 1.00 | 0.89 / 0.58 |
+| 0.01 | 0.5 | 0.19 / 0.30 | 0.36 / 0.35 | 0.78 / 0.82 | 0.02 / 0.01 |
+| 0.01 | 1 | 0.32 / 0.54 | 0.38 / 0.56 | 0.79 / 0.80 | 0.11 / 0.05 |
+| 0.01 | 2 | 0.66 / 0.71 | 0.83 / 0.91 | 0.77 / 0.79 | 0.52 / 0.34 |
+| 0.02 | 0.5 | 0.12 / 0.22 | 0.09 / 0.12 | 0.11 / 0.14 | 0.00 / 0.01 |
+| 0.02 | 1 | 0.18 / 0.32 | 0.17 / 0.30 | 0.09 / 0.12 | 0.03 / 0.02 |
+| 0.02 | 2 | 0.48 / 0.54 | 0.51 / 0.62 | 0.08 / 0.12 | 0.18 / 0.16 |
+
+**Lesning:**
+- `FALLENDE` i face er svært strengt. Ved sann c = 0 og 1 % vingling slår det
+  bare til i 1–52 % av tilfellene, og nesten aldri ved p ≤ 1.
+- K5 `FORENLIG` krever både edge `KONSTANT` og face `FALLENDE`. Ved 1 %
+  vingling er sannsynligheten derfor i størrelsesorden 1–45 %, også når K5 er
+  sann.
+- K4i `IKKE FORENLIG` (face `FALLENDE`) er like svak.
+- Ved 2 % vingling avviser vinglingsporten de flate kurvene, og
+  edge `KONSTANT` faller til 8–12 % ved c = 1.
+- **Med V10 A er det mest sannsynlige utfallet derfor at stoppregelen slår til
+  fordi testen mangler styrke, ikke fordi årsaken mangler.** Det står her før
+  låsing, og V10 og V11 velges med dette kjent.
+- Regelen gir også **én falsk `FALLENDE` av 20 ved c = 0.25 og 3 % vingling**
+  (tabellen over).
+
 **Beskrivende, ingen dom:** `regel_full` på N = 21–61 med ε = 1e‑3 og 1e‑2, med
 `p̂`, `6 − p̂` og `χ²(p = 6) − χ²_min` for hver modus og variant, og de to gitrene
 fra D5.
@@ -388,8 +443,10 @@ Fjerner hoppet i randverdiene og ser om platået i centred edge forsvinner.
   kjøres lokalt, N = 41–61 i poolen.
 - Gir `f_red,D0(N)`, baselinen for D3.
 - **Reproduksjonssjekk:** `f_full,D0` skal være lik f fra fase 1.2. Avviker den med
-  mer enn 1e‑10 relativt, står det i rapporten, og D3 sammenlignes likevel bare
-  med D0.
+  mer enn 1e‑6 relativt (FORSLAG; poolnodene er ulike), står det i rapporten, og
+  D3 sammenlignes likevel bare med D0.
+- **Leseregel (R1):** D0 rapporterer `f_full`, `f_red` og
+  `κ(N) = (f_full − f_red)/f_full` per modus og N. κ dømmer K7 (§4.2).
 
 ### 3.5 D4 — binær kilde i kula (løst felt)
 
@@ -481,6 +538,8 @@ hvilken dom de to gitrene ville gitt. Den gir ingen dom og inngår ikke i §4.2.
 | D4 δ_K(61), edge | — | stor | — | — |
 | D2 ε_R(N) | beskrivende | — | — | — |
 
+K7 sier bare noe om D0: `κ(61)` er stor (platået ligger i `f_full − f_red`).
+
 «—» betyr at kandidaten ikke sier noe om testen.
 
 ### 4.2 Regler
@@ -523,6 +582,16 @@ Grunnverdiene og faktorene er FORSLAG (V2, V4, V9). **Presisjonsport:** er
 - `IKKE FORENLIG` hvis `|δ_B(61)| < t_B` **og** `|Δ_t(61)| < t_B·f_D1t(61)`.
 - ellers `IKKE SKILT`.
 
+**RG gjelder bare E_red (R1).** RG dømmes på f_red. `IKKE FORENLIG` for RG
+frikjenner derfor bare trapperanden **på E_red**. Den sier ingenting om randen
+med konvensjonen E_full; det er K7 som dekker den.
+
+**K7 (kantmengdekonvensjonen, D0):**
+- `FORENLIG` hvis `κ_edge(61) ≥ T_7` (FORSLAG 0.5: E_full-konvensjonen bærer
+  minst halvparten av f).
+- `IKKE FORENLIG` hvis `κ_edge(61) < t_7` (FORSLAG 0.10).
+- ellers `IKKE SKILT`.
+
 **K2 (kilde, D4):**
 - `FORENLIG` hvis `|δ_K(61)| ≥ T_K`.
 - `IKKE FORENLIG` hvis `|δ_K(61)| < t_K`.
@@ -535,7 +604,7 @@ Grunnverdiene og faktorene er FORSLAG (V2, V4, V9). **Presisjonsport:** er
 | Utfall | Konsekvens |
 |---|---|
 | K4i `FORENLIG` | Instrumentet (`coexact_fraction` på gitteret) gir en rest også for den isotrope operatoren med eksakt felt. **Fase 1.4 skrives ikke** før dette er forstått. Det trengs en ny diagnose. |
-| Ingen av K5, RG og K2 er `FORENLIG` (V10 A), eller alle er `IKKE FORENLIG` (V10 B) | Fase 1.3 finner ikke årsaken. Det rapporteres som utfallet. Ingen ny kandidat prøves på disse tallene, og fase 1.4 skrives ikke uten en ny diagnose. |
+| Ingen av K5, RG, K2 og K7 er `FORENLIG` (V10 A), eller alle er `IKKE FORENLIG` (V10 B) | Fase 1.3 finner ikke årsaken. Det rapporteres som utfallet. Ingen ny kandidat prøves på disse tallene, og fase 1.4 skrives ikke uten en ny diagnose. |
 
 **Trinn 2 — krav til fase 1.4.** Gjelder bare når ingen stoppregel slo til.
 Kravene er additive: alle som utløses, gjelder samtidig. `IKKE TESTET` behandles
@@ -545,7 +614,8 @@ som `IKKE SKILT`.
 |---|---|---|---|
 | K5 | Edge-armene dømmes ikke med den isotrope premissen. Fase 1.4 dømmer bare face, eller trekker fra en edge-baseline med en egen forhåndsregistrert metode. Mortens valg i fase 1.4. | Edge-armene dømmes ikke i fase 1.4. Face kan dømmes. | Ingen krav fra K5. |
 | K4i | (stoppregel, trinn 1) | Fase 1.4 har en egen kontroll av face med påtvunget felt, i tillegg til centred face. | Ingen krav fra K4i. |
-| RG | Fase 1.4 bruker den glattede randen fra D3, eller en annen forhåndsregistrert rand. Trapperanden brukes ikke. | Fase 1.4 kjører både trapperanden og den glattede randen. Dommen gjelder bare der de to stemmer. | Ingen krav fra RG. Trapperanden kan brukes. |
+| RG | Fase 1.4 bruker den glattede randen fra D3, eller en annen forhåndsregistrert rand. Trapperanden brukes ikke. | Fase 1.4 kjører både trapperanden og den glattede randen. Dommen gjelder bare der de to stemmer. | Ingen krav fra RG. Trapperanden kan brukes **på E_red**. På E_full gjelder kravet fra K7. |
+| K7 | Fase 1.4 dømmer på E_red, eller på begge konvensjonene, og sier i PREREG hvilken. En dom på E_full alene er ikke tillatt. | Fase 1.4 dømmer på begge konvensjonene. Dommen gjelder bare der de to stemmer. | Ingen krav fra K7. |
 | K2 | Fase 1.4 kjører begge kildene. Dommen gjelder bare der de to stemmer. | Som `FORENLIG`. | Ingen krav fra K2. |
 
 ### 4.4 Hva en feilet kontroll utløser (skrevet inn på forhånd)
@@ -576,7 +646,10 @@ og K6, som er laget post hoc (§1.2).
   bærer ikke platået. Begrunnelsen er boksdataene i §1.1, men de er ikke rene.
 - **R3.** RG er `FORENLIG`.
 - **R4.** K2 er `IKKE FORENLIG`.
-- **R5.** K4i er `IKKE FORENLIG`.
+- **R5.** K4i er `IKKE FORENLIG`. Det er en svak prediksjon, fordi face
+  `FALLENDE` har lav styrke (§3.2).
+- **R6.** K7 er `FORENLIG`. Begrunnelsen er N = 11-tallene i §1.3, og de ligger
+  utenfor stigen.
 
 **Ikke testet uansett utfall:** dipolen, H_mek og om resten går mot null.
 
@@ -616,7 +689,8 @@ Q2 kan bare dømmes i en egen forhåndsregistrering, skrevet etter at
 - **Pooljobb `tdl13_diag`** i `regnepool/manifest.json` (M6):
   - Parametre: `n` (heltall; {21, 31, 41, 51, 61}, og for D1 også 25, 37, 46 og
     55), `variant` ∈ {`d0`, `d1u`, `d1t`, `d2`, `d3`, `d4`}, `mode` ∈ {`edge`,
-    `face`} og `rprobe` ∈ {`nom`, `minus`, `plus`}.
+    `face`} og `rprobe` ∈ {`nom`, `minus`, `plus`}. `rprobe` ≠ `nom` er bare
+    tillatt for `d2`. Skriptet nekter alle andre kombinasjoner.
   - Alle navn skrives med små bokstaver, og ingen verdi er et desimaltall.
     Klienten gjør tallverdier om til heltall (EFC#738). R′ = 9 ± h/4 regnes derfor
     ut i skriptet fra `n` og `rprobe`.
@@ -654,7 +728,7 @@ Rekkefølge:
 2. Kandidater som ble `IKKE FORENLIG`.
 3. R1–R5 med utfall, også de som feilet.
 4. D1: hele stigen, Richardson-tallene (`p̂`, `u_k`) og vinglingen, per modus og variant.
-5. D0, D3 og D4: f og δ med kilde (pool-id eller loggsti).
+5. D0 (f_full, f_red, κ), D3 og D4: f og δ med kilde (pool-id eller loggsti).
 6. Utfall per kandidat etter §4.2, og kravene fra §4.3.
 7. Til slutt, beskrivende: D2, D5, og `regel_full` med p-diagnostikk for D1.
 
@@ -702,7 +776,7 @@ Terskler og valg som ikke følger av fase 1.2-protokollen. Utkastets forslag er 
 
 **V6 — Richardson-regelen i D1.**
 - **A:** `W_max = 0.02`, `G_flat = 0.05`, `G_lo = 0.10`, `G_hi = 0.50`, og
-  trippletene (21, 31, 46) og (25, 37, 55).
+  p-vinduet [0.3, 6].
 - **B:** andre verdier. Tabellen i §3.2 må da regnes ut på nytt før låsing.
 
 **V7 — «ren kontroll» i §4.4.**
@@ -718,8 +792,25 @@ Terskler og valg som ikke følger av fase 1.2-protokollen. Utkastets forslag er 
   når `2·e₆₁ ≥ 0.25`.
 - **B:** andre faktorer eller en annen port.
 
-**V10 — bredden på stoppregelen i §4.3.**
+**V10 — bredden på stoppregelen i §4.3.** Med styrken i §3.2 er stopp under A
+det mest sannsynlige utfallet, også når en kandidat er sann.
 - **A:** fase 1.4 skrives ikke når ingen av K5, RG og K2 er `FORENLIG`, også når
   noen er `IKKE SKILT`. Strengt, som i revisjon 1. Anbefalt.
 - **B:** fase 1.4 skrives ikke bare når alle tre er `IKKE FORENLIG`. Da kan fase
   1.4 gå videre med kravene for `IKKE SKILT`.
+
+**V11 — face-kriteriet i D1** (R2).
+- **A:** som i §3.2. Svak styrke for `FALLENDE`, og det står åpent.
+- **B:** et løsere kriterium for `FALLENDE` (for eksempel uten nedre grense på u
+  og med `|u₁ − u₂| ≤ 2·G_lo`). Regelen og styrketabellen må da regnes ut på nytt
+  og reviewes før låsing.
+
+**V12 — trippletene.**
+- **A:** (21, 31, 46) og (25, 37, 55). N = 46 er eneste partall i stigen, og har
+  ingen node i origo og en annen trapp.
+- **B:** (17, 25, 37) og (25, 37, 55), bare oddetall. De deler to punkter, så
+  samsvarskravet blir svakere, og tabellene i §3.2 må regnes ut på nytt.
+
+**V13 — tersklene for K7.**
+- **A:** `T_7 = 0.5` og `t_7 = 0.10`.
+- **B:** andre verdier.
