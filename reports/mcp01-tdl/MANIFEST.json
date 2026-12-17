@@ -305,8 +305,11 @@
     },
     {
       "path": "regnepool/manifest.json",
-      "bytes": 6741,
-      "sha256": "d9e1c29ddcebbd0c59b4694f186ee3f015e692cd2d8edef4b12846b4fffd1be9",
+      "bytes": 13963,
+      "sha256": "668068493dd408b700c18a5bea2a7b1a937cc53dc1ced07cb086d72af3098da1",
+      "sha256_fase12_bestillinger_foer_748": "d9e1c29ddcebbd0c59b4694f186ee3f015e692cd2d8edef4b12846b4fffd1be9",
+      "blob_fase12_bestillinger_foer_748": "ec54d474",
+      "blob_fase12_tredje_boksforsoek": "4ddf2d80",
       "note": "pool job registration; jobs merged in PR #728-#730; tdl11_gudhi description updated 2026-12-10 (card t_cf84613a); job tdl12_fluks added 2026-12-10 (card t_6f7ae030, fase 1.2); 2026-12-11: tdl12_fluks parameter key N renamed to n (the queue accepts only [a-z][a-z0-9_]* keys and rejected all 17 orders) and typed int in [21, 61], since the queue client turns n=41 into the integer 41, which the worker would not match against string choices; argv still passes --N {n}; pool_fluks12.py is unchanged and itself refuses N outside the ladder 21, 31, 41, 51, 61"
     },
     {
@@ -409,8 +412,8 @@
     "files": [
       {
         "path": "RAPPORT_fase12.md",
-        "bytes": 18995,
-        "sha256": "2326cd6e4ee1c553090b30cc1c74479f81d5ecd28a2e918f26c0dc92a84b2ced"
+        "bytes": 24281,
+        "sha256": "821117de0cf37518d375200f7571fa7e9aefefdc9c80110ecc962b666367140e"
       },
       {
         "path": "fase12/analyse/analyse_fase12.md",
@@ -558,6 +561,76 @@
         "sha256": "fa7eb5a0dbab18700777c5893b7b4ca88beaaa94cd5119c3509fda609d2387f5"
       },
       {
+        "path": "fase12/logs/analyse.log",
+        "bytes": 6758,
+        "sha256": "738615f28fd00817db7e818b27d9ee08b775f72c33e4f9968b1d67d3329c0b26"
+      },
+      {
+        "path": "fase12/logs/analyse_13av17/ANALYSE",
+        "bytes": 175,
+        "sha256": "fa76d4389342d456c1afdbf79bfec34c1c3012ec339c4feaac39073ee4df4fe9"
+      },
+      {
+        "path": "fase12/logs/analyse_13av17/analyse_fase12.json",
+        "bytes": 11800,
+        "sha256": "9f62a8b47c9b8bbc1539df20c21f2791389118547352165d52d4ca56cd71f4e1"
+      },
+      {
+        "path": "fase12/logs/analyse_13av17/analyse_fase12.md",
+        "bytes": 4113,
+        "sha256": "524a3cec5237b5ac4feae68a4d52a30471612078efd468d1784021830545f27a"
+      },
+      {
+        "path": "fase12/logs/analyse_13av17/kjoring.txt",
+        "bytes": 258,
+        "sha256": "fa7eb5a0dbab18700777c5893b7b4ca88beaaa94cd5119c3509fda609d2387f5"
+      },
+      {
+        "path": "fase12/logs/analyse_naar_ferdig.py",
+        "bytes": 3953,
+        "sha256": "f31261e44c0c980919399076cb9164001ce5caf72499a4619b9770ea4cbea02a"
+      },
+      {
+        "path": "fase12/logs/bestill_kule.sh",
+        "bytes": 1990,
+        "sha256": "a808a8fb39dc19f80703824f3155add4683ab75ed791efc150420938c58a0c7a"
+      },
+      {
+        "path": "fase12/logs/bestill_rest.sh",
+        "bytes": 1646,
+        "sha256": "b0400f72dfe52f9a5615750e02c0c8f9a04bc36a5517639a1101ee9fcc1f2b5c"
+      },
+      {
+        "path": "fase12/logs/forsoek1/ANALYSE",
+        "bytes": 35,
+        "sha256": "57a5139b00e1a73e9a452d9790cba0e5c9914f660a32f7a303732faa03765198"
+      },
+      {
+        "path": "fase12/logs/forsoek1/BESTILT",
+        "bytes": 8,
+        "sha256": "ba1512a13ffe645ec8db7e6777552d65ab2219530e11681fda8235a31a6e136e"
+      },
+      {
+        "path": "fase12/logs/forsoek1/analyse.log",
+        "bytes": 95,
+        "sha256": "3f53e204a137015e2c74435292482149c82dc22bc43a8eaa8c4c648c06c0c559"
+      },
+      {
+        "path": "fase12/logs/forsoek1/bestill.log",
+        "bytes": 1418,
+        "sha256": "f08a94dae6f2eb266c1584c9558da8194c01aa95c0ad6533f31a0294f7b60d52"
+      },
+      {
+        "path": "fase12/logs/kjor.log",
+        "bytes": 147,
+        "sha256": "2049d542d89cd486150d73fc893355896f0c38438d4a85fbb553dba5eb7dd71c"
+      },
+      {
+        "path": "fase12/logs/kjor_eps.sh",
+        "bytes": 2329,
+        "sha256": "15b637cb1e3139006ee7ce0d62d1f1532638934436cdcf0aacb269de8a333c52"
+      },
+      {
         "path": "fase12/logs/bestill.log",
         "bytes": 3748,
         "sha256": "2e5269cf2aafa5fe7102c91c1a1b232fc5774137b0c63f95d94ad1e279545b11"
@@ -568,6 +641,6 @@
         "sha256": "e86c26b60ee7a82e9b017b2cee6866959719eca7e9e0ac456434288595796b6d"
       }
     ],
-    "note": "Lagt til for h\u00e5nd etter analysen. make_manifest.py kjenner ikke fase 1.2 og SKAL IKKE kj\u00f8res: den omskriver MANIFEST.json/SHA256SUMS og ville droppet prereg_fase12 og fase12-linjene (se prereg_fase12.note). I samme PR ble SHA256SUMS-linjen for regnepool/manifest.json oppdatert til dagens hash (linjen var stale paa main etter EFC#738/#743/#745/#747/#748; sha256sum -c feilet paa clean main foer denne PR-en). 2026-12-13T19:45Z korrekturrunde (review runde 1, t_386fae78): fire funn rettet \u2014 \u00a72 \u03b5_R/\u03b5_tol-faktor korrigert til maalt 72\u2013632\u00d7 (per-arm 150\u2013632\u00d7); \u00a76 boks N=61 sekunder rettet til 8130.8/9278.2/8412.3 s; fase12/analyse/kjoring.txt, fase12/logs/bestill.log og fase12/logs/bestill_tredje.sh committet inn i evidenssettet (fantes paa analyseverten, referert men ikke committet)."
+    "note": "Lagt til for h\u00e5nd etter analysen. make_manifest.py kjenner ikke fase 1.2 og SKAL IKKE kj\u00f8res: den omskriver MANIFEST.json/SHA256SUMS og ville droppet prereg_fase12 og fase12-linjene (se prereg_fase12.note). I samme PR ble SHA256SUMS-linjen for regnepool/manifest.json oppdatert til dagens hash (linjen var stale paa main etter EFC#738/#743/#745/#747/#748; sha256sum -c feilet paa clean main foer denne PR-en). 2026-12-13T19:45Z korrekturrunde (review runde 1, t_386fae78): fire funn rettet \u2014 \u00a72 \u03b5_R/\u03b5_tol-faktor korrigert til maalt 72\u2013632\u00d7 (per-arm 150\u2013632\u00d7); \u00a76 boks N=61 sekunder rettet til 8130.8/9278.2/8412.3 s; fase12/analyse/kjoring.txt, fase12/logs/bestill.log og fase12/logs/bestill_tredje.sh committet inn i evidenssettet (fantes paa analyseverten, referert men ikke committet). 2026-12-17 (claude-code, uavhengig review BLOCK): rapporten rettet (avvik listet, Q1-marginen 1.36e-8, face/edge, proveniens); resten av kjoerelogene committet (kjor_eps.sh, kjor.log, bestill_kule.sh, bestill_rest.sh, analyse_naar_ferdig.py, analyse.log, forsoek1/, analyse_13av17/); regnepool-manifestet pinnet i begge versjoner."
   }
 }
