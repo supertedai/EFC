@@ -12,6 +12,19 @@ Mandat: Morten, 2026-12-17, ordrett «ja, skriv fase 1.3 med diagnose først»
 > terskler som ikke følger av fase 1.2-protokollen, er merket FORSLAG og avgjøres
 > av Morten før låsing (§9).**
 >
+> **Revisjon 3 (2026-12-17), etter runde 2 av det uavhengige reviewet: BLOCK på
+> `f82afb5b`** (`review_PREREG_fase13_f82afb5b.md`). Rettet:
+> - N1: å nulle de ytre kantene gjør at den lineære delen ikke lenger er en
+>   gradient. D1 og D3 regnes nå på grafen uten de ytre kantene (E_red, §3.1),
+>   med en lineær kontroll som skal gi 0. En ny baseline, D0, gir f_red for
+>   oppsettet fra fase 1.2.
+> - N2: D1 dømmes nå med Richardson-ekstrapolasjon på to tripletter, med en
+>   port for vingling. Regelen og hvordan den oppfører seg på syntetiske kurver,
+>   står i `richardson13.py` og `richardson13.json` (§3.2).
+> - N3: N = 81 og 101 er tatt ut. D1 bruker N ≤ 61.
+> - Middels og lave funn: §7, §4.2 (rekkefølge og manglende e₆₁), V10 (bredden
+>   på stoppregelen), §0 (V1-B), og tider og ordlyd.
+>
 > **Revisjon 2 (2026-12-17), etter uavhengig review: BLOCK på `c1c92e28`**
 > (symbiose-reviewer, startet fra sesjonen «TDL fase 1.2»). Notatet med
 > linjenumre ligger i sesjonsnotatene (`review_PREREG_fase13_c1c92e28.md`).
@@ -51,7 +64,7 @@ Utfallene er per kandidat, og de leses bare gjennom reglene i §4.2:
 | `FORENLIG` | Testen ga det kandidaten forutsier. |
 | `IKKE FORENLIG` | Testen ga det motsatte av det kandidaten forutsier. |
 | `IKKE SKILT` | Testen kunne ikke skille, fordi presisjonen var for lav eller utfallet var i mellomsonen. |
-| `IKKE TESTET` | En rad som trengs, mangler (§7). |
+| `IKKE TESTET` | En rad som trengs, mangler (§7), eller testen ble ikke kjørt etter V1 B. |
 
 Flere kandidater kan være `FORENLIG` samtidig, og ingen rangeres over en annen.
 Ingen kandidat blir «bevist». Status på alt: `DERIVED`, ikke `VERIFIED`.
@@ -179,8 +192,13 @@ er Mortens vurdering.
 - Ingen rad av D1–D5 (§3) er regnet ut. Ingen f-verdi for et påtvunget felt, en
   glattet rand eller en binær kilde i kula finnes.
 - Tallene i §1.1 er fra fase 1.1 og 1.2.
-- `fase13/styrke13.py` er kjørt 2026-12-17 (§3.6). Den bruker bare syntetiske
-  kurver, og ingen data.
+- `fase13/styrke13.py` og `fase13/richardson13.py` er kjørt 2026-12-17
+  (§3.2, §3.6). De bruker bare syntetiske kurver og ingen data.
+- Reviewet i runde 2 regnet ut et leketøy, ikke en D-rad: w ≡ 1, Φ = r, N = 11
+  og 15, med nullede ytre kanter. Det ga en koeksakt andel på 0.030 og 0.017.
+  Det er grunnen til E_red i §3.1. Reviewet målte også tiden for
+  `coexact_fraction`: 7.8 s ved N = 31, 37 s ved N = 41 og 211 s / 5.6 GB ved
+  N = 51.
 
 ---
 
@@ -195,7 +213,7 @@ er Mortens vurdering.
 | `reports/mcp01-tdl/fase12/styrke_mc.py` | `431312947a1a345d466c7b6ee08a010e055307126cd85470d871808b75b65f59` |
 | `reports/mcp01-tdl/fase11/lib_flux.py`, `lib_tdl.py`, `lib_chain.py` | som i PREREG_fase12 §2 |
 | `pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py`, `pipelines/efc/native_v2_graph/kernel/aqual.py` | som i PREREG_fase12 §2 |
-| `reports/mcp01-tdl/fase13/styrke13.py`, `styrke13.json` | hashes ved låsing |
+| `reports/mcp01-tdl/fase13/styrke13.py`, `styrke13.json`, `richardson13.py`, `richardson13.json` | hashes ved låsing |
 
 Faste parametre er de samme som i fase 1.2: `box_side = 20`, `M = 50`, `G = 1`,
 `a₀ = 2.0`, `max_iter = 500`, `tol = 1e-4`, `damping = 0.3`, `R = 9.0` og
@@ -208,7 +226,7 @@ rapporteres ved siden av og dømmes ikke.
   `check_pins` fra den pinnede `pool_fluks12.py` i stedet for å kopiere dem.
   Den sjekker pinnene, og den har sine egne vakter for N og R (den pinnede
   `main()` nekter R-prober ved N ≥ 41).
-- `fase13/analyse_fase13.py` (§4).
+- `fase13/analyse_fase13.py` (§4). Den importerer `dom` fra `richardson13.py` uendret.
 - **Unntak:** D3 trenger Dirichlet-verdier ≠ 0, og `solve_field` setter
   `rhs[boundary] = 0` uten unntak. D3 bruker derfor en kopi av `solve_field`
   der den eneste endringen er `rhs[boundary] = Φ_b[boundary]`. Kopien skal vise
@@ -228,12 +246,23 @@ kjøres i fase 1.3.
 
 ### 3.1 Kantmengden og det analytiske potensialet
 
-**Kantmengden (B1, B2).** For en rad med rand R′ er fluksen satt til `j_e = 0` på
-hver kant der **begge** endene har r > R′. Det er det samme som skjedde av seg
-selv i fase 1.2, der Φ = 0 utenfor R′. `coexact_fraction` regnes på alle
-kantene i kuben, som før. Dermed har alle f i fase 1.3 og fase 1.2 samme domene,
-og D1u, D1t og D3 skiller seg bare i verdiene på kantene som krysser randen
-(og, for face, i gradientene ved randen).
+**To konvensjoner for kantmengden.**
+- **E_full** er konvensjonen fra fase 1.2: alle kantene i kuben. Med Φ = 0
+  utenfor R′ er `j = 0` av seg selv på kanter der begge endene har r > R′.
+- **E_red** er grafen uten disse kantene, altså bare kanter med minst én ende
+  der r ≤ R′. `coexact_fraction` regnes da med B1 og j begrenset til E_red.
+  Noder uten kanter igjen faller ut.
+
+Hvorfor (N1): når Φ ≠ 0 utenfor R′ og de ytre kantene bare nulles, er j ikke
+lenger en gradient, selv med w ≡ 1. Det gir en koeksakt andel uten noen
+ikke-linearitet. På E_red er j med w ≡ 1 en eksakt gradient, både med og uten
+hopp. Den koeksakte andelen kommer da bare fra vektene.
+
+- **D1, D3 og D0** dømmes på E_red.
+- **D2 og D4** har Φ = 0 utenfor og sammenlignes på E_full direkte med fase 1.2.
+- Alle løste rader rapporterer begge konvensjonene.
+- **Lineær kontroll (kodetest, ikke en måling):** med w ≡ 1 skal D1u og D1t på
+  E_red gi `f < 1e‑12` ved N = 11. Testen logges før første rad.
 
 **Det analytiske potensialet.** `Φ_a(r)` er den analytiske isotrope
 AQUAL-løsningen for en jevn kule med masse M = 50 og radius 2:
@@ -255,40 +284,63 @@ AQUAL-løsningen for en jevn kule med masse M = 50 og radius 2:
 Begge operatorene brukes på det **samme påtvungne, eksakt isotrope**
 potensialet. Fluksen regnes med de pinnede funksjonene `edge_weights` og
 `face_weights` (med `gradient_centered`) og `j_e = w_e·(Φ_j − Φ_i)/h`, som i
-`solve_field`. Deretter settes `j = 0` etter §3.1, og
-`f = coexact_fraction(B1, j)` regnes som i `pool_fluks12.py`.
+`solve_field`. `f = coexact_fraction` regnes på E_red (§3.1).
 
-- **D1u (uten hopp):** `Φ = Φ_a(r; R′)` på alle nodene. Kantene som krysser
-  randen bærer den kontinuerlige verdien.
-- **D1t (med hopp):** `Φ = Φ_a(r; R′)` for r ≤ R′ og Φ = 0 for r > R′, med
-  samme Dirichlet-mengde som i fase 1.2.
-- **Differansen** `Δ_t(N) = f_D1t(N) − f_D1u(N)` ved R′ = 9 er hoppets bidrag
-  når feltet er eksakt.
-- **Stige:** N ∈ {21, 31, 41, 51, 61, 81, 101}, R′ = 9, begge variantene og
-  begge modusene: 28 rader. I tillegg R′ = 9 ± h/4 ved N = 21–61 for D1t, som
-  beskrivelse: 20 rader.
+- **D1u (uten hopp):** `Φ = Φ_a(r; 9)` på alle nodene. Kantene som krysser
+  randen, bærer den kontinuerlige verdien.
+- **D1t (med hopp):** `Φ = Φ_a(r; 9)` for r ≤ 9 og Φ = 0 for r > 9, med samme
+  Dirichlet-mengde som i fase 1.2.
+- **Differansen** `Δ_t(N) = f_D1t(N) − f_D1u(N)`. På E_red er den lineære delen
+  eksakt i begge variantene, så Δ_t er hoppets koeksakte bidrag **gjennom de
+  ikke-lineære vektene**. Δ_t kan være negativ, fordi andelene ikke er additive.
+- **Stige:** N ∈ {21, 25, 31, 37, 41, 46, 51, 55, 61}, begge variantene og begge
+  modusene: 36 rader. Det er ingen R-prober i D1.
 
-**Dom over D1 (modellfri, B3/B4).** D1 er deterministisk. `regel_full` gir der
-feil dom: med sann c = 0 og et ledd `(1 + a·h)` gir den `KONSTANT` i 18 av 36
-tilfeller ved ε = 1e‑3 (ĉ/f opptil 0.36), og 12 av 36 ved ε = 1e‑2. En helt flat
-kurve gir alltid `MODELLBRUDD` (36 av 36 ved begge ε; `styrke13.json`,
-`deterministisk`). Dommen tas derfor fra forholdet over én dobling av
-oppløsningen:
+**Dom over D1 (modellfri, N2).** D1 er deterministisk. `regel_full` gir der feil
+dom (`styrke13.json`, `deterministisk`): med sann c = 0 og et ledd `(1 + a·h)`
+gir den `KONSTANT` i 18 av 36 tilfeller ved ε = 1e‑3. Dommen tas derfor med
+funksjonen `dom` i `richardson13.py`, som er normativ og brukes uendret:
 
-  `ρ = f(N = 101) / f(N = 51)` (h fra 0.4 til 0.2).
+1. **Vinglingsporten.** Største relative avvik fra en ikke-stigende tilpasning
+   over hele stigen. Er det over `W_max` (FORSLAG 0.02): `IKKE SKILT`.
+2. **Flat.** Er `|f₁ − f₂| + |f₂ − f₃| ≤ G_flat·f₃` (FORSLAG 0.05) i begge
+   trippletene: `KONSTANT`.
+3. **Richardson** på trippletene T1 = (21, 31, 46) og T2 = (25, 37, 55). Begge
+   har forholdet 1.5 i h. `p̂ = ln(d₁/d₂)/ln 1.5` og
+   `ĉ = f₃ − d₂/(1.5^p̂ − 1)`.
+   - Er en triplett ugyldig (`d₁/d₂ ≤ 1`, eller `p̂` utenfor [0.3, 6]):
+     `IKKE SKILT`.
+   - La `u_k = ĉ_k/f₃,k`. Er `|u₁ − u₂| > G_lo`: `IKKE SKILT`.
+   - Er begge `u_k ≥ G_hi`: `KONSTANT`.
+   - Ligger begge `u_k` i `[−G_lo, G_lo]`: `FALLENDE`.
+   - ellers `IKKE SKILT`.
 
-- **fallende:** `ρ ≤ ρ_fall` (FORSLAG 0.75);
-- **flat:** `ρ ≥ ρ_flat` (FORSLAG 0.90);
-- ellers **mellom**.
+   FORSLAG: `G_lo = 0.10`, `G_hi = 0.50` (V6).
 
-Begrunnelse: en kurve `c + C·h^p` med c = 0 og p ≥ 0.5 gir `ρ ≤ 2^−0.5 = 0.71`.
-`ρ ≥ 0.90` krever `c/f(101) ≳ 0.73` for p = 0.5 og `≳ 0.89` for p = 1. Kan
-N = 101 ikke regnes ut, brukes paret (41, 81), som også er én dobling. Mangler
-begge parene: `IKKE TESTET`.
+**Hvordan regelen oppfører seg** (`richardson13.json`). Det er 20 kurver per
+celle: `f = c + (1 − c)(h/h₅₅)^p (1 + a·h)/(1 + a·h₅₅)`, med
+p ∈ {0.5, 1, 1.5, 2, 3} og a ∈ {−0.5, 0, 0.5, 1}. Vinglingen er lagt på som
+`1 + w·sin N`.
 
-**Beskrivende, ingen dom:** `regel_full` på N = 21–61 med ε = 1e‑3 og 1e‑2,
-med `p̂`, avstanden `6 − p̂` og `χ²(p = 6) − χ²_min` for hver modus og variant,
-og de to gitrene fra D5.
+| sann c/f(55) | w = 0 | w = 0.01 | w = 0.03 |
+|---|---|---|---|
+| 0 | 9 F, 11 IS | 3 F, 17 IS | 20 IS |
+| 0.05 | 6 F, 14 IS | 1 F, 19 IS | 20 IS |
+| 0.10 | 4 F, 16 IS | 20 IS | 20 IS |
+| 0.25 | 20 IS | 20 IS | **1 F**, 19 IS |
+| 0.50 | 4 K, 16 IS | 7 K, 13 IS | 4 K, 16 IS |
+| 0.75 | 13 K, 7 IS | 16 K, 4 IS | 9 K, 11 IS |
+| 1.00 | 20 K | 20 K | 20 IS |
+
+(F = `FALLENDE`, K = `KONSTANT`, IS = `IKKE SKILT`.)
+
+Regelen er konservativ. Den gir aldri `KONSTANT` for c ≤ 0.25. Den gir én falsk
+`FALLENDE` av 20 ved c = 0.25 og 3 % vingling. Vanligste utfall er `IKKE SKILT`.
+`IKKE SKILT` er derfor et forventet utfall, ikke et funn.
+
+**Beskrivende, ingen dom:** `regel_full` på N = 21–61 med ε = 1e‑3 og 1e‑2, med
+`p̂`, `6 − p̂` og `χ²(p = 6) − χ²_min` for hver modus og variant, og de to gitrene
+fra D5.
 
 D1 kjøres lokalt på Hermes, eller i poolen hvis en rad tar over 2 t (V5).
 
@@ -299,8 +351,8 @@ N = 21 og 31 (mandatets «ε_R over hele stigen»).
 
 - `build_kule` uendret (volumvektet kilde), centred, begge modusene,
   `R′ ∈ {9 − h/4, 9 + h/4}` ved `N ∈ {41, 51, 61}`: 12 pool-rader.
-  Nominelle verdier og N = 21/31 er fra fase 1.2. f regnes etter §3.1 (for D2 gir
-  det de samme tallene som før, siden Φ = 0 utenfor).
+  Nominelle verdier og N = 21/31 er fra fase 1.2. f regnes på E_full,
+  som i fase 1.2 (Φ = 0 utenfor), og rapporteres også på E_red.
 - Måltall per modus: `ε_R(N)` for alle fem N. Det er **beskrivende**, og verdien
   ved N = 61 bestemmer marginene i §4.2 (M3).
 - ε_R sier ikke om randen bidrar til ĉ. En trappefeil som ikke endrer seg når R
@@ -316,12 +368,12 @@ Fjerner hoppet i randverdiene og ser om platået i centred edge forsvinner.
   Dirichlet-verdiene er `Φ_b(r_i) = Φ_a(r_i; 9)` for r_i > 9 i stedet for 0. På
   randen er feltet da kontinuerlig og stemmer med den isotrope løsningen ved
   hver nodes egen radius. Løserkopien er beskrevet i §2.
-- **f regnes på kantmengden fra fase 1.2 (§3.1):** `j = 0` der begge endene har
-  r > 9. Uten det ville 64 % av nodene ved N = 61 bære fluks som fase 1.2 ikke
-  hadde.
+- **f regnes på E_red (§3.1)**, og sammenlignes med f_red fra D0. På E_full ville
+  64 % av nodene ved N = 61 bære fluks som fase 1.2 ikke hadde, og den lineære
+  delen ville ikke vært en gradient.
 - Centred, begge modusene, N ∈ {21, …, 61}: 10 rader. N = 21 og 31 kjøres
   lokalt, N = 41–61 i poolen.
-- Måltall: `δ_B(N) = (f_D3 − f_fase12)/f_fase12` per modus.
+- Måltall: `δ_B(N) = (f_red,D3 − f_red,D0)/f_red,D0` per modus.
 - For edge-loven er de isotrope randdataene ikke eksakte. «Glattet» betyr her
   kontinuerlige og fysisk konsistente, ikke eksakte. D3 fjerner hoppet, men ikke
   bulk-anisotropien (K5).
@@ -329,13 +381,24 @@ Fjerner hoppet i randverdiene og ser om platået i centred edge forsvinner.
   kantene som krysser kula. Den er ikke med.
 - Konvergenstiden for D3 edge med Dirichlet ≠ 0 er ukjent (§7).
 
+### 3.4b D0 — baseline for E_red (løst felt)
+
+- Oppsettet fra fase 1.2 uendret (`build_kule`, volumvektet kilde, R = 9,
+  Φ = 0 utenfor), centred, begge modusene, N ∈ {21, …, 61}: 10 rader. N = 21 og 31
+  kjøres lokalt, N = 41–61 i poolen.
+- Gir `f_red,D0(N)`, baselinen for D3.
+- **Reproduksjonssjekk:** `f_full,D0` skal være lik f fra fase 1.2. Avviker den med
+  mer enn 1e‑10 relativt, står det i rapporten, og D3 sammenlignes likevel bare
+  med D0.
+
 ### 3.5 D4 — binær kilde i kula (løst felt)
 
 - Som `build_kule`, men med den binære kilden fra fase 1.1
   (`lib_flux.sources("centred", …, r_source=2.0)`: alle noder med r < 2 får lik
   vekt), centred, begge modusene, N ∈ {21, …, 61}, R = 9: 10 rader. N = 21 og 31
   kjøres lokalt, N = 41–61 i poolen.
-- Måltall: `δ_K(N) = (f_binær − f_fase12)/f_fase12`.
+- Måltall: `δ_K(N) = (f_binær − f_fase12)/f_fase12` på E_full. Φ = 0 utenfor, så
+  sammenligningen med fase 1.2 er direkte. f_red rapporteres også.
 - Kildevolumet til den binære kula avviker fra den ideelle med −19.4 %, −7.2 %,
   −6.4 %, −6.2 % og +0.2 % ved N = 21–61. Derfor er δ_K ved N = 61 det
   skarpeste tallet.
@@ -386,9 +449,9 @@ p ikke er bestemt når C = 0.
   av p. Styrketabellen i fase 1.2 regnet bare opp til ε = 1e‑2 og oppga
   2.4–7.8 % (PREREG_fase12 §3.5).
 - Rundt platået (c/f(61) ≈ 1) er utfallet `MODELLBRUDD` vanlig. Er kurven helt
-  flat, er det det vanligste utfallet (61–65 %). Om kontrollen i fase 1.2 ble
-  `KONSTANT` eller `MODELLBRUDD`, var altså nær et myntkast, og det avhang av
-  hvor gitterpunktene i p lå. Tabellen kvantifiserer det, men den endrer ingen dom.
+  flat, er `MODELLBRUDD` det mest sannsynlige utfallet (61–65 %), og `KONSTANT`
+  gis bare i 21–33 %. Kontrollen i fase 1.2 havnet i det minst sannsynlige av
+  de to, og det avhang av hvor gitterpunktene i p lå. Tabellen kvantifiserer det, men den endrer ingen dom.
 - Tabellen er formatet for kravet om presisjon i fase 1.4 (§6). Den brukes ikke
   til dommer i fase 1.3.
 
@@ -411,8 +474,8 @@ hvilken dom de to gitrene ville gitt. Den gir ingen dom og inngår ikke i §4.2.
 
 | Test | RG (K1/K3/K6) | K2 kilde | K4i isotropt premiss | K5 bulk-anisotropi |
 |---|---|---|---|---|
-| D1u edge | — | — | — | flat |
-| D1u face | — | — | flat | fallende |
+| D1u edge | — | — | — | `KONSTANT` |
+| D1u face | — | — | `KONSTANT` | `FALLENDE` |
 | Δ_t(61) (D1t − D1u), edge | stor | — | — | — |
 | D3 δ_B(61), edge | platået faller | — | — | platået står |
 | D4 δ_K(61), edge | — | stor | — | — |
@@ -425,28 +488,32 @@ hvilken dom de to gitrene ville gitt. Den gir ingen dom og inngår ikke i §4.2.
 Alle tallgrenser merket FORSLAG velges av Morten (§9). Reglene gjelder centred
 edge, med mindre noe annet står. Face rapporteres alltid ved siden av.
 
-**Marginer knyttet til målt randfølsomhet (M3).** La `e₆₁ = ε_R,edge(61)` fra D2.
+**Marginer knyttet til målt randfølsomhet (M3).** De regnes ut **først**, fra
+D2, før noen regel for RG eller K2 brukes. La `e₆₁ = ε_R,edge(61)` fra D2.
+Mangler D2-raden ved N = 61, brukes den største ε_R,edge av N = 41 og 51.
+Mangler begge, brukes grunnverdiene, og rapporten sier det.
 - `t_B = max(0.10, 2·e₆₁)`
 - `T_B = max(0.50, 3·e₆₁)`
 - `t_K = max(0.03, 2·e₆₁)`
 - `T_K = max(0.10, 3·e₆₁)`
 
-Grunnverdiene og faktorene 2 og 3 er FORSLAG (V2, V4, V9). Blir `t ≥ T` for en
-kandidat, er den `IKKE SKILT`. Presisjonen er da for lav.
+Grunnverdiene og faktorene er FORSLAG (V2, V4, V9). **Presisjonsport:** er
+`2·e₆₁ ≥ 0.25`, er randfølsomheten så stor at RG og K2 begge blir `IKKE SKILT`
+(FORSLAG, V9).
 
 **K5 (bulk-anisotropi, D1u):**
-- `FORENLIG` hvis D1u edge er **flat** og D1u face er **fallende**. Det betyr bare
+- `FORENLIG` hvis D1u edge er `KONSTANT` og D1u face er `FALLENDE` (§3.2). Det betyr bare
   at edge-operatoren har en bulk-koeksakt del som ikke forsvinner på et isotropt
   felt (M4).
-- `IKKE FORENLIG` hvis D1u edge er **fallende**.
+- `IKKE FORENLIG` hvis D1u edge er `FALLENDE`.
 - ellers `IKKE SKILT`.
-- **Størrelse (beskrivende, ingen dom):** `f_D1u,edge(61) / f_fase12,edge(61)`.
+- **Størrelse (beskrivende, ingen dom):** `f_D1u,edge(61) / f_red,D0,edge(61)`, begge på E_red.
   Det påtvungne feltet er ikke løsningen av den anisotrope loven, så forholdet er
   ikke en test av hvor mye av platået K5 bærer.
 
 **K4i (isotropt premiss, D1u face):**
-- `FORENLIG` hvis D1u face er **flat**.
-- `IKKE FORENLIG` hvis D1u face er **fallende**.
+- `FORENLIG` hvis D1u face er `KONSTANT`.
+- `IKKE FORENLIG` hvis D1u face er `FALLENDE`.
 - ellers `IKKE SKILT`.
 
 **RG (randgruppen K1/K3/K6, D3 og D1):**
@@ -468,7 +535,7 @@ kandidat, er den `IKKE SKILT`. Presisjonen er da for lav.
 | Utfall | Konsekvens |
 |---|---|
 | K4i `FORENLIG` | Instrumentet (`coexact_fraction` på gitteret) gir en rest også for den isotrope operatoren med eksakt felt. **Fase 1.4 skrives ikke** før dette er forstått. Det trengs en ny diagnose. |
-| K5, RG og K2 alle `IKKE FORENLIG` | Fase 1.3 finner ikke årsaken. Det rapporteres som utfallet. Ingen ny kandidat prøves på disse tallene, og fase 1.4 skrives ikke uten en ny diagnose. |
+| Ingen av K5, RG og K2 er `FORENLIG` (V10 A), eller alle er `IKKE FORENLIG` (V10 B) | Fase 1.3 finner ikke årsaken. Det rapporteres som utfallet. Ingen ny kandidat prøves på disse tallene, og fase 1.4 skrives ikke uten en ny diagnose. |
 
 **Trinn 2 — krav til fase 1.4.** Gjelder bare når ingen stoppregel slo til.
 Kravene er additive: alle som utløses, gjelder samtidig. `IKKE TESTET` behandles
@@ -504,8 +571,8 @@ Dette er bindende for fase 1.4 og senere faser:
 Alle er **blinde** for D1–D5. Ingen av radene er regnet ut. R1–R3 bygger på K5
 og K6, som er laget post hoc (§1.2).
 
-- **R1.** D1u edge er flat, og D1u face er fallende (K5 `FORENLIG`).
-- **R2.** `f_D1u,edge(61) / f_fase12,edge(61) < 1/3`. Bulk-anisotropien alene
+- **R1.** D1u edge er `KONSTANT`, og D1u face er `FALLENDE` (K5 `FORENLIG`).
+- **R2.** `f_D1u,edge(61) / f_red,D0,edge(61) < 1/3`. Bulk-anisotropien alene
   bærer ikke platået. Begrunnelsen er boksdataene i §1.1, men de er ikke rene.
 - **R3.** RG er `FORENLIG`.
 - **R4.** K2 er `IKKE FORENLIG`.
@@ -547,30 +614,33 @@ Q2 kan bare dømmes i en egen forhåndsregistrering, skrevet etter at
 - **Review.** `pool_fluks13.py`, løserkopien og `analyse_fase13.py` skal ha
   uavhengig review `PASS` før de merges. Reviewer og verdikt står i rapporten.
 - **Pooljobb `tdl13_diag`** i `regnepool/manifest.json` (M6):
-  - Parametre: `n` (heltall, i stigen), `variant` ∈ {`d1u`, `d1t`, `d2`,
-    `d3`, `d4`}, `mode` ∈ {`edge`, `face`} og `rprobe` ∈ {`nom`, `minus`,
-    `plus`}.
+  - Parametre: `n` (heltall; {21, 31, 41, 51, 61}, og for D1 også 25, 37, 46 og
+    55), `variant` ∈ {`d0`, `d1u`, `d1t`, `d2`, `d3`, `d4`}, `mode` ∈ {`edge`,
+    `face`} og `rprobe` ∈ {`nom`, `minus`, `plus`}.
   - Alle navn skrives med små bokstaver, og ingen verdi er et desimaltall.
     Klienten gjør tallverdier om til heltall (EFC#738). R′ = 9 ± h/4 regnes derfor
     ut i skriptet fra `n` og `rprobe`.
   - Jobben står seks timer på main (ADR-132) før første bestilling.
   - Tidsgrensen er 14 400 s, som for `tdl12_fluks`.
 - **Budsjett (L6).**
-  - Pool-rader: D2 12 + D3 6 + D4 6 = 24. Ved hver av N = 41, 51 og 61 er det
-    8 rader: D2 har 4 (2 moduser × 2 R′), og D3 og D4 har 2 hver.
-  - Kule-radene i fase 1.2 tok 106–3335 s: 430–850 s ved N = 51 og 1700–3300 s
-    ved N = 61. Det gir anslagsvis 5–10 nodetimer.
+  - Pool-rader: D0 6 + D2 12 + D3 6 + D4 6 = 30. Ved hver av N = 41, 51 og 61
+    er det 10 rader: D2 har 4 (2 moduser × 2 R′), og D0, D3 og D4 har 2 hver.
+  - Kule-radene i fase 1.2 tok 102.3–3333.4 s: 430–850 s ved N = 51 og
+    1700–3300 s ved N = 61. Det gir anslagsvis 6–12 nodetimer.
   - Køtaket er fem ventende jobber per bestiller, så det trengs minst fem bølger.
   - Konvergenstiden for D3 edge er ukjent.
-  - D1 ved N = 81 og 101 har ingen løser, men tiden for gradienttilpasningen er
-    ukjent. D1 går derfor til poolen hvis en rad tar over 2 t lokalt.
-- **Lokale rader:** D1 (48) og D3/D4 ved N = 21 og 31 (8). De kjøres på Hermes
+  - D1 har ingen løser. Kostnaden er `coexact_fraction`, målt til 211 s og
+    5.6 GB ved N = 51 på E_full. E_red har omtrent 40 % av kantene. N = 81 og 101
+    er tatt ut (N3). D1 går til poolen hvis en rad tar over 2 t lokalt.
+- **Lokale rader:** D1 (36) og D0/D3/D4 ved N = 21 og 31 (12). De kjøres på Hermes
   med samme kode og venv-pinne, og hver rad logges.
 - **Manglende rader.**
   - Gjelder både lokale rader og pool-rader.
   - En rad med `converged = False` regnes som manglende.
   - Raden kjøres én gang til.
   - Mangler den fortsatt, blir hver kandidat som trenger den, `IKKE TESTET` (§0).
+  - For D1 trengs alle tre punktene i begge trippletene. Mangler et punkt som
+    ikke er i en triplett (41, 51, 61), regnes vinglingsporten på resten.
 - **Avvik.** Alle avvik fra denne fila står i rapporten, med ordrett ordre fra
   Morten der det finnes en.
 
@@ -583,8 +653,8 @@ Rekkefølge:
 1. Stoppreglene i §4.3: slo noen til?
 2. Kandidater som ble `IKKE FORENLIG`.
 3. R1–R5 med utfall, også de som feilet.
-4. D1: ρ per modus og variant, med hele stigen.
-5. D3 og D4: δ med kilde (pool-id eller loggsti).
+4. D1: hele stigen, Richardson-tallene (`p̂`, `u_k`) og vinglingen, per modus og variant.
+5. D0, D3 og D4: f og δ med kilde (pool-id eller loggsti).
 6. Utfall per kandidat etter §4.2, og kravene fra §4.3.
 7. Til slutt, beskrivende: D2, D5, og `regel_full` med p-diagnostikk for D1.
 
@@ -595,7 +665,8 @@ Exit-check:
 - [ ] Ny kode, også løserkopien, har uavhengig review `PASS`, og løserkopien
       har bestått bit-likhetstesten.
 - [ ] Φ_a-sjekkene i §3.1 er logget for hver rad.
-- [ ] Alle f er regnet på kantmengden fra fase 1.2 (§3.1).
+- [ ] D1 og D3 er regnet på E_red, og D2 og D4 på E_full (§3.1). Den lineære
+      kontrollen ga `f < 1e‑12`, og reproduksjonssjekken i D0 står i rapporten.
 - [ ] Hver kandidat har et utfall fra §4.2, også `IKKE TESTET`.
 - [ ] Ingen dom over dipolen og ingen ny dom over Q1. D5 endrer ingen dom.
 - [ ] Hvert tall har kjøring og hash.
@@ -629,10 +700,10 @@ Terskler og valg som ikke følger av fase 1.2-protokollen. Utkastets forslag er 
 - **A:** lokalt på Hermes, og i poolen hvis en rad tar over 2 t.
 - **B:** alt i poolen.
 
-**V6 — forholdstesten i D1.**
-- **A:** `ρ_fall = 0.75` og `ρ_flat = 0.90` på paret (51, 101), med (41, 81) som
-  reserve.
-- **B:** andre terskler eller et annet par.
+**V6 — Richardson-regelen i D1.**
+- **A:** `W_max = 0.02`, `G_flat = 0.05`, `G_lo = 0.10`, `G_hi = 0.50`, og
+  trippletene (21, 31, 46) og (25, 37, 55).
+- **B:** andre verdier. Tabellen i §3.2 må da regnes ut på nytt før låsing.
 
 **V7 — «ren kontroll» i §4.4.**
 - **A:** centred `NULL-FORENLIG`. Strengt.
@@ -642,6 +713,13 @@ Terskler og valg som ikke følger av fase 1.2-protokollen. Utkastets forslag er 
 - **A:** 0.05 og 0.02.
 - **B:** andre verdier.
 
-**V9 — faktorene som knytter marginene til ε_R(61).**
-- **A:** 2 for de nedre grensene t og 3 for de øvre grensene T.
-- **B:** andre faktorer.
+**V9 — faktorene som knytter marginene til ε_R(61), og presisjonsporten.**
+- **A:** 2 for de nedre grensene t og 3 for de øvre grensene T. Porten slår til
+  når `2·e₆₁ ≥ 0.25`.
+- **B:** andre faktorer eller en annen port.
+
+**V10 — bredden på stoppregelen i §4.3.**
+- **A:** fase 1.4 skrives ikke når ingen av K5, RG og K2 er `FORENLIG`, også når
+  noen er `IKKE SKILT`. Strengt, som i revisjon 1. Anbefalt.
+- **B:** fase 1.4 skrives ikke bare når alle tre er `IKKE FORENLIG`. Da kan fase
+  1.4 gå videre med kravene for `IKKE SKILT`.
