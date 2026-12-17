@@ -21,6 +21,13 @@ name: EFC language gate
 # The committed record (scripts/maintenance/spraak-baseline.json) is reported on
 # every run: it is the debt and the work queue, and the size of it is the
 # distance to a clean tree.
+#
+# docs/efc-atlas/forslag/ is guarded and scanned: hand-written atlas proposals
+# for Morten to read (O15, EFC#750). The rest of docs/efc-atlas/ is the node
+# bank's generated mirror and stays out of scope (U2 in the script); it is
+# watched here only so a change to it runs the commit subject rule. Both lines
+# are listed because the rule test asserts every guarded prefix by name. The
+# mirror's own consistency gate is a separate workflow (PR #689).
 
 on:
   push:
@@ -31,6 +38,8 @@ on:
       - 'public/**'
       - 'scripts/**'
       - 'tests/**'
+      - 'docs/efc-atlas/**'
+      - 'docs/efc-atlas/forslag/**'
       - '.github/workflows/efc-spraak.yml'
       - '.github/workflows/efc-changelog-sync.yml'
   pull_request:
@@ -40,6 +49,8 @@ on:
       - 'public/**'
       - 'scripts/**'
       - 'tests/**'
+      - 'docs/efc-atlas/**'
+      - 'docs/efc-atlas/forslag/**'
       - '.github/workflows/efc-spraak.yml'
       - '.github/workflows/efc-changelog-sync.yml'
   workflow_dispatch:
