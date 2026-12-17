@@ -636,7 +636,10 @@ them as what the engines learned this month.
 `2026-12-11T10:06:33Z` (commitment sha256
 `06b9754f5c5d6825c7295cc8b4ca4a4078ce86f42029a2b1471a45338721ad79` before
 ordering) and `2026-12-11T10:22:19Z` (result). Card `t_482b0e29`. Answer key:
-this repo's `reports/mcp01-tdl/fase11/out/p3.json`.
+this repo's `reports/mcp01-tdl/fase11/out/p3.json`, last commit `c4f33792`,
+sha256 `b4b7600eecf1bd8beafe5f93d23bb1ba0e4aec7ef283d71d7882dc06606a82b9`. The
+file is identical at `9488bc41` (the EFC commit the pool job ran from) and at
+`7cf802d5`.
 
 **Preregistration.** The commitment above, made before the order, recomputed
 and matching after.
@@ -706,6 +709,13 @@ last commit `8ca9efcdd`, sha256
 **Assumptions.** Read-only against `hindsight-postgres` on `.12`, with the same
 instrument as in September (`hermes-opus/gnn/fase1_maaling.py`).
 
+**Code versions.** In supertedai/Hetzner the instrument was last changed in
+`09cb47841` (2026-09-10), and it had not changed by the time of the run; at
+Hetzner `origin/main` its sha256 is
+`d7f4219cf8613c8229da8734f942573eb947579517bdac1758c695bd15e3e0ae`. The
+ledger entry does not record which copy of the file ran or its hash, so the
+version that actually ran is **not recorded**.
+
 **Status as stated.** 1 233 543 memory units, 113 782 `caused_by` edges, of
 which **0** cross documents (unchanged from 0 of 56 857 in September).
 
@@ -737,17 +747,21 @@ The preregistration was locked on 2026-12-10 on Morten's word
 (`PREREG_fase12.md:6-9`, commit `51076ba6`). The job `tdl12_fluks` has a 4 h
 timeout from `e2167130`.
 
-**The analysis is not in this repo.** It was written on Hermes at
-`/opt/agent-work/tdl12-eps/analyse/` on 2026-12-11T18:45Z by the committed
-`analyse_fase12.py` (sha256 above, matching the analysis file's own footer):
+**The analysis is not in this repo.** It lives on Hermes at
+`/opt/agent-work/tdl12-eps/analyse/`, written by the committed
+`analyse_fase12.py` (sha256 above, matching the analysis file's own footer).
+The current revision was written 2026-12-12T09:49:59Z. It replaces the
+revision of 2026-12-11T18:45Z that the first version of this document cited
+(`analyse_fase12.md` `524a3cec…`), which was computed on 13 rows.
 
-| File on Hermes | sha256 |
+| File on Hermes, revision 2026-12-12 | sha256 |
 |---|---|
-| `analyse_fase12.md` | `524a3cec5237b5ac4feae68a4d52a30471612078efd468d1784021830545f27a` |
-| `analyse_fase12.json` | `9f62a8b47c9b8bbc1539df20c21f2791389118547352165d52d4ca56cd71f4e1` |
+| `analyse_fase12.md` | `105bac7d609aa23f7f39cef9d3d01b927d078f48543e258982544e475ad60ff7` |
+| `analyse_fase12.json` | `9fe33f223f7c204faba0fae62313122a8b4e1ab8a971d8c515e017979634e054` |
 
-What the analysis says, from `analyse_fase12.md`, with no reading added. Its
-§1 prediction table, verbatim tokens:
+What the analysis says, from `analyse_fase12.md` (revision 2026-12-12), with
+no reading added. Its §1 prediction table, verbatim tokens (unchanged from the
+13-row revision):
 
 | Q | Prediction (tr.) | Outcome as written |
 |---|---|---|
@@ -759,24 +773,32 @@ Its §4: the control (centred arms, PREREG §4.1) `FEILET` (failed). One centred
 arm is `KONSTANT`; per §4.1 the dipole verdicts are therefore not read as
 findings.
 
-From the run state on Hermes, not from the analysis file: the pool directory
-`/opt/agent-work/tdl12-eps/pool/` holds 13 result rows of the 17 ordered, and
-the run log (`analyse.log`) records the analysis as finished on 13 of 17. The
-four missing rows are all box rows at N = 61 (centred edge, centred face,
-dipole edge, dipole face). `pool_feilet/` holds eight records for them, each a
-timeout after 6600 s, two per row.
+From the run log on Hermes (`analyse.log`), not from the analysis file: the
+analysis finished on 16 of 17 pool rows. The third order of the N = 61 box
+rows, with the 4 h timeout, returned three of the four (centred edge, centred
+face, dipole face). Box N = 61 dipole edge timed out again, after 14 400 s, and
+is the one row missing. The analysis's §6 box table now carries values for
+those three rows.
 
-What stands for those rows, from the preregistration and the commit history:
+What stands for the box rows, from the preregistration and the commit history:
+per PREREG §3.6 they get no verdict; they extend the table and are
+descriptive. The third order was outside PREREG §6 and descriptive only
+(commit `e2167130`; ledger `2026-12-11T22:56:44Z`, card `t_6f7ae030`).
 
-* Per PREREG §3.6 the box rows get no verdict; they extend the table and are
-  descriptive. A third order for the four N = 61 box rows, with the 4 h
-  timeout, is outside PREREG §6 and descriptive only (commit `e2167130`; ledger
-  `2026-12-11T22:56:44Z`, card `t_6f7ae030`).
+**The phase report exists, but not in this repo.** Card `t_386fae78` (board
+`morten`, done 2026-12-13) holds a phase 1.2 report, `RAPPORT_fase12.md`, as
+local commit `bf6037ae44d1e06081eb81ff74e8657ac89c58fe` on branch
+`wt/t_386fae78`, in a git bundle on Hermes
+(`/opt/agent-work/tdl12-rapport-t_386fae78.bundle`, sha256
+`a159a92608f0ac6e7e7699ff05009b24e96a6385e874f6e3f066945ad5e2575e`). The card
+says the report passed its own review and that it was not pushed, because the
+researcher sandbox has no credentials for this repository. This document has
+not read that report and cites nothing from it.
 
 **Category.** Undecided, in progress. The verdict words above are the
 analysis file's, quoted so that nothing is hidden. They are not carried into a
-proposal, because the phase is not finished, the box rows are outstanding,
-and no report is written.
+proposal: the phase report is not in this repository, nobody has published
+it, and Morten has not read it.
 
 **Atlas node.** None proposed.
 
