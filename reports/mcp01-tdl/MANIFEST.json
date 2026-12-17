@@ -305,8 +305,11 @@
     },
     {
       "path": "regnepool/manifest.json",
-      "bytes": 6741,
-      "sha256": "d9e1c29ddcebbd0c59b4694f186ee3f015e692cd2d8edef4b12846b4fffd1be9",
+      "bytes": 13963,
+      "sha256": "668068493dd408b700c18a5bea2a7b1a937cc53dc1ced07cb086d72af3098da1",
+      "sha256_fase12_bestillinger_foer_748": "d9e1c29ddcebbd0c59b4694f186ee3f015e692cd2d8edef4b12846b4fffd1be9",
+      "blob_fase12_bestillinger_foer_748": "ec54d474",
+      "blob_fase12_tredje_boksforsoek": "4ddf2d80",
       "note": "pool job registration; jobs merged in PR #728-#730; tdl11_gudhi description updated 2026-12-10 (card t_cf84613a); job tdl12_fluks added 2026-12-10 (card t_6f7ae030, fase 1.2); 2026-12-11: tdl12_fluks parameter key N renamed to n (the queue accepts only [a-z][a-z0-9_]* keys and rejected all 17 orders) and typed int in [21, 61], since the queue client turns n=41 into the integer 41, which the worker would not match against string choices; argv still passes --N {n}; pool_fluks12.py is unchanged and itself refuses N outside the ladder 21, 31, 41, 51, 61"
     },
     {
@@ -377,5 +380,267 @@
         "note": "imports regel_full from fase12/styrke_mc.py after checking the \u00a72 hashes"
       }
     ]
+  },
+  "fase12_rapport": {
+    "card": "t_386fae78",
+    "kjede_kort": "t_6f7ae030",
+    "generated": "2026-12-13T19:13:41Z",
+    "main_head_at_analysis": "7cf802d5e7b391383164283def24323873cf81f2",
+    "prereg_sha256": "db21ee71f8342b39bcfaf78faf9ee53cd73e4bcde55e491a43b17d888f128578",
+    "analyse_sha256": "221f3fae747591274976aa5f880cdb2001fdb52f8485fc4d321d345df290a44c",
+    "pool_fluks12_sha256": "acb46b04e921cefcdc8a6b8f5c8192314283383172405c0b40dc3b411218bb26",
+    "pool_rows": {
+      "bestilt": 17,
+      "vellykket": 16,
+      "mangler": [
+        "boks N=61 dipole edge"
+      ],
+      "tidsavbrudd": 9,
+      "note": "boks N=61 x4 gikk over 6600 s to ganger; tredje forsok (14400 s, EFC#748, Mortens ord \u00abJa, hev til 4 t\u00bb) lyktes for tre av fire. Boks N=61 dipole edge feilet tre ganger (6600 s, 6600 s, 14400 s) og mangler. Raden er beskrivende (PREREG \u00a73.6) og endrer ingen dom."
+    },
+    "verdicts": {
+      "Q1": "falsifisert (centred edge KONSTANT; centred face ikke testet, \u00a74.2-vakt)",
+      "Q2": "ikke lest (kontrollen feilet, \u00a74.1)",
+      "Q3": "bekreftet (ingen DROPP-21 eller MODELLBRUDD)",
+      "per_arm": {
+        "centred edge": "KONSTANT",
+        "centred face": "UAVKLART (ikke testet for Q1/Q2, \u00a74.2-vakt)",
+        "dipole edge": "KONSTANT (ikke lest som funn, \u00a74.1)",
+        "dipole face": "KONSTANT (ikke lest som funn, \u00a74.1)"
+      }
+    },
+    "files": [
+      {
+        "path": "RAPPORT_fase12.md",
+        "bytes": 24281,
+        "sha256": "821117de0cf37518d375200f7571fa7e9aefefdc9c80110ecc962b666367140e"
+      },
+      {
+        "path": "fase12/analyse/analyse_fase12.md",
+        "bytes": 4130,
+        "sha256": "105bac7d609aa23f7f39cef9d3d01b927d078f48543e258982544e475ad60ff7"
+      },
+      {
+        "path": "fase12/analyse/analyse_fase12.json",
+        "bytes": 12081,
+        "sha256": "9fe33f223f7c204faba0fae62313122a8b4e1ab8a971d8c515e017979634e054"
+      },
+      {
+        "path": "fase12/out/rader.jsonl",
+        "bytes": 36134,
+        "sha256": "f3c898d32f73879e5c3a61cdd7e84a7a83dc5d11b36fc42df66d124750a1412d"
+      },
+      {
+        "path": "fase12/out/pool/0f20abff0ed0.json",
+        "bytes": 4149,
+        "sha256": "afe496182623d7a6c5d5f828bc07e6ed385157bf1291f323aa371bad136c5e3e"
+      },
+      {
+        "path": "fase12/out/pool/178c02e9ec6c.json",
+        "bytes": 3830,
+        "sha256": "80429b42c868d4f699ccde05ff2238914b98352f42eb009182120acc20702d3f"
+      },
+      {
+        "path": "fase12/out/pool/327c805c6799.json",
+        "bytes": 4214,
+        "sha256": "adc94a93a923df062dc3027a895ab1cb99018b49dca2efcb883d5711a103d72a"
+      },
+      {
+        "path": "fase12/out/pool/3a0a9f695afe.json",
+        "bytes": 4151,
+        "sha256": "b3503e601194a368c07e0f9504eac8b1fa48f814c8036f16b58a221f31446f13"
+      },
+      {
+        "path": "fase12/out/pool/42bc2db7ee64.json",
+        "bytes": 4184,
+        "sha256": "28901c15d3617f59323f539f7dfd6e10e2cd313e29c9a022e9c39ed39ccf98e2"
+      },
+      {
+        "path": "fase12/out/pool/4ee0dc02bf8c.json",
+        "bytes": 4117,
+        "sha256": "9a83356e990741c8ce0cf20ba6b77953e42af36526f8aa55a1a513776be76f44"
+      },
+      {
+        "path": "fase12/out/pool/5d8c926c707a.json",
+        "bytes": 3798,
+        "sha256": "08bfe05a7d8cbe802418a4d9e4e9a23aeda5acb04e566bc77e70e021ca5a52a8"
+      },
+      {
+        "path": "fase12/out/pool/673ca7923adc.json",
+        "bytes": 4189,
+        "sha256": "79e9d624a14dd030873d475c555c644301ed12990617ddc449d1a818b32677e0"
+      },
+      {
+        "path": "fase12/out/pool/7d4fd6a254f1.json",
+        "bytes": 4260,
+        "sha256": "1058272e986a90736777418b837d827c0bf6f4e176c4e730a4471beec3530caf"
+      },
+      {
+        "path": "fase12/out/pool/7f2e6adda6da.json",
+        "bytes": 4194,
+        "sha256": "ff0b970486e1fb153aeded65cf079df8094b58c7567b7ce2819d57528c7775ba"
+      },
+      {
+        "path": "fase12/out/pool/930db0d1bc2d.json",
+        "bytes": 4147,
+        "sha256": "9a9d676aa7445356e79fb6e1ad0e88148c7d38ebf10e956fe941b4929987b015"
+      },
+      {
+        "path": "fase12/out/pool/9fbbdfb200ad.json",
+        "bytes": 4129,
+        "sha256": "640fa692a8ab9820758477fa47dbc9eda6873324a7fe93ecd6cec38e00af7f07"
+      },
+      {
+        "path": "fase12/out/pool/a15758f2e005.json",
+        "bytes": 4185,
+        "sha256": "275c289625b1c345dfc29e2890c69bfb96e63a520129538e24b2124d2f3d5dee"
+      },
+      {
+        "path": "fase12/out/pool/a39e762b29e0.json",
+        "bytes": 3836,
+        "sha256": "b2a61550ffec799a0514580dce73b34102bad126173242b22824e0acd27001d7"
+      },
+      {
+        "path": "fase12/out/pool/a51d29f17b7b.json",
+        "bytes": 3830,
+        "sha256": "9679fa69875c891249547db66d0d12feed834f55d3d49d780153eb8c6a96eb32"
+      },
+      {
+        "path": "fase12/out/pool/f7733ab4e02d.json",
+        "bytes": 4151,
+        "sha256": "f0c0e1a8039807c3836a77b66af5643e0d287efff2678a5daeaa2824a6caf557"
+      },
+      {
+        "path": "fase12/out/pool_feilet/5310ebc4f383.json",
+        "bytes": 1896,
+        "sha256": "1ba94d5d876e465a8b8b46d6480f0ae89c5698333a1a4991ff91e17c70bd9cd6"
+      },
+      {
+        "path": "fase12/out/pool_feilet/532ace2d4d27.json",
+        "bytes": 1896,
+        "sha256": "7630276b6911124f3f5552c94ec05adce0195068040eeb95b6d3596b24895d5d"
+      },
+      {
+        "path": "fase12/out/pool_feilet/682e86260ad9.json",
+        "bytes": 1892,
+        "sha256": "e92e8f07dde6a2a01388b0a443abb595afc58cd3dc7d8a9fc7c90d48e9fa9f60"
+      },
+      {
+        "path": "fase12/out/pool_feilet/6a1076416a52.json",
+        "bytes": 1900,
+        "sha256": "19099e6b641dc98c5ce4123d282e2eefc83dd06d09471cff8d0b5026347533e3"
+      },
+      {
+        "path": "fase12/out/pool_feilet/6ccb013d4c50.json",
+        "bytes": 1902,
+        "sha256": "08a10f6f5f6e01ffd1157adc22c1d24edd2f5eea573b5d357b19bee9a1632c64"
+      },
+      {
+        "path": "fase12/out/pool_feilet/8fe0e2bd91b1.json",
+        "bytes": 1902,
+        "sha256": "26bfe8763d1e6c19722563808fa0a193bb54e2a9e3021eef1d8e10694de93cc6"
+      },
+      {
+        "path": "fase12/out/pool_feilet/dcd3e848af0b.json",
+        "bytes": 1894,
+        "sha256": "a452448a715d05abd537e3114d5fc679f6640542bab741ecbcb8b60a6764ae42"
+      },
+      {
+        "path": "fase12/out/pool_feilet/e97f78765cd5.json",
+        "bytes": 1898,
+        "sha256": "9d2fabfe4bfa5e25ccd7f8d47ba1bf6084c94929611f64cc310fdc2ef20b46b0"
+      },
+      {
+        "path": "fase12/out/pool_feilet/fc8a0a42d4a9.json",
+        "bytes": 1902,
+        "sha256": "e7f48410ddd429dc15f6dd2795f398e4d6e2d30b3a64a76127073f40ac5f7cd2"
+      },
+      {
+        "path": "fase12/analyse/kjoring.txt",
+        "bytes": 258,
+        "sha256": "fa7eb5a0dbab18700777c5893b7b4ca88beaaa94cd5119c3509fda609d2387f5"
+      },
+      {
+        "path": "fase12/logs/analyse.log",
+        "bytes": 6758,
+        "sha256": "738615f28fd00817db7e818b27d9ee08b775f72c33e4f9968b1d67d3329c0b26"
+      },
+      {
+        "path": "fase12/logs/analyse_13av17/ANALYSE",
+        "bytes": 175,
+        "sha256": "fa76d4389342d456c1afdbf79bfec34c1c3012ec339c4feaac39073ee4df4fe9"
+      },
+      {
+        "path": "fase12/logs/analyse_13av17/analyse_fase12.json",
+        "bytes": 11800,
+        "sha256": "9f62a8b47c9b8bbc1539df20c21f2791389118547352165d52d4ca56cd71f4e1"
+      },
+      {
+        "path": "fase12/logs/analyse_13av17/analyse_fase12.md",
+        "bytes": 4113,
+        "sha256": "524a3cec5237b5ac4feae68a4d52a30471612078efd468d1784021830545f27a"
+      },
+      {
+        "path": "fase12/logs/analyse_13av17/kjoring.txt",
+        "bytes": 258,
+        "sha256": "fa7eb5a0dbab18700777c5893b7b4ca88beaaa94cd5119c3509fda609d2387f5"
+      },
+      {
+        "path": "fase12/logs/analyse_naar_ferdig.py",
+        "bytes": 3953,
+        "sha256": "f31261e44c0c980919399076cb9164001ce5caf72499a4619b9770ea4cbea02a"
+      },
+      {
+        "path": "fase12/logs/bestill_kule.sh",
+        "bytes": 1990,
+        "sha256": "a808a8fb39dc19f80703824f3155add4683ab75ed791efc150420938c58a0c7a"
+      },
+      {
+        "path": "fase12/logs/bestill_rest.sh",
+        "bytes": 1646,
+        "sha256": "b0400f72dfe52f9a5615750e02c0c8f9a04bc36a5517639a1101ee9fcc1f2b5c"
+      },
+      {
+        "path": "fase12/logs/forsoek1/ANALYSE",
+        "bytes": 35,
+        "sha256": "57a5139b00e1a73e9a452d9790cba0e5c9914f660a32f7a303732faa03765198"
+      },
+      {
+        "path": "fase12/logs/forsoek1/BESTILT",
+        "bytes": 8,
+        "sha256": "ba1512a13ffe645ec8db7e6777552d65ab2219530e11681fda8235a31a6e136e"
+      },
+      {
+        "path": "fase12/logs/forsoek1/analyse.log",
+        "bytes": 95,
+        "sha256": "3f53e204a137015e2c74435292482149c82dc22bc43a8eaa8c4c648c06c0c559"
+      },
+      {
+        "path": "fase12/logs/forsoek1/bestill.log",
+        "bytes": 1418,
+        "sha256": "f08a94dae6f2eb266c1584c9558da8194c01aa95c0ad6533f31a0294f7b60d52"
+      },
+      {
+        "path": "fase12/logs/kjor.log",
+        "bytes": 147,
+        "sha256": "2049d542d89cd486150d73fc893355896f0c38438d4a85fbb553dba5eb7dd71c"
+      },
+      {
+        "path": "fase12/logs/kjor_eps.sh",
+        "bytes": 2329,
+        "sha256": "15b637cb1e3139006ee7ce0d62d1f1532638934436cdcf0aacb269de8a333c52"
+      },
+      {
+        "path": "fase12/logs/bestill.log",
+        "bytes": 3748,
+        "sha256": "2e5269cf2aafa5fe7102c91c1a1b232fc5774137b0c63f95d94ad1e279545b11"
+      },
+      {
+        "path": "fase12/logs/bestill_tredje.sh",
+        "bytes": 2125,
+        "sha256": "e86c26b60ee7a82e9b017b2cee6866959719eca7e9e0ac456434288595796b6d"
+      }
+    ],
+    "note": "Lagt til for h\u00e5nd etter analysen. make_manifest.py kjenner ikke fase 1.2 og SKAL IKKE kj\u00f8res: den omskriver MANIFEST.json/SHA256SUMS og ville droppet prereg_fase12 og fase12-linjene (se prereg_fase12.note). I samme PR ble SHA256SUMS-linjen for regnepool/manifest.json oppdatert til dagens hash (linjen var stale paa main etter EFC#738/#743/#745/#747/#748; sha256sum -c feilet paa clean main foer denne PR-en). 2026-12-13T19:45Z korrekturrunde (review runde 1, t_386fae78): fire funn rettet \u2014 \u00a72 \u03b5_R/\u03b5_tol-faktor korrigert til maalt 72\u2013632\u00d7 (per-arm 150\u2013632\u00d7); \u00a76 boks N=61 sekunder rettet til 8130.8/9278.2/8412.3 s; fase12/analyse/kjoring.txt, fase12/logs/bestill.log og fase12/logs/bestill_tredje.sh committet inn i evidenssettet (fantes paa analyseverten, referert men ikke committet). 2026-12-17 (claude-code, uavhengig review BLOCK): rapporten rettet (avvik listet, Q1-marginen 1.36e-8, face/edge, proveniens); resten av kjoerelogene committet (kjor_eps.sh, kjor.log, bestill_kule.sh, bestill_rest.sh, analyse_naar_ferdig.py, analyse.log, forsoek1/, analyse_13av17/); regnepool-manifestet pinnet i begge versjoner."
   }
 }
