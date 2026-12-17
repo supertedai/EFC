@@ -785,20 +785,28 @@ per PREREG §3.6 they get no verdict; they extend the table and are
 descriptive. The third order was outside PREREG §6 and descriptive only
 (commit `e2167130`; ledger `2026-12-11T22:56:44Z`, card `t_6f7ae030`).
 
-**The phase report exists, but not in this repo.** Card `t_386fae78` (board
-`morten`, done 2026-12-13) holds a phase 1.2 report, `RAPPORT_fase12.md`, as
-local commit `bf6037ae44d1e06081eb81ff74e8657ac89c58fe` on branch
-`wt/t_386fae78`, in a git bundle on Hermes
-(`/opt/agent-work/tdl12-rapport-t_386fae78.bundle`, sha256
-`a159a92608f0ac6e7e7699ff05009b24e96a6385e874f6e3f066945ad5e2575e`). The card
-says the report passed its own review and that it was not pushed, because the
-researcher sandbox has no credentials for this repository. This document has
-not read that report and cites nothing from it.
+**The phase report exists, but not in this repo** (state as of 2026-12-17).
+Card `t_386fae78` (board `morten`) holds a phase 1.2 report,
+`RAPPORT_fase12.md`, on branch `wt/t_386fae78`:
+
+* The first version, commit `bf6037ae44d1e06081eb81ff74e8657ac89c58fe`
+  (bundle `/opt/agent-work/tdl12-rapport-t_386fae78.bundle`), was sent back in
+  review round 1 with four findings (card, 2026-12-13 19:22).
+* The corrected version, commit `1adb8b1580a170508e262c564da0e90966f5f6a9`, is
+  in a second bundle, `/opt/agent-work/tdl12-rapport-t_386fae78-r2.bundle`
+  (sha256 `7f03ceb93de4683f3c39c50c8db8d472c8c88e4c529f194dd15d3d52ab4015d1`,
+  where the commit is `HEAD`). The card records it as approved in review
+  round 2 (2026-12-13 19:45). Its review request names the same profile,
+  `researcher`, as implementer and reviewer.
+* On 2026-12-17 the card says the branch at `1adb8b15` has been fetched to the
+  Mac and is under independent review before it is pushed.
+
+This document has not read the report and cites nothing from it.
 
 **Category.** Undecided, in progress. The verdict words above are the
 analysis file's, quoted so that nothing is hidden. They are not carried into a
-proposal: the phase report is not in this repository, nobody has published
-it, and Morten has not read it.
+proposal: the phase report is not in this repository and is not merged, and
+the card asks that Morten read its §1 and §4 before it is merged.
 
 **Atlas node.** None proposed.
 
