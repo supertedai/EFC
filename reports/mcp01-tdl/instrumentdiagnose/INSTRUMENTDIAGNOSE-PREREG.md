@@ -423,14 +423,18 @@ samme armene. `IKKE BESTÅTT` ellers. `UAVKLART` hvis `b_målt` ikke kan måles
 - **Sensurering:** er `b*_a > 2` (ingen gyldig forskyvning `|δ| ≤ 2` veltet
   verdikten), regnes `b_målt,a/f_0(61,a) < b*_a` som oppfylt når
   `b_målt,a/f_0(61,a) < 2`; er `b_målt,a/f_0(61,a) ≥ 2`, er sammenligningen
-  `UAVKLART` med mindre `P_fa^{korr} > 0.05` alene gir `IKKE BESTÅTT`.
+  `UAVKLART` med mindre `P_fa^{korr} > 0.05` i en **R7-gyldig** celle alene gir
+  `IKKE BESTÅTT`.
 - **Gyldige skift:** skift med `δ ≤ δ_min,a` er ugyldige (se over); `b*_a` er
-  allerede definert over gyldige skift, og sammenligningen `b_målt < b*` gjelder
-  de gyldige skiftene (`δ ∈ (δ_min,a, 2]`); det står i rapporten.
-- **Celler merket `UAVKLART` av R7** (mer enn 5 % forkastede trekk) kan ikke bære
-  `BESTÅTT`. De kan bære `IKKE BESTÅTT` bare hvis en annen betingelse i dette
-  kriteriet selv er avgjort med gyldige tall (f.eks. `b_målt,a/f_0(61,a) ≥ b*_a`
-  med begge målt); ellers er aksen `UAVKLART`.
+  allerede definert over gyldige skift, og sammenligningen
+  `b_målt,a/f_0(61,a) < b*_a` gjelder de gyldige skiftene
+  (`δ ∈ (δ_min,a, 2]`); det står i rapporten.
+- **Celler merket `UAVKLART` av R7** (mer enn 5 % forkastede trekk) kan verken
+  bære `BESTÅTT` eller levere beslutningsgrunnlag for `IKKE BESTÅTT`; de
+  rapporteres som beskrivende. `IKKE BESTÅTT` kan da bare gis gjennom en annen
+  betingelse i dette kriteriet som er avgjort med gyldige tall (f.eks.
+  `b_målt,a/f_0(61,a) ≥ b*_a` med begge målt og `b*_a` kjent); ellers er aksen
+  `UAVKLART`.
 
 ### 3.4 Akse 4 — konvergens mot høyere oppløsning
 
@@ -458,10 +462,10 @@ forfiningen**? Og: ser stigen `ε_R(N)` ut til å dø mot tabellgrensen `1e−2`
   for alle fire armer: 4 armer × 2 N × 2 prober = **16 pool-rader**.
   N = 61-prober er ikke med i Nivå B (kostnad; se §5.3 og §6 M4).
 - `log ε_R` mot `log h`: minste-kvadraters helning (eksponent `q`) over de målte
-  N for hver arm, og `ε_R`-verdiene selv. Gir en probe nøyaktig samme `f` som
-  nominell (`ε_R = 0`), er `log ε_R` ikke definert: da skrives «`q` ikke definert
-  (`ε_R = 0` ved N = …)», og kriteriet leses uansett på `ε_R`-verdiene og
-  `N_fin` som før.
+  N for hver arm, og `ε_R`-verdiene selv. Er den beregnede `ε_R(N)` (maksimum
+  over begge prober) nøyaktig 0 ved et N som inngår i tilpasningen, er `log ε_R`
+  ikke definert: da skrives «`q` ikke definert (`ε_R = 0` ved N = …)», og
+  kriteriet leses uansett på `ε_R`-verdiene og `N_fin` som før.
 - Hvis N > 61 er autorisert (Nivå C, §5.3): `ε_R(N)` og `f(N)` på samme måte for
   de autoriserte N.
 - **Sjekkpunkt for kriteriet:** `N_fin = 51` hvis Nivå B er komplett for alle
@@ -582,6 +586,11 @@ fase 1.2, `P_fa,ctrl ≤ 0.05`, og `K0` ikke endrer verdiktkategorien for **noen
 arm. `IKKE BESTÅTT` hvis `P_fa,a > 0.05` for minst én slik arm, eller
 `P_fa,ctrl > 0.05`, eller `K0` endrer kategorien for minst én arm. `UAVKLART`
 hvis cellen ikke er dekket av grid-et.
+- **R7-gyldighet:** en celle merket `UAVKLART` av R7 (mer enn 5 % forkastede
+  trekk) kan ikke levere en beslutningsrate — verken direkte (`P_fa,a`) eller
+  gjennom `P_fa,ctrl`. Et annet gyldig brudd (f.eks. K0-kategoriendring, eller
+  `P_fa,a > 0.05` i en R7-gyldig celle) kan fortsatt gi `IKKE BESTÅTT`; ellers er
+  aksen `UAVKLART`.
 
 ### 3.6 Akse 6 — uavhengig kontroll av det matematiske premisset
 
@@ -724,9 +733,9 @@ utelukket utenfor det som ble målt.
 |---|---|---|
 | A1 | S1-stigen (jevnere rand) gir en annen verdikt enn `KONSTANT` for centred edge | 1 `IKKE BESTÅTT` |
 | A2 | B0-stigen (binær kilde) gir en annen verdikt enn `KONSTANT` for centred edge | 2 `IKKE BESTÅTT` |
-| A3 | §3.3-kriteriet gir `IKKE BESTÅTT` (sensureringen i §3.3: `b*_a > 2` med `b_målt,a/f_0(61,a) ≥ 2` er `UAVKLART`, ikke `IKKE BESTÅTT`, med mindre `P_fa^{korr} > 0.05`) | 3 `IKKE BESTÅTT` |
+| A3 | §3.3-kriteriet gir `IKKE BESTÅTT` | 3 `IKKE BESTÅTT` |
 | A4 | `ε_R(N_fin) > 1e−2` eller `ε_R(N_fin) > ε_R(31)` for minst én arm | 4 `IKKE BESTÅTT` |
-| A5 | `P_fa,a > 0.05` for en `KONSTANT`-arm, eller `P_fa,ctrl > 0.05`, eller `K0` endrer verdiktkategorien for minst én arm | 5 `IKKE BESTÅTT` |
+| A5 | §3.5-kriteriet gir `IKKE BESTÅTT` | 5 `IKKE BESTÅTT` |
 | A6 | premisset holder ikke (I3: K1–K4, minst én feiler) | 6 `IKKE BESTÅTT` |
 | A7 | premisset er `uavklart` (I3) | 6 `UAVKLART` (bidrar til samlet `U`; en annen `IKKE BESTÅTT` har forrang, §4.1) |
 
@@ -738,7 +747,7 @@ utelukket utenfor det som ble målt.
 | B2 | B0-stigen gir fortsatt `KONSTANT` for centred edge | 2 `BESTÅTT` |
 | B3 | §3.3-kriteriet gir `BESTÅTT` (begge betingelsene i §3.3 oppfylt, bare gyldige skift, celler ikke merket `UAVKLART`) | 3 `BESTÅTT` |
 | B4 | `ε_R(N_fin) ≤ 1e−2` og `ε_R(N_fin) ≤ ε_R(31)` for alle fire armer | 4 `BESTÅTT` |
-| B5 | `P_fa,a ≤ 0.05` for alle `KONSTANT`-armer, `P_fa,ctrl ≤ 0.05`, og `K0` endrer ikke verdiktkategorien for noen arm | 5 `BESTÅTT` |
+| B5 | §3.5-kriteriet gir `BESTÅTT` | 5 `BESTÅTT` |
 | B6 | premisset holder (I3: K1–K4 besvart med bevis, tre nivåer skilt) | 6 `BESTÅTT` |
 
 `GYLDIG` **styrker** Q1-falsifikasjonen bare i denne presise forstand: den viser
@@ -857,7 +866,8 @@ radtider (RAPPORT_fase12 §7): kule N=41 103–222 s, N=51 429–846 s, N=61
 - Alle nye skript ligger under `reports/mcp01-tdl/instrumentdiagnose/`; ingenting
   i frosne filer endres.
 - Hvert skript leser og verifiserer denne filas sha256 (fra
-  `INSTRUMENTDIAGNOSE-PREREG.sha256`) og pinnene i §7; avviker en hash, avslutter
+  `INSTRUMENTDIAGNOSE-PREREG.sha256`) og pinnene i §7 — både kode-pinnene og
+  inndata-pinnene (radér-fila og pool-manifestet); avviker en hash, avslutter
   skriptet (`exit ≠ 0`) uten å skrive rad.
 - Analysen importerer `regel_full` fra `fase12/styrke_mc.py` uendret (som låst
   §6), og `ε` regnes med samme formel som låst §3.2.
@@ -924,6 +934,16 @@ som 4f4742e7 for disse stiene). Hvert diagnoseskript skal verifisere dem.
 | `pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py` | `79b44572d56f47247d1d286dfbef78664f318ced82664bc1ea539c2713ca07a4` |
 | `pipelines/efc/native_v2_graph/kernel/aqual.py` | `a68997ce25d76e008d91cd9552f8bccb271b4bab28d90f09e2fa311bb83c0444` |
 | `reports/mcp01-tdl/fase11/PREREG_fase11.md` | `5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f` |
+| `reports/mcp01-tdl/fase12/out/rader.jsonl` | `f3c898d32f73879e5c3a61cdd7e84a7a83dc5d11b36fc42df66d124750a1412d` |
+
+**Inndata (frosne rader) — to pinner til.** I tillegg til tabellen over pinnes
+radene diagnosen leser: `fase12/out/rader.jsonl` (raden over) og en
+**manifest-hash for de 16 `fase12/out/pool/*.json`**: sha256 av teksten som
+består av linjene `«<sha256>  <basename>\n»` for de 16 filene sortert etter
+basename, er `31813ee71b4bf2f8bba9fe6268d3a8632a2014c594c093dd187ae671397b6acc`.
+Disse to pinnene dekker S0-verdiene og `R ± h/4`-probene ved N = 21, 31 som
+diagnosen sammenligner mot (R4); skriptene verifiserer dem sammen med
+kode-pinnene over.
 
 Egne filer (denne forhåndsregistreringen): `INSTRUMENTDIAGNOSE-PREREG.md`,
 `INSTRUMENTDIAGNOSE-PREREG.sha256`.
@@ -956,5 +976,6 @@ Exit-check (I1, før låsing):
 - [ ] Ingen frosne filer er rørt; alt nytt er tillegg.
 - [ ] Ingen kjøring, ingen pool-bestilling og ingen nye rader er gjort i denne
       runden.
-- [ ] Tallene i §1 er hentet fra `RAPPORT_fase12.md` uten endring, og pinnene i
-      §7 er kontrollert med `sha256sum` mot main.
+- [ ] Tallene i §1 er hentet fra `RAPPORT_fase12.md` uten endring (med
+      unntaket i §1: volumserien i §1.3 punkt 6 er fra `PREREG_fase12.md` §3.1),
+      og pinnene i §7 er kontrollert med `sha256sum` mot main.
