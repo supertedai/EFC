@@ -86,7 +86,8 @@ inherits that.
 | P10 | ADR-142 D6 calibration round 1 | 2026-12-11 | positive, as stated ("the prediction holds"), a reproduction | no node; same object as P2 |
 | P11 | ADR-139 D6 `tdl_trening` | 2026-12-11 | undecided ("no measurable difference") | no node (self-model, O11) |
 | P12 | ADR-083 GNN phase 1 re-measurement | 2026-12-10 | measurement, no verdict word (0 of 113 782; "not a training basis") | no node (self-model, O11) |
-| P13 | TDL phase 1.2 | in progress | **undecided, in progress** | none proposed |
+| P13 | TDL phase 1.2 | in progress | **undecided, in progress** when written; the report is now merged, and its instrument finding is P14 | none proposed |
+| P14 | TDL phase 1.2 instrument finding and the I3 premise check | 2026-12-13 to 12-19 | measurement of the instrument/operator, no verdict on H_mek or EFC (verdict words `FALSIFISERT`, `FEILET`, premise does not hold) | no node; nearest `efc.grid_mikro_engine`, `efc.grid_higgs` |
 
 Not proposed, and why:
 
@@ -810,6 +811,262 @@ the card asks that Morten read its §1 and §4 before it is merged.
 
 **Atlas node.** None proposed.
 
+**Update 2026-12-19.** The phase report was merged in EFC#755 (merge `bcc82757`,
+corrected in `4f4742e7`), and the analysis now sits in the repo at
+`reports/mcp01-tdl/fase12/analyse/` (sha256 `105bac7d…` and `9fe33f22…`, the same
+hashes P13 cites from Hermes). The sentences above saying that this document has
+not read the report and cites nothing from it describe the state on 2026-12-17.
+P14 reads the report and proposes the instrument finding.
+
+---
+
+## P14. TDL phase 1.2 and the I3 premise check: instrument and operator, 2026-12-19
+
+Added 2026-12-19 on Morten's word (card `t_ade85726`). It joins the instrument
+finding of TDL phase 1.2 with the premise check I3 (card `t_e5b4ef41`), because
+both fall on the instrument side. Its category is a measurement of the
+instrument/operator, with no weighting of H_mek or EFC in either direction.
+
+**Read at.** `dfa298ba` (main, 2026-12-17), where the phase 1.2 report is
+merged. The I3 note is not on main; it stands at commit `aebdc68f` on
+`wt/t_e5b4ef41` (pushed as `origin/wt/t_e5b4ef41`, stacked on the I1 commits
+behind it, among them `ce8d5a36`). P1–P13 keep their `7cf802d5` base.
+
+**Sources**
+
+| File | Last commit | sha256 |
+|---|---|---|
+| `reports/mcp01-tdl/RAPPORT_fase12.md` | `4f4742e7` | `821117de0cf37518d375200f7571fa7e9aefefdc9c80110ecc962b666367140e` |
+| `reports/mcp01-tdl/fase12/PREREG_fase12.md` | `51076ba6` | `db21ee71f8342b39bcfaf78faf9ee53cd73e4bcde55e491a43b17d888f128578` |
+| `reports/mcp01-tdl/fase12/analyse_fase12.py` | `7424fed3` | `221f3fae747591274976aa5f880cdb2001fdb52f8485fc4d321d345df290a44c` |
+| `reports/mcp01-tdl/pool_fluks12.py` | `7424fed3` | `acb46b04e921cefcdc8a6b8f5c8192314283383172405c0b40dc3b411218bb26` |
+| `reports/mcp01-tdl/fase12/analyse/analyse_fase12.md` | `bf6037ae` | `105bac7d609aa23f7f39cef9d3d01b927d078f48543e258982544e475ad60ff7` |
+| `reports/mcp01-tdl/fase12/analyse/analyse_fase12.json` | `bf6037ae` | `9fe33f223f7c204faba0fae62313122a8b4e1ab8a971d8c515e017979634e054` |
+| `reports/mcp01-tdl/fase12/analyse/kjoring.txt` | `1adb8b15` | `fa7eb5a0dbab18700777c5893b7b4ca88beaaa94cd5119c3509fda609d2387f5` |
+| `reports/mcp01-tdl/fase12/styrke.py` | `bd7a8c86` | `0e9d182040692a5c303ce501cedf2640b056f5aebefb2186086c485f0df6777c` |
+| `reports/mcp01-tdl/fase12/styrke_mc.py` | `7c9bcffe` | `431312947a1a345d466c7b6ee08a010e055307126cd85470d871808b75b65f59` |
+| `reports/mcp01-tdl/fase12/styrke_mc.json` | `eafdcddf` | `9c88185353b029c4e10c390be5866792be41c3fdf0d94f478958f1cd4e288dfe` |
+| `reports/mcp01-tdl/instrumentdiagnose/I3-PREMISSKONTROLL.md` (not on main; `wt/t_e5b4ef41`) | `aebdc68f` | `b0288afba5b08dbfd5de7321ca09c047ec5122ee16186c070e544c0618da5cfa` |
+| `reports/mcp01-tdl/instrumentdiagnose/INSTRUMENTDIAGNOSE-PREREG.md` (same branch; I1) | `ce8d5a36` | `d3b70c4e3026e04d75714d8194197d890bf179ac7acf134b28e463ca2d7c0757` |
+| `reports/mcp01-tdl/instrumentdiagnose/I3-premisskontroll.py` (same branch) | `aebdc68f` | `75283446fd0d6f02ad4d14c28f74c01d7f77693cd219a22feb1a07c430c69918` |
+| `reports/mcp01-tdl/instrumentdiagnose/I3-premisskontroll-out.json` (same branch) | `aebdc68f` | `5561ef19236ede6b4c93f5e28ac5464b67b6f4ac07f5a60b4ab2c7821968e42b` |
+
+The report was merged in EFC#755 (merge `bcc82757`) and corrected after an
+independent review in `4f4742e7`. The `PREREG_fase12.md` hash is the one P13
+already cited (`db21ee71…`, read at `7cf802d5`): the locked file did not change.
+
+**Preregistration.** Two locked documents, both fixed before the measurements
+they govern. `PREREG_fase12.md` (`db21ee71…`), locked 2026-12-10 on Morten's
+word (P13 cites `:6-9`); its §4.1 is the rule that decides the reading below
+(`:439-441`), and Q1 stands in it as a prediction, not a derivation (`:443`,
+`:457-458`). `INSTRUMENTDIAGNOSE-PREREG.md` (`d3b70c4e…`, 1018 lines), locked
+at I1 (`ce8d5a36`); its §3.6 and §4.2 register the consequence of an I3 verdict
+(*tr.*: axis 6 fails when the premise does not hold;
+`I3-PREMISSKONTROLL.md:32-34`).
+
+**Assumptions.** What the two results state they assumed:
+
+- The object is a candidate representation: Graph-AQUAL on a cubic lattice with
+  a solved potential, sphere domain `R = 9` with a step-shaped boundary and a
+  volume-weighted sphere source (`RAPPORT_fase12.md:22-27`). The flux `j` is
+  `DERIVED` from the constitutive law on the solved potential: not a measured
+  current, not a time series (`:24-26`).
+- Both kernels: edge `w_ij = μ(|φ_i − φ_j|/(a0 h))`, face
+  `w_ij = μ(|0.5(grad_i + grad_j)|/a0)`, on a classical AQUAL-type field
+  equation `∇·(μ(|∇Φ|/a0)∇Φ) = 4πGρ` in the sphere, `Φ = 0` outside it
+  (`I3-PREMISSKONTROLL.md:45-49`, `:79-80`).
+- Parameters: `μ_std(x) = x/√(1+x²)`, `MU_FLOOR = 1e−6`, `a0 = 2.0`, box 20,
+  `h = 20/(N−1)`, `R = 9`, Dirichlet `r > R`, volume-weighted source with 8³
+  sub-points per cell (`I3-PREMISSKONTROLL.md:90`).
+- Noise: `ε = max(ε_tol, ε_R, 1e-3)` per arm, largest value over N = 21 and 31
+  (`PREREG_fase12.md:187`). `ε_R` is the sensitivity to moving the boundary
+  `R ± h/4`; `σ_c` is nominal (report `:89-91`).
+- The locked strength table covers `ε ≤ 1e−2` only (`RAPPORT_fase12.md:118-119`).
+- The I3 continuum frame is `ASSUMED`, not derived from the sources: weak
+  solution in `H¹_0(B_R)`, `μ` extended with a floor, radial `ρ ∈ L^∞`
+  (`I3-PREMISSKONTROLL.md:91`).
+- The I3 evaluations use a frozen radial test field, `φ_t = −1/(r²+1)`, which
+  is not a solution of the equation: it measures operators, not an arm
+  (`I3-PREMISSKONTROLL.md:187-189`, `:271-273`).
+
+**Code versions.** Analysis `analyse_fase12.py` `221f3fae…` and
+`pool_fluks12.py` `acb46b04…`, with independent review PASS before quarantine
+(`symbiose-reviewer`, BLOCK in round 1, PASS in round 2, PR #736;
+`RAPPORT_fase12.md:10`). Solver `controlled_matrix.solve_field`,
+`μ(x) = x/√(1+x²)`, `a0 = 2.0` (`:16-18`); the pinned files and their hashes
+stand in §7 (`:322-325`): lib_flux `d0f47d4e…`, lib_tdl `58e4614e…`, lib_chain
+`f517de54…`, controlled_matrix `79b44572…`, aqual `a68997ce…`, styrke
+`0e9d1820…` / `43131294…` / `9c881853…`, pool_fluks12 `acb46b04…`, analyse
+`221f3fae…`. Runs: 32 ε probes plus sphere N = 21/31 locally, and 16 of 17 pool
+rows (12 sphere + 4 box) out of 25 jobs; one row is missing (box N = 61 dipole
+edge, timed out three times) (`:11`, `:296-309`). Pool entries carry
+`proveniens` and `resultat.pins_ok` (`:12`); the local analysis ran in venv
+`/opt/venvs/t_6f7ae030` (`:12`, `:313`). I3: `I3-premisskontroll.py`
+`75283446…`, Python 3.12.13, numpy 2.5.3, scipy 1.18.1, wall time about 88 s
+(`I3-PREMISSKONTROLL.md:407-412`), output `I3-premisskontroll-out.json`
+`5561ef19…`.
+
+**Status as stated.** The reports' own words, verbatim tokens in code font;
+English renderings are marked *(tr.)*. File and line point to the source.
+
+*Phase 1.2* (`RAPPORT_fase12.md`):
+
+- Q1 (centred, both operators: not `KONSTANT`) is **`FALSIFISERT`**, carried by
+  the centred edge arm (`:35`). Centred face is `UAVKLART` and counts as not
+  tested for Q1 (`:37-39`). *Tr.*: it is not a small thing to falsify Q1; Q1
+  was the control arm (`:41`).
+- The control **`FEILET`** (`:65`); **Q2 is therefore not read** (`:66`). Both
+  dipole arms are `KONSTANT` (`ĉ = 0.01202`, `ĉ = 0.005017`), a pattern the
+  report says (*tr.*) fits only H_mek, yet one centred arm is `KONSTANT`, so the
+  locked rule forbids reading the dipole arms as findings: they stand as
+  measurements, not as evidence for H_mek (`:66-70`).
+- Q3 (the premise that no arm needs DROPP-21 or gets MODELLBRUDD): confirmed,
+  token `bekreftet` (`:75`). The report notes that the χ² gate could hardly fail
+  here (`:75`).
+- Verdict margin: the χ² minimum for centred edge landed on grid point 239
+  (`p = 5.975`), not on the end point 240 (`p = 6`); the difference is
+  **`1.36e‑8`** (`:43-46`). Had the minimum landed on the end point, the arm
+  would have gone to DROPP-21 and then `MODELLBRUDD`, and the headline would
+  have turned over (`:46-51`).
+- Noise: **`ε_R` dominates `ε` in all four arms**, per-cell factor **72–632×
+  `ε_tol`** (`:111-112`). **All four arms lie outside the strength table**
+  (`:118-119`); the table covers `ε ≤ 1e‑2` and PREREG has no strength statement
+  for `ε > 1e‑2` (`:120-121`); the report says (*tr.*) that the design had no
+  tabulated 80 % power in any arm (`:122`). The false-alarm numbers in the §3.5
+  table C do not cover these `ε` values, and the report claims no such
+  probability (`:126-129`).
+- The §3.2 assumption, that boundary sensitivity does not grow with N, is
+  **broken in centred face** (`:116-117`); registered as a deviation in §5,
+  items 5 and 6 (`:240-243`).
+- *Tr.*: nothing about H_mek from the dipole arms; the one readable finding of
+  phase 1.2 is a finding about the instrument/premise, not about the hypotheses
+  (`:351-353`).
+- Evidence level: everything `DERIVED`; no `VERIFIED` (`:16-20`, `:354`).
+
+*I3* (`I3-PREMISSKONTROLL.md`):
+
+- Verdict at `:10`: the premise does not hold (*tr.*). K1 holds; K2 holds for
+  the face kernel and does not hold for the edge kernel; K3 does not hold as a
+  justification; K4 does not hold.
+- Edge kernel: its continuum limit is `L_aniso φ = Σ_n ∂_n(μ(|∂_n φ|/a0) ∂_n φ)`
+  (`:176`), not `L_iso`. On the frozen radial test field `φ_t` the edge flux is
+  not curl-free away from the symmetry planes: at x = (1,2,3),
+  `(∇×p)_1 = −1.26372e−4`, `|∇×p| = 1.83627e−4`, `|p| = 3.91060e−4`, ratio
+  `0.470` (the two given values give 0.4696) (`:200-203`); the isotropic flux has
+  `|∇×q| ≤ 4.4e−14` (`:206-207`).
+- Symmetry breaking: on the sphere `r = 3`, two `O_h` orbits give `L_aniso φ_t`
+  values differing by a factor 4.33, while `L_iso φ_t` is the same in both
+  (`:208-213`).
+- No exact discrete spherical symmetry exists: the lattice group is `O_h` (48
+  elements), not transitive on lattice spheres (`:298-302`); the discrete flux
+  is not a gradient at finite `h`: plaquette circulation, measured max relative
+  to `max|j|`, edge 0.1433 / 0.3352 / 0.2721 and face 0.1615 / 0.1144 / 0.0730
+  at N = 21 / 31 / 41 (`:314-316`).
+- The preregistered `E(N)` check is dominated by the `r = 0` node (`:435-438`),
+  reported as defined and not adjusted (`:439-442`).
+- What the verdict does not say (`:27-30`): nothing about H_mek, H_disk, EFC,
+  ΛCDM or Q2; it changes no Q1 verdict and proposes no new reading of Q1/Q2; it
+  names no cause for the measured `f` values in any arm; it does not say the
+  face kernel is wrong.
+
+**Category.** Measurement of the instrument/operator, with no verdict on H_mek
+or EFC.
+
+The mechanical rule of this document sorts the verdict words above
+(`FALSIFISERT`, `FEILET`, and the I3 word) as *negative*. That sorting is about
+the object each word judges: the Q1 prediction, the control, and the locked
+premise. It is not a verdict on a hypothesis. The report itself says that the
+dipole pattern fits only H_mek (*tr.*, `:67-68`) and that the locked rule forbids
+reading it (`:69-70`), and that the one readable finding is a finding about the
+instrument/premise (`:351-353`). P14 therefore carries no weighting of H_mek or
+EFC in either direction: the verdict words stay quoted above and are not carried
+into any hypothesis column.
+
+**Limits stated.** The report's §8 (`:346-373`): nothing about EFC as theory,
+about the ontology or about the continuum limit; the content is properties of
+one discrete representation with a step-shaped sphere boundary (`:348-349`).
+Nothing about `f` going to zero: no arm was `NULL-FORENLIG` (`:350`). Nothing
+about H_mek from the dipole arms (`:351-353`). No `VERIFIED` (`:354`). Open
+points: the cause of the failed control is not measured, and four candidates are
+listed as hypotheses (`:81-95`); what `ε_R = 0.15` at N = 21 means (`:361-364`);
+the missing box row (`:365-366`); how robust the verdict is, given the 1.36e‑8
+margin (`:367-370`). The note adds (`I3-PREMISSKONTROLL.md:428-431`): no solver,
+no pool, no new production grids; the `E(N)` figure is dominated by the `r = 0`
+node; the transfer to the discrete projection stops at the named missing links
+(a)–(e) (`:326-337`).
+
+**Origin flags.** None found in the sources read. The report names researcher
+(Opus) as author and claude-code (Opus 5.5) for the correction after review
+(`RAPPORT_fase12.md:3`); the I3 note names researcher (Opus)
+(`I3-PREMISSKONTROLL.md:6`). No O7 flag, and P14 changes nothing about the O7
+holds on P1, P3 and P8.
+
+**Atlas node.** No node.
+
+Measured on `schema/regime_nodes.jsonld` at `dfa298ba`: 125 nodes, sha256
+`2a063e5aa5daa5fccca5d7fc5bd7659f10ed08a8d620a6fbe782eeea1c038fdf`, the same hash
+this document was read against at `7cf802d5`. No node's subject is the
+Graph-AQUAL operator, the phase 1.2 sphere rings or the two kernels. The earlier
+finding stands: no node carries DOI `10.6084/m9.figshare.31348411`. Nearest,
+named as nearest only: `atlas:efc.grid_mikro_engine@7cf802d5` (its
+`measure.instrument` field reads "no direct one — microphysical derivation,
+model-dependent") and `atlas:efc.grid_higgs@7cf802d5`. None of the grid nodes
+carries a `measure` block about this ring.
+
+A remark about the schema, not a proposal to create a node: the atlas nodes
+already carry a `measure` block (`target`, `measurer`, `instrument`,
+`proxy_chain`, `placement`, `compression`). If Morten decides that a node for
+the Graph-AQUAL operator should exist, an instrument finding of this kind is
+what such a block would hold.
+
+### Four outcomes an evidence graph must hold apart
+
+The finding is of a fourth kind, and the graph must be able to say so
+separately from the first three. The four outcomes of a measurement:
+
+1. **evidence for** the hypothesis under test,
+2. **evidence against** it,
+3. **insufficient evidence**: the measurement ran with a valid instrument and
+   does not decide,
+4. **invalid or insufficient measuring instrument**: the instrument, or the
+   premise it rests on, did not hold.
+
+P14 is the fourth. It is not (1) and it is not (2): something was measured (four
+arms classified, Q3 confirmed, the control failed), and the reason nothing can
+be read about H_mek is that the instrument/premise failed, not that the outcome
+favoured or disfavoured a hypothesis. Writing it as (2) would turn the dipole
+`KONSTANT` pattern into evidence against H_mek, which the locked §4.1 rule
+forbids (`RAPPORT_fase12.md:67-70`, `:351-352`); writing it as (1) is the mirror
+error. Nor is it (3): (3) means the instrument was valid and the data were too
+weak; here the control failed, and the report states that the design had no
+tabulated power in any arm (`:121-122`). That is a different statement from
+"the measurement was made and does not decide".
+
+Measured on the two graph surfaces at `dfa298ba`:
+
+- `public/graph/statements.yaml` (185 lines): `epistemic_level` values in use
+  are `partial_support` (7), `documented` (2) and `pending_external_validation`
+  (1); every statement carries `contradicts: []`.
+- `public/graph/evidence.yaml` (70 lines): 7 entries, all `status: available`;
+  `type` is `derived_result` (6) and `external_source` (1).
+
+Neither surface has a field or a value for "a measurement made by an instrument
+that failed its preregistered control". Without one, outcome (4) can only be
+written as (1), (2) or (3). That is the ask of this proposal: the evidence graph
+must be able to represent the four outcomes one by one, and the fourth must not
+be recorded as either of the two first. How the graph should hold it is
+Morten's call; the evidence-graph proposal is card `t_ff2095c6`, not this
+document. P14 writes nothing to `public/graph/` and nothing to the atlas files.
+
+**Consequence for what would repair the instrument.** From I3: refining the grid
+alone does not repair the edge kernel. A kernel that converges to the wrong
+continuum operator converges to it at every N: `L_h^edge → L_aniso ≠ L_iso`
+(`I3-PREMISSKONTROLL.md:176-185`). On the frozen test field the face coexact
+fraction falls with N (0.005908 → 0.002892 → 0.001100) while the edge one does
+not (0.014503 → 0.042211 → 0.037328) (`:275-283`). The next step the note names
+is an argument, not a finer grid: the missing links (a)–(e) (`:326-337`). The
+report's own list for a phase 1.3 stands at `:375-382`.
+
 ---
 
 ## What Morten is asked
@@ -819,6 +1076,13 @@ P8 (and P2, if it inherits P1's flag): first, whether a GPT-originated or GPT-pr
 proposal at all (O7). For the three DOIs without a node: whether the atlas
 should get a node for them, and if so, what it holds. Nothing in this document
 changes until he says so.
+
+For P14: whether the instrument/operator finding should become an atlas entry at
+all (and whether a node for the Graph-AQUAL operator should exist, the same
+question as for the three DOIs), and whether the four outcomes — evidence for,
+evidence against, insufficient evidence, invalid or insufficient measuring
+instrument — are to be represented as separate categories in the evidence graph.
+P14 decides nothing about O7; P1, P3 and P8 stay held for it as before.
 
 ## How to check the hashes
 
@@ -836,4 +1100,29 @@ shasum -a 256 \
 ```
 
 The output must match the tables above. The Hermes-side files (P10–P13) are
-checked on Hermes.
+checked on Hermes; since EFC#755 the P13 analysis files are in the repo too (see
+the P14 block below).
+
+At `7cf802d5` the phase 1.2 report was not on main. For P14, from the repository
+root at `dfa298ba`:
+
+```
+shasum -a 256 \
+  reports/mcp01-tdl/RAPPORT_fase12.md \
+  reports/mcp01-tdl/fase12/analyse/analyse_fase12.md \
+  reports/mcp01-tdl/fase12/analyse/analyse_fase12.json \
+  reports/mcp01-tdl/fase12/analyse/kjoring.txt \
+  reports/mcp01-tdl/fase12/styrke.py \
+  reports/mcp01-tdl/fase12/styrke_mc.py \
+  reports/mcp01-tdl/fase12/styrke_mc.json
+```
+
+The I3 files are not on main. From commit `aebdc68f` (on `wt/t_e5b4ef41`,
+pushed as `origin/wt/t_e5b4ef41`):
+
+```
+git show aebdc68f:reports/mcp01-tdl/instrumentdiagnose/I3-PREMISSKONTROLL.md | shasum -a 256
+git show aebdc68f:reports/mcp01-tdl/instrumentdiagnose/I3-premisskontroll.py | shasum -a 256
+git show aebdc68f:reports/mcp01-tdl/instrumentdiagnose/I3-premisskontroll-out.json | shasum -a 256
+git show ce8d5a36:reports/mcp01-tdl/instrumentdiagnose/INSTRUMENTDIAGNOSE-PREREG.md | shasum -a 256
+```
