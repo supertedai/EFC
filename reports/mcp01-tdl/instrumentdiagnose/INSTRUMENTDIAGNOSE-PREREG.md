@@ -178,10 +178,14 @@ R7. **Syntetisk kurvemodell for Monte Carlo-ene (akse 3 og 5).** Med `F = f(61) 
     `F`. Generatoren i diagnoseskriptet er `f_i = f_sann(h_i)·(1 + ε z_i)` med
     `z_i ~ N(0,1)` uavhengig på de fem punktene. For akse 3 legges `+ δ` til
     (additivt, i enheter av `F`, perfekt korrelert mellom de fem punktene),
-    `δ ~ Uniform(−b, b)`. Tegninger der noen `f_i ≤ 0` forkastes og telles
-    (forventet andel < 1e−8 for `ε ≤ 0.175` og `ρ ∈ [0,1]`; er andelen > 1 % i
-    en celle, rapporteres det og cellen merkes). `regel_full` brukes uendret på
-    de fem `f_i`.
+    `δ ~ Uniform(−b, b)`. Trekk telles per **forsøk**: `n = 20 000` forsøk per
+    celle; et trekk der noen `f_i ≤ 0` forkastes og telles (andel rapporteres
+    per celle; typisk < 1e−6, men opptil ~1e−5 i korrelerte celler med stor
+    `b`), og de rapporterte sannsynlighetene er andeler av de **aksepterte**
+    trekkene (nevner = antall aksepterte; både antall forkastede og antall
+    aksepterte står i utdata). Er mer enn 5 % av trekkene i en celle forkastet,
+    merkes cellen `UAVKLART` og rapporteres. `regel_full` brukes uendret på de
+    fem `f_i`.
     **Den målte `ĉ/f(61) = 1.007` (centred edge) ligger over grid-ets toppunkt
     `ρ = 1.00`** (den er et tilpasningsestimat som kan overstige 1 når den
     tilpassede kurven ved N = 61 ligger over den målte `f(61)`). Den leses derfor
@@ -276,7 +280,7 @@ M2). Ingen ekstra rader, ingen bytte av N, ingen nye varianter etter at første
 rad er sett.
 
 **Kriterium.**
-- *Verdikt-nivå (Nivå B finnes):* `BESTÅTT` hvis S1-stigen, dømt av `regel_full`
+- *Verdikt-nivå (Nivå B komplett for armen, jf. §5.2):* `BESTÅTT` hvis S1-stigen, dømt av `regel_full`
   uendret med `ε_S1`, gir `KONSTANT` for centred edge. `IKKE BESTÅTT` hvis
   verdikten for centred edge er en annen (`NULL-FORENLIG`, `UAVKLART`,
   `MODELLBRUDD`). `ĉ_S1`, `σ_c,S1`, `p̂_S1`, `χ²_S1` rapporteres for alle armer.
@@ -328,7 +332,7 @@ tol=1e−5}). Nivå B: 12 pool-rader (N = 41, 51, 61 × 4 armer) etter Mortens o
 (§6, M2). Ingen ekstra rader eller varianter.
 
 **Kriterium.**
-- *Verdikt-nivå (Nivå B):* `BESTÅTT` hvis B0-stigen gir `KONSTANT` for centred
+- *Verdikt-nivå (Nivå B komplett for armen, jf. §5.2):* `BESTÅTT` hvis B0-stigen gir `KONSTANT` for centred
   edge (samme regel, `ε_B0`); `IKKE BESTÅTT` ellers. Som i §3.1: `IKKE BESTÅTT`
   betyr at funnet ikke er robust mot inngrepet, ikke at kilden er bevist som årsak.
 - *Uten Nivå B:* `UAVKLART`; lokal `Δ2` rapporteres (merket `materialsk` hvis
@@ -375,8 +379,10 @@ akse 1 hvis den finnes, og (d) en ny Monte Carlo på syntetiske kurver.
 - **Korrelert Monte Carlo:** modellen i R7, med felles additivt ledd
   `δ ~ Uniform(−b, b)` i enheter av `F` (`F = f(61)` i den syntetiske kurven;
   i cellevalget under er `b = b_målt,a/f_0(61,a)` den relative målte bredden).
-  `n = 20 000` trekk per celle, frø 20261219. Med `ρ̂_a = min(ĉ_a/f_0(61,a),
-  1.00)` (for centred edge er `ρ̂ = 1.00`, «ved gridets topp», jf. R7) er cellene
+  `n = 20 000` forsøk per celle (aksepterte og forkastede telles, jf. R7), frø
+  20261219. Med `ρ̂_a = clip(ĉ_a/f_0(61,a), 0.00, 1.00)` (nedre klipp for
+  centred face, der `ĉ ≈ −7.2e−8` gir `ρ̂ = 0.00`; øvre klipp for centred edge,
+  der `ĉ/f_0(61) = 1.007` gir `ρ̂ = 1.00`, «ved gridets topp», jf. R7) er cellene
   for hver av de fire armene: `p` = nærmeste tabellerte `p` til `p̂_a` i
   §3.5-grid-et (ved midtpunkt: den minste), `ε = ε_a` (armens målte `ε` fra
   §1.2), og `(b, ρ)` i mengden
@@ -409,6 +415,13 @@ de frosne `f`-verdiene og kjøres én gang på det låste `δ`-grid-et.)
 `KONSTANT` i fase 1.2 **og** `P_fa^{korr}(b = b_målt,a/f_0(61,a)) ≤ 0.05` for de
 samme armene. `IKKE BESTÅTT` ellers. `UAVKLART` hvis `b_målt` ikke kan måles
 (S1-radene eller R-skanne-radene mangler).
+- **Sensurering:** er `b*_a > 2` (ingen gyldig forskyvning `|δ| ≤ 2` veltet
+  verdikten), regnes `b_målt,a/f_0(61,a) < b*_a` som oppfylt når
+  `b_målt,a/f_0(61,a) < 2`; er `b_målt,a/f_0(61,a) ≥ 2`, er sammenligningen
+  `UAVKLART` med mindre `P_fa^{korr} > 0.05` alene gir `IKKE BESTÅTT`.
+- **Grensen for ugyldige skift:** når bandet når `δ_pos` (der et skiftet punkt
+  blir ≤ 0), gjelder sammenligningen bare de gyldige skiftene `|δ| < δ_pos`;
+  det står i rapporten.
 
 ### 3.4 Akse 4 — konvergens mot høyere oppløsning
 
@@ -484,16 +497,18 @@ med `regel_full` importert uendret fra `fase12/styrke_mc.py` (hash sjekket mot
 §7).
 
 **Design (låst her).**
-- Modell: R7 (skalert `F = f(61) ≡ 1`, `ρ = c/F`; identisk med låst `styrke_mc.py`
-  for `ρ < 1`, og med `ρ = 1.007` inne slik at den målte centred-edge-verdien
-  ligger i grid-et). Fem punkter N = 21…61, uavhengig relativ støy `ε` på hvert
+- Modell: R7 (skalert `F = f(61) ≡ 1`, `ρ = c/F ∈ [0, 1]`; samme familie som
+  låst `styrke_mc.py` for `ρ < 1`, med `ρ = 1` som konstant kurve; den målte
+  centred-edge-verdien `ĉ/f(61) = 1.007` leses ved gridets topp `ρ = 1.00`, jf.
+  R7). Fem punkter N = 21…61, uavhengig relativ støy `ε` på hvert
   punkt, vekter `1/(ε f_i)²` med målt `f_i`.
 - Grid: `p ∈ {0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0}`;
   `ε ∈ {0.03, 0.05, 0.075, 0.10, 0.15, 0.175}`;
   `ρ = c/f(61) ∈ {0.00, 0.01, …, 0.95} ∪ {1.00}` (97 punkter; `ρ ≤ 1` som i R7).
-  7 × 6 = 42 celler.
-- `n = 20 000` trekk per `(p, ε, ρ)`-celle; frø 20261219 (SeedSequence.spawn per
-  `(p, ε)`-celle, samme mor og prinsipp som i den låste `styrke_mc.py`).
+  7 × 6 = 42 `(p, ε)`-kurvefamilier, hver med 97 `ρ`-punkter = 4074 simulerings-
+  celler.
+- `n = 20 000` forsøk per simuleringscelle; frø 20261219 (SeedSequence.spawn per
+  `(p, ε)`-kurvefamilie, samme mor og prinsipp som i den låste `styrke_mc.py`).
 - Utdata: `<katalog>/out/styrke_mc_diag.json` med samme kolonner som den låste
   (KONSTANT, NULL-FORENLIG, UAVKLART, MODELLBRUDD, DROPP-21 brukt, negativ
   grense) per celle og kurve.
@@ -524,10 +539,12 @@ med `regel_full` importert uendret fra `fase12/styrke_mc.py` (hash sjekket mot
   kontrollen bare når `P_fa,ctrl ≤ α_stat`.
   (Forankring: den låste tabellen C ga 2.4–3.1 % falsk alarm per arm ved
   designets tiltenkte `ε`; 5 % er et deklarert tak over det.)
-  **Hva tallene er og ikke er:** `P_fa,a` er modellbetinget — verdien i cellen
-  for den nominelle, uavhengige støymodellen ved `(ε_målt, p̂)` — og en
-  kalibrering for kontrollens to-arm-hendelse, ikke en fordelingsoverlevelse
-  utenfor cellen. Den korrelerte feilmodellen er akse 3s oppgave. Ved `n = 20 000`
+  **Hva tallene er og ikke er:** `P_fa,a` er modellbetinget — verdien i den
+  valgte cellen `(ε_tab, p_tab)` for den nominelle, uavhengige støymodellen —
+  og en kalibrering for kontrollens to-arm-hendelse, ikke en
+  fordelingsoverlevelse utenfor cellen. For `P_fa,ctrl` oppgis **begge** de
+  valgte parene `(ε_tab, p_tab)` for centred edge og centred face sammen med
+  tallene. Den korrelerte feilmodellen er akse 3s oppgave. Ved `n = 20 000`
   har et estimat nær 0.05 en binomial standardfeil på `√(0.05·0.95/20 000) ≈
   0.0015` (±0.003 ved 2σ); beslutningen tas på råestimatet, og CI-en rapporteres
   ved siden av.
@@ -784,12 +801,21 @@ Nivå B forutsetter derfor at Morten godtar (i) en ny jobbregistrering i
 |---|---|---|
 | Akse 1: S1-stige N = 41, 51, 61 × 4 armer | 12 | N41 ~150 s, N51 ~600 s, N61 ~2500 s per rad → ~1–2 t vegg på fire noder |
 | Akse 2: B0-stige N = 41, 51, 61 × 4 armer | 12 | samme |
-| Akse 4: `ε_R`-prober N = 41, 51 × 2 (R±h/4) × 4 armer | 16 | N41 ~150 s/rad, N51 ~600 s/rad → ~25 min sum |
+| Akse 4: `ε_R`-prober N = 41, 51 × 2 (R±h/4) × 4 armer | 16 | N41 ~150 s/rad, N51 ~600 s/rad → ~100 min CPU; ~25 min vegg på fire noder |
 
 Nivå B bestilles bare med Mortens ord, og i det omfanget han godtar (alt, deler
 eller ingenting). Uten Nivå B er aksene 1, 2 og 4 `UAVKLART` (R3). Tidligere
 radtider (RAPPORT_fase12 §7): kule N=41 103–222 s, N=51 429–846 s, N=61
 1708–3333 s (fire noder i poolen).
+
+**Delvis Nivå B.** En akse på verdikt-nivå (1, 2, 4) er bare evaluerbar for en
+arm når **hele** det som trengs finnes: for aksene 1 og 2 de fem punktene
+N = 21…61 med `converged = True` og `ε`-radene (`tol=1e−5` og `R ± h/4`) til
+stede; for akse 4 begge `R ± h/4`-probene ved `N_fin` for armen. Mangler en rad
+(ikke bestilt, tidsavbrudd, ikke konvergert), regnes armen som manglende for
+aksen → `UAVKLART` for den aksen (ikke et klassifikatorutfall). Den låste
+`RESERVE`-regelen (fire punkter, N = 21–51) brukes **ikke** i diagnosen: ingen
+akse får verdikt fra fire punkter.
 
 ### 5.3 Nivå C — høyere oppløsning (N > 61) eller N = 61-prober: **krever Mortens ord**
 
