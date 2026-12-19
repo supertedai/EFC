@@ -65,11 +65,12 @@ evidens om EFCs ontologi eller om kontinuumsgrensen av det.
 
 ## 1. Utgangspunktet: hva som er målt og låst
 
-Alle tall under er `DERIVED` fra den låste fase 1.2-kjøringen og står i
+Alle tall i §§1.1–1.3 er `DERIVED` fra den låste fase 1.2-kjøringen og står i
 `RAPPORT_fase12.md` (sha256 `821117de…`), med ett unntak: den binære kildens
 volumserie i §1.3 punkt 6 er fra den låste `fase12/PREREG_fase12.md` §3.1.
 De er gjengitt her fordi diagnose-kriteriene i §3 refererer til dem; de er ikke
-nye målinger.
+nye målinger. §1.4 er **ikke** målinger: det er instrumentbeskrivelsen utledet
+av de pinnede kildefilene i §7.
 
 ### 1.1 Den euklidske andelen `f` per arm og N (RAPPORT_fase12 §3)
 
@@ -416,10 +417,18 @@ ved `ρ = ρ̂_a` med og uten korrelert ledd.
 Ingen nye gitternoder. (Skift-og-tilpass-testen for `b*_a` er ren tallknusing på
 de frosne `f`-verdiene og kjøres én gang på det låste `δ`-grid-et.)
 
-**Kriterium.** `BESTÅTT` hvis `b_målt,a/f_0(61,a) < b*_a` for alle armer med
-`KONSTANT` i fase 1.2 **og** `P_fa^{korr}(b = b_målt,a/f_0(61,a)) ≤ 0.05` for de
-samme armene. `IKKE BESTÅTT` ellers. `UAVKLART` hvis `b_målt` ikke kan måles
-(S1-radene eller R-skanne-radene mangler).
+**Kriterium (avgjøres i denne rekkefølgen; nødvendige armer er `K_set` = de tre
+armer med `KONSTANT` i fase 1.2: centred edge, dipole edge, dipole face).**
+1. `IKKE BESTÅTT` hvis minst én `K_set`-arm har et **gyldig** avvik:
+   `P_fa^{korr} > 0.05` i en R7-gyldig celle, eller `b_målt,a/f_0(61,a) ≥ b*_a`
+   med begge målt og `b*_a` kjent (innenfor gyldige skift).
+2. `BESTÅTT` hvis for **alle** `K_set`-armer: `b_målt,a/f_0(61,a) < b*_a` (med
+   sensureringen under: `b*_a > 2` og `b_målt,a/f_0(61,a) < 2` teller som oppfylt)
+   **og** `P_fa^{korr}(b = b_målt,a/f_0(61,a)) ≤ 0.05` i en R7-gyldig celle.
+3. `UAVKLART` ellers — det vil si: `b_målt` ikke kan måles for en `K_set`-arm
+   (S1- eller R-skanne-rad mangler), alle celler for armen er R7-ugyldige uten
+   annet gyldig brudd, eller sammenligningen er sensurert uten kjent
+   `b*`-side. Et gyldig avvik (punkt 1) har forrang over `UAVKLART`.
 - **Sensurering:** er `b*_a > 2` (ingen gyldig forskyvning `|δ| ≤ 2` veltet
   verdikten), regnes `b_målt,a/f_0(61,a) < b*_a` som oppfylt når
   `b_målt,a/f_0(61,a) < 2`; er `b_målt,a/f_0(61,a) ≥ 2`, er sammenligningen
@@ -745,7 +754,7 @@ utelukket utenfor det som ble målt.
 |---|---|---|
 | B1 | S1-stigen gir fortsatt `KONSTANT` for centred edge | 1 `BESTÅTT` |
 | B2 | B0-stigen gir fortsatt `KONSTANT` for centred edge | 2 `BESTÅTT` |
-| B3 | §3.3-kriteriet gir `BESTÅTT` (begge betingelsene i §3.3 oppfylt, bare gyldige skift, celler ikke merket `UAVKLART`) | 3 `BESTÅTT` |
+| B3 | §3.3-kriteriet gir `BESTÅTT` | 3 `BESTÅTT` |
 | B4 | `ε_R(N_fin) ≤ 1e−2` og `ε_R(N_fin) ≤ ε_R(31)` for alle fire armer | 4 `BESTÅTT` |
 | B5 | §3.5-kriteriet gir `BESTÅTT` | 5 `BESTÅTT` |
 | B6 | premisset holder (I3: K1–K4 besvart med bevis, tre nivåer skilt) | 6 `BESTÅTT` |
@@ -845,6 +854,20 @@ radtider (RAPPORT_fase12 §7): kule N=41 103–222 s, N=51 429–846 s, N=61
   firepunktsstige som mangler N = 61. Den låste `DROPP-21`-grenen ligger derimot
   inne i den låste `regel_full` og forutsetter at alle fem punktene er levert;
   den kjøres uendret som en del av regelen.
+
+**Null nominell (`f = 0`) — forhåndsregistrert regel.** En rad kan være konvergert
+og likevel gi `f_0(N,arm) = 0` (null er tillatt av den pinnede observabelen,
+`lib_tdl.py:341` — `coexact_fraction = 1.0 − grad_fraction`, uten klipping), og
+en hvilken som helst `f_i` i en stige kan være 0. Da er
+relative størrelser udefinerte: `f/f(9)`, `ε_R`, `b_målt/f_0(61)`, klassifikatorens
+vekter `1/(ε f_i)²` og normaliseringen i `regel_full` (`styrke_mc.py:68–70`).
+`regel_full` endres **ikke**. Regelen:
+- En slik rad rapporteres som den er, merket `NULL` (observasjonspunkt), og er
+  ikke et klassifikatorutfall.
+- En akse som bruker raden er `UAVKLART`, med mindre en annen gyldig betingelse i
+  aksens eget kriterium gir `IKKE BESTÅTT` (gyldig brudd har forrang over
+  `UAVKLART`, jf. §4.1).
+- Raten erstattes ikke og kjøres ikke på nytt for å unngå `f = 0`.
 
 ### 5.3 Nivå C — høyere oppløsning (N > 61) eller N = 61-prober: **krever Mortens ord**
 
@@ -976,6 +999,7 @@ Exit-check (I1, før låsing):
 - [ ] Ingen frosne filer er rørt; alt nytt er tillegg.
 - [ ] Ingen kjøring, ingen pool-bestilling og ingen nye rader er gjort i denne
       runden.
-- [ ] Tallene i §1 er hentet fra `RAPPORT_fase12.md` uten endring (med
+- [ ] Tallene i §§1.1–1.3 er hentet fra `RAPPORT_fase12.md` uten endring (med
       unntaket i §1: volumserien i §1.3 punkt 6 er fra `PREREG_fase12.md` §3.1),
-      og pinnene i §7 er kontrollert med `sha256sum` mot main.
+      og pinnene i §7 er kontrollert med `sha256sum` mot main. §1.4 er
+      instrumentbeskrivelsen fra de pinnede kildefilene.
