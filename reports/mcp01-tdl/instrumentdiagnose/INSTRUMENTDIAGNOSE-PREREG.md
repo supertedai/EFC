@@ -168,6 +168,20 @@ R5. **Statuskoder** følger `efc-premise-default`: utgangstallene er `DERIVED` f
 R6. **Manglende evne eller uforutsett situasjon:** stopp og rapporter gapet; ikke
     improviser en regel (I2s ramme). Et gap er et funn om PREREG-en, ikke en
     anledning til å velge.
+R7. **Syntetisk kurvemodell for Monte Carlo-ene (akse 3 og 5).** Med `F = f(61) ≡ 1`
+    (skalert; `regel_full` er enhetsuavhengig) og relativ konstant `ρ = c/F`:
+    `f_sann(h) = ρ·F + (1−ρ)·F·(h/h_61)^p`, `h_61 = 20/60`.
+    For `ρ < 1` er dette samme familie som den låste `styrke_mc.py`
+    (`f = c + C h^p` med `C = F(1−ρ)/h_61^p > 0`); for `ρ = 1` er kurven
+    konstant; for `ρ > 1` er `C < 0` og kurven stiger mot finere N. Den låste
+    generatoren (`styrke_mc.kjoer`: `ff = h^p/(1−ρ)`) er bare gyldig for `ρ < 1`;
+    diagnoseskriptet har derfor sin egen generator på den samme modellen, slik at
+    den målte `ĉ/f(61) = 1.007` (centred edge) ligger inne i grid-et.
+    Målt kurve: `f_i = f_sann(h_i)·(1 + ε z_i)`, `z_i ~ N(0,1)` uavhengig på de
+    fem punktene. For akse 3 legges `+ δ` til (additivt, i enheter av `F`,
+    perfekt korrelert mellom de fem punktene), `δ ~ Uniform(−b, b)`. Tegninger
+    der noen `f_i ≤ 0` forkastes og telles (forventet ~0 for `ε ≤ 0.175`).
+    `regel_full` brukes uendret på de fem `f_i`.
 
 ---
 
@@ -196,14 +210,17 @@ plassering er som S0 (samme gitter, samme node- og kantliste, samme kilder, samm
   For kanter med begge endepunkter i interiøret er `s_e = 1`.
 - Effektiv kantlengde `ℓ_e = s_e·h`. Konduktansen for en interiør–Dirichlet-kant
   blir `w_e / s_e` (veggen ligger `s_e h` unna, ikke `h`); interiør–interiør-kant
-  som i S0 (`w_e`). Systemet for interiøret:
-  `Σ_e (w_e/s_e)(φ_i − φ_j) = 4πG ρ_i h²` med `φ_j = 0` på veggen.
-- Vekten `w_e`: **edge-mode** `w_e = μ(|φ_j − φ_i| / (a0 · s_e h))` (kantens
-  faktiske gradient over `ℓ_e`); **face-mode** uendret fra S0 (`gradient_centered`
-  på `φ` med `φ = 0` i `D₁`, `face_weights` som i S0), bare konduktansen får
-  `1/s_e`.
-- Fluks: `j_e = (w_e/s_e)(φ_j − φ_i)/h` på kutt-kanter, ellers `w_e(φ_j − φ_i)/h`
-  som i S0. Konsekvensen er den samme som i S0: `h·div_j = −rhs` på interiøret.
+  som i S0 (`w_e`). Systemet for interiøret har samme fortegnskonvensjon som
+  `solve_field`: `Σ_e (w_e/s_e)(φ_i − φ_j) = rhs_i` med
+  `rhs_i = −4πG ρ_i h²` og `rhs = 0` på veggen.
+- Vekten `w_e`: **edge-mode** `w_e = max(μ(|φ_j − φ_i| / (a0 · s_e h)), MU_FLOOR)`
+  (kantens faktiske gradient over `ℓ_e`, med samme gulv `MU_FLOOR = 1e−6` som
+  S0); **face-mode** uendret fra S0 (`gradient_centered` på `φ` med `φ = 0` i
+  `D₁`, `face_weights` som i S0, gulv som i S0), bare konduktansen får `1/s_e`.
+- Fluks, med samme orientering som i S0 (`j_e = w_e(φ_j − φ_i)/h`):
+  `j_e = (w_e/s_e)(φ_j − φ_i)/h` på kutt-kanter, ellers `w_e(φ_j − φ_i)/h`.
+  Med definisjonen av `div_j` som i S0 (`div_j[i] += j_e`, `div_j[j] −= j_e`)
+  gir da `h·div_j = −(A_{w,s}φ)` ledd for ledd.
 - Løseren er den samme dempede Picard-iterasjonen med samme parametre og samme
   startgjetting (lineær Poisson med `w = 1` på samme kutt-operator og `D₁`).
 
@@ -217,13 +234,24 @@ kriteriet.
 - `f_S1(N, arm)` for N = 21, 31 (alle fire armer) og, hvis Nivå B er autorisert,
   hele stigen N = 21…61.
 - `ε_R^{S1}(N, arm)` for N = 21, 31 (samme definisjon som låst §3.2:
-  `R = 9 ± h/4`), og `ε_tol^{S1}` på samme måte. `ε_S1` per arm blir
-  `max(ε_tol, ε_R, 1e−3)` over N = 21, 31.
+  `R = 9 ± h/4`), og `ε_tol^{S1}(N, arm)` fra et nominell-radius-kjøring ved
+  `tol = 1e−5` for N = 21, 31 (samme formel som låst §3.2). `ε_S1` per arm blir
+  `max(ε_tol, ε_R, 1e−3)` over N = 21, 31 — de 8 `tol=1e−5`-radene
+  (4 armer × 2 N) er derfor med i radelisten under.
 - `Δ1(N, arm) = f_S1(N, arm) − f_S0(N, arm)`, og relativ `Δ1/f_S0`.
-- **Konvensjonssjekk (må kjøres, ikke en fysikkpåstand):** for hver S1-rad skal
-  `max_interiør |h·div_j + rhs| / max|rhs| ≤ 1e−8` (maskinpresisjon), og
-  `s_e ∈ (0, 1]` for alle kutt-kanter; antall kutt-kanter og `min s_e`
-  rapporteres. `D₁ ∩ kilde = ∅` sjekkes som i S0.
+- **Konvensjonssjekk (må kjøres, ikke en fysikkpåstand).** To separate ledd:
+  (a) **algebraisk identitet:** med `div_j` definert som i S0 og
+  `(A_{w,s}φ)_i = Σ_e (w_e/s_e)(φ_i − φ_j)` krev
+  `max_interiør |h·div_j + (A_{w,s}φ)_i| / max|rhs| ≤ 1e−10` (maskinpresisjon
+  relativt `rhs`-skalaen); feiler den, skrives ingen rad (`exit ≠ 0`).
+  (b) **ikke-lineært residu:** `r = max_interiør |(A_{w,s}φ)_i + rhs_i| /
+  max|rhs|` **rapporteres per rad uten egen terskel** — det er `O(tol)`, som i
+  S0, siden løseren stopper på iterasjonsendring og rekomponerer vektene etter
+  løkka. `converged` er `True` bare ved samme stoppkriterium som S0
+  (`max|Δφ|/max|φ| < tol`); en rad med `converged = False` regnes som manglende
+  (låst §3.3).
+  Dessuten: `s_e ∈ (0, 1]` for alle kutt-kanter; antall kutt-kanter og `min s_e`
+  rapporteres; `D₁ ∩ kilde = ∅` sjekkes som i S0.
 
 **Forutsigelse (registrert før data, symmetrisk).**
 - *Hvis trappe-randen er kilden* til det flate nivået eller til `ε_R`:
@@ -235,16 +263,19 @@ kriteriet.
   centred-armene), `ε_R^{S1}` er av samme størrelsesorden som `ε_R^{S0}`, og
   S1-stigens verdikt er `KONSTANT` som for S0.
 
-**Stoppregel.** Nivå A: nøyaktig 24 lokale rader (4 armer × 2 N × {nominell,
-R−h/4, R+h/4}) pluss 2 S1b-rader. Nivå B: nøyaktig 12 pool-rader (N = 41, 51,
-61 × 4 armer), bare etter Mortens ord (§6, M2). Ingen ekstra rader, ingen bytte
-av N, ingen nye varianter etter at første rad er sett.
+**Stoppregel.** Nivå A: nøyaktig 32 lokale rader for S1
+(4 armer × 2 N × {nominell, R−h/4, R+h/4, tol=1e−5}) pluss 2 S1b-rader. Nivå B:
+nøyaktig 12 pool-rader (N = 41, 51, 61 × 4 armer), bare etter Mortens ord (§6,
+M2). Ingen ekstra rader, ingen bytte av N, ingen nye varianter etter at første
+rad er sett.
 
 **Kriterium.**
 - *Verdikt-nivå (Nivå B finnes):* `BESTÅTT` hvis S1-stigen, dømt av `regel_full`
   uendret med `ε_S1`, gir `KONSTANT` for centred edge. `IKKE BESTÅTT` hvis
   verdikten for centred edge er en annen (`NULL-FORENLIG`, `UAVKLART`,
   `MODELLBRUDD`). `ĉ_S1`, `σ_c,S1`, `p̂_S1`, `χ²_S1` rapporteres for alle armer.
+  Merk: `IKKE BESTÅTT` betyr at funnet ikke er robust mot inngrepet — ikke at
+  trappe-randen er bevist som årsak (se §4.1).
 - *Uten Nivå B:* aksen er `UAVKLART` (lokale tall rapporteres, men en §3.3-dom
   krever stigen, R3). «Lokalt signal» merkes som `materialsk` hvis
   `max_N |Δ1| ≥ 0.5·|ĉ_a|` for en arm, ellers `lite`.
@@ -271,7 +302,8 @@ noder med `r < 2.0` får lik masse `M/n_src` hver (`lib_flux.sources` med
 - Kildens volumforhold `vol_B0/ideal` og `vol_S0/ideal` per N (kildens formfeil;
   fra radene).
 - `ε_R^{B0}` og `ε_tol^{B0}` ved N = 21, 31 (samme definisjon som §3.2) — trengs
-  hvis Nivå B kjøres.
+  hvis Nivå B kjøres; `tol = 1e−5`-radene (4 armer × 2 N = 8) er derfor med i
+  radelisten.
 - Konvensjonssjekk: `Σρ·h³ = M` innen 1e−12; ingen kildenode i `D`.
 
 **Forutsigelse (registrert før data).**
@@ -284,13 +316,14 @@ noder med `r < 2.0` får lik masse `M/n_src` hver (`lib_flux.sources` med
   diskretiseringsfeil, er *ikke* en del av kriteriet; det er den målte verdikten
   som avgjør.
 
-**Stoppregel.** Nivå A: 24 lokale rader (4 armer × 2 N × {nominell, R±h/4}).
-Nivå B: 12 pool-rader (N = 41, 51, 61 × 4 armer) etter Mortens ord (§6, M2).
-Ingen ekstra rader eller varianter.
+**Stoppregel.** Nivå A: 32 lokale rader (4 armer × 2 N × {nominell, R±h/4,
+tol=1e−5}). Nivå B: 12 pool-rader (N = 41, 51, 61 × 4 armer) etter Mortens ord
+(§6, M2). Ingen ekstra rader eller varianter.
 
 **Kriterium.**
 - *Verdikt-nivå (Nivå B):* `BESTÅTT` hvis B0-stigen gir `KONSTANT` for centred
-  edge (samme regel, `ε_B0`); `IKKE BESTÅTT` ellers.
+  edge (samme regel, `ε_B0`); `IKKE BESTÅTT` ellers. Som i §3.1: `IKKE BESTÅTT`
+  betyr at funnet ikke er robust mot inngrepet, ikke at kilden er bevist som årsak.
 - *Uten Nivå B:* `UAVKLART`; lokal `Δ2` rapporteres (merket `materialsk` hvis
   `max_N |Δ2| ≥ 0.5·|ĉ_a|`, ellers `lite`).
 
@@ -306,27 +339,37 @@ ved N = 21, 31, (b) R-skanne-radene fra akse 4 (lokal), (c) `f_S1 − f_S0` fra
 akse 1 hvis den finnes, og (d) en ny Monte Carlo på syntetiske kurver.
 
 **Definisjoner.**
-- `b*_a = ĉ_a − 2σ_c,a` — den felles forskyvningen (i absolutte `f`-enheter)
-  som ville flyttet armen fra `KONSTANT` til ikke-`KONSTANT` (definisjonen
-  bruker de låste tallene; for centred edge: `0.004133 − 2·0.0004262`).
+- `b*_a` — den minste **felles forskyvningen** δ (i enheter av armens
+  `f_0(61,a)`) der funnet slutter å være robust: en **skift-og-tilpass-test**.
+  For hver `δ` på det låste grid-et `δ ∈ {0, 0.0025, 0.005, …, 2.000}` (801
+  verdier) evalueres `regel_full` uendret på de fem frosne verdiene
+  `f_0(N,a) + δ·f_0(61,a)` med armens låste `ε_a` (uendret), og `b*_a` er den
+  minste `δ` der verdikten ikke lenger er `KONSTANT` (ved `δ = 0` er den
+  `KONSTANT` for de tre armer det gjelder). Finner ingen `δ ≤ 2` et skifte,
+  skrives `b*_a > 2`. *Den nominelle marginen `ĉ_a − 2σ_c,a` er ikke lenger
+  terskelen*: den forutsetter at tilpasningen og vektene holdes faste, mens
+  skift-og-tilpass-testen regner `σ_c`, `p̂` og tilpasningsgrenen på nytt på de
+  skiftede dataene (slik regelen faktisk gjør). Marginen rapporteres som
+  beskrivelse ved siden av.
 - `B_a` — den målte trappe-båndbredden: `max` over `k ∈ {−2,−1,1,2}` (R-skanne,
   §3.4) og over N = 21, 31 av `|f_S0(9 + k·h/4, arm) − f_S0(9, arm)|`.
   Er R-skanne-radene ikke kjørt, brukes `k ∈ {−1,1}` (de frosne radene), og
   dette skal stå i rapporten.
-- `E_a = max` over de målte N av `|f_S1(N, arm) − f_S0(N, arm)|` (staircase-
-  feilens direkte anslag, hvis akse 1 er kjørt; ellers 0 og nevnes som manglende).
-- `b_målt,a = max(B_a, E_a)`.
-- **Korrelert Monte Carlo:** samme modell og samme `regel_full` som låst §3.5
-  (`styrke_mc.py`), men med et felles additivt ledd:
-  `f_i = f_sann,i + δ·f(61)` for alle fem punkter, `δ ~ Uniform(−b, b)`
-  (perfekt korrelert mellom N), oppå den uavhengige støyen `ε z_i` som i den
-  låste modellen. `n = 20 000` trekk per celle, frø 20261219.
-  Cellene er låst til: for hver av de fire armene, `p` = nærmeste tabellerte
-  `p` til `p̂_a` i §3.5-grid-et (ved midtpunkt: den minste; nabocellen
-  rapporteres), `ε = ε_a` (armens målte `ε` fra §1.2), og
-  `(b, c/f(61))` i `{(b_g, 0) : b_g ∈ {0, 0.01, 0.02, 0.05, 0.10, 0.15, 0.20,
-  0.30, 0.50}} ∪ {(0, ĉ_a/f(61)), (b_målt,a/f(61), 0), (b_målt,a/f(61),
-  ĉ_a/f(61))}`. Det er 4 × 12 = 48 celler.
+- `E_a = max` over **N = 21 og 31** (akse 1, Nivå A) av
+  `|f_S1(N, arm) − f_S0(N, arm)|` — trappefeilens direkte anslag. Er S1-radene
+  ikke målt, er `E_a` **ikke satt til 0**: aksen blir `UAVKLART`.
+- `b_målt,a = max(B_a, E_a)` (med S1 bare fra N = 21, 31; Nivå B-rader endrer
+  ikke `b_målt`).
+- **Korrelert Monte Carlo:** modellen i R7, med felles additivt ledd
+  `δ ~ Uniform(−b, b)` i enheter av `F` (`F = f(61)` i den syntetiske kurven;
+  i cellevalget under er `b = b_målt,a/f_0(61,a)` den relative målte bredden).
+  `n = 20 000` trekk per celle, frø 20261219. Cellene er låst til: for hver av
+  de fire armene, `p` = nærmeste tabellerte `p` til `p̂_a` i §3.5-grid-et (ved
+  midtpunkt: den minste; nabocellen rapporteres), `ε = ε_a` (armens målte `ε`
+  fra §1.2), og `(b, ρ)` i
+  `{(b_g, 0) : b_g ∈ {0, 0.01, 0.02, 0.05, 0.10, 0.15, 0.20, 0.30, 0.50}} ∪
+  {(0, ĉ_a/f_0(61,a)), (b_målt,a/f_0(61,a), 0), (b_målt,a/f_0(61,a),
+  ĉ_a/f_0(61,a))}`. Det er 4 × 12 = 48 celler.
 
 **Observabler.** `b*_a`; `B_a`; `E_a`; `b_målt,a`; for hver arm med `KONSTANT`
 i fase 1.2: `P_fa^{korr} = P(KONSTANT | c = 0, b = b_målt,a/f(61))` og den
@@ -335,19 +378,20 @@ ved `c = ĉ_a` med og uten korrelert ledd.
 
 **Forutsigelse.**
 - *Hvis en korrelert feil av målt størrelse kan veltet verdikten:* `b*_a ≤
-  b_målt,a` for minst én `KONSTANT`-arm, og/eller `P_fa^{korr}` overstiger 5 %
-  i cellen.
-- *Hvis ikke:* `b*_a > b_målt,a` for alle `KONSTANT`-armer, og `P_fa^{korr}` er
-  av samme størrelsesorden som `P_fa^{ind}` (≤ 5 %).
+  b_målt,a/f_0(61,a)` for minst én `KONSTANT`-arm, og/eller `P_fa^{korr}`
+  overstiger 5 % i cellen.
+- *Hvis ikke:* `b*_a > b_målt,a/f_0(61,a)` for alle `KONSTANT`-armer, og
+  `P_fa^{korr}` er av samme størrelsesorden som `P_fa^{ind}` (≤ 5 %).
 
 **Stoppregel.** MC-en kjøres nøyaktig på grid-et over, med `n = 20 000` og frø
 20261219, én gang. Ingen utvidelse av grid-et eller n etter at tallene er sett.
-Ingen nye gitternoder.
+Ingen nye gitternoder. (Skift-og-tilpass-testen for `b*_a` er ren tallknusing på
+de frosne `f`-verdiene og kjøres én gang på det låste `δ`-grid-et.)
 
-**Kriterium.** `BESTÅTT` hvis `b_målt,a < b*_a` for alle armer med `KONSTANT` i
-fase 1.2 **og** `P_fa^{korr}(b = b_målt,a/f(61)) ≤ 0.05` for de samme armene.
-`IKKE BESTÅTT` ellers. `UAVKLART` hvis `b_målt` ikke kan måles (verken R-skanne
-eller akse 1 lokalt finnes).
+**Kriterium.** `BESTÅTT` hvis `b_målt,a/f_0(61,a) < b*_a` for alle armer med
+`KONSTANT` i fase 1.2 **og** `P_fa^{korr}(b = b_målt,a/f_0(61,a)) ≤ 0.05` for de
+samme armene. `IKKE BESTÅTT` ellers. `UAVKLART` hvis `b_målt` ikke kan måles
+(S1-radene eller R-skanne-radene mangler).
 
 ### 3.4 Akse 4 — konvergens mot høyere oppløsning
 
@@ -360,8 +404,14 @@ forfiningen**? Og: ser stigen `ε_R(N)` ut til å dø mot tabellgrensen `1e−2`
   `R ∈ {9 + k·h/4 : k = −2,−1,0,+1,+2}` (`k = 0, ±1` er de frosne radene og
   kjøres ikke på nytt; `k = ±2` er 16 nye lokale rader: 4 armer × 2 N × 2).
 - `B_R(N, arm) = max_k f(9 + k h/4) − min_k f(9 + k h/4)` (båndbredden over
-  ±h/2), og forholdet `ε_R^{låst}(N) / (B_R(N)/f(9))` — er den låste `ε_R` en
-  representativ bredde eller en spiss?
+  ±h/2), rapportert som breddefordeling.
+- **Spiss-test (kan slå ut):** `B_ytre(N, arm) = max_{k∈{±2}} |f(9 + k h/4) −
+  f(9)| / f(9)`, og `ε_R^{låst}(N, arm)` (definert av `k = ±1`). En *spiss* er
+  `ε_R^{låst} > 2·B_ytre` (den lokale følsomheten ved `|δR| = h/4` er mer enn
+  dobbelt av avviket ved `±h/2`). Merk: `ε_R^{låst} ≤ B_R/f(9)` alltid, fordi
+  den bredere skannen inneholder de tre punktene som definerer `ε_R`; forholdet
+  `ε_R^{låst}/(B_R/f(9))` kan derfor ikke brukes som spiss-test og rapporteres
+  bare som tall.
 - Skanneformen: `f(9 + k h/4)/f(9) − 1` for k = −2…2 (fortegn og krumning).
 
 **Observabler (N-dependens, Nivå B).**
@@ -372,31 +422,36 @@ forfiningen**? Og: ser stigen `ε_R(N)` ut til å dø mot tabellgrensen `1e−2`
   N for hver arm, og `ε_R`-verdiene selv.
 - Hvis N > 61 er autorisert (Nivå C, §5.3): `ε_R(N)` og `f(N)` på samme måte for
   de autoriserte N.
+- **Sjekkpunkt for kriteriet:** `N_fin = 51` hvis N = 51 er målt i Nivå B,
+  ellers `N_fin = 41` (forhåndsregistrert; ingen andre valg).
 
 **Forutsigelse (registrert før data).**
-- *N = 21-effekt:* `ε_R` faller videre fra N = 31 til N = 41/51; forholdet
-  `ε_R^{låst}/(B_R/f)` ved N = 21 er ≤ 2 (dvs. den låste `ε_R` er en
-  representativ bredde for båndet, ikke en enkelttreff-spiss); eksponenten `q > 0`.
+- *N = 21-effekt:* `ε_R` faller videre fra N = 31 til N = 41/51; spiss-testen
+  slår ikke ut ved N = 21 (`ε_R^{låst} ≤ 2·B_ytre`, dvs. den låste `ε_R` er en
+  representativ bredde for båndet, ikke en enkelttreffspiss); eksponenten `q > 0`.
 - *Systematikk som overlever forfiningen:* `ε_R(41)` eller `ε_R(51)` er ≥
-  `ε_R(31)` for minst én arm, og `ε_R` blir ikke under `1e−2`; eller den låste
-  `ε_R` ved N = 21 er > 2× båndbredden (en spiss) uten at `ε_R` faller ved Nivå B.
+  `ε_R(31)` for minst én arm, og `ε_R` blir ikke under `1e−2`; eller
+  spiss-testen slår ut ved N = 21 (`ε_R^{låst} > 2·B_ytre`) uten at `ε_R` faller
+  ved Nivå B.
 
 **Stoppregel.** Nivå A: 16 lokale rader (`k = ±2`). Nivå B: 16 pool-rader
 (N = 41, 51 × 2 prober × 4 armer) etter Mortens ord (§6, M3). Ingen prober ved
 N = 61 eller høyere uten at Morten har autorisert Nivå C (§6, M1/M4).
 
-**Kriterium.**
-- `BESTÅTT` hvis for **alle fire armer** `ε_R(N) ≤ 1e−2` ved det fineste målte
-  N ≥ 41 (alle fire armer har da randfølsomhet under den øvre grensen av den
-  låste styrketabellen, slik at den låste designen dekker den), og `ε_R` ikke
-  vokser fra N = 31 til det fineste målte N.
-- `IKKE BESTÅTT` hvis minst én arm har `ε_R ≥ 1e−2` ved det fineste målte
-  N ≥ 41, eller `ε_R` vokser fra N = 31 til det fineste målte N ≥ 41
-  (systematikk som overlever forfiningen).
+**Kriterium** (lest ved `N_fin`; likhet `<`/`≤` er avgjort her: `ε_R = 1e−2`
+teller som innenfor):
+- `BESTÅTT` hvis for **alle fire armer** `ε_R(N_fin) ≤ 1e−2` og `ε_R` ikke
+  vokser fra N = 31 til `N_fin` (dvs. `ε_R(N_fin) ≤ ε_R(31)`).
+- `IKKE BESTÅTT` hvis minst én arm har `ε_R(N_fin) > 1e−2`, eller `ε_R(N_fin)
+  > ε_R(31)` (systematikk som overlever forfiningen).
 - `UAVKLART` hvis Nivå B-probene ikke er kjørt (bare lokale tall finnes).
-- Den lokale R-skannen rapporteres alltid: er den låste `ε_R(21)` mer enn 2×
-  båndbredden over ±h/2, skrives det at den låste `ε_R` er en spiss, ikke en
-  representativ bredde (gjelder også som forklaring på `ε`, ikke som dom).
+- Merk: kriteriet gjelder randfølsomhetens oppførsel under forfining. Det endrer
+  ikke den historiske `ε` for fase 1.2 (`ε` er låst til maks over N = 21 og 31);
+  en lavere `ε_R` ved N ≥ 41 flytter ikke den låste verdikten inn i den låste
+  styrketabellen.
+- Den lokale R-skannen rapporteres alltid: slår spiss-testen ut ved N = 21
+  (`ε_R^{låst} > 2·B_ytre`), skrives det at den låste `ε_R` er en spiss, ikke en
+  representativ bredde (gjelder som forklaring på `ε`, ikke som dom).
 
 ### 3.5 Akse 5 — falsk alarm og styrke for `ε` i det målte området 0.03–0.15
 
@@ -410,13 +465,16 @@ med `regel_full` importert uendret fra `fase12/styrke_mc.py` (hash sjekket mot
 §7).
 
 **Design (låst her).**
-- Modell som låst §3.5: `f = c + C·h^p` (C = 1), fem punkter N = 21…61,
-  uavhengig relativ støy `ε` på hvert punkt, vekter `1/(ε f_i)²` med målt `f_i`.
+- Modell: R7 (skalert `F = f(61) ≡ 1`, `ρ = c/F`; identisk med låst `styrke_mc.py`
+  for `ρ < 1`, og med `ρ = 1.007` inne slik at den målte centred-edge-verdien
+  ligger i grid-et). Fem punkter N = 21…61, uavhengig relativ støy `ε` på hvert
+  punkt, vekter `1/(ε f_i)²` med målt `f_i`.
 - Grid: `p ∈ {0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0}`;
   `ε ∈ {0.03, 0.05, 0.075, 0.10, 0.15, 0.175}`;
-  `c/f(61) ∈ {0.00, 0.01, …, 0.95}` (96 punkter). 7 × 6 = 42 celler.
-- `n = 20 000` trekk per `(p, ε, c/f)`-celle; frø 20261219 (SeedSequence.spawn per
-  `(p, ε)`-celle, som i den låste `styrke_mc.py`).
+  `ρ = c/f(61) ∈ {0.00, 0.01, …, 0.95} ∪ {1.00, 1.007, 1.10}` (99 punkter).
+  7 × 6 = 42 celler.
+- `n = 20 000` trekk per `(p, ε, ρ)`-celle; frø 20261219 (SeedSequence.spawn per
+  `(p, ε)`-celle, samme mor og prinsipp som i den låste `styrke_mc.py`).
 - Utdata: `<katalog>/out/styrke_mc_diag.json` med samme kolonner som den låste
   (KONSTANT, NULL-FORENLIG, UAVKLART, MODELLBRUDD, DROPP-21 brukt, negativ
   grense) per celle og kurve.
@@ -426,32 +484,50 @@ med `regel_full` importert uendret fra `fase12/styrke_mc.py` (hash sjekket mot
   `p_tab` = nærmeste tabellerte `p` til `p̂` (ved midtpunkt: den minste av de to;
   nabocellen rapporteres også).
   - `P_fa,a = P(KONSTANT | c = 0)` i cellen.
+  - **Kontrollens falske alarm (to armer):**
+    `P_fa,ctrl = 1 − Π_{a ∈ {centred edge, centred face}} (1 − P_fa,a)` — dvs.
+    under modellen at begge de to centred-armene har sine målte celler og
+    uavhengig støy, sannsynligheten for at **minst én** centred-arm leser
+    `KONSTANT` når `c = 0`. Dette er samme hendelse som låst §4.1 kaller
+    «kontrollen feiler»; i fase 1.2 var den 5–7 % ved `ε ≤ 3e−3` og `p ≥ 0.7`.
   - Styrke: minste `c/f(61)` som gir 50 % og 80 % `P(KONSTANT)` i cellen (samme
-    konvensjon som låst §3.5: «fra x», «x–y», «uoppnåelig (maks …)»).
+    konvensjon som låst §3.5: «fra x», «x–y», «uoppnåelig (maks …)»); grid-et
+    slutter på `ρ = 1.10`, og en styrketerskel som ikke nås innenfor grid-et
+    skrives «ikke nådd i grid-et (ρ ≤ 1.10)» — ikke som «uoppnåelig».
   - `2σ_c/f(61)` og `c_max/f(61)` fra den låste dommen står ved siden av.
 - **Terskel `α_stat = 0.05`** (konvensjon, låst her): en `KONSTANT`-verdikt regnes
-  som statistisk lesbar bare når `P_fa,a ≤ α_stat` i armens målte celle.
-  (Forankring: den låste tabellen C ga 2.4–3.1 % falsk alarm ved designets
-  tiltenkte `ε`; 5 % er et deklarert tak over det.)
+  som statistisk lesbar bare når `P_fa,a ≤ α_stat` i armens målte celle, og
+  kontrollen bare når `P_fa,ctrl ≤ α_stat`.
+  (Forankring: den låste tabellen C ga 2.4–3.1 % falsk alarm per arm ved
+  designets tiltenkte `ε`; 5 % er et deklarert tak over det.)
+  **Hva tallene er og ikke er:** `P_fa,a` er modellbetinget — verdien i cellen
+  for den nominelle, uavhengige støymodellen ved `(ε_målt, p̂)` — og en
+  kalibrering for kontrollens to-arm-hendelse, ikke en fordelingsoverlevelse
+  utenfor cellen. Den korrelerte feilmodellen er akse 3s oppgave. Ved `n = 20 000`
+  har et estimat nær 0.05 en binomial standardfeil på `√(0.05·0.95/20 000) ≈
+  0.0015` (±0.003 ved 2σ); beslutningen tas på råestimatet, og CI-en rapporteres
+  ved siden av.
 - **Følsomhetssjekk for dommerregelens gitter (K0):** evaluer `regel_full` med
-  `P_GRID` byttet fra 241 til 961 jevnt fordelte punkter på `(0.005, 6.0]` på de
+  `P_GRID` byttet fra `np.linspace(0.005, 6.0, 241)` til
+  `np.linspace(0.005, 6.0, 961)` (samme endepunkter, samme gyldne snitt) på de
   frosne `f`-verdiene og `ε` for de fire armene. Rapporter om en arm bytter
   verdiktkategori. Dette er en numerisk robusthetssjekk av regelen, ikke en ny
   dom: den låste verdikten (241 punkter) står som låst.
 
-**Forutsigelse.** *Hvis regelen er kalibrert i det målte området:* `P_fa ≤ 0.05`
-for de fire målte cellene, og `P_fa` vokser med `ε` omtrent som den låste tabell C
-antydet for `ε ≤ 1e−2`. *Hvis ikke:* `P_fa > 0.05` for minst én arm, eller
-`K0` bytter en centred-edge-verdikt.
+**Forutsigelse.** *Hvis regelen er kalibrert i det målte området:* `P_fa,a ≤ 0.05`
+for de fire målte cellene og `P_fa,ctrl ≤ 0.05`, og `P_fa` vokser med `ε` omtrent
+som den låste tabell C antydet for `ε ≤ 1e−2`. *Hvis ikke:* `P_fa,a > 0.05` for
+minst én arm, eller `P_fa,ctrl > 0.05`, eller `K0` bytter en arms verdikt.
 
 **Stoppregel.** MC-en kjøres nøyaktig én gang på grid-et, `n`, frøet og
 konvensjonene over. Tidsbruk måles på én celle først og rapporteres; `n` eller
 grid-et reduseres ikke etter at tallene er sett. Ingen nye gitternoder.
 
 **Kriterium.** `BESTÅTT` hvis `P_fa,a ≤ 0.05` for hver arm som har `KONSTANT` i
-fase 1.2, og `K0` ikke endrer centred-edge-verdiktens kategori.
-`IKKE BESTÅTT` hvis `P_fa,a > 0.05` for minst én slik arm, eller `K0` endrer
-kategorien for centred edge. `UAVKLART` hvis cellen ikke er dekket av grid-et.
+fase 1.2, `P_fa,ctrl ≤ 0.05`, og `K0` ikke endrer verdiktkategorien for **noen**
+arm. `IKKE BESTÅTT` hvis `P_fa,a > 0.05` for minst én slik arm, eller
+`P_fa,ctrl > 0.05`, eller `K0` endrer kategorien for minst én arm. `UAVKLART`
+hvis cellen ikke er dekket av grid-et.
 
 ### 3.6 Akse 6 — uavhengig kontroll av det matematiske premisset
 
@@ -495,13 +571,30 @@ delkontrollene (K1–K4) som premisslisten skal svare på:
 
 **Tillatt hjelpemiddel for I3 (forhåndsregistrert).** Ren analyse og eksakt
 algebra. Som numerisk kontroll av K2 er det tillatt å evaluere de låste kjernene
-på et glatt radialfelt ved N ∈ {21, 31, 41} (ren evaluering, ingen ikke-lineær
-løsning, ingen pool, ingen nye grid). Alt annet krever nytt ord.
+på det **frosne testfeltet** `φ_t(r) = −1/(r² + 1)` (radialt, glatt; G = M = 1)
+ved N ∈ {21, 31, 41}: for hvert interiøre punkt med `r < 7` (borte fra rand og
+kilde) sammenlignes den diskrete operatoren `L_h φ_t = Σ_e w_e(φ_i − φ_j)/h²`
+med den kontinuerlige operatoren for det samme feltet (edge-kjernen:
+`Σ_n ∂_n(μ(|∂_n φ|/a0) ∂_n φ)`; face-kjernen: `∇·(μ(|∇φ|/a0)∇φ)`), og rapportér
+den maksimale relative feilen `E(N)` (definert som
+`max |L_h φ_t − L_cont φ_t| / max|L_cont φ_t|` over de punktene) og forholdene
+`E(31)/E(41)`. Dette er en **konsistenssjekk**, ikke et konvergensbevis. Ingen
+løser, ingen pool, ingen nye grid. Alt annet krever nytt ord.
 
 **Observabler.** Premisslisten (hver linje: påstand, hjemmel med `fil:linje` og
 sha256, status); for hvert K1–K4 en dom `holder` / `holder ikke` / `uavklart`;
-eventuelt moteksempel med eksplisitt regnestykke eller liten-lattice-konfigurasjon
-som kan reproduseres uten løseren.
+hvis testfeltet brukes: `E(N)` for begge kjerner; eventuelt moteksempel med
+eksplisitt regnestykke eller liten-lattice-konfigurasjon som kan reproduseres
+uten løseren.
+
+**Krav til notatet: tre nivåer holdt fra hverandre.** Premisslisten og dommen
+skal skille (i) den **asymptotiske** påstanden (K1/K2: hva kontinuumsgrensen
+gir), (ii) overføringen til den **diskrete** euklidske koeksakte projeksjonen
+(K3), og (iii) hva som følger for den **endelige fem-punkts
+`KONSTANT`-klassifikatoren** i låst §3.3. Et bevis for asymptotisk `f → 0` er
+ikke et bevis for at den endelige klassifikatoren aldri kan returnere `KONSTANT`
+på et endelig gitter. Notatet skal si hvilket av de tre nivåene dommen dekker,
+og hvor den eventuelt stopper.
 
 **Forutsigelse (symmetrisk).** *Hvis premisset holder:* K1–K4 kan føres uten nye
 antakelser, og Q1-forventningen følger for begge operatorer. *Hvis ikke:*
@@ -513,7 +606,9 @@ N ∈ {21,31,41}. Ingen nye hypoteser; ingen konklusjon om H_mek eller EFC.
 
 **Kriterium.** Diagnoseaksen får:
 
-- `BESTÅTT` hvis I3-dommen er «premisset holder» og K1–K4 er besvart med bevis.
+- `BESTÅTT` hvis I3-dommen er «premisset holder», K1–K4 er besvart med bevis, og
+  notatet skiller de tre nivåene (asymptotisk / diskret projeksjon / endelig
+  klassifikator).
 - `IKKE BESTÅTT` hvis I3-dom = «premisset holder ikke» (minst én av K1–K4 er
   motbevist med eksplisitt moteksempel eller nøyaktig resonnement).
 - `UAVKLART` hvis I3-dom = «uavklart» eller premisslisten ikke svarer på alle
@@ -531,8 +626,8 @@ hypoteseevidens (I3s ramme).
 
 | Aksestatus | Betydning |
 |---|---|
-| `BESTÅTT` | den forhåndsregistrerte terskelen for aksen er ikke brutt; den mistenkte defekten er ikke avgjørende for funnet |
-| `IKKE BESTÅTT` | terskelen er brutt; den mistenkte defekten kan forklare/velte funnet |
+| `BESTÅTT` | den forhåndsregistrerte robusthetstesten for aksen passerte: funnet overlevde inngrepet (eller terskelen for aksen ble ikke brutt) |
+| `IKKE BESTÅTT` | funnet er ikke robust mot inngrepet: den forhåndsregistrerte terskelen er brutt, og funnet kan ikke leses som et gyldig instrumentresultat. Dette identifiserer **ikke** en årsak — det måler at funnet ikke tåler den forhåndsregistrerte endringen |
 | `UAVKLART` | aksen kunne ikke lukkes (mangler Nivå B/C eller bærende rad) |
 
 **Instrumentverdikt (deterministisk):**
@@ -543,7 +638,13 @@ hypoteseevidens (I3s ramme).
 - `U` — **utilstrekkelig** — ellers (ingen `IKKE BESTÅTT`, minst én `UAVKLART`).
 
 Ingen annen utgang finnes. Et `GYLDIG` gir ikke `E+` eller `E−`; et `I` gir ikke
-`E−`.
+`E−`. Preferanse: **`I` har forrang over `U`** — én `IKKE BESTÅTT` avgjør samlet
+verdikt selv om andre akser er `UAVKLART`.
+
+**Hva aksene ikke gjør:** ingen akse identifiserer en mekanisme eller årsak.
+`IKKE BESTÅTT` betyr «funnet består ikke denne forhåndsregistrerte testen»;
+`BESTÅTT` betyr «funnet bestod testen», ikke at defekten er utelukket utover det
+som faktisk ble målt.
 
 ### 4.2 Hvilke diagnoseutfall gjør instrumentet ugyldig, og hvilke styrker Q1-falsifikasjonen
 
@@ -552,6 +653,12 @@ Q1-falsifikasjonen = funnet i RAPPORT_fase12 §0/§1: centred edge er `KONSTANT`
 Q1 er dermed «falsifisert» på den ene arma mens centred face er «ikke testet»
 (`2σ_c/f = 2.928 ≥ 0.25`).
 
+**Hva en aksestatus betyr her.** `IKKE BESTÅTT` på en akse sier at funnet ikke
+tåler den forhåndsregistrerte testen (inngrepet eller sjekken) og derfor ikke kan
+leses som et gyldig instrumentresultat; det sier **ikke** at mekanismen er bevist
+som årsak. `BESTÅTT` sier at funnet overlevde testen, ikke at defekten er
+utelukket utenfor det som ble målt.
+
 **Gjør instrumentet ugyldig (`I`) og gjør Q1-falsifikasjonen til en instrumentfeil
 — utfall fastlagt her, før data:**
 
@@ -559,11 +666,11 @@ Q1 er dermed «falsifisert» på den ene arma mens centred face er «ikke testet
 |---|---|---|
 | A1 | S1-stigen (jevnere rand) gir en annen verdikt enn `KONSTANT` for centred edge | 1 `IKKE BESTÅTT` |
 | A2 | B0-stigen (binær kilde) gir en annen verdikt enn `KONSTANT` for centred edge | 2 `IKKE BESTÅTT` |
-| A3 | `b_målt,a ≥ b*_a` for en `KONSTANT`-arm, eller `P_fa^{korr} > 0.05` | 3 `IKKE BESTÅTT` |
-| A4 | `ε_R ≥ 1e−2` ved fineste målte N ≥ 41 for minst én arm, eller `ε_R` vokser fra N = 31 | 4 `IKKE BESTÅTT` |
-| A5 | `P_fa,a > 0.05` for en `KONSTANT`-arm, eller `K0` endrer centred-edge-verdiktens kategori | 5 `IKKE BESTÅTT` |
+| A3 | `b_målt,a/f_0(61,a) ≥ b*_a` for en `KONSTANT`-arm, eller `P_fa^{korr} > 0.05` | 3 `IKKE BESTÅTT` |
+| A4 | `ε_R(N_fin) > 1e−2` eller `ε_R(N_fin) > ε_R(31)` for minst én arm | 4 `IKKE BESTÅTT` |
+| A5 | `P_fa,a > 0.05` for en `KONSTANT`-arm, eller `P_fa,ctrl > 0.05`, eller `K0` endrer verdiktkategorien for minst én arm | 5 `IKKE BESTÅTT` |
 | A6 | premisset holder ikke (I3: K1–K4, minst én feiler) | 6 `IKKE BESTÅTT` |
-| A7 | premisset er `uavklart` (I3) | 6 `UAVKLART` → samlet `U` |
+| A7 | premisset er `uavklart` (I3) | 6 `UAVKLART` (bidrar til samlet `U`; en annen `IKKE BESTÅTT` har forrang, §4.1) |
 
 **Står Q1-falsifikasjonen, og blir den styrket (`GYLDIG`), når:**
 
@@ -571,10 +678,10 @@ Q1 er dermed «falsifisert» på den ene arma mens centred face er «ikke testet
 |---|---|---|
 | B1 | S1-stigen gir fortsatt `KONSTANT` for centred edge | 1 `BESTÅTT` |
 | B2 | B0-stigen gir fortsatt `KONSTANT` for centred edge | 2 `BESTÅTT` |
-| B3 | `b_målt,a < b*_a` og `P_fa^{korr} ≤ 0.05` for alle `KONSTANT`-armer | 3 `BESTÅTT` |
-| B4 | `ε_R ≤ 1e−2` ved fineste målte N ≥ 41 og faller fra N = 31 for alle fire armer | 4 `BESTÅTT` |
-| B5 | `P_fa,a ≤ 0.05` for alle `KONSTANT`-armer og `K0` endrer ingen kategori | 5 `BESTÅTT` |
-| B6 | premisset holder (I3: K1–K4 besvart med bevis) | 6 `BESTÅTT` |
+| B3 | `b_målt,a/f_0(61,a) < b*_a` og `P_fa^{korr} ≤ 0.05` for alle `KONSTANT`-armer | 3 `BESTÅTT` |
+| B4 | `ε_R(N_fin) ≤ 1e−2` og `ε_R(N_fin) ≤ ε_R(31)` for alle fire armer | 4 `BESTÅTT` |
+| B5 | `P_fa,a ≤ 0.05` for alle `KONSTANT`-armer, `P_fa,ctrl ≤ 0.05`, og `K0` endrer ikke verdiktkategorien for noen arm | 5 `BESTÅTT` |
+| B6 | premisset holder (I3: K1–K4 besvart med bevis, tre nivåer skilt) | 6 `BESTÅTT` |
 
 `GYLDIG` **styrker** Q1-falsifikasjonen bare i denne presise forstand: den fjerner
 den forhåndsregistrerte listen av instrumentforklaringer (A1–A6) som ellers ville
@@ -620,9 +727,9 @@ Alle rader under `reports/mcp01-tdl/instrumentdiagnose/out/` som
 
 | Rad | Antall | Estimat |
 |---|---|---|
-| Akse 1: S1 (kutt-kant) N = 21, 31 × 4 armer × {nominell, R−h/4, R+h/4} | 24 | N=21 ~2.5 s/rad, N=31 ~30 s/rad → ~7 min |
+| Akse 1: S1 (kutt-kant) N = 21, 31 × 4 armer × {nominell, R−h/4, R+h/4, tol=1e−5} | 32 | N=21 ~2.5 s/rad, N=31 ~30 s/rad → ~9 min |
 | Akse 1: S1b-kontroll (centred edge, N = 21, 31) | 2 | <1 min |
-| Akse 2: B0 (binær kilde) N = 21, 31 × 4 armer × {nominell, R±h/4} | 24 | ~7 min |
+| Akse 2: B0 (binær kilde) N = 21, 31 × 4 armer × {nominell, R±h/4, tol=1e−5} | 32 | ~9 min |
 | Akse 4: R-skanne `k = ±2` (N = 21, 31 × 4 armer) | 16 | ~5 min |
 | Akse 3: korrelert MC (grid i §3.3) | — | CPU-minutter–timer, lokalt |
 | Akse 5: styrke/falsk-alarm MC (grid i §3.5) | — | ~3× den låste `styrke_mc.py`-kjøringen; tid måles på én celle |
