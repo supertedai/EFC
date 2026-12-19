@@ -376,10 +376,14 @@ akse 1 hvis den finnes, og (d) en ny Monte Carlo på syntetiske kurver.
 - `B_a` — den målte trappe-båndbredden: `max` over `k ∈ {−2,−1,1,2}` (R-skanne,
   §3.4) og over N = 21, 31 av `|f_S0(9 + k·h/4, arm) − f_S0(9, arm)|`.
   R-skanne-radene (`k = ±2`) er en forutsetning: er de ikke kjørt, er `b_målt`
-  ikke målt og aksen `UAVKLART` (ingen fallback til `k = ±1`).
+  for den armen ikke målt (input utilgjengelig for armen). Det er
+  §3.3-kriteriets ordnede punkter som avgjør aksen, og bare rader for
+  `K_set`-armene kan gjøre `b_målt` utilgjengelig for en nødvendig arm. Ingen
+  fallback til `k = ±1`.
 - `E_a = max` over **N = 21 og 31** (akse 1, Nivå A) av
   `|f_S1(N, arm) − f_S0(N, arm)|` — trappefeilens direkte anslag. Er S1-radene
-  ikke målt, er `E_a` **ikke satt til 0**: aksen blir `UAVKLART`.
+  ikke målt, er `E_a` **ikke satt til 0**: for en `K_set`-arm er da `b_målt`
+  ikke målt, og §3.3-kriteriet punkt 3 avgjør aksen.
 - `b_målt,a = max(B_a, E_a)` (med S1 bare fra N = 21, 31; Nivå B-rader endrer
   ikke `b_målt`).
 - **Korrelert Monte Carlo:** modellen i R7, med felles additivt ledd
@@ -426,9 +430,10 @@ armer med `KONSTANT` i fase 1.2: centred edge, dipole edge, dipole face).**
    sensureringen under: `b*_a > 2` og `b_målt,a/f_0(61,a) < 2` teller som oppfylt)
    **og** `P_fa^{korr}(b = b_målt,a/f_0(61,a)) ≤ 0.05` i en R7-gyldig celle.
 3. `UAVKLART` ellers — det vil si: `b_målt` ikke kan måles for en `K_set`-arm
-   (S1- eller R-skanne-rad mangler), alle celler for armen er R7-ugyldige uten
-   annet gyldig brudd, eller sammenligningen er sensurert uten kjent
-   `b*`-side. Et gyldig avvik (punkt 1) har forrang over `UAVKLART`.
+   (S1- eller R-skanne-rad mangler), den **nødvendige målbredde-cellen** for
+   armen er R7-ugyldig (en gyldig referansecelle kan ikke erstatte den), eller
+   sammenligningen er sensurert uten kjent `b*`-side. Et gyldig avvik (punkt 1)
+   har forrang over `UAVKLART`.
 - **Sensurering:** er `b*_a > 2` (ingen gyldig forskyvning `|δ| ≤ 2` veltet
   verdikten), regnes `b_målt,a/f_0(61,a) < b*_a` som oppfylt når
   `b_målt,a/f_0(61,a) < 2`; er `b_målt,a/f_0(61,a) ≥ 2`, er sammenligningen
@@ -857,17 +862,24 @@ radtider (RAPPORT_fase12 §7): kule N=41 103–222 s, N=51 429–846 s, N=61
 
 **Null nominell (`f = 0`) — forhåndsregistrert regel.** En rad kan være konvergert
 og likevel gi `f_0(N,arm) = 0` (null er tillatt av den pinnede observabelen,
-`lib_tdl.py:341` — `coexact_fraction = 1.0 − grad_fraction`, uten klipping), og
+`lib_tdl.py:342` — `coexact_fraction = 1.0 − grad_fraction`, uten klipping), og
 en hvilken som helst `f_i` i en stige kan være 0. Da er
 relative størrelser udefinerte: `f/f(9)`, `ε_R`, `b_målt/f_0(61)`, klassifikatorens
 vekter `1/(ε f_i)²` og normaliseringen i `regel_full` (`styrke_mc.py:68–70`).
 `regel_full` endres **ikke**. Regelen:
 - En slik rad rapporteres som den er, merket `NULL` (observasjonspunkt), og er
   ikke et klassifikatorutfall.
-- En akse som bruker raden er `UAVKLART`, med mindre en annen gyldig betingelse i
-  aksens eget kriterium gir `IKKE BESTÅTT` (gyldig brudd har forrang over
-  `UAVKLART`, jf. §4.1).
-- Raten erstattes ikke og kjøres ikke på nytt for å unngå `f = 0`.
+- En akse blir `UAVKLART` **bare når nullen gjør et nødvendig beslutningsgrunnlag
+  for aksen udefinert**: for aksene 1–2 er det verdiene for den avgjørende armen
+  (centred edge, jf. §5.2); for akse 4 begge prober ved `N_fin`; for akse 3
+  `b_målt` og den nødvendige cellen for en `K_set`-arm. En null i en rapport-only
+  rad (f.eks. en dipole-arm som ikke avgjør aksene 1–2) endrer ikke en gyldig
+  passering. En null i en teller der nevneren ikke er null (f.eks. en probe
+  `f(R) − f(9) = 0` med `f(9) > 0`) gir verdien 0, som er definert, ikke et
+  udefinert forhold; raden kan brukes.
+- Unntaket er §4.1: en annen gyldig betingelse i aksens eget kriterium kan gi
+  `IKKE BESTÅTT` (gyldig brudd har forrang over `UAVKLART`).
+- Raden erstattes ikke og kjøres ikke på nytt for å unngå `f = 0`.
 
 ### 5.3 Nivå C — høyere oppløsning (N > 61) eller N = 61-prober: **krever Mortens ord**
 
