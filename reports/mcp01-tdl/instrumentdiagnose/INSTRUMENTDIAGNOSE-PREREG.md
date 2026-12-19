@@ -66,8 +66,10 @@ evidens om EFCs ontologi eller om kontinuumsgrensen av det.
 ## 1. Utgangspunktet: hva som er målt og låst
 
 Alle tall under er `DERIVED` fra den låste fase 1.2-kjøringen og står i
-`RAPPORT_fase12.md` (sha256 `821117de…`). De er gjengitt her fordi diagnose-
-kriteriene i §3 refererer til dem; de er ikke nye målinger.
+`RAPPORT_fase12.md` (sha256 `821117de…`), med ett unntak: den binære kildens
+volumserie i §1.3 punkt 6 er fra den låste `fase12/PREREG_fase12.md` §3.1.
+De er gjengitt her fordi diagnose-kriteriene i §3 refererer til dem; de er ikke
+nye målinger.
 
 ### 1.1 Den euklidske andelen `f` per arm og N (RAPPORT_fase12 §3)
 
@@ -179,13 +181,14 @@ R7. **Syntetisk kurvemodell for Monte Carlo-ene (akse 3 og 5).** Med `F = f(61) 
     `z_i ~ N(0,1)` uavhengig på de fem punktene. For akse 3 legges `+ δ` til
     (additivt, i enheter av `F`, perfekt korrelert mellom de fem punktene),
     `δ ~ Uniform(−b, b)`. Trekk telles per **forsøk**: `n = 20 000` forsøk per
-    celle; et trekk der noen `f_i ≤ 0` forkastes og telles (andel rapporteres
-    per celle; typisk < 1e−6, men opptil ~1e−5 i korrelerte celler med stor
-    `b`), og de rapporterte sannsynlighetene er andeler av de **aksepterte**
-    trekkene (nevner = antall aksepterte; både antall forkastede og antall
-    aksepterte står i utdata). Er mer enn 5 % av trekkene i en celle forkastet,
-    merkes cellen `UAVKLART` og rapporteres. `regel_full` brukes uendret på de
-    fem `f_i`.
+    celle; et trekk der noen `f_i ≤ 0` forkastes og telles. Andelen måles og
+    rapporteres per celle og er **ikke antatt liten** (den kan bli stor når `b`
+    er stor, f.eks. i celler med `b = 2`). De rapporterte sannsynlighetene er
+    andeler av de **aksepterte** trekkene (nevner = antall aksepterte; både
+    antall forkastede og antall aksepterte står i utdata). Er mer enn 5 % av
+    trekkene i en celle forkastet, merkes cellen `UAVKLART`; verdien rapporteres
+    da som beskrivende og kan ikke bære en `BESTÅTT`. `regel_full` brukes uendret
+    på de fem `f_i`.
     **Den målte `ĉ/f(61) = 1.007` (centred edge) ligger over grid-ets toppunkt
     `ρ = 1.00`** (den er et tilpasningsestimat som kan overstige 1 når den
     tilpassede kurven ved N = 61 ligger over den målte `f(61)`). Den leses derfor
@@ -359,10 +362,12 @@ akse 1 hvis den finnes, og (d) en ny Monte Carlo på syntetiske kurver.
   minste `|δ|` der verdikten ikke lenger er `KONSTANT` (ved `δ = 0` er den
   `KONSTANT` for de tre armer det gjelder). Både positiv og negativ `δ` inngår,
   slik at fortegnet i den symmetriske MC-forskyvningen `δ ~ Uniform(−b, b)`
-  dekkes. Blir et skiftet punkt `f_0(N,a) + δ·f_0(61,a) ≤ 0`, merkes δ-en
-  `ugyldig` og telles verken som treff eller ikke-treff (grensen `|δ|` der det
-  første punktet blir ≤ 0 rapporteres); finner ingen gyldig `|δ| ≤ 2` et
-  skifte, skrives `b*_a > 2`. *Den nominelle marginen `ĉ_a − 2σ_c,a` er ikke
+  dekkes. Ugyldige skift er bare negative: et skiftet punkt blir ≤ 0 når
+  `δ ≤ δ_min,a := −min_N f_0(N,a)/f_0(61,a)` (for centred edge ≈ −0.985);
+  skift med `δ ≤ δ_min,a` merkes `ugyldig` og telles verken som treff eller
+  ikke-treff. `b*_a` er den minste `|δ|` med et gyldig skift der verdikten ikke
+  lenger er `KONSTANT`; finner ingen gyldig `|δ| ≤ 2` et skifte, skrives
+  `b*_a > 2`. *Den nominelle marginen `ĉ_a − 2σ_c,a` er ikke
   lenger terskelen*: den forutsetter at tilpasningen og vektene holdes faste,
   mens skift-og-tilpass-testen regner `σ_c`, `p̂` og tilpasningsgrenen på nytt
   på de skiftede dataene (slik regelen faktisk gjør). Marginen rapporteres som
@@ -419,9 +424,13 @@ samme armene. `IKKE BESTÅTT` ellers. `UAVKLART` hvis `b_målt` ikke kan måles
   verdikten), regnes `b_målt,a/f_0(61,a) < b*_a` som oppfylt når
   `b_målt,a/f_0(61,a) < 2`; er `b_målt,a/f_0(61,a) ≥ 2`, er sammenligningen
   `UAVKLART` med mindre `P_fa^{korr} > 0.05` alene gir `IKKE BESTÅTT`.
-- **Grensen for ugyldige skift:** når bandet når `δ_pos` (der et skiftet punkt
-  blir ≤ 0), gjelder sammenligningen bare de gyldige skiftene `|δ| < δ_pos`;
-  det står i rapporten.
+- **Gyldige skift:** skift med `δ ≤ δ_min,a` er ugyldige (se over); `b*_a` er
+  allerede definert over gyldige skift, og sammenligningen `b_målt < b*` gjelder
+  de gyldige skiftene (`δ ∈ (δ_min,a, 2]`); det står i rapporten.
+- **Celler merket `UAVKLART` av R7** (mer enn 5 % forkastede trekk) kan ikke bære
+  `BESTÅTT`. De kan bære `IKKE BESTÅTT` bare hvis en annen betingelse i dette
+  kriteriet selv er avgjort med gyldige tall (f.eks. `b_målt,a/f_0(61,a) ≥ b*_a`
+  med begge målt); ellers er aksen `UAVKLART`.
 
 ### 3.4 Akse 4 — konvergens mot høyere oppløsning
 
@@ -449,7 +458,10 @@ forfiningen**? Og: ser stigen `ε_R(N)` ut til å dø mot tabellgrensen `1e−2`
   for alle fire armer: 4 armer × 2 N × 2 prober = **16 pool-rader**.
   N = 61-prober er ikke med i Nivå B (kostnad; se §5.3 og §6 M4).
 - `log ε_R` mot `log h`: minste-kvadraters helning (eksponent `q`) over de målte
-  N for hver arm, og `ε_R`-verdiene selv.
+  N for hver arm, og `ε_R`-verdiene selv. Gir en probe nøyaktig samme `f` som
+  nominell (`ε_R = 0`), er `log ε_R` ikke definert: da skrives «`q` ikke definert
+  (`ε_R = 0` ved N = …)», og kriteriet leses uansett på `ε_R`-verdiene og
+  `N_fin` som før.
 - Hvis N > 61 er autorisert (Nivå C, §5.3): `ε_R(N)` og `f(N)` på samme måte for
   de autoriserte N.
 - **Sjekkpunkt for kriteriet:** `N_fin = 51` hvis Nivå B er komplett for alle
@@ -712,7 +724,7 @@ utelukket utenfor det som ble målt.
 |---|---|---|
 | A1 | S1-stigen (jevnere rand) gir en annen verdikt enn `KONSTANT` for centred edge | 1 `IKKE BESTÅTT` |
 | A2 | B0-stigen (binær kilde) gir en annen verdikt enn `KONSTANT` for centred edge | 2 `IKKE BESTÅTT` |
-| A3 | `b_målt,a/f_0(61,a) ≥ b*_a` for en `KONSTANT`-arm, eller `P_fa^{korr} > 0.05` | 3 `IKKE BESTÅTT` |
+| A3 | §3.3-kriteriet gir `IKKE BESTÅTT` (sensureringen i §3.3: `b*_a > 2` med `b_målt,a/f_0(61,a) ≥ 2` er `UAVKLART`, ikke `IKKE BESTÅTT`, med mindre `P_fa^{korr} > 0.05`) | 3 `IKKE BESTÅTT` |
 | A4 | `ε_R(N_fin) > 1e−2` eller `ε_R(N_fin) > ε_R(31)` for minst én arm | 4 `IKKE BESTÅTT` |
 | A5 | `P_fa,a > 0.05` for en `KONSTANT`-arm, eller `P_fa,ctrl > 0.05`, eller `K0` endrer verdiktkategorien for minst én arm | 5 `IKKE BESTÅTT` |
 | A6 | premisset holder ikke (I3: K1–K4, minst én feiler) | 6 `IKKE BESTÅTT` |
@@ -724,7 +736,7 @@ utelukket utenfor det som ble målt.
 |---|---|---|
 | B1 | S1-stigen gir fortsatt `KONSTANT` for centred edge | 1 `BESTÅTT` |
 | B2 | B0-stigen gir fortsatt `KONSTANT` for centred edge | 2 `BESTÅTT` |
-| B3 | `b_målt,a/f_0(61,a) < b*_a` og `P_fa^{korr} ≤ 0.05` for alle `KONSTANT`-armer | 3 `BESTÅTT` |
+| B3 | §3.3-kriteriet gir `BESTÅTT` (begge betingelsene i §3.3 oppfylt, bare gyldige skift, celler ikke merket `UAVKLART`) | 3 `BESTÅTT` |
 | B4 | `ε_R(N_fin) ≤ 1e−2` og `ε_R(N_fin) ≤ ε_R(31)` for alle fire armer | 4 `BESTÅTT` |
 | B5 | `P_fa,a ≤ 0.05` for alle `KONSTANT`-armer, `P_fa,ctrl ≤ 0.05`, og `K0` endrer ikke verdiktkategorien for noen arm | 5 `BESTÅTT` |
 | B6 | premisset holder (I3: K1–K4 besvart med bevis, tre nivåer skilt) | 6 `BESTÅTT` |
@@ -808,14 +820,22 @@ eller ingenting). Uten Nivå B er aksene 1, 2 og 4 `UAVKLART` (R3). Tidligere
 radtider (RAPPORT_fase12 §7): kule N=41 103–222 s, N=51 429–846 s, N=61
 1708–3333 s (fire noder i poolen).
 
-**Delvis Nivå B.** En akse på verdikt-nivå (1, 2, 4) er bare evaluerbar for en
-arm når **hele** det som trengs finnes: for aksene 1 og 2 de fem punktene
-N = 21…61 med `converged = True` og `ε`-radene (`tol=1e−5` og `R ± h/4`) til
-stede; for akse 4 begge `R ± h/4`-probene ved `N_fin` for armen. Mangler en rad
-(ikke bestilt, tidsavbrudd, ikke konvergert), regnes armen som manglende for
-aksen → `UAVKLART` for den aksen (ikke et klassifikatorutfall). Den låste
-`RESERVE`-regelen (fire punkter, N = 21–51) brukes **ikke** i diagnosen: ingen
-akse får verdikt fra fire punkter.
+**Delvis Nivå B — hvilke armer som kreves, og hva som ikke er tillatt.**
+- **Akse 1 og 2:** aksen dømmes av **centred edge**-armen (funnet den gjelder).
+  Kravet for å dømme aksen på verdikt-nivå er at **centred edge** har alle fem
+  punktene N = 21…61 med `converged = True` og `ε`-radene (`tol=1e−5` og
+  `R ± h/4`) til stede. Mangler en av disse radene (ikke bestilt, tidsavbrudd,
+  ikke konvergert), er aksen `UAVKLART` (ikke et klassifikatorutfall). Radene for
+  de andre tre armene rapporteres i det omfanget de finnes; mangler de, står det
+  i rapporten uten å endre aksens verdikt.
+- **Akse 4:** krever begge `R ± h/4`-probene ved `N_fin` for **alle fire armer**
+  (jf. §3.4: `N_fin = 51` hvis komplett, ellers 41 hvis komplett, ellers
+  `UAVKLART`).
+- **`RESERVE` er utelatt, `DROPP-21` er med:** den låste `RESERVE`-regelen (fire
+  punkter, N = 21–51) brukes **ikke** — en akse får ikke verdikt fra en
+  firepunktsstige som mangler N = 61. Den låste `DROPP-21`-grenen ligger derimot
+  inne i den låste `regel_full` og forutsetter at alle fem punktene er levert;
+  den kjøres uendret som en del av regelen.
 
 ### 5.3 Nivå C — høyere oppløsning (N > 61) eller N = 61-prober: **krever Mortens ord**
 
