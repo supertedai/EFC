@@ -383,7 +383,8 @@ akse 1 hvis den finnes, og (d) en ny Monte Carlo på syntetiske kurver.
 - `E_a = max` over **N = 21 og 31** (akse 1, Nivå A) av
   `|f_S1(N, arm) − f_S0(N, arm)|` — trappefeilens direkte anslag. Er S1-radene
   ikke målt, er `E_a` **ikke satt til 0**: for en `K_set`-arm er da `b_målt`
-  ikke målt, og §3.3-kriteriet punkt 3 avgjør aksen.
+  ikke målt, og **det fulle ordnede kriteriet i §3.3** avgjør aksen (et gyldig
+  avvik i en annen `K_set`-arm har forrang).
 - `b_målt,a = max(B_a, E_a)` (med S1 bare fra N = 21, 31; Nivå B-rader endrer
   ikke `b_målt`).
 - **Korrelert Monte Carlo:** modellen i R7, med felles additivt ledd
