@@ -103,12 +103,20 @@ DOMMER = ("EFC_decisive", "EFC", "tied", "LCDM", "LCDM_decisive")
 # ── PRE-REGISTRATION OF THE HELD-OUT VERDICT ─────────────────────────────────
 #
 # Registered 2026-12-21, before any pool run of this job (Hetzner card
-# t_0984f63c). The rule is Morten's decision rule, «det som er mest logisk og
-# modelluavhengig inkl. implisitt bias»; the two choices below (chi2, ups)
-# were made by the main session under that rule, not by Morten in person, and
-# he can reverse them before this lands. It fixes, in git, the rule that turns
-# the held-out numbers into ``konklusjon.dom_holdt_ute``, which the evidence
-# boundary reads.
+# t_0984f63c). It fixes, in git, the rule that turns the held-out numbers into
+# ``konklusjon.dom_holdt_ute``, which the evidence boundary reads.
+#
+# Who chose what. Morten's own words on 2026-12-21 are the rule «det som er
+# mest logisk og modelluavhengig inkl. implisitt bias som ikke er lett å
+# fange» and «Ja, begge deler» to two points: the verdict only in the
+# deviation regime, and checking whether efc.rotation_engine only runs the
+# LCDM limit. Everything else below was chosen by the main session under
+# that rule, not by Morten in person, and he can reverse it before this
+# lands: dchi2 instead of AIC; frihet ups only; holdout_ab only (the
+# manifest's standard half, fixed by the name-hash split before any result);
+# the galaxy band +-2.0 (Kill-Test v6's tied band, reused); the share margin
+# 0.10; the median threshold +-2.0; n >= 30; and N = 5 regime points
+# (= MIN_PUNKTER).
 #
 # * Only the deviation regime counts (Morten, 2026-12-21, «Ja, begge deler»):
 #   the points where EFC says it deviates from GR, g_bar < g_dagger. Above it
@@ -129,6 +137,21 @@ DOMMER = ("EFC_decisive", "EFC", "tied", "LCDM", "LCDM_decisive")
 #   stated here, not hidden: dchi2 does not charge NFW for its two extra halo
 #   parameters, so the more flexible model is favoured, against EFC. AIC and
 #   dAIC are still reported as raw numbers, next to the verdict.
+# * Skews that are known and NOT removed, stated so a reader can weigh them:
+#   - against EFC: dchi2 does not charge NFW for V200 and c (above); both
+#     models are fitted to the whole curve and compared only in the regime,
+#     and EFC, with k and g_dagger frozen, has no per-galaxy freedom there to
+#     follow the regime points, while NFW's halo does.
+#   - for EFC: the comparison is against cuspy NFW only (Kill-Test v6 bounds,
+#     no c-M relation); beating NFW does not rule out other halo profiles.
+#   - against the node's own wording: the falsifier says «equally well
+#     WITHOUT the field» falsifies, but an equal fit here ends as
+#     ``uavgjort`` and gives no ``nfw`` (contradicts) edge; ``nfw`` needs NFW
+#     clearly better. Symmetric in the code, and a weaker test of the
+#     falsifier than its words.
+#   - neutral: the +-2 band is absolute, it does not scale with the number of
+#     regime points; and numpy/scipy versions are reported, not pinned
+#     (differential_evolution can differ between versions).
 # * Only ``frihet ups`` gives a verdict: it gives both models the same baryon
 #   freedom (Y_disk, Y_bul per galaxy). ``fast`` and ``holdout_ba`` are raw
 #   numbers only, so one registration has one chance per node.
