@@ -218,6 +218,8 @@ def _rad(dchi2, halvdel="holdout_ab", konvergert=True, **konfig):
     dchi2 + 4), so a test can see that they are not what decides."""
     kfg = dict(N.FORHAANDSREGISTRERING["konfig"], **konfig)
     per = {f"G{i:03d}": {"chi2_efc": 50.0, "chi2_nfw": 50.0 + d,
+                         "n_pkt_avvik": 8, "chi2_efc_avvik": 30.0,
+                         "chi2_nfw_avvik": 30.0 + d,
                          "delta_aic": d + 4, "dom": _verdikt(d + 4)}
            for i, d in enumerate(dchi2)}
     doms = {v: sum(r["dom"] == v for r in per.values()) for v in N.DOMMER}
@@ -350,6 +352,8 @@ def test_registreringen_er_festet_bokstavelig():
         "dato": "2026-12-21",
         "kort": "t_0984f63c",
         "maal": "delta_chi2",
+        "regime": "g_bar < g_dagger",
+        "min_punkter_i_avvik": 5,
         "galakse_baand": 2.0,
         "andel_margin": 0.10,
         "median_terskel": 2.0,
@@ -361,6 +365,54 @@ def test_registreringen_er_festet_bokstavelig():
         },
     }
     assert N.registrering_sha256() == (
-        "9d103e859b461e771d8e8d8b2060f93a51ef3df07e567a3fa0af07758c1ad87f")
+        "9e09211773de88da3084227a47430185406002fc48c8ce18db4e5cd93ea4ec69")
     r = N.konklusjon(_rad([0.0] * 40), None)
     assert r["registrering_sha256"] == N.registrering_sha256()
+
+
+# ── the deviation regime (Morten, 2026-12-21, «Ja, begge deler») ─────────────
+
+def test_bare_avviksregimet_teller(laast):
+    """Only points with g_bar < g_dagger decide. Galaxies whose difference is
+    outside the regime, or that have too few regime points, do not."""
+    navn = laast["holdout_ab"]
+    rad = _rad([20.0] * 40)
+    for r in rad["holdt_ute"]["per_galakse"].values():
+        r["chi2_nfw_avvik"] = r["chi2_efc_avvik"]      # equal where EFC deviates
+    k = N.konklusjon(rad, navn)
+    assert k["dom_holdt_ute"] == "uavgjort"
+    assert k["raa"]["median_delta_chi2"] == 0.0 and k["raa"]["median_delta_chi2_hel"] == 20.0
+    rad = _rad([20.0] * 40)
+    for i, r in enumerate(rad["holdt_ute"]["per_galakse"].values()):
+        if i < 11:
+            r["n_pkt_avvik"] = N.FORHAANDSREGISTRERING["min_punkter_i_avvik"] - 1
+    k = N.konklusjon(rad, navn)
+    assert (k["raa"]["n_holdt_ute"], k["raa"]["n_scoret"], k["raa"]["n_for_faa_i_avvik"]) == (29, 40, 11)
+    assert k["holdt_ute_n_minst_30"] is False and k["dom_holdt_ute"] == "ikke_maalt"
+
+
+def test_snittet_leser_ikke_vobs_eller_tilpasningen(grunnlag):
+    """The cut is a function of the baryons, the reference Y and the frozen
+    g_dagger alone: changing V_obs or the errors does not move it."""
+    kurver, _, navn = grunnlag
+    p = N.kurvepunkter(kurver[navn[0]])
+    a = N.avviksregime(p, 1.2e-10, 0.5, 0.7)
+    q = dict(p, Vobs=p["Vobs"] * 3.0 + 50.0, errV=p["errV"] * 0.1)
+    assert np.array_equal(a, N.avviksregime(q, 1.2e-10, 0.5, 0.7))
+    assert not N.avviksregime(p, 0.0, 0.5, 0.7).any()
+    assert N.avviksregime(p, 1.0, 0.5, 0.7).all()
+
+
+def test_tilpasningen_melder_regimets_chi2(kt, grunnlag):
+    kurver, _, navn = grunnlag
+    syn = N.syntetiske(kurver, navn[:3], "nfw", kt, np.random.default_rng(3))
+    for n in navn[:3]:
+        p = N.kurvepunkter(syn[n])
+        for frihet in N.FRIHET:
+            r = N.tilpass_galakse(kt, p, 0.4, 1.5e-10, frihet, 0.5, 0.7)
+            m = N.avviksregime(p, 1.5e-10, 0.5, 0.7)
+            assert r["n_pkt_avvik"] == int(m.sum())
+            assert 0.0 <= r["chi2_efc_avvik"] <= r["chi2_efc"] + 1e-6
+            assert 0.0 <= r["chi2_nfw_avvik"] <= r["chi2_nfw"] + 1e-6
+            if not m.any():
+                assert r["chi2_efc_avvik"] == r["chi2_nfw_avvik"] == 0.0

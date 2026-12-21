@@ -110,8 +110,18 @@ DOMMER = ("EFC_decisive", "EFC", "tied", "LCDM", "LCDM_decisive")
 # the held-out numbers into ``konklusjon.dom_holdt_ute``, which the evidence
 # boundary reads.
 #
+# * Only the deviation regime counts (Morten, 2026-12-21, «Ja, begge deler»):
+#   the points where EFC says it deviates from GR, g_bar < g_dagger. Above it
+#   mu -> 1, EFC reduces to GR as grad S -> 0 (KC2 makes that a kill
+#   criterion), and «fitted just as well without the field» is expected by
+#   construction there, so it carries no force. The cut uses g_bar from the
+#   baryons at the reference Y and the frozen g_dagger, never V_obs or either
+#   model's fit. Both models are still fitted to the whole curve (the method
+#   of 2026-12-11 unchanged); only the comparison is restricted. A galaxy
+#   counts when it has at least ``min_punkter_i_avvik`` points in the regime.
+#   dchi2 over the whole curve is reported raw.
 # * The verdict is on the fit, dchi2 = chi2_NFW - chi2_EFC per held-out galaxy
-#   (positive: EFC fits better). NOT on AIC: on held-out galaxies EFC has k and
+#   in the deviation regime (positive: EFC fits better). NOT on AIC: on held-out galaxies EFC has k and
 #   g_dagger frozen and is charged 0, NFW fits V200 and c and is charged 2, so
 #   dAIC = dchi2 + 4. Equal fits would then give every galaxy to EFC and the
 #   falsifier «fitted just as well without the field» would read as support.
@@ -143,10 +153,12 @@ FORHAANDSREGISTRERING = {
     "dato": "2026-12-21",
     "kort": "t_0984f63c",
     "maal": "delta_chi2",      # chi2_NFW - chi2_EFC per held-out galaxy
+    "regime": "g_bar < g_dagger",  # reference Y, frozen g_dagger
+    "min_punkter_i_avvik": 5,  # = MIN_PUNKTER, the floor for scoring a curve
     "galakse_baand": 2.0,      # |dchi2| <= 2 is a tied galaxy
     "andel_margin": 0.10,      # (efc_fits - nfw_fits) / n, and its mirror
     "median_terskel": 2.0,     # median dchi2 beyond +-2
-    "min_holdt_ute": 30,       # scored held-out galaxies
+    "min_holdt_ute": 30,       # held-out galaxies with enough regime points
     "konfig": {"utvalg": "alle", "regime": "alle", "regimekilde": "baryon",
                "frihet": "ups", "ydisk": 0.5, "ybul": 0.7},
     # sha256 of "\n".join(sorted(held-out names)) from pool_rar.velg, before
@@ -178,7 +190,10 @@ def konklusjon(row: dict, test_navn) -> dict:
     reg = FORHAANDSREGISTRERING
     h = row.get("holdt_ute") or {}
     per = h.get("per_galakse") or {}
-    dchi2 = [float(r["chi2_nfw"]) - float(r["chi2_efc"]) for r in per.values()]
+    i_avvik = [r for r in per.values()
+               if int(r.get("n_pkt_avvik") or 0) >= reg["min_punkter_i_avvik"]]
+    dchi2 = [float(r["chi2_nfw_avvik"]) - float(r["chi2_efc_avvik"]) for r in i_avvik]
+    hel = [float(r["chi2_nfw"]) - float(r["chi2_efc"]) for r in per.values()]
     n = len(dchi2)
     baand = reg["galakse_baand"]
     e = sum(1 for d in dchi2 if d > baand)
@@ -209,10 +224,15 @@ def konklusjon(row: dict, test_navn) -> dict:
         "registrering_sha256": registrering_sha256(),
         **flagg,
         "dom_holdt_ute": dom,
-        "raa": {"n_holdt_ute": n, "efc_bedre": e, "nfw_bedre": f, "uavgjort": n - e - f,
+        "raa": {"n_holdt_ute": n, "n_scoret": len(per),
+                "n_for_faa_i_avvik": len(per) - n,
+                "efc_bedre": e, "nfw_bedre": f, "uavgjort": n - e - f,
                 "andel_differanse": round((e - f) / n, 4) if n else None,
                 "median_delta_chi2": round(md, 4) if md is not None else None,
                 "sum_delta_chi2": round(sum(dchi2), 3),
+                # the whole curve, reported and never used for the verdict
+                "median_delta_chi2_hel": round(float(np.median(hel)), 4) if hel else None,
+                "sum_delta_chi2_hel": round(sum(hel), 3),
                 # AIC, reported and never used for the verdict (see above)
                 "median_delta_aic": h.get("median_delta_aic"),
                 "aic_dommer": {k: int(doms.get(k, 0)) for k in DOMMER},
@@ -253,6 +273,21 @@ def chi2(p: dict, v: np.ndarray) -> float:
     return float(np.sum(((p["Vobs"] - v) / p["errV"]) ** 2))
 
 
+def chi2_paa(p: dict, v: np.ndarray, maske: np.ndarray) -> float:
+    return float(np.sum((((p["Vobs"] - v) / p["errV"]) ** 2)[maske]))
+
+
+def avviksregime(p: dict, gd: float, ydisk: float, ybul: float) -> np.ndarray:
+    """Points where EFC says it deviates from GR: g_bar < g_dagger.
+
+    g_bar is the baryonic acceleration at the reference Y (ydisk, ybul), the
+    same Y the RAR fit and the point selection use, and g_dagger is the frozen
+    value from the training half. Above g_dagger mu -> 1 and the two models
+    coincide by construction (EFC reduces to GR as grad S -> 0)."""
+    gbar = vbar2(p, ydisk, ybul) / p["R"] * R.KMS2_PER_KPC
+    return gbar < gd
+
+
 def de(f, grenser):
     """Kill-Test v6's optimiser settings, used for both models."""
     r = differential_evolution(f, grenser, seed=42, maxiter=500, tol=1e-8, polish=True,
@@ -281,7 +316,17 @@ def tilpass_galakse(kt, p: dict, k: float, gd: float, frihet: str,
         ups_e, ups_n = list(yy(xe)), list(yy(xn[2:]))
     fe, fn = n_ups, n_ups + 2
     d = (cn + 2 * fn) - (ce + 2 * fe)
+    # The deviation regime (see FORHAANDSREGISTRERING): g_bar < g_dagger, with
+    # g_bar from the baryons at the REFERENCE Y and g_dagger frozen. Neither
+    # V_obs nor either fit decides which points are in it. Both fitted curves
+    # are then scored on exactly those points.
+    avvik = avviksregime(p, gd, ydisk, ybul)
+    ve = efc_v(p, ups_e[0], ups_e[1], k, gd)
+    vn = nfw_v(kt, p, ups_n[0], ups_n[1], xn[0], xn[1])
     return {"n_pkt": int(len(p["R"])), "frie_efc": fe, "frie_nfw": fn,
+            "n_pkt_avvik": int(avvik.sum()),
+            "chi2_efc_avvik": round(chi2_paa(p, ve, avvik), 4),
+            "chi2_nfw_avvik": round(chi2_paa(p, vn, avvik), 4),
             "chi2_efc": round(ce, 4), "chi2_nfw": round(cn, 4),
             "delta_aic": round(d, 4), "dom": kt.assign_verdict(d),
             "ups_efc": [round(u, 4) for u in ups_e], "ups_nfw": [round(u, 4) for u in ups_n],
