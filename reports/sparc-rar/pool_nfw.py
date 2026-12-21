@@ -149,6 +149,10 @@ DOMMER = ("EFC_decisive", "EFC", "tied", "LCDM", "LCDM_decisive")
 #     ``uavgjort`` and gives no ``nfw`` (contradicts) edge; ``nfw`` needs NFW
 #     clearly better. Symmetric in the code, and a weaker test of the
 #     falsifier than its words.
+#   - unsigned: the regime is cut at the REFERENCE Y (ydisk, ybul), while
+#     the ups fits use a free Y per galaxy, so a point's g_bar in a fit can
+#     differ from the g_bar that put it in or out of the regime. Accepted,
+#     because the cut must never come from a fit.
 #   - neutral: the +-2 band is absolute, it does not scale with the number of
 #     regime points; and numpy/scipy versions are reported, not pinned
 #     (differential_evolution can differ between versions).
