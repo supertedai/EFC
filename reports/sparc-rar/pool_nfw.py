@@ -7,8 +7,10 @@
 K1 in the ADR-142 research loop (Hetzner cards t_927a118c, t_c397f716). The
 comparison Morten asked for on 2026-12-11: NFW as its own comparison, with
 baryons, with comparable degrees of freedom, and with AIC on the fitted
-galaxies kept apart from hits on held-out galaxies. It measures; it does not
-judge. The result is one ``RESULTAT_JSON {...}`` line.
+galaxies kept apart from hits on held-out galaxies. It measures, and it does
+not judge beyond ``konklusjon``: the held-out verdict under the rule
+pre-registered in FORHAANDSREGISTRERING, next to the raw numbers it came
+from. The result is one ``RESULTAT_JSON {...}`` line.
 
 Steps:
   1. k and g_dagger are fitted with pool_rar.tilpass on the training galaxies
@@ -75,11 +77,13 @@ the median held-out dAIC points to the model that made the data. It reads no rea
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
 import sys
 import time
+from fractions import Fraction
 
 import numpy as np
 from scipy.optimize import differential_evolution
@@ -95,6 +99,173 @@ UPS_GRENSER = (0.1, 1.5)
 MIN_PUNKTER = 5
 GLOBALE_EFC = 2  # k and g_dagger
 DOMMER = ("EFC_decisive", "EFC", "tied", "LCDM", "LCDM_decisive")
+
+# ── PRE-REGISTRATION OF THE HELD-OUT VERDICT ─────────────────────────────────
+#
+# Registered 2026-12-21, before any pool run of this job (Hetzner card
+# t_0984f63c). It fixes, in git, the rule that turns the held-out numbers into
+# ``konklusjon.dom_holdt_ute``, which the evidence boundary reads.
+#
+# Who chose what. Morten's own words on 2026-12-21 are the rule «det som er
+# mest logisk og modelluavhengig inkl. implisitt bias som ikke er lett å
+# fange» and «Ja, begge deler» to two points: the verdict only in the
+# deviation regime, and checking whether efc.rotation_engine only runs the
+# LCDM limit. Everything else below was chosen by the main session under
+# that rule, not by Morten in person, and he can reverse it before this
+# lands: dchi2 instead of AIC; frihet ups only; holdout_ab only (the
+# manifest's standard half, fixed by the name-hash split before any result);
+# the galaxy band +-2.0 (Kill-Test v6's tied band, reused); the share margin
+# 0.10; the median threshold +-2.0; n >= 30; and N = 5 regime points
+# (= MIN_PUNKTER).
+#
+# * Only the deviation regime counts (Morten, 2026-12-21, «Ja, begge deler»):
+#   the points where EFC says it deviates from GR, g_bar < g_dagger. Above it
+#   mu -> 1, EFC reduces to GR as grad S -> 0 (KC2 makes that a kill
+#   criterion), and «fitted just as well without the field» is expected by
+#   construction there, so it carries no force. The cut uses g_bar from the
+#   baryons at the reference Y and the frozen g_dagger, never V_obs or either
+#   model's fit. Both models are still fitted to the whole curve (the method
+#   of 2026-12-11 unchanged); only the comparison is restricted. A galaxy
+#   counts when it has at least ``min_punkter_i_avvik`` points in the regime.
+#   dchi2 over the whole curve is reported raw.
+# * The verdict is on the fit, dchi2 = chi2_NFW - chi2_EFC per held-out galaxy
+#   in the deviation regime (positive: EFC fits better). NOT on AIC: on held-out galaxies EFC has k and
+#   g_dagger frozen and is charged 0, NFW fits V200 and c and is charged 2, so
+#   dAIC = dchi2 + 4. Equal fits would then give every galaxy to EFC and the
+#   falsifier «fitted just as well without the field» would read as support.
+#   With dchi2 equal fits are ``uavgjort``. The cost is the mirror image and is
+#   stated here, not hidden: dchi2 does not charge NFW for its two extra halo
+#   parameters, so the more flexible model is favoured, against EFC. AIC and
+#   dAIC are still reported as raw numbers, next to the verdict.
+# * Skews that are known and NOT removed, stated so a reader can weigh them:
+#   - against EFC: dchi2 does not charge NFW for V200 and c (above); both
+#     models are fitted to the whole curve and compared only in the regime,
+#     and EFC, with k and g_dagger frozen, has no per-galaxy freedom there to
+#     follow the regime points, while NFW's halo does.
+#   - for EFC: the comparison is against cuspy NFW only (Kill-Test v6 bounds,
+#     no c-M relation); beating NFW does not rule out other halo profiles.
+#   - against the node's own wording: the falsifier says «equally well
+#     WITHOUT the field» falsifies, but an equal fit here ends as
+#     ``uavgjort`` and gives no ``nfw`` (contradicts) edge; ``nfw`` needs NFW
+#     clearly better. Symmetric in the code, and a weaker test of the
+#     falsifier than its words.
+#   - unsigned: the regime is cut at the REFERENCE Y (ydisk, ybul), while
+#     the ups fits use a free Y per galaxy, so a point's g_bar in a fit can
+#     differ from the g_bar that put it in or out of the regime. Accepted,
+#     because the cut must never come from a fit.
+#   - neutral: the +-2 band is absolute, it does not scale with the number of
+#     regime points; and numpy/scipy versions are reported, not pinned
+#     (differential_evolution can differ between versions).
+# * Only ``frihet ups`` gives a verdict: it gives both models the same baryon
+#   freedom (Y_disk, Y_bul per galaxy). ``fast`` and ``holdout_ba`` are raw
+#   numbers only, so one registration has one chance per node.
+# * Symmetric: a galaxy is an EFC fit when dchi2 > band, an NFW fit when
+#   dchi2 < -band, else tied. ``efc`` needs the EFC count to exceed the NFW
+#   count by the margin times n AND the median dchi2 > threshold; ``nfw`` is
+#   the mirror; ``uavgjort`` is the default. Counts are compared exactly.
+# * The held-out set is the deterministic split by sha256(galaxy name) parity
+#   in pool_rar.halvdel_av, which existed before this registration and was not
+#   chosen from any result. Its member list is locked below by hash; a run on
+#   another list reports ``ikke_maalt``.
+# * K1 is not blind (the Kill-Test analyses saw the same curves). This
+#   registers the verdict rule, not a blind study.
+# * No adjustment after a run has landed. Changing a threshold, the held-out
+#   list or the coupling is a NEW registration with a new date, and runs made
+#   under the old one do not count under the new one. Every row carries
+#   ``registrering`` and ``registrering_sha256`` (the content), and the
+#   evidence coupling pins that hash together with ``script_sha256`` and the
+#   data hashes, so the method cannot drift under an unchanged date either.
+#   test_nfw.py pins the literal values.
+FORHAANDSREGISTRERING = {
+    "dato": "2026-12-21",
+    "kort": "t_0984f63c",
+    "maal": "delta_chi2",      # chi2_NFW - chi2_EFC per held-out galaxy
+    "regime": "g_bar < g_dagger",  # reference Y, frozen g_dagger
+    "min_punkter_i_avvik": 5,  # = MIN_PUNKTER, the floor for scoring a curve
+    "galakse_baand": 2.0,      # |dchi2| <= 2 is a tied galaxy
+    "andel_margin": 0.10,      # (efc_fits - nfw_fits) / n, and its mirror
+    "median_terskel": 2.0,     # median dchi2 beyond +-2
+    "min_holdt_ute": 30,       # held-out galaxies with enough regime points
+    "konfig": {"utvalg": "alle", "regime": "alle", "regimekilde": "baryon",
+               "frihet": "ups", "ydisk": 0.5, "ybul": 0.7},
+    # sha256 of "\n".join(sorted(held-out names)) from pool_rar.velg, before
+    # any fit. Only holdout_ab (half b held out, 84 galaxies) gives a verdict.
+    "holdt_ute_sha256": {
+        "holdout_ab": "defbedd3a58ee7bb22d26d2917edd4d229a51e824ceb3aa19e38049bd7516215",
+    },
+}
+UTFALL = ("efc", "nfw", "uavgjort", "ikke_maalt")
+
+
+def registrering_sha256() -> str:
+    """The content of the registration, so a changed threshold, list or date
+    is a different registration even if someone forgets to move the date.
+    The evidence coupling pins this hash, the script hash and the data hashes."""
+    return hashlib.sha256(json.dumps(FORHAANDSREGISTRERING, sort_keys=True,
+                                     ensure_ascii=True).encode()).hexdigest()
+
+
+def navneliste_sha256(navn) -> str:
+    return hashlib.sha256("\n".join(sorted(navn)).encode()).hexdigest()
+
+
+def konklusjon(row: dict, test_navn) -> dict:
+    """The held-out verdict under the registration above, with its raw numbers.
+
+    ``dom_holdt_ute`` is ``ikke_maalt`` unless every validity flag holds, so an
+    invalid run is never a verdict either way."""
+    reg = FORHAANDSREGISTRERING
+    h = row.get("holdt_ute") or {}
+    per = h.get("per_galakse") or {}
+    i_avvik = [r for r in per.values()
+               if int(r.get("n_pkt_avvik") or 0) >= reg["min_punkter_i_avvik"]]
+    dchi2 = [float(r["chi2_nfw_avvik"]) - float(r["chi2_efc_avvik"]) for r in i_avvik]
+    hel = [float(r["chi2_nfw"]) - float(r["chi2_efc"]) for r in per.values()]
+    n = len(dchi2)
+    baand = reg["galakse_baand"]
+    e = sum(1 for d in dchi2 if d > baand)
+    f = sum(1 for d in dchi2 if d < -baand)
+    md = float(np.median(dchi2)) if n else None
+    flagg = {
+        "forhaandsregistrert": (row.get("halvdel") in reg["holdt_ute_sha256"]
+                                and all(row.get(k) == v for k, v in reg["konfig"].items())),
+        "utvalg_laast": (test_navn is not None
+                         and navneliste_sha256(test_navn)
+                         == reg["holdt_ute_sha256"].get(row.get("halvdel"))),
+        "k_konvergert": bool((row.get("rar") or {}).get("konvergert")),
+        "holdt_ute_n_minst_30": n >= reg["min_holdt_ute"],
+    }
+    # The margin as an exact fraction of the count, mirrored for nfw.
+    margin = Fraction(str(reg["andel_margin"])) * n
+    if not all(flagg.values()) or md is None:
+        dom = "ikke_maalt"
+    elif e - f >= margin and md > reg["median_terskel"]:
+        dom = "efc"
+    elif f - e >= margin and md < -reg["median_terskel"]:
+        dom = "nfw"
+    else:
+        dom = "uavgjort"
+    doms = h.get("dommer") or {}
+    return {
+        "registrering": reg["dato"],
+        "registrering_sha256": registrering_sha256(),
+        **flagg,
+        "dom_holdt_ute": dom,
+        "raa": {"n_holdt_ute": n, "n_scoret": len(per),
+                "n_for_faa_i_avvik": len(per) - n,
+                "efc_bedre": e, "nfw_bedre": f, "uavgjort": n - e - f,
+                "andel_differanse": round((e - f) / n, 4) if n else None,
+                "median_delta_chi2": round(md, 4) if md is not None else None,
+                "sum_delta_chi2": round(sum(dchi2), 3),
+                # the whole curve, reported and never used for the verdict
+                "median_delta_chi2_hel": round(float(np.median(hel)), 4) if hel else None,
+                "sum_delta_chi2_hel": round(sum(hel), 3),
+                # AIC, reported and never used for the verdict (see above)
+                "median_delta_aic": h.get("median_delta_aic"),
+                "aic_dommer": {k: int(doms.get(k, 0)) for k in DOMMER},
+                "holdt_ute_sha256": (navneliste_sha256(test_navn)
+                                     if test_navn is not None else None)},
+    }
 
 
 def kurvepunkter(c: dict, ydisk: float = 0.5, ybul: float = 0.7) -> dict | None:
@@ -129,6 +300,21 @@ def chi2(p: dict, v: np.ndarray) -> float:
     return float(np.sum(((p["Vobs"] - v) / p["errV"]) ** 2))
 
 
+def chi2_paa(p: dict, v: np.ndarray, maske: np.ndarray) -> float:
+    return float(np.sum((((p["Vobs"] - v) / p["errV"]) ** 2)[maske]))
+
+
+def avviksregime(p: dict, gd: float, ydisk: float, ybul: float) -> np.ndarray:
+    """Points where EFC says it deviates from GR: g_bar < g_dagger.
+
+    g_bar is the baryonic acceleration at the reference Y (ydisk, ybul), the
+    same Y the RAR fit and the point selection use, and g_dagger is the frozen
+    value from the training half. Above g_dagger mu -> 1 and the two models
+    coincide by construction (EFC reduces to GR as grad S -> 0)."""
+    gbar = vbar2(p, ydisk, ybul) / p["R"] * R.KMS2_PER_KPC
+    return gbar < gd
+
+
 def de(f, grenser):
     """Kill-Test v6's optimiser settings, used for both models."""
     r = differential_evolution(f, grenser, seed=42, maxiter=500, tol=1e-8, polish=True,
@@ -157,7 +343,17 @@ def tilpass_galakse(kt, p: dict, k: float, gd: float, frihet: str,
         ups_e, ups_n = list(yy(xe)), list(yy(xn[2:]))
     fe, fn = n_ups, n_ups + 2
     d = (cn + 2 * fn) - (ce + 2 * fe)
+    # The deviation regime (see FORHAANDSREGISTRERING): g_bar < g_dagger, with
+    # g_bar from the baryons at the REFERENCE Y and g_dagger frozen. Neither
+    # V_obs nor either fit decides which points are in it. Both fitted curves
+    # are then scored on exactly those points.
+    avvik = avviksregime(p, gd, ydisk, ybul)
+    ve = efc_v(p, ups_e[0], ups_e[1], k, gd)
+    vn = nfw_v(kt, p, ups_n[0], ups_n[1], xn[0], xn[1])
     return {"n_pkt": int(len(p["R"])), "frie_efc": fe, "frie_nfw": fn,
+            "n_pkt_avvik": int(avvik.sum()),
+            "chi2_efc_avvik": round(chi2_paa(p, ve, avvik), 4),
+            "chi2_nfw_avvik": round(chi2_paa(p, vn, avvik), 4),
             "chi2_efc": round(ce, 4), "chi2_nfw": round(cn, 4),
             "delta_aic": round(d, 4), "dom": kt.assign_verdict(d),
             "ups_efc": [round(u, 4) for u in ups_e], "ups_nfw": [round(u, 4) for u in ups_n],
@@ -216,6 +412,7 @@ def analyse(kurver, katalog, regimer, a, kt) -> dict:
             raise SystemExit("ingen galakser i testhalvdelen")
         ut["holdt_ute"] = poeng(kt, kurver, test, k, gd, a.frihet, a.ydisk, a.ybul, 0)
         ut["holdt_ute"]["halvdel"] = test_h
+        ut["_holdt_ute_navn"] = list(test)
     return ut
 
 
@@ -292,7 +489,8 @@ def main(argv=None):
                         "killtest": R.sha256(R.KT_PATH),
                         "regime_baryon": R.sha256(R.BARYON_PREREG),
                         "killtest_skript": R.sha256(K.KT_SCRIPT),
-                        "pool_rar": R.sha256(R.__file__)},
+                        "pool_rar": R.sha256(R.__file__),
+                        "pool_killtest": R.sha256(K.__file__)},
         "versjoner": {"numpy": np.__version__, "scipy": __import__("scipy").__version__},
         "utvalg": a.utvalg, "regime": a.regime, "regimekilde": a.regimekilde,
         "halvdel": a.halvdel, "frihet": a.frihet, "ydisk": a.ydisk, "ybul": a.ybul,
@@ -300,6 +498,7 @@ def main(argv=None):
         "regimefordeling": {r: sum(v == r for v in regimer.values()) for r in R.REGIMER[1:]},
         **analyse(kurver, katalog, regimer, a, kt),
     }
+    row["konklusjon"] = konklusjon(row, row.pop("_holdt_ute_navn", None))
     row["seconds"] = round(time.time() - t0, 1)
     print("RESULTAT_JSON " + json.dumps(R.endelig(row), allow_nan=False), flush=True)
     return row
