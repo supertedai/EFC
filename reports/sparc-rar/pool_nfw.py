@@ -7,8 +7,10 @@
 K1 in the ADR-142 research loop (Hetzner cards t_927a118c, t_c397f716). The
 comparison Morten asked for on 2026-12-11: NFW as its own comparison, with
 baryons, with comparable degrees of freedom, and with AIC on the fitted
-galaxies kept apart from hits on held-out galaxies. It measures; it does not
-judge. The result is one ``RESULTAT_JSON {...}`` line.
+galaxies kept apart from hits on held-out galaxies. It measures, and it does
+not judge beyond ``konklusjon``: the held-out verdict under the rule
+pre-registered in FORHAANDSREGISTRERING, next to the raw numbers it came
+from. The result is one ``RESULTAT_JSON {...}`` line.
 
 Steps:
   1. k and g_dagger are fitted with pool_rar.tilpass on the training galaxies
@@ -75,11 +77,13 @@ the median held-out dAIC points to the model that made the data. It reads no rea
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
 import sys
 import time
+from fractions import Fraction
 
 import numpy as np
 from scipy.optimize import differential_evolution
@@ -95,6 +99,91 @@ UPS_GRENSER = (0.1, 1.5)
 MIN_PUNKTER = 5
 GLOBALE_EFC = 2  # k and g_dagger
 DOMMER = ("EFC_decisive", "EFC", "tied", "LCDM", "LCDM_decisive")
+
+# ── PRE-REGISTRATION OF THE HELD-OUT VERDICT ─────────────────────────────────
+#
+# Registered 2026-12-21, before any pool run of this job (Hetzner card
+# t_0984f63c; Morten: «det som er mest logisk og modelluavhengig inkl.
+# implisitt bias»). It fixes, in git, the rule that turns the held-out numbers
+# into ``konklusjon.dom_holdt_ute``, which the evidence boundary reads.
+#
+# * Symmetric: ``efc`` and ``nfw`` have mirrored conditions, and ``uavgjort``
+#   is the default. The win shares are compared as exact counts against the
+#   margin times n, so the two sides cannot differ by rounding.
+# * The held-out set is the deterministic split by sha256(galaxy name) parity
+#   in pool_rar.halvdel_av, which existed before this registration and was not
+#   chosen from any result. Its member list is locked below by hash; a run on
+#   another list reports ``ikke_maalt``.
+# * K1 is not blind (the Kill-Test analyses saw the same curves). This
+#   registers the verdict rule, not a blind study.
+# * No adjustment after a run has landed. Changing a threshold, the held-out
+#   list or the coupling is a NEW registration with a new date, and runs made
+#   under the old one do not count under the new one (``registrering`` is in
+#   every row).
+FORHAANDSREGISTRERING = {
+    "dato": "2026-12-21",
+    "kort": "t_0984f63c",
+    "andel_margin": 0.10,      # (efc_wins - nfw_wins) / n, and its mirror
+    "median_terskel": 2.0,     # Kill-Test v6's tied band: |dAIC| <= 2
+    "min_holdt_ute": 30,       # scored held-out galaxies
+    "konfig": {"utvalg": "alle", "regime": "alle", "regimekilde": "baryon",
+               "ydisk": 0.5, "ybul": 0.7},
+    # sha256 of "\n".join(sorted(held-out names)) from pool_rar.velg, before
+    # any fit: holdout_ab holds out half b (84), holdout_ba half a (91).
+    "holdt_ute_sha256": {
+        "holdout_ab": "defbedd3a58ee7bb22d26d2917edd4d229a51e824ceb3aa19e38049bd7516215",
+        "holdout_ba": "06945d6507d77e77f82728d11d0d34e026e00de9f6d950de502bb1877ba0dac0",
+    },
+}
+UTFALL = ("efc", "nfw", "uavgjort", "ikke_maalt")
+
+
+def navneliste_sha256(navn) -> str:
+    return hashlib.sha256("\n".join(sorted(navn)).encode()).hexdigest()
+
+
+def konklusjon(row: dict, test_navn) -> dict:
+    """The held-out verdict under the registration above, with its raw numbers.
+
+    ``dom_holdt_ute`` is ``ikke_maalt`` unless every validity flag holds, so an
+    invalid run is never a verdict either way."""
+    reg = FORHAANDSREGISTRERING
+    h = row.get("holdt_ute") or {}
+    doms = h.get("dommer") or {}
+    n = int(h.get("n_galakser") or 0)
+    e = int(doms.get("EFC_decisive", 0) + doms.get("EFC", 0))
+    f = int(doms.get("LCDM_decisive", 0) + doms.get("LCDM", 0))
+    md = h.get("median_delta_aic")
+    flagg = {
+        "forhaandsregistrert": (row.get("halvdel") in reg["holdt_ute_sha256"]
+                                and all(row.get(k) == v for k, v in reg["konfig"].items())),
+        "utvalg_laast": (test_navn is not None
+                         and navneliste_sha256(test_navn)
+                         == reg["holdt_ute_sha256"].get(row.get("halvdel"))),
+        "k_konvergert": bool((row.get("rar") or {}).get("konvergert")),
+        "holdt_ute_n_minst_30": n >= reg["min_holdt_ute"],
+    }
+    # The margin as an exact fraction of the count, mirrored for nfw.
+    margin = Fraction(str(reg["andel_margin"])) * n
+    if not all(flagg.values()) or md is None:
+        dom = "ikke_maalt"
+    elif e - f >= margin and md > reg["median_terskel"]:
+        dom = "efc"
+    elif f - e >= margin and md < -reg["median_terskel"]:
+        dom = "nfw"
+    else:
+        dom = "uavgjort"
+    return {
+        "registrering": reg["dato"],
+        **flagg,
+        "dom_holdt_ute": dom,
+        "raa": {"n_holdt_ute": n, "efc_seire": e, "nfw_seire": f,
+                "uavgjort": int(doms.get("tied", 0)),
+                "andel_differanse": round((e - f) / n, 4) if n else None,
+                "median_delta_aic": md,
+                "holdt_ute_sha256": (navneliste_sha256(test_navn)
+                                     if test_navn is not None else None)},
+    }
 
 
 def kurvepunkter(c: dict, ydisk: float = 0.5, ybul: float = 0.7) -> dict | None:
@@ -216,6 +305,7 @@ def analyse(kurver, katalog, regimer, a, kt) -> dict:
             raise SystemExit("ingen galakser i testhalvdelen")
         ut["holdt_ute"] = poeng(kt, kurver, test, k, gd, a.frihet, a.ydisk, a.ybul, 0)
         ut["holdt_ute"]["halvdel"] = test_h
+        ut["_holdt_ute_navn"] = list(test)
     return ut
 
 
@@ -300,6 +390,7 @@ def main(argv=None):
         "regimefordeling": {r: sum(v == r for v in regimer.values()) for r in R.REGIMER[1:]},
         **analyse(kurver, katalog, regimer, a, kt),
     }
+    row["konklusjon"] = konklusjon(row, row.pop("_holdt_ute_navn", None))
     row["seconds"] = round(time.time() - t0, 1)
     print("RESULTAT_JSON " + json.dumps(R.endelig(row), allow_nan=False), flush=True)
     return row

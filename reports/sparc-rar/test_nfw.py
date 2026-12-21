@@ -199,3 +199,100 @@ def test_raden_melder_regimefordelingen(kt, grunnlag, monkeypatch, capsys):
     capsys.readouterr()
     assert row["regimefordeling"] == {"FLOW": 71, "TRANSITION": 84, "LATENT": 16}
     assert row["i_utvalget"]["n_galakser"] == len(navn)
+
+
+# ── the pre-registered held-out verdict (t_0984f63c, 2026-12-21) ─────────────
+
+def _rad(e, f, t=0, md=5.0, halvdel="holdout_ab", konvergert=True, **konfig):
+    kfg = dict(N.FORHAANDSREGISTRERING["konfig"], **konfig)
+    doms = {"EFC_decisive": 0, "EFC": e, "tied": t, "LCDM": f, "LCDM_decisive": 0}
+    return {**kfg, "halvdel": halvdel, "rar": {"konvergert": konvergert},
+            "holdt_ute": {"n_galakser": e + f + t, "dommer": doms,
+                          "median_delta_aic": md}}
+
+
+@pytest.fixture(scope="module")
+def laast():
+    """The real held-out name lists, from the split alone (no V_obs read)."""
+    kurver, katalog = R.les_kurver(), R.les_katalog()
+    regimer = R.les_baryonregimer(kurver)
+    return {h: R.velg(kurver, katalog, regimer, "alle", "alle", t)
+            for h, t in (("holdout_ab", "b"), ("holdout_ba", "a"))}
+
+
+def test_laast_utvalg_er_det_splitten_gir(laast):
+    reg = N.FORHAANDSREGISTRERING["holdt_ute_sha256"]
+    for h, navn in laast.items():
+        assert N.navneliste_sha256(navn) == reg[h], h
+    assert (len(laast["holdout_ab"]), len(laast["holdout_ba"])) == (84, 91)
+
+
+def test_dommen_er_speilvendt(laast):
+    """Swapping the two models' wins and the sign of the median swaps the
+    verdict, for every case on a grid that crosses both thresholds."""
+    navn = laast["holdout_ab"]
+    for e in range(0, 41, 2):
+        for f in range(0, 41, 2):
+            for md in (-12.0, -2.0, -1.99, 0.0, 1.99, 2.0, 2.01, 12.0):
+                a = N.konklusjon(_rad(e, f, t=40, md=md), navn)["dom_holdt_ute"]
+                b = N.konklusjon(_rad(f, e, t=40, md=-md), navn)["dom_holdt_ute"]
+                speil = {"efc": "nfw", "nfw": "efc"}.get(a, a)
+                assert b == speil, (e, f, md, a, b)
+
+
+def test_uavgjort_er_standarden_ved_tersklene(laast):
+    navn = laast["holdout_ab"]
+    dom = lambda *a, **k: N.konklusjon(_rad(*a, **k), navn)["dom_holdt_ute"]
+    # n = 50: the margin is 5 wins.
+    assert dom(20, 15, 15, md=2.01) == "efc"
+    assert dom(19, 15, 16, md=2.01) == "uavgjort"   # margin just missed
+    assert dom(20, 15, 15, md=2.0) == "uavgjort"    # median on the band edge
+    assert dom(15, 20, 15, md=-2.01) == "nfw"
+    assert dom(15, 20, 15, md=-2.0) == "uavgjort"
+    assert dom(40, 0, 10, md=-5.0) == "uavgjort"    # share and median disagree
+    assert dom(0, 0, 50, md=0.0) == "uavgjort"
+
+
+def test_ugyldig_maaling_er_ikke_en_dom(laast):
+    navn = laast["holdout_ab"]
+    sterk = dict(e=40, f=0, t=10, md=20.0)
+    k = lambda rad, nv=navn: N.konklusjon(rad, nv)
+    assert k(_rad(**sterk))["dom_holdt_ute"] == "efc"
+    for rad, nv, flagg in (
+            (_rad(**sterk, konvergert=False), navn, "k_konvergert"),
+            (_rad(**sterk, ydisk=0.6), navn, "forhaandsregistrert"),
+            (_rad(**sterk, utvalg="q12"), navn, "forhaandsregistrert"),
+            (_rad(**sterk, halvdel="alle"), navn, "forhaandsregistrert"),
+            (_rad(**sterk), navn[1:], "utvalg_laast"),
+            (_rad(**sterk), laast["holdout_ba"], "utvalg_laast"),
+            (_rad(**sterk), None, "utvalg_laast"),
+            (_rad(20, 0, 9, md=20.0), navn, "holdt_ute_n_minst_30")):
+        r = k(rad, nv)
+        assert r[flagg] is False and r["dom_holdt_ute"] == "ikke_maalt", flagg
+    # the same for the mirrored, NFW-favouring run
+    assert k(_rad(0, 40, 10, md=-20.0, konvergert=False))["dom_holdt_ute"] == "ikke_maalt"
+
+
+def test_konklusjonen_melder_raa_tall(laast):
+    r = N.konklusjon(_rad(20, 15, 15, md=3.5), laast["holdout_ab"])
+    assert r["registrering"] == N.FORHAANDSREGISTRERING["dato"]
+    assert r["raa"] == {"n_holdt_ute": 50, "efc_seire": 20, "nfw_seire": 15,
+                        "uavgjort": 15, "andel_differanse": 0.1,
+                        "median_delta_aic": 3.5,
+                        "holdt_ute_sha256": N.FORHAANDSREGISTRERING[
+                            "holdt_ute_sha256"]["holdout_ab"]}
+    assert set(N.UTFALL) >= {r["dom_holdt_ute"]}
+
+
+def test_raden_baerer_konklusjonen(kt, grunnlag, monkeypatch, capsys):
+    """main() puts the verdict in the row and drops the name list it used."""
+    kurver, _, navn = grunnlag
+    syn = N.syntetiske(kurver, navn, "efc", kt, np.random.default_rng(9))
+    monkeypatch.setattr(N.R, "les_kurver", lambda *a: syn)
+    row = N.main(["--regimekilde", "killtest", "--frihet", "fast"])
+    capsys.readouterr()
+    assert "_holdt_ute_navn" not in row
+    assert row["konklusjon"]["raa"]["n_holdt_ute"] == row["holdt_ute"]["n_galakser"]
+    # a 14-galaxy synthetic subset is not the registered list
+    assert row["konklusjon"]["utvalg_laast"] is False
+    assert row["konklusjon"]["dom_holdt_ute"] == "ikke_maalt"
