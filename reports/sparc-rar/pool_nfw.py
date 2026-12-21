@@ -103,13 +103,29 @@ DOMMER = ("EFC_decisive", "EFC", "tied", "LCDM", "LCDM_decisive")
 # ── PRE-REGISTRATION OF THE HELD-OUT VERDICT ─────────────────────────────────
 #
 # Registered 2026-12-21, before any pool run of this job (Hetzner card
-# t_0984f63c; Morten: «det som er mest logisk og modelluavhengig inkl.
-# implisitt bias»). It fixes, in git, the rule that turns the held-out numbers
-# into ``konklusjon.dom_holdt_ute``, which the evidence boundary reads.
+# t_0984f63c). The rule is Morten's decision rule, «det som er mest logisk og
+# modelluavhengig inkl. implisitt bias»; the two choices below (chi2, ups)
+# were made by the main session under that rule, not by Morten in person, and
+# he can reverse them before this lands. It fixes, in git, the rule that turns
+# the held-out numbers into ``konklusjon.dom_holdt_ute``, which the evidence
+# boundary reads.
 #
-# * Symmetric: ``efc`` and ``nfw`` have mirrored conditions, and ``uavgjort``
-#   is the default. The win shares are compared as exact counts against the
-#   margin times n, so the two sides cannot differ by rounding.
+# * The verdict is on the fit, dchi2 = chi2_NFW - chi2_EFC per held-out galaxy
+#   (positive: EFC fits better). NOT on AIC: on held-out galaxies EFC has k and
+#   g_dagger frozen and is charged 0, NFW fits V200 and c and is charged 2, so
+#   dAIC = dchi2 + 4. Equal fits would then give every galaxy to EFC and the
+#   falsifier «fitted just as well without the field» would read as support.
+#   With dchi2 equal fits are ``uavgjort``. The cost is the mirror image and is
+#   stated here, not hidden: dchi2 does not charge NFW for its two extra halo
+#   parameters, so the more flexible model is favoured, against EFC. AIC and
+#   dAIC are still reported as raw numbers, next to the verdict.
+# * Only ``frihet ups`` gives a verdict: it gives both models the same baryon
+#   freedom (Y_disk, Y_bul per galaxy). ``fast`` and ``holdout_ba`` are raw
+#   numbers only, so one registration has one chance per node.
+# * Symmetric: a galaxy is an EFC fit when dchi2 > band, an NFW fit when
+#   dchi2 < -band, else tied. ``efc`` needs the EFC count to exceed the NFW
+#   count by the margin times n AND the median dchi2 > threshold; ``nfw`` is
+#   the mirror; ``uavgjort`` is the default. Counts are compared exactly.
 # * The held-out set is the deterministic split by sha256(galaxy name) parity
 #   in pool_rar.halvdel_av, which existed before this registration and was not
 #   chosen from any result. Its member list is locked below by hash; a run on
@@ -118,24 +134,36 @@ DOMMER = ("EFC_decisive", "EFC", "tied", "LCDM", "LCDM_decisive")
 #   registers the verdict rule, not a blind study.
 # * No adjustment after a run has landed. Changing a threshold, the held-out
 #   list or the coupling is a NEW registration with a new date, and runs made
-#   under the old one do not count under the new one (``registrering`` is in
-#   every row).
+#   under the old one do not count under the new one. Every row carries
+#   ``registrering`` and ``registrering_sha256`` (the content), and the
+#   evidence coupling pins that hash together with ``script_sha256`` and the
+#   data hashes, so the method cannot drift under an unchanged date either.
+#   test_nfw.py pins the literal values.
 FORHAANDSREGISTRERING = {
     "dato": "2026-12-21",
     "kort": "t_0984f63c",
-    "andel_margin": 0.10,      # (efc_wins - nfw_wins) / n, and its mirror
-    "median_terskel": 2.0,     # Kill-Test v6's tied band: |dAIC| <= 2
+    "maal": "delta_chi2",      # chi2_NFW - chi2_EFC per held-out galaxy
+    "galakse_baand": 2.0,      # |dchi2| <= 2 is a tied galaxy
+    "andel_margin": 0.10,      # (efc_fits - nfw_fits) / n, and its mirror
+    "median_terskel": 2.0,     # median dchi2 beyond +-2
     "min_holdt_ute": 30,       # scored held-out galaxies
     "konfig": {"utvalg": "alle", "regime": "alle", "regimekilde": "baryon",
-               "ydisk": 0.5, "ybul": 0.7},
+               "frihet": "ups", "ydisk": 0.5, "ybul": 0.7},
     # sha256 of "\n".join(sorted(held-out names)) from pool_rar.velg, before
-    # any fit: holdout_ab holds out half b (84), holdout_ba half a (91).
+    # any fit. Only holdout_ab (half b held out, 84 galaxies) gives a verdict.
     "holdt_ute_sha256": {
         "holdout_ab": "defbedd3a58ee7bb22d26d2917edd4d229a51e824ceb3aa19e38049bd7516215",
-        "holdout_ba": "06945d6507d77e77f82728d11d0d34e026e00de9f6d950de502bb1877ba0dac0",
     },
 }
 UTFALL = ("efc", "nfw", "uavgjort", "ikke_maalt")
+
+
+def registrering_sha256() -> str:
+    """The content of the registration, so a changed threshold, list or date
+    is a different registration even if someone forgets to move the date.
+    The evidence coupling pins this hash, the script hash and the data hashes."""
+    return hashlib.sha256(json.dumps(FORHAANDSREGISTRERING, sort_keys=True,
+                                     ensure_ascii=True).encode()).hexdigest()
 
 
 def navneliste_sha256(navn) -> str:
@@ -149,11 +177,13 @@ def konklusjon(row: dict, test_navn) -> dict:
     invalid run is never a verdict either way."""
     reg = FORHAANDSREGISTRERING
     h = row.get("holdt_ute") or {}
-    doms = h.get("dommer") or {}
-    n = int(h.get("n_galakser") or 0)
-    e = int(doms.get("EFC_decisive", 0) + doms.get("EFC", 0))
-    f = int(doms.get("LCDM_decisive", 0) + doms.get("LCDM", 0))
-    md = h.get("median_delta_aic")
+    per = h.get("per_galakse") or {}
+    dchi2 = [float(r["chi2_nfw"]) - float(r["chi2_efc"]) for r in per.values()]
+    n = len(dchi2)
+    baand = reg["galakse_baand"]
+    e = sum(1 for d in dchi2 if d > baand)
+    f = sum(1 for d in dchi2 if d < -baand)
+    md = float(np.median(dchi2)) if n else None
     flagg = {
         "forhaandsregistrert": (row.get("halvdel") in reg["holdt_ute_sha256"]
                                 and all(row.get(k) == v for k, v in reg["konfig"].items())),
@@ -173,14 +203,19 @@ def konklusjon(row: dict, test_navn) -> dict:
         dom = "nfw"
     else:
         dom = "uavgjort"
+    doms = h.get("dommer") or {}
     return {
         "registrering": reg["dato"],
+        "registrering_sha256": registrering_sha256(),
         **flagg,
         "dom_holdt_ute": dom,
-        "raa": {"n_holdt_ute": n, "efc_seire": e, "nfw_seire": f,
-                "uavgjort": int(doms.get("tied", 0)),
+        "raa": {"n_holdt_ute": n, "efc_bedre": e, "nfw_bedre": f, "uavgjort": n - e - f,
                 "andel_differanse": round((e - f) / n, 4) if n else None,
-                "median_delta_aic": md,
+                "median_delta_chi2": round(md, 4) if md is not None else None,
+                "sum_delta_chi2": round(sum(dchi2), 3),
+                # AIC, reported and never used for the verdict (see above)
+                "median_delta_aic": h.get("median_delta_aic"),
+                "aic_dommer": {k: int(doms.get(k, 0)) for k in DOMMER},
                 "holdt_ute_sha256": (navneliste_sha256(test_navn)
                                      if test_navn is not None else None)},
     }
@@ -382,7 +417,8 @@ def main(argv=None):
                         "killtest": R.sha256(R.KT_PATH),
                         "regime_baryon": R.sha256(R.BARYON_PREREG),
                         "killtest_skript": R.sha256(K.KT_SCRIPT),
-                        "pool_rar": R.sha256(R.__file__)},
+                        "pool_rar": R.sha256(R.__file__),
+                        "pool_killtest": R.sha256(K.__file__)},
         "versjoner": {"numpy": np.__version__, "scipy": __import__("scipy").__version__},
         "utvalg": a.utvalg, "regime": a.regime, "regimekilde": a.regimekilde,
         "halvdel": a.halvdel, "frihet": a.frihet, "ydisk": a.ydisk, "ybul": a.ybul,
