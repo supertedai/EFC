@@ -22,15 +22,20 @@ install:
 # because nothing here ran it. Run it, then require that the committed
 # surfaces equal what it builds.
 #
-# `git status --porcelain`, not `git diff`: diff sees only changes to TRACKED
-# files, so a surface deleted from git and recreated by the generator (or a
-# new file it starts writing) left the diff empty and the gate green.
-# Porcelain also lists untracked and deleted paths (t_1f8ae492). It covers the
-# whole generated directory, so a stray untracked file there turns it red too;
+# `git status --porcelain`, not `git diff`: diff does not list UNTRACKED
+# files, so a surface removed from git (`git rm`) and recreated by the
+# generator, or a new file it starts writing, left the diff empty and the
+# gate green. Porcelain lists those too (t_1f8ae492). It covers the whole
+# generated directory, so a stray untracked file there turns it red as well;
 # on CI the checkout is clean.
+#
+# git's own exit code is checked SEPARATELY: if `git status` fails (not a
+# repository, «dubious ownership»), the captured output is empty, and an empty
+# output is exactly what «in sync» looks like. Measured in review: without
+# this, a failing git gave exit 0.
 atlas-check:
 	$(PYTHON) scripts/maintenance/efc_atlas_generator.py
-	test -z "$$(git status --porcelain --untracked-files=all -- docs/efc-atlas/)" || { echo "atlas-check: the committed surfaces are not what the generator builds:"; git status --porcelain --untracked-files=all -- docs/efc-atlas/; exit 1; }
+	status="$$(git status --porcelain --untracked-files=all -- docs/efc-atlas/)" || { echo "atlas-check: git status failed; the comparison was not made"; exit 2; }; test -z "$$status" || { echo "atlas-check: the committed surfaces are not what the generator builds:"; echo "$$status"; exit 1; }
 
 check: atlas-check
 	$(PYTHON) scripts/maintenance/statement_graph_check.py

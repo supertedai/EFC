@@ -82,9 +82,10 @@ def lite_repo(tmp_path: Path) -> Path:
     return tmp_path
 
 
-def _atlas_check(repo: Path) -> int:
+def _atlas_check(repo: Path, path: str | None = None) -> int:
+    env = {**os.environ, "PATH": path or os.environ.get("PATH", "/usr/bin:/bin")}
     return subprocess.run(["make", "-s", "atlas-check", "PYTHON=true"], cwd=repo,
-                          capture_output=True, text=True).returncode
+                          capture_output=True, text=True, env=env).returncode
 
 
 def test_sammenligningen_er_groenn_paa_et_rent_tre(lite_repo: Path):
@@ -109,6 +110,31 @@ def test_sammenligningen_ser_hver_endring(lite_repo: Path, endring: str):
         f"a {endring} surface leaves atlas-check green")
 
 
+def test_en_git_som_feiler_er_ikke_et_rent_tre(lite_repo: Path, tmp_path_factory):
+    """Empty output is what «in sync» looks like — and also what a FAILING git
+    prints. Measured in review of t_1f8ae492: `test -z "$(git status ...)"`
+    gave exit 0 when git exited 128."""
+    falsk = tmp_path_factory.mktemp("falsk-git")
+    git = falsk / "git"
+    git.write_text("#!/bin/sh\necho 'fatal: detected dubious ownership' >&2\nexit 128\n",
+                   encoding="utf-8")
+    git.chmod(0o755)
+    sti = f"{falsk}{os.pathsep}{os.environ.get('PATH', '/usr/bin:/bin')}"
+    assert _atlas_check(lite_repo, path=sti) != 0, (
+        "a failing `git status` leaves atlas-check green")
+
+
+def test_utenfor_et_repo_er_ikke_et_rent_tre(tmp_path: Path):
+    if not shutil.which("make"):
+        pytest.skip("make is not installed")
+    shutil.copy(ROT / "Makefile", tmp_path / "Makefile")
+    (tmp_path / GENERERT).mkdir(parents=True)
+    env = {**os.environ, "GIT_CEILING_DIRECTORIES": str(tmp_path.parent)}
+    r = subprocess.run(["make", "-s", "atlas-check", "PYTHON=true"], cwd=tmp_path,
+                       capture_output=True, text=True, env=env)
+    assert r.returncode != 0, "outside a git repository atlas-check is green"
+
+
 # --- the CI step, read as YAML -------------------------------------------------
 
 def _workflow() -> dict:
@@ -128,6 +154,20 @@ def _atlassteg(wf: dict) -> list[tuple[str, dict, dict]]:
     return treff
 
 
+#: Keys that can stop the step from running, or change what `run:` means,
+#: without touching the step's own `run:` line. Each was measured green
+#: against the first version of this test (review of t_1f8ae492).
+#:   needs     -> a needed job with `if: false` skips this job
+#:   defaults  -> `defaults.run.shell` replaces the shell for every step
+#:   shell     -> `shell: "true {0}"` on the step runs nothing
+FORBUDT_JOBB = ("if", "needs", "defaults", "continue-on-error")
+FORBUDT_STEG = ("if", "shell", "continue-on-error", "working-directory")
+FORBUDT_ARBEIDSFLYT = ("defaults",)
+#: Environment that changes what `make atlas-check` does: MAKEFLAGS=-n makes
+#: make print instead of run; PYTHON=true replaces the generator.
+FORBUDT_ENV = re.compile(r"^(MAKE.*|PYTHON|GNUMAKEFLAGS)$")
+
+
 def _slaar_av(verdi) -> bool:
     """`continue-on-error` that is anything but absent or literally false."""
     return verdi is not None and verdi is not False and str(verdi).lower() != "false"
@@ -139,14 +179,26 @@ def test_ci_kjoerer_atlasbygget_og_feilen_teller():
     assert len(treff) == 1, (
         f"expected exactly one CI step running `make atlas-check`, found {len(treff)}")
     jobbnavn, jobb, steg = treff[0]
-    assert re.fullmatch(r"make atlas-check(\s+PYTHON=\S+)?", steg["run"].strip()), (
-        f"the step must run atlas-check and nothing that can mask its exit "
-        f"code (`|| true`, `; true`): {steg['run']!r}")
-    for navn, blokk in (("step", steg), (f"job {jobbnavn}", jobb)):
-        assert "if" not in blokk, (
-            f"the {navn} carries `if: {blokk['if']}` — the gate can be skipped")
-        assert not _slaar_av(blokk.get("continue-on-error")), (
-            f"the {navn} carries continue-on-error — a red gate would pass")
+    # PYTHON is bound to a real interpreter: `PYTHON=true` would replace the
+    # generator with a no-op and compare git with git — green forever.
+    assert re.fullmatch(r"make atlas-check PYTHON=python3(\.\d+)?", steg["run"].strip()), (
+        f"the step must be exactly `make atlas-check PYTHON=python3` — nothing "
+        f"that replaces the generator or masks the exit code: {steg['run']!r}")
+    assert "uses" not in steg, "the atlas step also `uses:` an action"
+    for navn, blokk, forbudt in (("step", steg, FORBUDT_STEG),
+                                 (f"job {jobbnavn}", jobb, FORBUDT_JOBB),
+                                 ("workflow", wf, FORBUDT_ARBEIDSFLYT)):
+        for nokkel in forbudt:
+            if nokkel == "continue-on-error":
+                assert not _slaar_av(blokk.get(nokkel)), (
+                    f"the {navn} carries continue-on-error — a red gate would pass")
+            else:
+                assert nokkel not in blokk, (
+                    f"the {navn} carries `{nokkel}:` — the gate can be skipped or "
+                    f"its command replaced")
+        miljo = blokk.get("env") or {}
+        assert not [k for k in miljo if FORBUDT_ENV.match(str(k))], (
+            f"the {navn} sets {sorted(miljo)} — that changes what make runs")
 
 
 def test_ci_utloeses_av_generatoren_og_flatene():
@@ -154,6 +206,13 @@ def test_ci_utloeses_av_generatoren_og_flatene():
     for hendelse in ("push", "pull_request"):
         blokk = paa.get(hendelse) or {}
         assert "paths-ignore" not in blokk, f"{hendelse} uses paths-ignore"
+        assert "branches-ignore" not in blokk, f"{hendelse} uses branches-ignore"
         stier = blokk.get("paths") or []
         for sti in UTLOESERE:
             assert sti in stier, f"{sti} does not trigger the job on {hendelse}"
+    assert "main" in (paa["push"].get("branches") or []), "push does not watch main"
+    # Absent `types` means opened, synchronize and reopened. A narrower list
+    # (e.g. only [labeled]) would let a PR's new commits pass unchecked.
+    typer = paa["pull_request"].get("types")
+    assert typer is None or {"opened", "synchronize"} <= set(typer), (
+        f"pull_request.types {typer} skips new commits")

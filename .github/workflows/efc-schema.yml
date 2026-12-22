@@ -31,6 +31,8 @@ on:
       - "scripts/maintenance/efc_atlas_generator.py"
       - "docs/efc-atlas/**"
       - "tests/test_atlas_check_gate.py"
+      - "scripts/efc_public_agent.py"
+      - "tests/test_public_agent.py"
       - "scripts/maintenance/efc_schema_check.py"
       - "scripts/maintenance/efc_atlas_export.py"
       - "scripts/maintenance/efc_bro_synk.py"
@@ -79,6 +81,8 @@ on:
       - "scripts/maintenance/efc_atlas_generator.py"
       - "docs/efc-atlas/**"
       - "tests/test_atlas_check_gate.py"
+      - "scripts/efc_public_agent.py"
+      - "tests/test_public_agent.py"
       - "scripts/maintenance/efc_schema_check.py"
       - "scripts/maintenance/efc_atlas_export.py"
       - "scripts/maintenance/efc_bro_synk.py"
@@ -135,4 +139,4 @@ jobs:
         run: make atlas-check PYTHON=python3
 
       - name: Unit tests for the schema gate, the atlas readers, and workflow parsing
-        run: python3 -m pytest tests/test_efc_schema_check.py tests/test_workflows_parse.py tests/test_regime_node_schema.py tests/test_usikkerhetslag.py tests/test_repo_konfigurasjon.py tests/test_efc_provenance.py tests/test_bro_konvensjon.py tests/test_holding_release_motorer.py tests/test_atlas_kilder.py tests/test_atlas_arbiter_konnektor.py tests/test_atlas_oppslag.py tests/test_atlas_check_gate.py -q
+        run: python3 -m pytest tests/test_efc_schema_check.py tests/test_workflows_parse.py tests/test_regime_node_schema.py tests/test_usikkerhetslag.py tests/test_repo_konfigurasjon.py tests/test_efc_provenance.py tests/test_bro_konvensjon.py tests/test_holding_release_motorer.py tests/test_atlas_kilder.py tests/test_atlas_arbiter_konnektor.py tests/test_atlas_oppslag.py tests/test_atlas_check_gate.py tests/test_public_agent.py -q
