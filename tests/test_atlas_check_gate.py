@@ -308,6 +308,8 @@ def _gate(changes: str, needed: str, schema: str) -> int:
     ("success", "false", "failure", False),
     ("success", "", "skipped", False),        # no decision was made
     ("failure", "", "skipped", False),
+    ("failure", "false", "skipped", False),  # decided, then the job failed
+    ("cancelled", "false", "skipped", False),
     ("cancelled", "", "skipped", False),
     ("skipped", "", "skipped", False),
 ])

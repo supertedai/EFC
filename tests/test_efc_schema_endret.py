@@ -39,6 +39,8 @@ def _watched() -> list[str]:
     (".github/workflows/*.yml", ".github/workflows/sub/x.yml", False),
     ("Makefile", "Makefile", True),
     ("Makefile", "docs/Makefile", False),
+    ("Makefile", "Makefile.bak", False),
+    ("efc_inference/__init__.py", "efc_inference/__init__.pyc", False),
     ("docs/**/x.md", "docs/x.md", True),
     ("docs/**/x.md", "docs/a/b/x.md", True),
     ("docs/concepts.jsonld", "docs/conceptsXjsonld", False),
@@ -127,10 +129,10 @@ def test_script_runs_a_watched_pr(repo: Path):
 
 def test_script_reads_a_push_from_before(repo: Path):
     before = _git(repo, "rev-parse", "HEAD")
-    (repo / "README.md").write_text("b\n", encoding="utf-8")
-    _git(repo, "commit", "-qam", "readme")
     (repo / "Makefile").write_text("b:\n", encoding="utf-8")
     _git(repo, "commit", "-qam", "make")
+    (repo / "README.md").write_text("b\n", encoding="utf-8")
+    _git(repo, "commit", "-qam", "readme")
     # The watched change is in the OLDER of the two commits: the range must
     # cover the whole push, not only its last commit.
     assert _run(repo, "push", before=before) == (0, "schema=true\n")
