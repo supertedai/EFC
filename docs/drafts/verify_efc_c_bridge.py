@@ -73,7 +73,9 @@ sjekk("antall likevekter", len(rot), 3, 0)
 sjekk("uten retur x = 0.1u", 0.1 * u, 0.06730, 5e-6)
 # stability: dx/dt sign is -(mu w) q(x) at fixed w, so stable where q' > 0
 qp = lambda x: 1 - 0.95 * fp(x, 5.0)
-print("     stabilitet (q'>0 er stabil):", [bool(qp(r) > 0) for r in rot])
+stab = [bool(qp(r) > 0) for r in rot]
+print("     stabilitet (q'>0 er stabil):", stab)
+sjekk("Hermes: ytre stabile, midtre ustabil", float(stab == [True, False, True]), 1.0, 0)
 
 # 7.2 delayed, saturating return
 H = lambda x: x * x / (0.04 + x * x)
@@ -121,8 +123,12 @@ for a, skrevet in ((0.0, [0.025794]), (0.20, [0.030224]), (0.36, [0.038653, 0.11
         sjekk(f"  x", ri, si, 5e-7)
 
 # eigenvalue claim: at fixed w the (x,z) block has determinant w[mu - aH']/2
+fortegn = []
 for ri in roots_delayed(0.4, 0.36):
-    print(f"     x={ri:.6f}: mu-aH' = {mu(0.4) - 0.36 * Hp(ri):+.5f} ({'stabil' if mu(0.4) - 0.36 * Hp(ri) > 0 else 'ustabil'})")
+    d = mu(0.4) - 0.36 * Hp(ri)
+    fortegn.append(d > 0)
+    print(f"     x={ri:.6f}: mu-aH' = {d:+.5f} ({'stabil' if d > 0 else 'ustabil'})")
+sjekk("forsinket a=0.36: ytre stabile, midtre ustabil", float(fortegn == [True, False, True]), 1.0, 0)
 
 
 def rhs(t, y, a, ufun):
@@ -156,7 +162,9 @@ for a, (s300, s3e5) in ((0.0, (0.000255, 0.00000026)), (0.20, (0.001461, 0.00000
 
 _, x_l = sweep_area(0.36, 3000.0, "LSODA")
 _, x_r = sweep_area(0.36, 3000.0, "Radau")
-print(f"     LSODA mot Radau, 3000-enheters sveip a=0.36: maks |dx| = {np.max(np.abs(x_l - x_r)):.2e} (skrevet < 7e-9)")
+avvik = float(np.max(np.abs(x_l - x_r)))
+print(f"     LSODA mot Radau, 3000-enheters sveip a=0.36: maks |dx| = {avvik:.2e} (skrevet < 7e-9)")
+sjekk("LSODA mot Radau innenfor 7e-9", float(avvik < 7e-9), 1.0, 0)
 
 # Section 8: crossed preparations, initial slope of k
 u, w, x, a = 0.4, 0.66, 0.12, 0.36
