@@ -16,7 +16,10 @@ spec.loader.exec_module(agent)
 
 class PublicAgentTests(unittest.TestCase):
     def make_repo(self, records=None, **config_overrides):
-        root = Path(tempfile.mkdtemp())
+        # resolve(): on macOS the temp dir is /var/... -> /private/var/..., and
+        # the agent compares the resolved repo against the unresolved config
+        # path, so every case died on relative_to() before its own assertion.
+        root = Path(tempfile.mkdtemp()).resolve()
         (root / "config").mkdir()
         (root / "docs/public").mkdir(parents=True)
         records = records or [{"id": "a", "title": "A", "target": "docs/public/a.html"}]
