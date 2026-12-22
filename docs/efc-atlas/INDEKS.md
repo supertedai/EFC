@@ -1,6 +1,6 @@
 # Atlas index
 
-> 116 published nodes · 52 without a group yet (20 observations, 18 regime nodes, 10 with an engine, 4 other) · 7 without evidence · 21 open questions
+> 115 published nodes · 52 without a group yet (20 observations, 18 regime nodes, 10 with an engine, 4 other) · 7 without evidence · 25 open questions
 
 Each row is generated from the same bank as the atlas.
 
@@ -58,8 +58,6 @@ Each row is generated from the same bank as the atlas.
 - **KR · kosmos.roentgentransienter** — alerts on transients in real time, from ground and space
   perspective=consensus · engine=not specified · bus=not specified · S-axis=not measured · questions=0 · group=yes
 - **RF · kosmos.romfart** — launch data — planned, flown and settled launches
-  perspective=consensus · engine=not specified · bus=not specified · S-axis=not measured · questions=0 · group=yes
-- **ST · kosmos.stjerner** — archival observations — instrument-borne raw data from space…
   perspective=consensus · engine=not specified · bus=not specified · S-axis=not measured · questions=0 · group=yes
 - **UK · kosmos.uklassifisert** — alerts on transients in real time, from ground and space
   perspective=consensus · engine=not specified · bus=not specified · S-axis=not measured · questions=0 · group=yes
@@ -248,7 +246,7 @@ Each row is generated from the same bank as the atlas.
 - **LD · efc.lag_d** — the energy-flow field J_mu and its divergence
   perspective=paradigm · engine=efc_background · bus=not specified · S-axis=regime S>0 · sector D · clarity C(S) at S>0: dynamic clarity… · questions=0 · group=none (regime)
 - **C0 · efc.lag_c0** — the entropy field S and its boundaries
-  perspective=paradigm · engine=klima · bus=not specified · S-axis=regime S->1 · sector C · clarity C(S) at S->1: saturated… · questions=0 · group=none (regime)
+  perspective=paradigm · engine=klima · bus=not specified · S-axis=regime S->1 · sector C · clarity C(S) at S->1: saturated… · questions=4 · group=none (regime)
 
 ## With no group yet
 
