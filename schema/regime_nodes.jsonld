@@ -4621,7 +4621,7 @@
       "synlighet": "offentlig",
       "falsifiserbarhet": {
         "status": "terskel_ikke_fastsatt",
-        "grunn": "THE THRESHOLD IS NOT fixed — the criterion exists in plain text, but the node is not finished: would be falsified if the SPARC rotation curves can be fitted just as well without the field — or if the best fit requires a K that varies from galaxy to galaxy. A constant that must be adjusted per"
+        "grunn": "THE THRESHOLD IS NOT fixed — and the field is NOT tested by this engine. The engine runs the LCDM limit of the EFC frame: mu -> 1 (the GR/Poisson sublimit) with alpha_cosmo = 0 and flat FLRW background, as ontology.assumes and docs/bro-konvensjon.md state. A fit to rotation curves through this engine therefore says nothing for or against the entropy field, and no falsifier for the field belongs to this node. The earlier text («fitted just as well without the field», «a K that varies from galaxy to galaxy») read as if the engine tested the field; it does not. Which test of the field the atlas shall carry, and with which threshold, is the owner's decision and is not written here."
       }
     },
     {
