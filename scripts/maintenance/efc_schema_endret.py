@@ -18,6 +18,10 @@ give `schema=true`. Skipping the check on doubt would make the gate green
 without measuring anything. An empty pattern list is a broken configuration,
 not «nothing to watch»: it exits 1, so `changes` fails and the gate is red.
 
+Trust: a PR can change this script (or the workflow) to always answer «no».
+That is the same trust as before, when a PR could change the path filter;
+the guard is review of the PR, not this script.
+
 Output: `schema=true|false` appended to $GITHUB_OUTPUT (or printed).
 """
 from __future__ import annotations
@@ -74,12 +78,18 @@ def changed_files(event: str, before: str | None) -> list[str] | None:
         rng = [before, "HEAD"]
     else:
         return None
-    r = subprocess.run(["git", "diff", "--name-only", *rng],
-                       capture_output=True, text=True)
+    # --no-renames: with rename detection (git's default) a file moved OUT of
+    # a watched path shows only its new name, and the move goes unseen.
+    # -z: without it git quotes and escapes non-ASCII paths
+    # ("s\303\246rlig.json"), and the quoted name matches no pattern.
+    # Both gave a false «no» in review of t_8a2df9c1.
+    r = subprocess.run(["git", "diff", "--name-only", "--no-renames", "-z", *rng],
+                       capture_output=True)
     if r.returncode != 0:
-        print(f"git diff failed ({r.returncode}): {r.stderr.strip()}", file=sys.stderr)
+        print(f"git diff failed ({r.returncode}): "
+              f"{r.stderr.decode('utf-8', 'replace').strip()}", file=sys.stderr)
         return None
-    return [ln for ln in r.stdout.splitlines() if ln]
+    return [p for p in r.stdout.decode("utf-8", "surrogateescape").split("\0") if p]
 
 
 def decide(event: str, files: list[str] | None, patterns: list[str]) -> tuple[bool, str]:

@@ -145,6 +145,47 @@ def test_script_runs_when_git_cannot_answer(repo: Path):
     assert _run(repo, "pull_request") == (0, "schema=true\n")
 
 
+def test_a_watched_file_moved_out_is_seen(repo: Path):
+    """With rename detection only the NEW name is listed — a watched file
+    moved out of the watched paths would have skipped the check."""
+    _git(repo, "mv", "Makefile", "old.mk")
+    _git(repo, "commit", "-qm", "move")
+    assert _run(repo, "pull_request") == (0, "schema=true\n")
+
+
+def test_a_non_ascii_watched_path_is_seen(repo: Path):
+    """git quotes non-ASCII paths unless -z is used; the quoted name matched
+    nothing and gave «no»."""
+    mappe = repo / "docs" / "efc-atlas"
+    mappe.mkdir(parents=True)
+    (mappe / "s\u00e6rlig \u00f8.json").write_text("{}\n", encoding="utf-8")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-qm", "non-ascii")
+    assert _run(repo, "pull_request", watched="docs/efc-atlas/**\n") == (0, "schema=true\n")
+
+
+def test_a_real_merge_commit_reads_what_the_pr_adds(repo: Path):
+    """actions/checkout checks out refs/pull/N/merge: first parent is the base
+    tip. A watched change that is only on the BASE must not count; one on the
+    PR side must."""
+    _git(repo, "checkout", "-qb", "pr")
+    (repo / "README.md").write_text("pr\n", encoding="utf-8")
+    _git(repo, "commit", "-qam", "pr touches readme only")
+    _git(repo, "checkout", "-q", "-")
+    (repo / "Makefile").write_text("base:\n", encoding="utf-8")
+    _git(repo, "commit", "-qam", "base touches the watched file")
+    _git(repo, "merge", "-q", "--no-ff", "--no-edit", "pr")
+    assert _git(repo, "rev-list", "--parents", "-n1", "HEAD").count(" ") == 2
+    assert _run(repo, "pull_request") == (0, "schema=false\n")
+    # The PR side touches the watched file: now it must run.
+    _git(repo, "checkout", "-q", "pr")
+    (repo / "Makefile").write_text("pr:\n", encoding="utf-8")
+    _git(repo, "commit", "-qam", "pr touches the watched file")
+    _git(repo, "checkout", "-q", "-")
+    _git(repo, "merge", "-q", "--no-ff", "--no-edit", "-X", "theirs", "pr")
+    assert _run(repo, "pull_request") == (0, "schema=true\n")
+
+
 def test_an_empty_watched_list_is_a_failure_not_a_skip(repo: Path):
     rc, out = _run(repo, "pull_request", watched="\n  \n")
     assert rc != 0 and out == ""
