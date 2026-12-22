@@ -1,19 +1,67 @@
 name: EFC statement-graph
 
-# Fase 1: statement-grafen og side-eierskapet valideres på hver PR som
-# rører dem. Leser bare; skriver aldri noe.
+# Fase 1: statement-grafen, eierskapet og repo-kontrakten valideres når det
+# sjekkene LESER endres, ikke bare det de ser på. Leser bare; skriver aldri noe.
+#
+# Målt 2026-11-12 (t_56beaebd) og igjen 2026-12-07 (t_7862b67e): lista manglet
+# governance/ownership-register.json, som eierskapssjekken leser, og tre av
+# skriptene jobben selv kjører. PR #722 endret bare registeret og fikk ingen
+# eierskapsdom.
+#
+# * Registeret står som FIL, ikke governance/**: efc-risiko.yml dekker
+#   governance/risiko/**.
+# * docs/public/** står bevisst ikke her: efc-links.yml dekker lenkene der.
+# * Eierskap gjelder alle sporede filer, men en ny fil utenfor listene starter
+#   ikke jobben. Den fanges av den ukentlige vedlikeholdsrunden.
+# * push på main måler det som faktisk landet, også det som ikke gikk via PR.
+# De to listene skal være like; tests/test_statement_graph_triggers.py holder dem.
 on:
   pull_request:
     paths:
       - "public/graph/**"
       - "public/page-meta/**"
+      - "public/candidates/**"
+      - "wiki/**"
+      - "governance/ownership-register.json"
       - "scripts/maintenance/statement_graph_check.py"
+      - "scripts/maintenance/validate_ownership.py"
+      - "scripts/maintenance/validate_repo.py"
+      - "scripts/maintenance/validate_links.py"
+      - "scripts/maintenance/_repo_tre.py"
+      - "scripts/maintenance/kanon_hash.py"
+      - "scripts/maintenance/efc_inntak.py"
       - "logs/activity.jsonl"
       - "scripts/maintenance/validate_activity_log.py"
       - "schemas/insight-candidate.schema.json"
       - "scripts/maintenance/triage_insikt.py"
       - "scripts/maintenance/verifier_bench.py"
+      - "tests/test_kunnskapslivssyklus.py"
+      - "tests/test_statement_graph_triggers.py"
       - ".github/workflows/efc-statement-graph.yml"
+  push:
+    branches: [main]
+    paths:
+      - "public/graph/**"
+      - "public/page-meta/**"
+      - "public/candidates/**"
+      - "wiki/**"
+      - "governance/ownership-register.json"
+      - "scripts/maintenance/statement_graph_check.py"
+      - "scripts/maintenance/validate_ownership.py"
+      - "scripts/maintenance/validate_repo.py"
+      - "scripts/maintenance/validate_links.py"
+      - "scripts/maintenance/_repo_tre.py"
+      - "scripts/maintenance/kanon_hash.py"
+      - "scripts/maintenance/efc_inntak.py"
+      - "logs/activity.jsonl"
+      - "scripts/maintenance/validate_activity_log.py"
+      - "schemas/insight-candidate.schema.json"
+      - "scripts/maintenance/triage_insikt.py"
+      - "scripts/maintenance/verifier_bench.py"
+      - "tests/test_kunnskapslivssyklus.py"
+      - "tests/test_statement_graph_triggers.py"
+      - ".github/workflows/efc-statement-graph.yml"
+  workflow_dispatch:
 
 jobs:
   statement-graph:
@@ -35,7 +83,7 @@ jobs:
         run: python3 scripts/maintenance/validate_activity_log.py --json
       - name: Verifier-benchmark
         run: python3 scripts/maintenance/verifier_bench.py --json
-      - name: Regresjonstester (kanon hash, triage-roundtrip, arxiv-parser)
-        run: python3 -m pytest tests/test_kunnskapslivssyklus.py -q
+      - name: Regresjonstester (kanon hash, triage-roundtrip, arxiv-parser, utløsere)
+        run: python3 -m pytest tests/test_kunnskapslivssyklus.py tests/test_statement_graph_triggers.py -q
       - name: Lenker (interne harde, eksterne utvalg)
         run: python3 scripts/maintenance/validate_links.py --json --maks-eksterne 10
