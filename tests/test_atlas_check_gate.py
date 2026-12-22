@@ -93,14 +93,14 @@ def test_sammenligningen_er_groenn_paa_et_rent_tre(lite_repo: Path):
         "the comparison is red on a clean tree — then red means nothing")
 
 
-@pytest.mark.parametrize("endring", ["endret", "slettet", "ny", "ny_i_ny_mappe"])
+@pytest.mark.parametrize("endring", ["changed", "deleted", "new", "new_in_new_folder"])
 def test_sammenligningen_ser_hver_endring(lite_repo: Path, endring: str):
     flate = lite_repo / GENERERT / "atlas" / "data.mjs"
-    if endring == "endret":
+    if endring == "changed":
         flate.write_text("export const X = 2;\n", encoding="utf-8")
-    elif endring == "slettet":
+    elif endring == "deleted":
         flate.unlink()
-    elif endring == "ny":
+    elif endring == "new":
         (lite_repo / GENERERT / "INDEKS.md").write_text("new\n", encoding="utf-8")
     else:
         ny = lite_repo / GENERERT / "ny" / "side.html"
@@ -110,7 +110,7 @@ def test_sammenligningen_ser_hver_endring(lite_repo: Path, endring: str):
         f"a {endring} surface leaves atlas-check green")
 
 
-def test_en_git_som_feiler_er_ikke_et_rent_tre(lite_repo: Path, tmp_path_factory):
+def test_a_failing_git_is_not_a_clean_tree(lite_repo: Path, tmp_path_factory):
     """Empty output is what «in sync» looks like — and also what a FAILING git
     prints. Measured in review of t_1f8ae492: `test -z "$(git status ...)"`
     gave exit 0 when git exited 128."""
@@ -124,7 +124,7 @@ def test_en_git_som_feiler_er_ikke_et_rent_tre(lite_repo: Path, tmp_path_factory
         "a failing `git status` leaves atlas-check green")
 
 
-def test_utenfor_et_repo_er_ikke_et_rent_tre(tmp_path: Path):
+def test_outside_a_repository_is_not_a_clean_tree(tmp_path: Path):
     if not shutil.which("make"):
         pytest.skip("make is not installed")
     shutil.copy(ROT / "Makefile", tmp_path / "Makefile")
