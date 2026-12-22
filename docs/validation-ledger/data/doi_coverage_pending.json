@@ -1,8 +1,8 @@
 {
  "name": "EFC DOI atlas-ingest backlog (atlas scope, missing from atlas)",
  "schema": "efc-doi-coverage-pending/1",
- "input_digest": "74bcdefb5eadfcde9078bd207ce3008c4e9b9726f2a9766f2b0232b8ae8fa302",
- "count": 60,
+ "input_digest": "311d8f197db6c41ab080a8518f8e03f0e63ae1847dbd2aeb3d810bcc9b25dc21",
+ "count": 59,
  "disposition": "semantic_mapping",
  "note": "Every atlas-scope (empirical) DOI that does not appear as a literal Figshare URL in the atlas union. Node mapping is semantic and is not auto-applied here. Each entry is pre-computed with DOI, title, categories and repo dirs so the mapping step only needs to approve a node link.",
  "pending": [
@@ -318,18 +318,6 @@
    ],
    "repo_dirs": [
     "Directional_Lensing_Residuals"
-   ],
-   "reason_not_auto_mapped": "Atlas enrichment is semantic: each DOI must be linked to the correct obs.* node or efc.* engine based on the observable it tests. That is not mechanically derivable without reading each paper's claims. In addition, ontology.source is single-string (see F8), so multi-DOI provenance needs a schema decision. Queued for semantic mapping, not auto-applied."
-  },
-  {
-   "doi": "10.6084/m9.figshare.31289806",
-   "id8": "31289806",
-   "title": "Consciousness as Field Resonance: From Ego-Filtered Ontology to Differentiation-Dominant Dynamics",
-   "categories": [
-    "empirical"
-   ],
-   "repo_dirs": [
-    "EFC-C_Consciousness_Field_Resonance"
    ],
    "reason_not_auto_mapped": "Atlas enrichment is semantic: each DOI must be linked to the correct obs.* node or efc.* engine based on the observable it tests. That is not mechanically derivable without reading each paper's claims. In addition, ontology.source is single-string (see F8), so multi-DOI provenance needs a schema decision. Queued for semantic mapping, not auto-applied."
   },
