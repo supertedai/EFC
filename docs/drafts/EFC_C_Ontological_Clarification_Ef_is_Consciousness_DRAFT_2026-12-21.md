@@ -81,6 +81,8 @@ One possible reconciliation reads earlier emergence and threshold statements as 
 
 **A distinction already present in EFC.** In [the formal notation][N] the potential is $E_f=\rho(1-S)$ and the information-resonance expression is $I_0=\gamma|E_f\cdot\nabla S|$. A locally uniform $S<1$ at positive density allows a positive potential and zero gradient-dependent resonance. This is a precise example of why a silent channel need not mean an absent field. Both interpretations allow it. The formal notation calls $E_f$ a scalar. A quantitative implementation needs to specify a scalar times a gradient magnitude or a separately defined vector flux and projection before using that dot. No equality between $I_0$, the Bridge index, physical flux and subjective experience is assumed.
 
+**A structural coincidence, not a proof.** The notation already gives $E_f=\rho(1-S)$ and an information capacity $C=C_0(1-S)$. For $\rho>0$ the two share the same entropy dependence, $C=(C_0/\rho)\,E_f$, so under $\mathcal{C}_F\equiv E_f$ the local scalar representation of the field is proportional to information capacity at fixed density. This is an existing relation in EFC and lends structural support to the postulate. It does not establish the field identity, and it does not reduce consciousness to a local scalar value (§1).
+
 **A one-sided test of a narrower emergence claim.** A rival may explicitly claim that an independently measurable organisation score $Q$ must exceed a fixed $Q_c$ for a particular kind of experience to be possible. Before any test it must specify the score, its time window and uncertainty, the threshold, and an independently validated positive indicator of that experience. Reliable positive cases while even the upper uncertainty bound of $Q$ lies below $Q_c$ would challenge that necessity claim, subject to the indicator's error rate. A missing response is ambiguous. The field postulate supplies no guarantee of a report, so this would still leave other emergence accounts open. CEM's reflection criterion cannot silently serve as a universal threshold for experience.
 
 ### 6. What the atlas contributes
@@ -186,7 +188,7 @@ For the synthetic test set $u=0.4$, $w=0.66$, $x=0.12$, $k=x/w$, $a=0.36$. Use l
 
 **The original results remain on record.** Field Resonance [8, §§4.1–4.4] describes seven responsive and five drowsy subjects at moderate sedation. Bridge [10, Table 3] lists six waking and six sedated cases. Their pairing and transformation need reconciliation before pooling. In [8], the global 4–40 Hz product has $d=0.63$, $p=0.432$, versus $d=0.56$ for differentiation alone. The reported bootstrap comparison is $\Delta d=-0.11$, $p=0.52$. A simple subtraction gives +0.07. The estimator and sign convention need documentation. The paper records failure of F1. The parietal result remains exploratory. Bridge's rounded $p=0.43$ should not substitute for the bootstrap comparison.
 
-The [separate scalp-gradient entry][Scalp] records mean $r=+0.011$, combined $p=0.829$ and failure under its specified proxy mapping. Its summary and detail status fields disagree. This tests scalp spectral-entropy dissipation. It has a different endpoint from F1 and CT-01.
+The [separate scalp-gradient entry][Scalp] records mean $r=+0.011$, combined $p=0.829$ and failure under its specified proxy mapping. Its result field read «Planned» against a detailed status of FAILED until 22 December 2026, when the result field was corrected to match; the earlier value remains in git history. This tests scalp spectral-entropy dissipation. It has a different endpoint from F1 and CT-01.
 
 | Original criterion in [10, §7.3] | What its outcome tests |
 |---|---|
@@ -206,7 +208,7 @@ The [package index][Index] separately lists five criteria, including a common-$\
 Numbered links identify source documents. The atlas and the formal specification are versioned repository sources. This note does not assign a new status to any earlier result.
 
 1. [EFC — Is Consciousness Linked to Entropy?](https://doi.org/10.6084/m9.figshare.28098347) — p. 2
-2. [Time, space, consciousness and energy flow](https://doi.org/10.6084/m9.figshare.28098386) — Figshare abstract and results. See also [28102772](https://doi.org/10.6084/m9.figshare.28102772) and [28098350](https://doi.org/10.6084/m9.figshare.28098350). The local PDF for 28098386 duplicates the file for 28098350. The [public record](https://figshare.com/articles/thesis/A_groundbreaking_hypothesis_exploring_the_fundamental_of_Time_Space_and_Consciousness_thru_the_flow_of_Energy_/28098386) describes emergence in particular spacetime configurations.
+2. [Hypothesis: The Universe as an Energy-Driven System – Integrating Time, Space, Consciousness, and Thermodynamics](https://doi.org/10.6084/m9.figshare.28098386) — Figshare abstract and results. See also [28102772](https://doi.org/10.6084/m9.figshare.28102772) and [28098350](https://doi.org/10.6084/m9.figshare.28098350). The local PDF for 28098386 duplicates the file for 28098350. The [public record](https://figshare.com/articles/thesis/A_groundbreaking_hypothesis_exploring_the_fundamental_of_Time_Space_and_Consciousness_thru_the_flow_of_Energy_/28098386) describes emergence in particular spacetime configurations.
 3. [CEM: A Field-Theoretic Model of Consciousness Coupled to Energy-Flow Cosmology](https://doi.org/10.6084/m9.figshare.30275947) — pp. 1–3
 4. [EFC v2.1 – Complete Edition](https://doi.org/10.6084/m9.figshare.30478916) — pp. 1–4
 5. [EFC Ontological Foundations v1.0: The Co-Primary Structure](https://doi.org/10.6084/m9.figshare.31223668) — pp. 2–3
@@ -221,8 +223,8 @@ Numbered links identify source documents. The atlas and the formal specification
 14. [The Regime-Consistent Measurement Principle (RCMP): A Methodological Framework for Multi-Scale Physics](https://doi.org/10.6084/m9.figshare.31222900) — regime-consistent measurement
 15. [Regime-Bound Measurement in Complex Systems: Proxy, Placement, and Validity](https://doi.org/10.6084/m9.figshare.31564123) — §7.3
 16. [Regime-Locked Measurement as a General Structural Constraint: Cross-Domain Framework, Operational Meta-Regime Protocol, and Quantitative Regime-Appropriateness Scoring](https://doi.org/10.6084/m9.figshare.31833076) — §3.6
-17. [EFC v2.1 – Modular Synthesis](https://doi.org/10.6084/m9.figshare.30455237) — pp. 3–4
-18. [Applied Energy-Flow Cosmology v2.2](https://doi.org/10.6084/m9.figshare.30530156) — pp. 4–5
+17. [Energy-Flow Cosmology (EFC v2.1): Modular Synthesis across Structure, Dynamics, and Cognition](https://doi.org/10.6084/m9.figshare.30455237) — pp. 3–4
+18. [EFC — v2.2 Cross-Field Integration Summary](https://doi.org/10.6084/m9.figshare.30530156) — pp. 4–5
 
 - [A] [Regime atlas, proposed version of efc.lag_c0](https://github.com/supertedai/EFC/blob/960244efc82dadde25f9db3a8105876a25849024/schema/regime_nodes.jsonld#L9781-L9928) and [the earlier field definition](https://github.com/supertedai/EFC/blob/e645016b5575a0b63f02d7e9ad25507f0afa6318/schema/regime_nodes.jsonld#L9608).
 - [F] [Formal information-capacity and resonance model](https://github.com/supertedai/EFC/blob/960244efc82dadde25f9db3a8105876a25849024/theory/formal/efc-c0-model/index.tex#L18-L59).
