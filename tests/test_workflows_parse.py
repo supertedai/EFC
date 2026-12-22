@@ -89,10 +89,17 @@ class Triggere(unittest.TestCase):
         doc = self._load("efc-schema.yml")
         on = doc[True]
         self.assertIn("workflow_dispatch", on)
-        push = on["push"]["paths"]
-        pr = on["pull_request"]["paths"]
-        self.assertEqual(set(push), set(pr),
-                         "push.paths and pull_request.paths must watch the same files")
+        # Since t_8a2df9c1 the workflow has no path filter (a required check
+        # must report on every PR); the `changes` job decides from ONE list,
+        # its `WATCHED` env, for both events. The names `push` and `pr` are
+        # kept so the assertions below read as before.
+        for event in ("push", "pull_request"):
+            block = on.get(event) or {}
+            self.assertNotIn("paths", block, f"{event} has a path filter again")
+            self.assertNotIn("paths-ignore", block, f"{event} uses paths-ignore")
+        watched = [ln.strip() for ln in
+                   doc["jobs"]["changes"]["env"]["WATCHED"].splitlines() if ln.strip()]
+        push = pr = watched
 
         # The pytest step is the one with `-m pytest`; `pip install` also
         # contains the word "pytest" (the pinned range), so that substring is

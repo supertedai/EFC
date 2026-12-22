@@ -160,17 +160,43 @@ def _atlassteg(wf: dict) -> list[tuple[str, dict, dict]]:
 #:   needs     -> a needed job with `if: false` skips this job
 #:   defaults  -> `defaults.run.shell` replaces the shell for every step
 #:   shell     -> `shell: "true {0}"` on the step runs nothing
-FORBUDT_JOBB = ("if", "needs", "defaults", "continue-on-error")
+#: Since t_8a2df9c1 the atlas job carries exactly ONE `needs` and ONE `if`,
+#: both bound below to their only allowed values; every other skip is red.
+FORBUDT_JOBB = ("defaults", "continue-on-error")
 FORBUDT_STEG = ("if", "shell", "continue-on-error", "working-directory")
 FORBUDT_ARBEIDSFLYT = ("defaults",)
 #: Environment that changes what `make atlas-check` does: MAKEFLAGS=-n makes
 #: make print instead of run; PYTHON=true replaces the generator.
 FORBUDT_ENV = re.compile(r"^(MAKE.*|PYTHON|GNUMAKEFLAGS)$")
 
+#: The context branch protection requires on main (t_8a2df9c1). Renaming the
+#: job renames the context, and a required context nobody reports blocks
+#: every PR — so the name is bound here.
+GATE_JOBB = "schema-gate"
+ENDRINGSJOBB = "changes"
+ENDRINGSSKRIPT = "python3 scripts/maintenance/efc_schema_endret.py"
+
 
 def _slaar_av(verdi) -> bool:
     """`continue-on-error` that is anything but absent or literally false."""
     return verdi is not None and verdi is not False and str(verdi).lower() != "false"
+
+
+def _uttrykk(verdi) -> str:
+    """An `if:` expression without `${{ }}` and surrounding space."""
+    s = str(verdi).strip()
+    m = re.fullmatch(r"\$\{\{\s*(.*?)\s*\}\}", s)
+    return m.group(1) if m else s
+
+
+def _needs(jobb: dict) -> list[str]:
+    n = jobb.get("needs")
+    return [n] if isinstance(n, str) else list(n or [])
+
+
+def _watched(wf: dict) -> list[str]:
+    tekst = ((wf["jobs"].get(ENDRINGSJOBB) or {}).get("env") or {}).get("WATCHED", "")
+    return [ln.strip() for ln in str(tekst).splitlines() if ln.strip()]
 
 
 def test_ci_kjoerer_atlasbygget_og_feilen_teller():
@@ -185,6 +211,12 @@ def test_ci_kjoerer_atlasbygget_og_feilen_teller():
         f"the step must be exactly `make atlas-check PYTHON=python3` — nothing "
         f"that replaces the generator or masks the exit code: {steg['run']!r}")
     assert "uses" not in steg, "the atlas step also `uses:` an action"
+    # The only way the atlas job may be skipped: the changes job said no.
+    assert _needs(jobb) == [ENDRINGSJOBB], (
+        f"job {jobbnavn} must need exactly [{ENDRINGSJOBB}], got {_needs(jobb)}")
+    assert _uttrykk(jobb.get("if", "")) == f"needs.{ENDRINGSJOBB}.outputs.schema == 'true'", (
+        f"job {jobbnavn} carries `if: {jobb.get('if')}` — the only allowed "
+        f"condition is the changes job's decision")
     for navn, blokk, forbudt in (("step", steg, FORBUDT_STEG),
                                  (f"job {jobbnavn}", jobb, FORBUDT_JOBB),
                                  ("workflow", wf, FORBUDT_ARBEIDSFLYT)):
@@ -201,18 +233,110 @@ def test_ci_kjoerer_atlasbygget_og_feilen_teller():
             f"the {navn} sets {sorted(miljo)} — that changes what make runs")
 
 
+def test_endringsjobben_bestemmer_og_kan_ikke_hoppes_over():
+    wf = _workflow()
+    jobb = wf["jobs"].get(ENDRINGSJOBB)
+    assert jobb, f"no `{ENDRINGSJOBB}` job — nothing decides whether schema runs"
+    for nokkel in ("if", "needs", "defaults"):
+        assert nokkel not in jobb, f"the {ENDRINGSJOBB} job carries `{nokkel}:`"
+    assert not _slaar_av(jobb.get("continue-on-error")), (
+        f"the {ENDRINGSJOBB} job carries continue-on-error")
+    stegene = [s for s in jobb.get("steps") or [] if s.get("run")]
+    beslutning = [s for s in stegene if s["run"].strip() == ENDRINGSSKRIPT]
+    assert len(beslutning) == 1, f"exactly one step must run `{ENDRINGSSKRIPT}`"
+    steg = beslutning[0]
+    for nokkel in ("if", "shell", "continue-on-error"):
+        assert nokkel not in steg, f"the decision step carries `{nokkel}:`"
+    assert _uttrykk(jobb.get("outputs", {}).get("schema", "")) == (
+        f"steps.{steg.get('id')}.outputs.schema"), (
+        "the job output `schema` is not the decision step's output")
+    # A shallow checkout has no parent for HEAD^1 / no `before`; the script
+    # then runs everything, which is safe but would make every skip impossible.
+    checkout = [s for s in jobb.get("steps") or []
+                if str(s.get("uses", "")).startswith("actions/checkout@")]
+    assert checkout and (checkout[0].get("with") or {}).get("fetch-depth") == 0, (
+        "the changes job must check out full history (fetch-depth: 0)")
+
+
+def test_gatejobben_melder_alltid_og_bare_groent_naar_schema_bestod():
+    wf = _workflow()
+    jobb = wf["jobs"].get(GATE_JOBB)
+    assert jobb, f"no `{GATE_JOBB}` job — the required context would never report"
+    assert _uttrykk(jobb.get("if", "")) == "always()", (
+        f"`{GATE_JOBB}` must carry `if: always()` — without it a failed or "
+        f"skipped dependency skips the gate, and a skipped required check is green")
+    treff = [j for j in wf["jobs"] if j != GATE_JOBB and
+             any("make atlas-check" in str(s.get("run", "")) for s in wf["jobs"][j].get("steps") or [])]
+    assert set(_needs(jobb)) >= {ENDRINGSJOBB, *treff}, (
+        f"`{GATE_JOBB}` must need {ENDRINGSJOBB} and the schema job; it needs {_needs(jobb)}")
+    assert set(_needs(jobb)) == set(wf["jobs"]) - {GATE_JOBB}, (
+        f"`{GATE_JOBB}` must need every other job in the workflow")
+    for nokkel in ("defaults", "strategy"):
+        assert nokkel not in jobb, f"`{GATE_JOBB}` carries `{nokkel}:`"
+    assert not _slaar_av(jobb.get("continue-on-error")), (
+        f"`{GATE_JOBB}` carries continue-on-error — a red gate would pass")
+    stegene = jobb.get("steps") or []
+    assert len(stegene) == 1, f"`{GATE_JOBB}` must have exactly one step"
+    steg = stegene[0]
+    for nokkel in ("if", "shell", "continue-on-error", "uses"):
+        assert nokkel not in steg, f"the gate step carries `{nokkel}:`"
+    schemajobb = treff[0]
+    forventet = {"CHANGES": f"needs.{ENDRINGSJOBB}.result",
+                 "NEEDED": f"needs.{ENDRINGSJOBB}.outputs.schema",
+                 "SCHEMA": f"needs.{schemajobb}.result"}
+    miljo = {k: _uttrykk(v) for k, v in (steg.get("env") or {}).items()}
+    assert miljo == forventet, f"the gate step reads {miljo}, expected {forventet}"
+
+
+def _gate(changes: str, needed: str, schema: str) -> int:
+    steg = _workflow()["jobs"][GATE_JOBB]["steps"][0]
+    if not shutil.which("bash"):
+        pytest.skip("bash is not installed")
+    # GitHub runs `run:` with `bash -e {0}` on ubuntu.
+    return subprocess.run(["bash", "-e", "-c", steg["run"]], capture_output=True, text=True,
+                          env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+                               "CHANGES": changes, "NEEDED": needed, "SCHEMA": schema}
+                          ).returncode
+
+
+@pytest.mark.parametrize("changes,needed,schema,groent", [
+    ("success", "true", "success", True),
+    ("success", "false", "skipped", True),
+    ("success", "true", "failure", False),
+    ("success", "true", "cancelled", False),
+    ("success", "true", "skipped", False),    # needed, yet it did not run
+    ("success", "false", "failure", False),
+    ("success", "", "skipped", False),        # no decision was made
+    ("failure", "", "skipped", False),
+    ("cancelled", "", "skipped", False),
+    ("skipped", "", "skipped", False),
+])
+def test_gatesteget_doemmer_hver_kombinasjon(changes, needed, schema, groent):
+    rc = _gate(changes, needed, schema)
+    assert (rc == 0) is groent, (
+        f"changes={changes} needed={needed!r} schema={schema}: exit {rc}, "
+        f"expected {'green' if groent else 'red'}")
+
+
 def test_ci_utloeses_av_generatoren_og_flatene():
-    paa = _workflow()["on"]
+    wf = _workflow()
+    paa = wf["on"]
     for hendelse in ("push", "pull_request"):
         blokk = paa.get(hendelse) or {}
+        # A required check must report on every PR: a path filter here would
+        # leave it «expected» on PRs that do not touch the filtered paths.
+        assert "paths" not in blokk, f"{hendelse} has a path filter"
         assert "paths-ignore" not in blokk, f"{hendelse} uses paths-ignore"
         assert "branches-ignore" not in blokk, f"{hendelse} uses branches-ignore"
-        stier = blokk.get("paths") or []
-        for sti in UTLOESERE:
-            assert sti in stier, f"{sti} does not trigger the job on {hendelse}"
+    stier = _watched(wf)
+    for sti in UTLOESERE:
+        assert sti in stier, f"{sti} is not in WATCHED — changing it skips the job"
     assert "main" in (paa["push"].get("branches") or []), "push does not watch main"
+    pr = paa.get("pull_request") or {}
+    assert "main" in (pr.get("branches") or ["main"]), (
+        f"pull_request.branches {pr.get('branches')} leaves out main")
     # Absent `types` means opened, synchronize and reopened. A narrower list
     # (e.g. only [labeled]) would let a PR's new commits pass unchecked.
-    typer = paa["pull_request"].get("types")
+    typer = pr.get("types")
     assert typer is None or {"opened", "synchronize"} <= set(typer), (
         f"pull_request.types {typer} skips new commits")
