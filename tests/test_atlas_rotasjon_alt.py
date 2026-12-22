@@ -103,7 +103,7 @@ def test_hvert_domene_kan_roteres(atlas: dict, dekning: dict) -> None:
 def test_alle_domener_er_provd(atlas: dict, dekning: dict) -> None:
     """Forutsetningen: dekningsfilen skal dekke hvert domene atlaset kjenner."""
     dom = set(dekning["domener"])
-    # 2026-11-17: kosmos.exoplanet (26eaf248) og kosmos.stjerner (d5a94e95) ut
+    # 2026-11-17: kosmos.exoplanet (26eaf248) and kosmos.stjerner (d5a94e95) removed
     assert len(dom) == 37, f"forventet 37 domener, fant {len(dom)}"
     kjente = {n.get("buss_domene") for n in atlas["noder"]} - {None}
     udekket = kjente - dom
