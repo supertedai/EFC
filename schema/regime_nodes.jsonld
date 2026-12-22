@@ -4621,7 +4621,7 @@
       "synlighet": "offentlig",
       "falsifiserbarhet": {
         "status": "terskel_ikke_fastsatt",
-        "grunn": "THE THRESHOLD IS NOT fixed — the criterion exists in plain text, but the node is not finished: would be falsified if the SPARC rotation curves can be fitted just as well without the field — or if the best fit requires a K that varies from galaxy to galaxy. A constant that must be adjusted per"
+        "grunn": "THE THRESHOLD IS NOT fixed — and the field is NOT tested by this engine. The engine runs the LCDM limit of the EFC frame: mu -> 1 (the GR/Poisson sublimit) with alpha_cosmo = 0 and flat FLRW background, as ontology.assumes and docs/bro-konvensjon.md state. A fit to rotation curves through this engine therefore says nothing for or against the entropy field, and no falsifier for the field belongs to this node. The earlier text («fitted just as well without the field», «a K that varies from galaxy to galaxy») read as if the engine tested the field; it does not. Which test of the field the atlas shall carry, and with which threshold, is the owner's decision and is not written here."
       }
     },
     {
@@ -9781,7 +9781,7 @@
       "id": "efc.lag_c0",
       "regime": {
         "name": "EFC-C0 — consciousness (entropy-information capacity as a measure, not as a name)",
-        "validity": "ontology: C = the consciousness field; the field = that which lets everything be; everything in the field = the consciousness; C(S) = the field's clarity as a function of S."
+        "validity": "ontology: 𝒞_F = the consciousness field (𝒞_F ≡ E_f, notation 2026-12-22); the field = that which lets everything be; everything in the field = the consciousness; C(S) = the field's clarity as a function of S. The consciousness field IS E_f (owner 2026-12-21); resonance with, in and via E_f is what humans, through the ego, call consciousness."
       },
       "phase": "regime_engine",
       "measure": {
@@ -9795,7 +9795,7 @@
         "placement": "theory space",
         "compression": "the whole entropy field -> one scalar C"
       },
-      "episenter": "consciousness — C is not a thing in the cosmos, it is the activity that reads S and D along the axes; the node is the C sector, measured via propofol-EEG (Omega, kappa)",
+      "episenter": "consciousness — 𝒞_F is not a thing in the cosmos, it is the activity that reads S and D along the axes; the node is the C sector, measured via propofol-EEG (Omega, kappa)",
       "buffer": {
         "role": "entropy itself: it absorbs energy without the structure changing, until the limit is reached",
         "note": "the model's, not the engine's"
@@ -9805,7 +9805,9 @@
           "S is a field, not just a number",
           "S=0 and S=1 are limit states, not values",
           "Omega and kappa are not separable",
-          "Owner's correction 2026-09-18: S=Structure, D=Dynamics, R=Regime, C(S)=clarity function, EFC-C=CONSCIOUSNESS — not capacity"
+          "Owner's correction 2026-09-18: S=Structure, D=Dynamics, R=Regime, C(S)=clarity function, EFC-C=CONSCIOUSNESS — not capacity",
+          "Owner's position 2026-12-21: E_f IS consciousness. Every node and thing in the field is conscious as a function of being in the field; its capacity and will to resonate with, in and via E_f is what we humans, through the ego, call being conscious.",
+          "Notation 2026-12-22 (owner): the consciousness field is written 𝒞_F ≡ E_f (theory/formal/notation §2a). In this node a plain C is only the measured index (Bridge: C = Omega-hat x kappa-hat x (1 - e^(-gamma Omega-hat kappa-hat)), or the abandoned multiplicative C = Omega x kappa); C(S) is the clarity function; C₀ is the information-capacity constant; the sector label C names EFC-C."
         ],
         "source": "the EFC-C0 paper; Chennu et al. 2016 (propofol-EEG); EFC-Hypothesis (DOI 10.6084/m9.figshare.28098386); CEM (DOI 10.6084/m9.figshare.30275947)",
         "proveniens": {
@@ -9824,6 +9826,26 @@
               "type": "intern",
               "ref": "schema/regime_nodes.jsonld#efc.lag_c0",
               "hentet": "2026-09-18"
+            },
+            {
+              "type": "doi",
+              "ref": "10.6084/m9.figshare.28098347",
+              "hentet": "2026-12-21"
+            },
+            {
+              "type": "doi",
+              "ref": "10.6084/m9.figshare.30478916",
+              "hentet": "2026-12-21"
+            },
+            {
+              "type": "doi",
+              "ref": "10.6084/m9.figshare.31940604",
+              "hentet": "2026-12-21"
+            },
+            {
+              "type": "doi",
+              "ref": "10.6084/m9.figshare.31289806",
+              "hentet": "2026-12-21"
             }
           ],
           "begrensning": "DOI establishes identity and persistence, not truth — and even this is not the ultimate",
@@ -9854,6 +9876,12 @@
         "empathy_note": "entropy increase as a driving force is not consensus — it is ours"
       },
       "perspektiv": "paradigme",
+      "open_questions": [
+        "Field Resonance (DOI 10.6084/m9.figshare.31289806) says it is not a 'consciousness field' in a panpsychist sense. Homo Fluxus v2.0 (DOI 10.6084/m9.figshare.31940604) draws the same line: consciousness is 'something energy flow does at sufficient organization'. Both stand against the owner's position of 2026-12-21 that E_f IS consciousness. Revise the paper or reconcile: the owner's call.",
+        "Consciousness Bridge (DOI 10.6084/m9.figshare.31969983) gives C ~ 0 below a critical Omega-hat, and C ~ 0 for a galaxy cluster. Under the 2026-12-21 position, is C the degree of resonance (what the ego reads) rather than consciousness itself?",
+        "Proposal in docs/drafts/EFC_C_Ontological_Clarification_Ef_is_Consciousness_DRAFT_2026-12-21.md, not decided: is 'conscious' in those papers the local manifestation (resonance degree, clarity, self-reflection) and not the field?",
+        "stipulasjoner.motor is 'klima' and alene_status calls EFC-C0 'the capacity step', against the 2026-09-18 correction (consciousness, not capacity). Which engine, if any, belongs to the node?"
+      ],
       "stipulasjoner": {
         "stipulert_av_oss": true,
         "terskler": [

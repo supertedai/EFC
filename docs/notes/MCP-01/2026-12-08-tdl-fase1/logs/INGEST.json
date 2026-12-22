@@ -1,0 +1,34 @@
+{
+  "schema": "efc-deliverable-ingest/1",
+  "tool_version": "1.0.0",
+  "series": "MCP-01",
+  "batch": "logs",
+  "card": "t_ae885840",
+  "ingested_at": "2026-12-08T21:48:26Z",
+  "source": {
+    "host": "hermes",
+    "path": "/opt/hermes-tavle/kanban/workspaces/t_ae885840/logs"
+  },
+  "manifests": [
+    {
+      "name": "SHA256SUMS-logs.txt",
+      "sha256": "0db99b332d2326b9ed394a1e2cdcf6552d0d637ae79d3d84935b9aab98d82d54"
+    }
+  ],
+  "files": [
+    {
+      "name": "f1a_stdout.txt",
+      "sha256": "05a84af589db9866a5b09afad5308333ff4041f087df263f20b8e72a75bb1471",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-logs.txt"
+      ]
+    }
+  ],
+  "excluded": [],
+  "unmanifested": [],
+  "notes": [
+    "Manifests here are not files from the source: the ingester built them in sha256sum form from the worker's MANIFEST.json (its deliverables list), which is the verbatim source of every hash."
+  ],
+  "pointer_form": "EFC:<repository path>@<commit that added the file>"
+}

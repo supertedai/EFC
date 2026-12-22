@@ -154,6 +154,64 @@
               "minItems": 1,
               "description": "Proxychain: the ordered chain of proxies from the target to what is actually read out. Each link is a proxy with its own regime."
             },
+            "kjedeledd": {
+              "type": "array",
+              "description": "ADR-134 step 1 (Hetzner repo): the proxy chain as TYPED steps, beside the free-text proxy_chain, which stays as it is. Each step says what is derived from what, by which operator, under which extra structure, and how far it is carried. A step with no structure chosen (empty 'struktur') is not one step but a family of them: the T1 review (2026-12-06) showed that the differentiation P -> (E_f, S) is not fixed until a metric or volume form is chosen. Owned by the atlas: a curated claim about the node, never derived from engine parameters. The schema claims no physics; the steps are Morten's.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "fra",
+                  "til",
+                  "operator",
+                  "struktur",
+                  "status",
+                  "kilde"
+                ],
+                "properties": {
+                  "fra": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The quantity the step starts from, e.g. 'P'."
+                  },
+                  "til": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "description": "The quantities the step yields, e.g. ['E_f', 'S']."
+                  },
+                  "operator": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The operation that carries fra to til, e.g. 'differensiering'."
+                  },
+                  "struktur": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": "The extra structure the step needs (e.g. 'metrikk', 'volumform'). Empty = not chosen: then the step is a family, not one step."
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "antatt",
+                      "foreslått"
+                    ],
+                    "description": "antatt: assumed, no engine computes it. foreslått: a candidate from a pool job awaiting Morten's choice. The ADR's two further values, drevet (an engine computes it) and målt (measured against data), are REJECTED until someone decides who owns such a step: the atlas owns this list, and a hand-written 'drevet' would claim an engine binding nothing checks."
+                  },
+                  "kilde": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The node id the step is taken from or anchored in."
+                  }
+                }
+              }
+            },
             "placement": {
               "type": "string",
               "description": "The placement: where the observer sits (instrument, sample, coordinate system) and how the proxy is computed (the DOI paper)."

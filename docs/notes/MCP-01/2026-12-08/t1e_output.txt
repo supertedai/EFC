@@ -1,0 +1,47 @@
+
+--- m=2, standard q0 (koordinatsymmetrisk): q0=['1/4', '1/4', '1/2'] ---
+  n=0 k=2: lukket form holder for alle 1 I: True; fortegn entydig: True; |D| felles: True
+  n=1 k=1: lukket form holder for alle 2 I: True; fortegn entydig: True; |D| felles: True
+  --> OK
+
+--- m=3, standard q0 (koordinatsymmetrisk): q0=['1/6', '1/6', '1/6', '1/2'] ---
+  n=0 k=3: lukket form holder for alle 1 I: True; fortegn entydig: True; |D| felles: True
+  n=1 k=2: lukket form holder for alle 3 I: True; fortegn entydig: True; |D| felles: True
+  n=2 k=1: lukket form holder for alle 3 I: True; fortegn entydig: True; |D| felles: True
+  --> OK
+
+--- m=4, standard q0 (koordinatsymmetrisk): q0=['1/8', '1/8', '1/8', '1/8', '1/2'] ---
+  n=0 k=4: lukket form holder for alle 1 I: True; fortegn entydig: True; |D| felles: True
+  n=1 k=3: lukket form holder for alle 4 I: True; fortegn entydig: True; |D| felles: True
+  n=2 k=2: lukket form holder for alle 6 I: True; fortegn entydig: True; |D| felles: True
+  n=3 k=1: lukket form holder for alle 4 I: True; fortegn entydig: True; |D| felles: True
+  --> OK
+
+--- m=5, standard q0 (koordinatsymmetrisk): q0=['1/10', '1/10', '1/10', '1/10', '1/10', '1/2'] ---
+  n=0 k=5: lukket form holder for alle 1 I: True; fortegn entydig: True; |D| felles: True
+  n=1 k=4: lukket form holder for alle 5 I: True; fortegn entydig: True; |D| felles: True
+  n=2 k=3: lukket form holder for alle 10 I: True; fortegn entydig: True; |D| felles: True
+  n=3 k=2: lukket form holder for alle 10 I: True; fortegn entydig: True; |D| felles: True
+  n=4 k=1: lukket form holder for alle 5 I: True; fortegn entydig: True; |D| felles: True
+  --> OK
+
+--- m=6, standard q0 (koordinatsymmetrisk): q0=['1/12', '1/12', '1/12', '1/12', '1/12', '1/12', '1/2'] ---
+  n=0 k=6: lukket form holder for alle 1 I: True; fortegn entydig: True; |D| felles: True
+  n=1 k=5: lukket form holder for alle 6 I: True; fortegn entydig: True; |D| felles: True
+  n=2 k=4: lukket form holder for alle 15 I: True; fortegn entydig: True; |D| felles: True
+  n=3 k=3: lukket form holder for alle 20 I: True; fortegn entydig: True; |D| felles: True
+  n=4 k=2: lukket form holder for alle 15 I: True; fortegn entydig: True; |D| felles: True
+  n=5 k=1: lukket form holder for alle 6 I: True; fortegn entydig: True; |D| felles: True
+  --> OK
+
+--- m=4, asymmetrisk q0: q0=['3/10', '1/5', '1/10', '2/5'] ---
+  n=0 k=4: lukket form holder for alle 1 I: True; fortegn entydig: True; |D| felles: True
+  n=1 k=3: lukket form holder for alle 4 I: True; fortegn entydig: True; |D| felles: False
+     |D| varierer: ['1/20', '1/40', '1/80'] ...
+  n=2 k=2: lukket form holder for alle 6 I: True; fortegn entydig: True; |D| felles: False
+     |D| varierer: ['1/130', '1/65', '2/65'] ...
+  n=3 k=1: lukket form holder for alle 4 I: True; fortegn entydig: True; |D| felles: False
+     |D| varierer: ['18/2075', '38/2075', '74/6225'] ...
+  --> OK
+
+SAMLET T1e: OK

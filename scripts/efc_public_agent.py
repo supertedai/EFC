@@ -59,9 +59,20 @@ def load_config(path: Path) -> dict[str, Any]:
 
 
 def _has_symlink_component(root: Path, target: Path) -> bool:
-    """Return true if an existing component between root and target is a symlink."""
+    """Return true if an existing component between root and target is a symlink.
+
+    A target that is not under root at all is treated as true: the callers
+    refuse it, which is the safe answer. Before 2026-12-22 this raised
+    ValueError from relative_to() instead, so a repo reached through a
+    symlinked ancestor (macOS /var -> /private/var) crashed rather than being
+    judged (t_1f8ae492).
+    """
+    try:
+        deler = target.relative_to(root).parts
+    except ValueError:
+        return True
     current = root
-    for part in target.relative_to(root).parts:
+    for part in deler:
         current /= part
         if current.is_symlink():
             return True
@@ -85,9 +96,12 @@ def read_records(repo: Path, entries: list[str]) -> list[dict[str, Any]]:
         if (not raw or "\\" in raw or Path(raw).is_absolute()
                 or any(part in {"", ".", ".."} for part in source_parts)):
             raise AgentError(f"unsafe source path: {raw}")
-        path = repo / raw
+        # Build from the RESOLVED root, so the symlink walk compares like with
+        # like even when the repo itself sits under a symlinked ancestor.
+        root = repo.resolve()
+        path = root / raw
         resolved = path.resolve()
-        if repo.resolve() not in resolved.parents or _has_symlink_component(repo.resolve(), path):
+        if root not in resolved.parents or _has_symlink_component(root, path):
             raise AgentError(f"source path escapes repository: {raw}")
         if not path.exists() or path.is_symlink() or not stat.S_ISREG(path.stat().st_mode):
             raise AgentError(f"source file is missing: {raw}")

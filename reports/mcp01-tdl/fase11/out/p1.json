@@ -1,0 +1,390 @@
+{
+  "prereg_sha256": "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f",
+  "tests": {
+    "H1.1_betti_identity": {
+      "criterion": "alive_H1(t) == beta0(t) - chi(t) at every level, integer equality",
+      "verdict": "PASS",
+      "fields": {
+        "ring": {
+          "name": "ring",
+          "shape": [
+            64,
+            64
+          ],
+          "seconds": 0.57,
+          "H0": {
+            "n_intervals": 4096,
+            "n_finite": 4095,
+            "n_essential": 1,
+            "n_positive": 35,
+            "total_persistence": 0.4120774016303967,
+            "max_persistence": 0.017880593520380544,
+            "longest": [
+              0.016162,
+              0.016162,
+              0.017881,
+              0.017881,
+              0.017881
+            ]
+          },
+          "H1": {
+            "n_intervals": 3969,
+            "n_finite": 3969,
+            "n_essential": 0,
+            "n_positive": 1,
+            "total_persistence": 0.5170502947307534,
+            "max_persistence": 0.5170502947307534,
+            "longest": [
+              0.51705
+            ]
+          },
+          "H2": {
+            "n_intervals": 0,
+            "n_finite": 0,
+            "n_essential": 0,
+            "n_positive": 0,
+            "total_persistence": 0.0,
+            "max_persistence": 0.0,
+            "longest": []
+          },
+          "betti_identity": {
+            "levels": 399,
+            "max_abs_diff": 0,
+            "n_levels_mismatched": 0,
+            "first_mismatch": null,
+            "beta1_max": 1,
+            "beta1_sum": 273
+          }
+        },
+        "smooth": {
+          "name": "smooth",
+          "shape": [
+            64,
+            64
+          ],
+          "seconds": 0.55,
+          "H0": {
+            "n_intervals": 4096,
+            "n_finite": 4095,
+            "n_essential": 1,
+            "n_positive": 67,
+            "total_persistence": 6.13277249218078,
+            "max_persistence": 0.468167129121067,
+            "longest": [
+              0.38458,
+              0.397301,
+              0.402164,
+              0.41178,
+              0.468167
+            ]
+          },
+          "H1": {
+            "n_intervals": 3969,
+            "n_finite": 3969,
+            "n_essential": 0,
+            "n_positive": 41,
+            "total_persistence": 3.777134683179035,
+            "max_persistence": 0.39610610217382036,
+            "longest": [
+              0.235072,
+              0.249823,
+              0.293232,
+              0.336841,
+              0.396106
+            ]
+          },
+          "H2": {
+            "n_intervals": 0,
+            "n_finite": 0,
+            "n_essential": 0,
+            "n_positive": 0,
+            "total_persistence": 0.0,
+            "max_persistence": 0.0,
+            "longest": []
+          },
+          "betti_identity": {
+            "levels": 4096,
+            "max_abs_diff": 0,
+            "n_levels_mismatched": 0,
+            "first_mismatch": null,
+            "beta1_max": 18,
+            "beta1_sum": 20053
+          }
+        },
+        "white": {
+          "name": "white",
+          "shape": [
+            64,
+            64
+          ],
+          "seconds": 0.5,
+          "H0": {
+            "n_intervals": 4096,
+            "n_finite": 4095,
+            "n_essential": 1,
+            "n_positive": 860,
+            "total_persistence": 115.20915619940864,
+            "max_persistence": 0.4909344622884907,
+            "longest": [
+              0.456005,
+              0.467225,
+              0.47883,
+              0.48148,
+              0.490934
+            ]
+          },
+          "H1": {
+            "n_intervals": 3969,
+            "n_finite": 3969,
+            "n_essential": 0,
+            "n_positive": 436,
+            "total_persistence": 53.36100713175836,
+            "max_persistence": 0.4748173259606796,
+            "longest": [
+              0.38142,
+              0.387715,
+              0.431655,
+              0.437866,
+              0.474817
+            ]
+          },
+          "H2": {
+            "n_intervals": 0,
+            "n_finite": 0,
+            "n_essential": 0,
+            "n_positive": 0,
+            "total_persistence": 0.0,
+            "max_persistence": 0.0,
+            "longest": []
+          },
+          "betti_identity": {
+            "levels": 4096,
+            "max_abs_diff": 0,
+            "n_levels_mismatched": 0,
+            "first_mismatch": null,
+            "beta1_max": 295,
+            "beta1_sum": 323192
+          }
+        },
+        "efc_edge_N21": {
+          "name": "efc_edge_N21",
+          "shape": [
+            21,
+            21
+          ],
+          "seconds": 0.05,
+          "H0": {
+            "n_intervals": 441,
+            "n_finite": 440,
+            "n_essential": 1,
+            "n_positive": 0,
+            "total_persistence": 0.0,
+            "max_persistence": 0.0,
+            "longest": []
+          },
+          "H1": {
+            "n_intervals": 400,
+            "n_finite": 400,
+            "n_essential": 0,
+            "n_positive": 0,
+            "total_persistence": 0.0,
+            "max_persistence": 0.0,
+            "longest": []
+          },
+          "H2": {
+            "n_intervals": 0,
+            "n_finite": 0,
+            "n_essential": 0,
+            "n_positive": 0,
+            "total_persistence": 0.0,
+            "max_persistence": 0.0,
+            "longest": []
+          },
+          "betti_identity": {
+            "levels": 213,
+            "max_abs_diff": 0,
+            "n_levels_mismatched": 0,
+            "first_mismatch": null,
+            "beta1_max": 0,
+            "beta1_sum": 0
+          }
+        },
+        "efc_edge_N31": {
+          "name": "efc_edge_N31",
+          "shape": [
+            31,
+            31
+          ],
+          "seconds": 0.11,
+          "H0": {
+            "n_intervals": 961,
+            "n_finite": 960,
+            "n_essential": 1,
+            "n_positive": 0,
+            "total_persistence": 0.0,
+            "max_persistence": 0.0,
+            "longest": []
+          },
+          "H1": {
+            "n_intervals": 900,
+            "n_finite": 900,
+            "n_essential": 0,
+            "n_positive": 0,
+            "total_persistence": 0.0,
+            "max_persistence": 0.0,
+            "longest": []
+          },
+          "H2": {
+            "n_intervals": 0,
+            "n_finite": 0,
+            "n_essential": 0,
+            "n_positive": 0,
+            "total_persistence": 0.0,
+            "max_persistence": 0.0,
+            "longest": []
+          },
+          "betti_identity": {
+            "levels": 879,
+            "max_abs_diff": 0,
+            "n_levels_mismatched": 0,
+            "first_mismatch": null,
+            "beta1_max": 0,
+            "beta1_sum": 0
+          }
+        }
+      }
+    },
+    "H1.2_mechanism": {
+      "criterion": "longest_H1(white) < 0.10 < 0.25 < longest_H1(smooth)",
+      "verdict": "FAIL",
+      "longest_H1": {
+        "white": 0.4748173259606796,
+        "smooth": 0.39610610217382036,
+        "ring_positive_control": 0.5170502947307534
+      },
+      "n_positive_H1": {
+        "white": 436,
+        "smooth": 41,
+        "ring": 1
+      }
+    },
+    "H1.3_calibration": {
+      "criterion": "0.396 inside mean +/- 2sd AND the ensemble 5-95% band; mean in [0.30,0.48], sd in [0.02,0.10]",
+      "verdict": "PASS",
+      "n_seeds": 32,
+      "ensemble": {
+        "mean": 0.3553591642473231,
+        "sd": 0.06310145715848055,
+        "min": 0.2422459591141703,
+        "max": 0.48239433604036264,
+        "q05": 0.25197762315317024,
+        "q95": 0.43610662820605023,
+        "median": 0.36380434404930123
+      },
+      "phase1_value": 0.39610610217382036,
+      "inside_band": true,
+      "inside_2sd": true,
+      "mean_in_predicted_range": true,
+      "sd_in_predicted_range": true,
+      "all_longest": [
+        0.242246,
+        0.251637,
+        0.252256,
+        0.275751,
+        0.27742,
+        0.284624,
+        0.286011,
+        0.308678,
+        0.315661,
+        0.318632,
+        0.31968,
+        0.326142,
+        0.326758,
+        0.334421,
+        0.347619,
+        0.358883,
+        0.368726,
+        0.374183,
+        0.375789,
+        0.387665,
+        0.396565,
+        0.400739,
+        0.403026,
+        0.403688,
+        0.405231,
+        0.407081,
+        0.414022,
+        0.422845,
+        0.429875,
+        0.431461,
+        0.441785,
+        0.482394
+      ],
+      "note": "0.396 was known before this run: this calibrates the CONTROL SPECIFICATION, it is not a blind test of the value"
+    },
+    "H1.4_gudhi": {
+      "verdict": "IKKE KJORT",
+      "why": "gudhi finnes ikke paa denne verten; regnepoolen kan ikke ta nye jobber uten merge til main + 6 t karantene (ADR-132).",
+      "job": "reports/mcp01-tdl/pool_persistens.py (krever: gudhi)",
+      "consequence": "persistensresultatene er merket: egen implementasjon, verifisert mot uavhengig algoritme (H1.1), ikke mot gudhi"
+    },
+    "phase1_C2_C3_reeval": {
+      "C2_ring_positive": {
+        "old_criterion": "longest_H1 >= 0.5",
+        "old_verdict": "ACCEPT",
+        "measured": 0.5170502947307534
+      },
+      "C3_smooth_negative": {
+        "old_criterion": "longest_H1 <= 0.25",
+        "old_verdict": "REJECT",
+        "measured": 0.39610610217382036,
+        "new_criterion": "inside the 5-95% band of the smooth-field ensemble",
+        "new_verdict": "PASS",
+        "explanation": "a fixed 0.25 cut was never justified for a min-max-normalised Gaussian random field; the ensemble's own 5th percentile is 0.252, and the ensemble mean is 0.355"
+      }
+    }
+  },
+  "fields": {
+    "ring": {
+      "shape": [
+        64,
+        64
+      ],
+      "min": 0.0,
+      "max": 1.0
+    },
+    "smooth": {
+      "shape": [
+        64,
+        64
+      ],
+      "min": 0.0,
+      "max": 1.0
+    },
+    "white": {
+      "shape": [
+        64,
+        64
+      ],
+      "min": 0.0,
+      "max": 1.0
+    },
+    "efc_edge_N21": {
+      "shape": [
+        21,
+        21
+      ],
+      "min": 0.0,
+      "max": 1.0
+    },
+    "efc_edge_N31": {
+      "shape": [
+        31,
+        31
+      ],
+      "min": 0.0,
+      "max": 1.0
+    }
+  },
+  "seconds_total": 20.71
+}

@@ -5,6 +5,42 @@
   "period_days": 7,
   "changes": [
     {
+      "date": "2026-12-22",
+      "sha": "a5410e345fd5",
+      "summary": "𝒞_F: root files, source titles, the scalp result and script checks",
+      "categories": {
+        "ledger_data": 2
+      },
+      "id": "a5410e345fd5"
+    },
+    {
+      "date": "2026-12-22",
+      "sha": "df365849025d",
+      "summary": "chore(doi): rebuild the DOI registers from their generators",
+      "categories": {
+        "ledger_data": 5
+      },
+      "id": "df365849025d"
+    },
+    {
+      "date": "2026-12-22",
+      "sha": "29da5a57da0a",
+      "summary": "chore(atlas): rebuild EFC_Atlas.html with scripts/build_atlas.py",
+      "categories": {
+        "public_pages": 1
+      },
+      "id": "29da5a57da0a"
+    },
+    {
+      "date": "2026-12-11",
+      "sha": "554d0e0a4262",
+      "summary": "papers: resolve the EFC-R-SPARC case collision; C14 refuses new ones",
+      "categories": {
+        "papers": 4
+      },
+      "id": "554d0e0a4262"
+    },
+    {
       "date": "2026-11-16",
       "sha": "461662149e46",
       "summary": "fix(public): anchor model-comparison perturbation-sector derivation to its DOI (32037990)",
@@ -531,7 +567,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "461662149e46c2417483ff89959f98bd617f0e74",
+    "last_processed_sha": "29da5a57da0a2563b6ba34949a17e5a893a7b675",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }

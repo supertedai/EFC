@@ -361,20 +361,27 @@ class TestBroGatenKjoererISelv:
             f"There an engine can issue another nivaa than the atlas without "
             f"any CI job saying so — and the error is committed silently.")
 
+    def _watched(self) -> list[str]:
+        """The watched paths: the `WATCHED` env of the `changes` job (t_8a2df9c1)."""
+        tekst = self._workflow()["jobs"]["changes"]["env"]["WATCHED"]
+        return [ln.strip() for ln in tekst.splitlines() if ln.strip()]
+
     def test_motorfilene_trigget_jobben(self) -> None:
-        """Without `efc_inference/engine/**` in the path lists, a change that
+        """Without `efc_inference/engine/**` in the watched list, a change that
         only touches an engine runs NO verification — the gate does not see it."""
-        on = self._workflow()[True]
-        for hendelse in ("push", "pull_request"):
-            stier = on[hendelse]["paths"]
-            for sti in ("efc_inference/engine/**", self.BRO_GATE,
-                        self.KONVENSJON):
-                assert sti in stier, (
-                    f"`{sti}` is missing under {hendelse} — changes there do "
-                    f"not trigger the bridge gate")
+        stier = self._watched()
+        for sti in ("efc_inference/engine/**", self.BRO_GATE, self.KONVENSJON):
+            assert sti in stier, (
+                f"`{sti}` is not watched — changes there do not run the "
+                f"bridge gate")
 
     def test_push_og_pr_vokter_samme_filer(self) -> None:
+        """Since t_8a2df9c1 one list, `WATCHED`, decides for both events. A
+        path filter back on one event would make that window blind again —
+        and on pull_request it would also leave the required check pending."""
         on = self._workflow()[True]
-        assert on["push"]["paths"] == on["pull_request"]["paths"], (
-            "push and pull_request must guard the same files — otherwise the "
-            "gate is blind in one of the two windows")
+        for hendelse in ("push", "pull_request"):
+            blokk = on.get(hendelse) or {}
+            assert "paths" not in blokk and "paths-ignore" not in blokk, (
+                f"{hendelse} has a path filter again — the watched list is "
+                f"`WATCHED` in the changes job")

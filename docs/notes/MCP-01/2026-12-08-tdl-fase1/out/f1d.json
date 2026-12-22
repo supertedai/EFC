@@ -1,0 +1,59 @@
+{
+  "blocked_efc": {
+    "status": "BLOCKED",
+    "why": "no independent edge-flow realisations exist in the pinned repo: the only flows are derived from a deterministic potential solve, and there are no time series (f1b inventory)",
+    "what_would_unblock": ">=2 independent flow fields on the same or on held-out topologies from data or from distinct dynamical runs, with a frozen train/hold-out split"
+  },
+  "calibration": {
+    "rows": [
+      {
+        "alpha_circulation": 0.0,
+        "held_out_topologies": 5,
+        "mean_rel_error": {
+          "M0_gradient": 0.03294909409844784,
+          "M1_true_cell": 0.0326436674541121,
+          "M2_random_cell": 0.0326708170489929
+        },
+        "improvement_M1_vs_M0": 0.009269652252749585,
+        "improvement_M2_vs_M0": 0.008445666172899411,
+        "n_parameters": {
+          "M0": 35,
+          "M1": 36,
+          "M2": 36
+        }
+      },
+      {
+        "alpha_circulation": 0.5,
+        "held_out_topologies": 5,
+        "mean_rel_error": {
+          "M0_gradient": 0.10363106047571909,
+          "M1_true_cell": 0.027703752105615025,
+          "M2_random_cell": 0.10349174382245016
+        },
+        "improvement_M1_vs_M0": 0.7326694141848904,
+        "improvement_M2_vs_M0": 0.0013443522881015737,
+        "n_parameters": {
+          "M0": 35,
+          "M1": 36,
+          "M2": 36
+        }
+      }
+    ],
+    "D1_pure_gradient": {
+      "verdict": "ACCEPT",
+      "threshold": 0.1,
+      "measured": 0.009269652252749585
+    },
+    "D2_with_circulation": {
+      "verdict": "ACCEPT",
+      "threshold": 0.5,
+      "measured": 0.7326694141848904
+    },
+    "D3_budget": {
+      "verdict": "ACCEPT",
+      "note": "cellemodellen legger til noeyaktig \u00e9n parameter"
+    },
+    "note": "D1-D3 er instrumentkalibrering paa syntetiske data; de er ikke EFC-evidens og kan ikke brukes til aa paastaa noe om EFC"
+  },
+  "seconds_total": 0.0918436050415039
+}

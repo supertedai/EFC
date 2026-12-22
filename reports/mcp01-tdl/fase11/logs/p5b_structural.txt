@@ -1,0 +1,69 @@
+selected faces (from p5.json): [5390, 4440, 4420, 4460, 4740, 4760, 4720, 12402, 12401, 12403, 12417, 12418, 12416, 4840, 4860, 4820]
+source    a0   mode    K  faces_with_hidden_edge   max|C col| cols_exactly_0  hid&0 nohid&!0
+centred   2    edge    1                       0    0.000e+00              1      0      0
+centred   2    edge    4                       1    1.000e+00              3      0      0
+centred   2    edge   16                       9    1.000e+00              7      0      0
+centred   2    face    1                       0    0.000e+00              1      0      0
+centred   2    face    4                       0    0.000e+00              4      0      0
+centred   2    face   16                       5    1.000e+00             11      0      0
+centred   0.5  edge    1                       0    0.000e+00              1      0      0
+centred   0.5  edge    4                       1    1.000e+00              3      0      0
+centred   0.5  edge   16                      10    1.000e+00              6      0      0
+centred   0.5  face    1                       1    1.000e+00              0      0      0
+centred   0.5  face    4                       4    1.000e+00              0      0      0
+centred   0.5  face   16                      12    1.000e+00              4      0      0
+offcentre 2    edge    1                       0    0.000e+00              1      0      0
+offcentre 2    edge    4                       1    1.000e+00              3      0      0
+offcentre 2    edge   16                       7    1.000e+00              9      0      0
+offcentre 2    face    1                       0    0.000e+00              1      0      0
+offcentre 2    face    4                       1    1.000e+00              3      0      0
+offcentre 2    face   16                       6    1.000e+00             10      0      0
+offcentre 0.5  edge    1                       0    0.000e+00              1      0      0
+offcentre 0.5  edge    4                       0    0.000e+00              4      0      0
+offcentre 0.5  edge   16                       6    1.000e+00             10      0      0
+offcentre 0.5  face    1                       1    1.000e+00              0      0      0
+offcentre 0.5  face    4                       3    1.000e+00              1      0      0
+offcentre 0.5  face   16                      10    1.000e+00              6      0      0
+dipole    2    edge    1                       0    0.000e+00              1      0      0
+dipole    2    edge    4                       0    0.000e+00              4      0      0
+dipole    2    edge   16                      10    1.000e+00              6      0      0
+dipole    2    face    1                       1    1.000e+00              0      0      0
+dipole    2    face    4                       4    1.000e+00              0      0      0
+dipole    2    face   16                      10    1.000e+00              6      0      0
+dipole    0.5  edge    1                       1    1.000e+00              0      0      0
+dipole    0.5  edge    4                       2    1.000e+00              2      0      0
+dipole    0.5  edge   16                       9    1.000e+00              7      0      0
+dipole    0.5  face    1                       1    1.000e+00              0      0      0
+dipole    0.5  face    4                       2    1.000e+00              2      0      0
+dipole    0.5  face   16                       9    1.000e+00              7      0      0
+eight     2    edge    1                       0    0.000e+00              1      0      0
+eight     2    edge    4                       0    0.000e+00              4      0      0
+eight     2    edge   16                       9    1.000e+00              7      0      0
+eight     2    face    1                       1    1.000e+00              0      0      0
+eight     2    face    4                       2    1.000e+00              2      0      0
+eight     2    face   16                      10    1.000e+00              6      0      0
+eight     0.5  edge    1                       0    0.000e+00              1      0      0
+eight     0.5  edge    4                       1    1.000e+00              3      0      0
+eight     0.5  edge   16                       6    1.000e+00             10      0      0
+eight     0.5  face    1                       1    1.000e+00              0      0      0
+eight     0.5  face    4                       3    1.000e+00              1      0      0
+eight     0.5  face   16                      10    1.000e+00              6      0      0
+
+The identity the table shows: a selected face with no hidden edge
+contributes an exactly zero column to C = B1o^T Qo, so it cannot
+change the potential block and is zero on the held-out edges:
+the C_K and G predictions coincide exactly, per face.
+faces with no hidden edge but a NON-zero C column: 0
+faces with a hidden edge and an exactly zero C column (all four edges hidden): 0
+
+re-fit of the four a0 = 2 test realisations (checks the claim that
+the numbers in the report reproduce, and that K = 16 is not equal):
+source    mode    K                e_G              e_C_K           e_C_rand   e_C_K - e_G
+dipole    edge    1     0.095156902976     0.095156902976     0.095157375815      0.00e+00
+dipole    edge   16     0.095156902976     0.095188117452     0.095228948989      3.12e-05
+dipole    face    1     0.101867209509     0.102197739236     0.101867636432      3.31e-04
+dipole    face   16     0.101867209509     0.103022309324     0.102064377479      1.16e-03
+eight     edge    1     0.154454017404     0.154454017404     0.154455620965      0.00e+00
+eight     edge   16     0.154454017404     0.154498685792     0.155865057070      4.47e-05
+eight     face    1     0.160873195972     0.161040297098     0.160926482860      1.67e-04
+eight     face   16     0.160873195972     0.161692205677     0.161054482072      8.19e-04

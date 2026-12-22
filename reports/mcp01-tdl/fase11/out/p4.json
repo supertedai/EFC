@@ -1,0 +1,229 @@
+{
+  "prereg_sha256": "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f",
+  "repo_head": "e45c777cfc759842d39b662684e174b29e925ff9",
+  "paths": [
+    "pipelines",
+    "src",
+    "theory",
+    "efc_inference",
+    "docs/notes",
+    "reports/mcp05-discrete-gravity-robustness"
+  ],
+  "searches": [
+    {
+      "pattern": "d/dt",
+      "n_hits": 5,
+      "hits": [
+        "efc_inference/engine/efc_background.py:358:        \"\"\"The right-hand side. y = (a, E, rho_m, phi, u, lam, w), ' = d/dtau.\"\"\"",
+        "docs/notes/MCP-05/2026-12-06/B1B-STOV-FLRW-20261206.md:129:p_B   = p_A \u2212 (\u03bb\u0307q + \u03bb\u0393) = p_A \u2212 (1/a\u00b3) d/dt(a\u00b3\u03bbq)         (se \u00a74)",
+        "docs/notes/MCP-05/2026-12-06/B1B-STOV-FLRW-20261206.md:183:p_B \u2212 p_A = \u2212(\u03bb\u0307q + \u03bb\u0393\u0304) = \u2212(1/a\u00b3) d/dt(a\u00b3\u03bbq)                     (B5, B6)",
+        "docs/notes/MCP-05/2026-12-06/b1b_pilot_test.py:138:ok(\"B6  ... dvs. -(1/a^3) d/dt(a^3 lam q)  (bruker Gamma = qdot+3Hq)\",",
+        "docs/notes/MCP-05/2026-12-06/b1b_dust_flrw.py:179:print(\"# SKRANKE-PROPAGASJON (symbolsk kjederegel):  d/dt([N]) =? 0 mod EOM\")"
+      ],
+      "truncated": 0
+    },
+    {
+      "pattern": "\\\\partial_t",
+      "n_hits": 0,
+      "hits": [],
+      "truncated": 0
+    },
+    {
+      "pattern": "d\\\\Phi/dt",
+      "n_hits": 0,
+      "hits": [],
+      "truncated": 0
+    },
+    {
+      "pattern": "\\bPhi_?dot\\b",
+      "n_hits": 0,
+      "hits": [],
+      "truncated": 0
+    },
+    {
+      "pattern": "\\bphi_?dot\\b|\\bphi_?ddot\\b",
+      "n_hits": 33,
+      "hits": [
+        "efc_inference/engine/mu_kz.py:17:    eps_K      = K phi_dot a^2 Gamma' / (M_Pl^2 F k^2)         (26)",
+        "efc_inference/engine/mu_kz.py:18:    R          = K a^4 (Gamma')^2 phi_dot^2 / (M_Pl^2 F k^4)   (29)",
+        "efc_inference/engine/mu_kz.py:49:        phi_dot, lambda_dot : background derivatives",
+        "efc_inference/engine/mu_kz.py:99:    \"\"\"Eq. 26: eps_K = K phi_dot a^2 Gamma' / (M_Pl^2 F k^2).\"\"\"",
+        "efc_inference/engine/mu_kz.py:106:    \"\"\"Eq. 29: R = K a^4 (Gamma')^2 phi_dot^2 / (M_Pl^2 F k^4).\"\"\"",
+        "efc_inference/engine/mu_kz.py:151:        \"phi_dot_bar\",     # background phi_dot \u2014 INPUT",
+        "efc_inference/engine/efc_background.py:21:    3 M_Pl^2 F(phi) H^2 = rho_m + 1/2 K(rho) phi_dot^2 + V(phi)",
+        "efc_inference/engine/efc_background.py:22:                          + 3 M_Pl^2 H F_dot + lambda_dot phi_dot     (12)",
+        "efc_inference/engine/efc_background.py:23:    phi_ddot + 3 H phi_dot = Gamma(rho)                                (13)",
+        "efc_inference/engine/efc_background.py:111:#: \"paper_eq12\": the paper's printed form. Eq. (12) has only ``lambda_dot phi_dot``",
+        "efc_inference/engine/efc_background.py:117:#:     rho_lambda = lambda_dot phi_dot - 3 H lambda phi_dot,",
+        "efc_inference/engine/efc_background.py:118:#:     p_lambda   = lambda_dot phi_dot + lambda Gamma  (at eq. 13).",
+        "efc_inference/engine/efc_background.py:126:    \"max |F E^2 - [rho_m + K phi_dot^2/(6(1-x)) + V0 + sigma E alpha phi_dot \"",
+        "efc_inference/engine/efc_background.py:127:    \"+ lambda_dot phi_dot/3]| / E^2 along the solution; x = rho_m/omega_crit. \"",
+        "efc_inference/engine/efc_background.py:232:    phi_dot: np.ndarray        # d phi/d tau, tau = H0 t",
+        "efc_inference/engine/efc_background.py:247:        the LCDM limit: alpha = gamma0 = 0 AND phi_dot = lambda_dot = 0 at",
+        "efc_inference/engine/efc_background.py:276:            \"phi_dot_bar\": _at_z(self.phi_dot),",
+        "efc_inference/engine/efc_background.py:289:    State: (a, E, rho_m, phi, phi_dot, lambda, lambda_dot) in",
+        "efc_inference/engine/efc_background.py:319:        via the flow condition (13), phi_ddot + 3 H phi_dot = Gamma.",
+        "efc_inference/engine/efc_background.py:334:        F E^2 - sigma alpha phi_dot E - X = 0,",
+        "efc_inference/engine/efc_background.py:335:        X = rho_m + K phi_dot^2/6 + V0 + rho_lambda/3.",
+        "efc_inference/engine/efc_background.py:431:                \"(only lambda_dot phi_dot) or in the full eq. 6 form; \"",
+        "efc_inference/engine/efc_background.py:493:            out.phi_dot[valid] = Y[4]",
+        "efc_inference/engine/efc_background.py:505:            phi=nan.copy(), phi_dot=nan.copy(), lam=nan.copy(),",
+        "efc_inference/engine/efc_background.py:523:                \"it grows with k0, with phi_dot^2 and as 1/omega_crit, and \"",
+        "efc_inference/engine/efc_background.py:524:                \"is zero when phi_dot = 0. See the test \"",
+        "efc_inference/engine/efc_background.py:540:                          sol.phi_dot[ok], sol.lam_dot[ok])",
+        "efc_inference/engine/efc_background.py:636:            \"3 M_Pl^2 F(phi) H^2 = rho_m + K phi_dot^2/2 + V(phi) \"",
+        "efc_inference/engine/efc_background.py:637:            \"+ sigma 3 M_Pl^2 H F_dot + lambda_dot phi_dot (eq. 12); \"",
+        "efc_inference/engine/efc_background.py:638:            \"phi_ddot + 3 H phi_dot = Gamma(rho) (eq. 13); \"",
+        "efc_inference/engine/efc_background.py:692:                \"target\": \"H(z) and the background fields phi, phi_dot, \"",
+        "efc_inference/engine/efc_background.py:700:                    \"ODE system -> state (a, E, rho_m, phi, phi_dot, \"",
+        "efc_inference/engine/efc_background.py:740:                \"loop\": \"rho_m -> Gamma -> phi dynamics -> K phi_dot^2 and \""
+      ],
+      "truncated": 0
+    },
+    {
+      "pattern": "time[- ]dependent",
+      "n_hits": 1,
+      "hits": [
+        "efc_inference/engine/immunologi.py:37:        return {\"id\":\"homo.immunologi\",\"synlighet\":self.SYNLIGHET,\"phase\":\"regime_engine\",\"regime\":{\"name\":\"The immune system\",\"regimes\":[\"usensibilisert\",\"primaerrespons\",\"sekundaerrespons\",\"toleranse\"],\"validity\":\"days >= 0; activation requires antigen above threshold and context; the exposure type selects primary/secondary; tolerance is explicit\",\"law_form\":\"clonal expansion and a time-dependent antibody titre\"},\"measure\":{\"target\":\"antibody titre\",\"measurer\":\"ELISA\",\"instrument\":\"immunological analysis\"},\"emergence\":{\"loop\":\"antigen -> activation -> response -> memory\"},\"lagdeling\":{\"fysiologi\":{\"status\":\"akademia\",\"kilde\":\"Janeway; Matzinger\"},\"analogi\":{\"status\":\"paradigme\",\"kilde\":\"EFC: threshold-governed buffer\"}}}"
+      ],
+      "truncated": 0
+    },
+    {
+      "pattern": "wave equation",
+      "n_hits": 0,
+      "hits": [],
+      "truncated": 0
+    },
+    {
+      "pattern": "relaxation",
+      "n_hits": 8,
+      "hits": [
+        "efc_inference/engine/hjerte_syklus.py:59:                \"law_form\": \"filling -> isovolumetric contraction -> ejection -> isovolumetric relaxation\"},",
+        "reports/mcp05-discrete-gravity-robustness/s4_convergence.py:4:Paper protocol (section 5): \"solved iteratively via damped nonlinear relaxation",
+        "reports/mcp05-discrete-gravity-robustness/s4_convergence.py:6:(damped Picard, relaxation 0.3, absolute change threshold) and asks what the",
+        "reports/mcp05-discrete-gravity-robustness/s4b_p_convergence.py:6:solver style, relaxation 0.3) stopped after a fixed number of iterations.",
+        "reports/mcp05-discrete-gravity-robustness/REPORT.md:25:| 4 | Were the reported numbers converged? | **Yes, this is not where the error is.** At the paper's own criterion `\u2016\u0394\u03a6\u2016\u221e < 1e-4` the emulated solver (damped Picard, relaxation 0.3) stops after 21\u201322 iterations at a *relative equation residual* of `6.4e-8 \u2026 6.9e-7`, and `C` equals the fully converged value to 4 decimals. Only a stop after \u2264 4 iterations moves `C` by 2\u20137 %. |",
+        "reports/mcp05-discrete-gravity-robustness/REPORT.md:248:`h\u00b7\u03a3rhs/(4\u03c0GM) = 1.000000`. Any relaxation of that system drifts (the potential",
+        "reports/mcp05-discrete-gravity-robustness/REPORT.md:261:Paper protocol emulated: damped Picard from a linear start, relaxation 0.3,",
+        "reports/mcp05-discrete-gravity-robustness/REPORT.md:285:(`\"method\": \"damped nonlinear relaxation\"`, `\"convergence_criterion\": \"||\u0394\u03a6||_\u221e < 1e-4\"`)."
+      ],
+      "truncated": 0
+    },
+    {
+      "pattern": "\\bretard",
+      "n_hits": 1,
+      "hits": [
+        "pipelines/efc/grav_bridge/docs/PHASE_1_RESULT.md:142:- **Time-shift:** regime-dependent retarding of growth, asymmetric around z \u2248 1 (which matches the asymmetry already observed in VariantI f\u03c38 profile)."
+      ],
+      "truncated": 0
+    },
+    {
+      "pattern": "time[_ ]series|timeseries",
+      "n_hits": 41,
+      "hits": [
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:14:  python run_hcp_pipeline.py --connectome-dir ./connectomes --fmri-dir ./timeseries",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:177:def load_timeseries_hcp(hcp_dir, subject_id):",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:179:    Load parcellated resting-state fMRI time series.",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:185:    # Check for pre-parcellated time series",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:187:        f'{subject_id}_timeseries.npy',",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:188:        f'{subject_id}/timeseries.npy',",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:189:        f'timeseries/{subject_id}.npy',",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:216:    \"\"\"Load pre-computed connectome and time series from directories.\"\"\"",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:239:def process_subject(W, timeseries, subject_id, use_std_proxy=False):",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:247:    timeseries : ndarray (T, N) or None",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:248:        BOLD time series per parcel. If None, uses degree-based proxy.",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:266:    if timeseries is not None:",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:267:        T_len = timeseries.shape[0] if timeseries.ndim == 2 else timeseries.shape[1]",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:268:        n_ts = timeseries.shape[1] if timeseries.ndim == 2 else timeseries.shape[0]",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:271:        if timeseries.ndim == 2 and timeseries.shape[0] < timeseries.shape[1]:",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:272:            timeseries = timeseries.T",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:274:        entropy = np.zeros(min(n_regions, timeseries.shape[1]))",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:279:                entropy[i] = np.std(timeseries[:, i])",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:283:                entropy[i] = multiscale_entropy(timeseries[:, i])",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:307:        'has_fmri': timeseries is not None,",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:347:                        help='Directory with parcellated time series (*.npy)')",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:409:            print(\"    --connectome-dir ./connectomes --fmri-dir ./timeseries\")",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:418:        print(\"  --connectome-dir ./connectomes --fmri-dir ./timeseries\")",
+        "pipelines/efc/hcp_bridge_b1/run_hcp_pipeline.py:476:            ts = load_timeseries_hcp(args.hcp_dir, sid)",
+        "pipelines/efc/hcp_bridge_b1/literature_connectome.py:179:def generate_bold_timeseries(W, T=1200, TR=0.72, seed=None):",
+        "pipelines/efc/hcp_bridge_b1/literature_connectome.py:181:    Generate synthetic BOLD-like time series using a simple neural mass model.",
+        "pipelines/efc/hcp_bridge_b1/literature_connectome.py:187:    This produces time series where hub nodes (high degree) have:",
+        "pipelines/efc/hcp_bridge_b1/literature_connectome.py:203:    timeseries : ndarray (T, N)",
+        "pipelines/efc/hcp_bridge_b1/literature_connectome.py:204:        Simulated BOLD time series.",
+        "pipelines/efc/hcp_bridge_b1/literature_connectome.py:288:                        help='Also generate synthetic BOLD time series')",
+        "pipelines/efc/hcp_bridge_b1/literature_connectome.py:295:        (out / 'timeseries').mkdir(exist_ok=True)",
+        "pipelines/efc/hcp_bridge_b1/literature_connectome.py:311:            bold = generate_bold_timeseries(W, seed=42 + i)",
+        "pipelines/efc/hcp_bridge_b1/literature_connectome.py:312:            np.save(str(out / 'timeseries' / f'{sid}.npy'), bold)",
+        "pipelines/efc/hcp_bridge_b1/README.md:60:    \u251c\u2500 Step 3: Extract BOLD time series per parcel",
+        "pipelines/README.md:147:3. Extract BOLD time series per parcel (MMP1.0 atlas)",
+        "efc_inference/engine/victron.py:2:Victron charge engine \u2014 CC->CV knee location in battery charge time series.",
+        "efc_inference/engine/victron.py:37:Data contract: the engine takes time series INJECTED via params \u2014 it",
+        "efc_inference/engine/victron.py:56:    \"\"\"Locate the CC->CV charge-regime knee in a V/I time series.\"\"\"",
+        "efc_inference/engine/victron.py:231:                \"measurer\": \"VictronChargeEngine (injectable time series)\",",
+        "efc_inference/engine/victron.py:232:                \"instrument\": \"V/I time series \u2014 the engine never reads live data itself\","
+      ],
+      "truncated": 1
+    },
+    {
+      "pattern": "trajectory",
+      "n_hits": 8,
+      "hits": [
+        "efc_inference/engine/samfunn.py:61:        \"\"\"The SIR trajectory as FRACTIONS of N (s + i + r = 1 at all",
+        "efc_inference/engine/samfunn.py:65:        qualitative trajectory of the form (this is a form model, not a",
+        "efc_inference/engine/samfunn.py:113:            \"The trajectory is integrated with Euler on a fine grid \u2014 a \"",
+        "efc_inference/engine/samfunn.py:153:                \"target\": \"R0, outbreak status, the epidemic trajectory\",",
+        "efc_inference/engine/samfunn.py:159:                    \"the SIR trajectory -> the shape of the curve\",",
+        "efc_inference/engine/samfunn.py:162:                \"compression\": \"(beta, gamma) -> (R0, status, trajectory)\",",
+        "efc_inference/engine/romvaer.py:139:                \"target\": \"expected Kp, storm level, discharge trajectory\",",
+        "efc_inference/engine/romvaer.py:168:                \"properties\": [\"Kp\", \"G level\", \"discharge trajectory\"],"
+      ],
+      "truncated": 0
+    }
+  ],
+  "documented_candidates": {
+    "efc_background": {
+      "path": "efc_inference/engine/efc_background.py",
+      "sha256": "98e78b8cd35fac45314c302c4ff292dc5468718c82534e7a3c79bf9f08434bf0",
+      "lines_mentioning_phi_dot": [
+        "3 M_Pl^2 F(phi) H^2 = rho_m + 1/2 K(rho) phi_dot^2 + V(phi)",
+        "+ 3 M_Pl^2 H F_dot + lambda_dot phi_dot     (12)",
+        "phi_ddot + 3 H phi_dot = Gamma(rho)                                (13)",
+        "\"phi_dot0\": 0.0,",
+        "#: \"paper_eq12\": the paper's printed form. Eq. (12) has only ``lambda_dot phi_dot``",
+        "#:     rho_lambda = lambda_dot phi_dot - 3 H lambda phi_dot,",
+        "#:     p_lambda   = lambda_dot phi_dot + lambda Gamma  (at eq. 13).",
+        "\"max |F E^2 - [rho_m + K phi_dot^2/(6(1-x)) + V0 + sigma E alpha phi_dot \"",
+        "\"+ lambda_dot phi_dot/3]| / E^2 along the solution; x = rho_m/omega_crit. \"",
+        "V0 = F(phi0) - Omega_m - K(0) phi_dot0^2/6",
+        "- sigma alpha phi_dot0 - rho_lambda0/3",
+        "kin = p[\"k0\"] * p[\"phi_dot0\"] ** 2 / (6.0 * (1.0 - x0))"
+      ],
+      "homogeneous": true,
+      "what_it_is": "eq. (13) of DOI 10.6084/m9.figshare.31876324, phi_ddot + 3 H phi_dot = Gamma(rho): a background Klein-Gordon equation with one degree of freedom, integrated in z"
+    }
+  },
+  "lattice_evolution_hits": [
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/reconciliation/04-CONFIG-AUDIT.md:34:| Picard | damping `0.3`, tol `1e-4`, `max_iter 500` | identical | pinned: `kernel/solver.py:45-48`; arm: `controlled_matrix.py:208-210` |",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py:209:def solve_field(lat: Lattice, rho: np.ndarray, boundary: np.ndarray, G_eff: float,",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py:213:    \"\"\"Solve div(mu grad Phi) = 4 pi G rho on the graph by damped Picard.",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py:498:    sol = solve_field(lat, rho, boundary, G_eff, a0, mode, max_iter=max_iter,",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/reconciliation/01-EQUATIONS.md:22:| iteration | damped Picard (damping 0.3), `\u2016\u0394\u03a6\u2016\u221e/\u2016\u03a6\u2016\u221e < 1e-4`, init = same-BC linear Poisson | identical |",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/reconciliation/tests/test_lifecycle.py:139:    \"\"\"Incremental evidence/heartbeat: one flushed line per Picard iteration.\"\"\"",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/reconciliation/tests/test_controlled_matrix.py:120:    sol = cm.solve_field(lat, rho, bnd, G, a0, \"face\", max_iter=500, tol=1e-4,",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/reconciliation/REPORT.md:125:| iteration | damped Picard 0.3, `\u2016\u0394\u03a6\u2016\u221e/\u2016\u03a6\u2016\u221e < 1e-4`, linear-Poisson init | identical |",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/reconciliation/REPORT.md:408:All 12 cells: 13\u201314 Picard iterations, `final_change` 6.5e-5\u20269.6e-5 (below `tol=1e-4`),",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/reconciliation/00-PROTOCOL-FROZEN.md:69:| Picard damping | 0.3 | |",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/reconciliation/00-PROTOCOL-FROZEN.md:70:| Picard tol | 1e-4 (relative \u221e-norm of \u0394\u03a6) | |",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/reconciliation/00-PROTOCOL-FROZEN.md:83:**Iteration.** Initial guess = same-BC linear Poisson solve; Picard with damping",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/reconciliation/00-PROTOCOL-FROZEN.md:152:Budget: Picard `tol = 1e-4` relative on \u03a6 bounds the propagated relative error on",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/kernel/solver.py:5:Nonlinear: AQUAL via Picard iteration on weighted Laplacian",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/kernel/solver.py:65:    \"\"\"Solve continuum-form AQUAL on a cubic mesh by Picard iteration.",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/kernel/solver.py:105:    # Picard iteration",
+    "/opt/agent-work/EFC/.worktrees/tdl-fase11/pipelines/efc/native_v2_graph/kernel/aqual.py:7:Discretized on graph via weighted Laplacian with Picard iteration."
+  ],
+  "verdict": {
+    "grid_flux_time_series": "BLOKKERT",
+    "why": "the only documented dynamical law in the inspected corpus is the homogeneous background eq. (13); with phi homogeneous grad(phi)=0 and the edge flux j = mu grad(Phi) is identically zero, so it cannot generate a flux time series on the lattice. The mapping between the action's phi and the native_v2_graph solver's Phi is not shown (UNMAPPED).",
+    "not_claimed": "this is a measurement of absence in the inspected files, not a claim that no such law exists anywhere"
+  }
+}

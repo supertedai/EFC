@@ -1,0 +1,162 @@
+{
+ "argv": [
+  "--nmax",
+  "41",
+  "--nmin",
+  "41",
+  "--a0",
+  "2.0"
+ ],
+ "bestilt_av": "morten",
+ "exit": 0,
+ "feil": "",
+ "id": "ff0ee38c6190",
+ "jobb": "tdl11_fluks",
+ "param": {
+  "nmax": 41,
+  "nmin": 41
+ },
+ "plattform": "arm64 Darwin 25.5.0",
+ "proveniens": {
+  "efc_commit": "b256f9d414dd32dcacd57d514720af63ca0afd9c",
+  "efc_repo": "supertedai/EFC",
+  "godkjent_tid": 1796829300,
+  "kode_blob_sha1": {
+   "pipelines/efc/native_v2_graph/kernel/__init__.py": "cba0f41e979510e7871d18b04dd3d18685c7d8e9",
+   "pipelines/efc/native_v2_graph/kernel/aqual.py": "6b2fb88dc36bf1e7f626996eef20308f7e7ac210",
+   "pipelines/efc/native_v2_graph/kernel/observables.py": "2db0e1d62dcb36933f6a63aaea914dda2977863b",
+   "pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py": "3f64a430f08182b653db643b68a5392c8f1af107",
+   "pipelines/efc/native_v2_graph/reconciliation/harness/lifecycle.py": "afe04c9f98288849d9813a4230ca2f99e4297143",
+   "regnepool/manifest.json": "0f2f75f4a66bb517c4df2641033ec9012e102953",
+   "reports/mcp01-tdl/fase11/lib_chain.py": "24c9e28c53be58baaeea05678d84f4a29de996eb",
+   "reports/mcp01-tdl/fase11/lib_flux.py": "40cfd06e5d531b2187fdb4a4c11477013b13d6bf",
+   "reports/mcp01-tdl/fase11/lib_tdl.py": "8976d3cf6fdae7af3c25ed9350ed2e2b17a361ba",
+   "reports/mcp01-tdl/pool_fluks.py": "857beb90fd63dbb588dd1f92533d6d915443dd6d"
+  },
+  "main_venter": false,
+  "min_alder_s": 21600,
+  "paa_main": true,
+  "repo": "supertedai/EFC",
+  "selvplan_versjon": "0b7b6b4dd5e54cae"
+ },
+ "regnenode": "mini14",
+ "repo": "supertedai/EFC",
+ "resultat": {
+  "a0": 2.0,
+  "job": "tdl11_fluks",
+  "ns": [
+   41
+  ],
+  "prereg_sha256": "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f",
+  "rows": [
+   {
+    "N": 41,
+    "coexact_euclidean": 0.00024662863485136466,
+    "coexact_metric_1_over_w": 0.00031253719778723266,
+    "converged": true,
+    "div_j_over_max_j": 0.3971052299593047,
+    "floor_flux_l2_fraction": 0.0,
+    "h": 0.5,
+    "iterations": 13,
+    "j_sha256": "2408a6300b53037f23dd8476606235c044ae2bf87a60ebcb0416ae9c37ec0cab",
+    "mode": "edge",
+    "seconds": 379.6,
+    "source": "centred"
+   },
+   {
+    "N": 41,
+    "coexact_euclidean": 0.001250045774108699,
+    "coexact_metric_1_over_w": 0.002147163323617418,
+    "converged": true,
+    "div_j_over_max_j": 0.3944125602248353,
+    "floor_flux_l2_fraction": 0.0,
+    "h": 0.5,
+    "iterations": 13,
+    "j_sha256": "d2c58dd6e3b3ff3dae8b46122092a5b16bcd45a60c8f808a2ae8f35cff610d18",
+    "mode": "face",
+    "seconds": 378.2,
+    "source": "centred"
+   },
+   {
+    "N": 41,
+    "coexact_euclidean": 0.0019433863106776972,
+    "coexact_metric_1_over_w": 0.0029235783187300246,
+    "converged": true,
+    "div_j_over_max_j": 0.19833677341363484,
+    "floor_flux_l2_fraction": 0.0,
+    "h": 0.5,
+    "iterations": 13,
+    "j_sha256": "9f8285822cf43b5342e6ee4ba35f2331d23f19c60b4c7eb78017af0134c37fde",
+    "mode": "edge",
+    "seconds": 378.3,
+    "source": "dipole"
+   },
+   {
+    "N": 41,
+    "coexact_euclidean": 0.0023414362422728985,
+    "coexact_metric_1_over_w": 0.003650523646887893,
+    "converged": true,
+    "div_j_over_max_j": 0.19691533699143768,
+    "floor_flux_l2_fraction": 0.0,
+    "h": 0.5,
+    "iterations": 13,
+    "j_sha256": "0835587b5ac3e4a7f79e6cb0f8f4ec740078cee4c90f667b2181e4ae216d8d11",
+    "mode": "face",
+    "seconds": 378.2,
+    "source": "dipole"
+   }
+  ],
+  "seconds_total": 1514.3,
+  "tests": {
+   "P3a_centred_edge": {
+    "criterion": "PREREG §3 P3a: f(N) monotone decreasing and p in [0.5, 3.0]",
+    "exponent_p": 3.889625727934571,
+    "f_by_N": [
+     0.00024662863485136466
+    ],
+    "fit_r2": 1.0,
+    "monotone_decreasing": true,
+    "verdict": "FAIL"
+   },
+   "P3a_centred_face": {
+    "criterion": "PREREG §3 P3a: f(N) monotone decreasing and p in [0.5, 3.0]",
+    "exponent_p": 3.129713909539989,
+    "f_by_N": [
+     0.001250045774108699
+    ],
+    "fit_r2": -7.888609052210117e+269,
+    "monotone_decreasing": true,
+    "verdict": "FAIL"
+   },
+   "P3b_dipole_edge": {
+    "criterion": "PREREG §3 P3b: |f(31)-f(21)|/f(21) < 0.30",
+    "verdict": "IKKE EVALUERBAR",
+    "why": "the pre-registered criterion is defined on N = 21 and N = 31; the ladder is [41]"
+   },
+   "P3b_dipole_face": {
+    "criterion": "PREREG §3 P3b: |f(31)-f(21)|/f(21) < 0.30",
+    "verdict": "IKKE EVALUERBAR",
+    "why": "the pre-registered criterion is defined on N = 21 and N = 31; the ladder is [41]"
+   },
+   "P3c_face_gt_edge": {
+    "criterion": "PREREG §3 P3c: f_face > f_edge at the same N and source",
+    "rows": {
+     "centred_N41": {
+      "edge": 0.00024662863485136466,
+      "face": 0.001250045774108699,
+      "face_gt_edge": true
+     },
+     "dipole_N41": {
+      "edge": 0.0019433863106776972,
+      "face": 0.0023414362422728985,
+      "face_gt_edge": true
+     }
+    },
+    "verdict": "PASS"
+   }
+  }
+ },
+ "resultat_sha256": "06c483d152c62ebae71625214485afe6158bb1f2030be2071cb67f80b2f7c873",
+ "sekunder": 1518.1,
+ "slag": "pool"
+}

@@ -147,5 +147,5 @@ def test_falsifiseringsbetingelsen_er_dekket_ikke_bare_mulig():
                     .get("ikke_falsifiserbar_grunn"))]
     assert not uten, (
         f"{len(uten)} of {len(noder)} node(s) have not taken a position: {uten[:8]}")
-    assert len(noder) - len(uten) == 126, (
-        f"coverage must be 126 of 126 (the atlas grew from 113 on 2026-09-19; all 13 new nodes answered), is {len(noder) - len(uten)}")
+    assert len(noder) - len(uten) == 125, (  # 2026-11-17: kosmos.stjerner pruned (d5a94e95)
+        f"coverage must be 125 of 125 (the atlas grew from 113 on 2026-09-19; all 13 new nodes answered), is {len(noder) - len(uten)}")

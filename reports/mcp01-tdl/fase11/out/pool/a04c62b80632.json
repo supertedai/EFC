@@ -1,0 +1,134 @@
+{
+ "argv": [
+  "--nmax",
+  "51",
+  "--nmin",
+  "51",
+  "--a0",
+  "2.0"
+ ],
+ "bestilt_av": "morten",
+ "exit": 0,
+ "feil": "",
+ "id": "a04c62b80632",
+ "jobb": "tdl11_fluks51",
+ "param": {},
+ "plattform": "x86_64 Linux 7.0.0-27-generic",
+ "proveniens": {
+  "efc_commit": "8372b03a1db9eb64faea897db540be18b3308f56",
+  "efc_repo": "supertedai/EFC",
+  "godkjent_tid": 1796865301,
+  "kode_blob_sha1": {
+   "pipelines/efc/native_v2_graph/kernel/__init__.py": "cba0f41e979510e7871d18b04dd3d18685c7d8e9",
+   "pipelines/efc/native_v2_graph/kernel/aqual.py": "6b2fb88dc36bf1e7f626996eef20308f7e7ac210",
+   "pipelines/efc/native_v2_graph/kernel/observables.py": "2db0e1d62dcb36933f6a63aaea914dda2977863b",
+   "pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py": "3f64a430f08182b653db643b68a5392c8f1af107",
+   "pipelines/efc/native_v2_graph/reconciliation/harness/lifecycle.py": "afe04c9f98288849d9813a4230ca2f99e4297143",
+   "regnepool/manifest.json": "102436ead361298ec29d705a85e9752c24094582",
+   "reports/mcp01-tdl/fase11/lib_chain.py": "24c9e28c53be58baaeea05678d84f4a29de996eb",
+   "reports/mcp01-tdl/fase11/lib_flux.py": "40cfd06e5d531b2187fdb4a4c11477013b13d6bf",
+   "reports/mcp01-tdl/fase11/lib_tdl.py": "8976d3cf6fdae7af3c25ed9350ed2e2b17a361ba",
+   "reports/mcp01-tdl/pool_fluks.py": "70046cecbe8b05098360e1bc9510a67941fb0062"
+  },
+  "main_venter": false,
+  "min_alder_s": 21600,
+  "paa_main": true,
+  "repo": "supertedai/EFC",
+  "selvplan_versjon": "963499917370b403"
+ },
+ "regnenode": "cpu11",
+ "repo": "supertedai/EFC",
+ "resultat": {
+  "a0": 2.0,
+  "avbrutt": true,
+  "avbrutt_ved": {
+   "N": 51,
+   "mode": "face",
+   "seconds": 6300.2,
+   "source": "dipole"
+  },
+  "budsjett_s": 6300.0,
+  "job": "tdl11_fluks",
+  "ns": [
+   51
+  ],
+  "ns_completed": [],
+  "prereg_sha256": "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f",
+  "row_errors": [],
+  "rows": [
+   {
+    "N": 51,
+    "coexact_euclidean": 0.00021000062214104886,
+    "coexact_metric_1_over_w": 0.00027176245939020127,
+    "converged": true,
+    "div_j_over_max_j": 0.20242642102796612,
+    "floor_flux_l2_fraction": 0.0,
+    "h": 0.4,
+    "iterations": 13,
+    "j_sha256": "30fd8bff0735d38f7e778fc9f87e4028889900b757b57fc4b64b9c1c5b36fddf",
+    "mode": "edge",
+    "seconds": 1595.4,
+    "source": "centred"
+   },
+   {
+    "N": 51,
+    "coexact_euclidean": 0.001089704941075964,
+    "coexact_metric_1_over_w": 0.0018992079307159626,
+    "converged": true,
+    "div_j_over_max_j": 0.20158875915766258,
+    "floor_flux_l2_fraction": 0.0,
+    "h": 0.4,
+    "iterations": 13,
+    "j_sha256": "c91780849389078cdc45ee7545e918289d6c1403e0c2229485bba939deb7e346",
+    "mode": "face",
+    "seconds": 1626.0,
+    "source": "centred"
+   },
+   {
+    "N": 51,
+    "coexact_euclidean": 0.001576883590683087,
+    "coexact_metric_1_over_w": 0.0024624295803771235,
+    "converged": true,
+    "div_j_over_max_j": 0.10114660018453821,
+    "floor_flux_l2_fraction": 0.0,
+    "h": 0.4,
+    "iterations": 13,
+    "j_sha256": "2820db3748ddfb2148ec17b9b082af1cb47f04d8ad2766e98387ffa6a84e48d9",
+    "mode": "edge",
+    "seconds": 1593.2,
+    "source": "dipole"
+   }
+  ],
+  "seconds_total": 6300.2,
+  "tests": {
+   "P3a_centred_edge": {
+    "criterion": "PREREG §3 P3a: f(N) monotone decreasing and p in [0.5, 3.0]",
+    "verdict": "IKKE EVALUERBAR",
+    "why": "needs at least two resolutions; completed: []"
+   },
+   "P3a_centred_face": {
+    "criterion": "PREREG §3 P3a: f(N) monotone decreasing and p in [0.5, 3.0]",
+    "verdict": "IKKE EVALUERBAR",
+    "why": "needs at least two resolutions; completed: []"
+   },
+   "P3b_dipole_edge": {
+    "criterion": "PREREG §3 P3b: |f(31)-f(21)|/f(21) < 0.30",
+    "verdict": "IKKE EVALUERBAR",
+    "why": "the pre-registered criterion is defined on N = 21 and N = 31; completed resolutions are []"
+   },
+   "P3b_dipole_face": {
+    "criterion": "PREREG §3 P3b: |f(31)-f(21)|/f(21) < 0.30",
+    "verdict": "IKKE EVALUERBAR",
+    "why": "the pre-registered criterion is defined on N = 21 and N = 31; completed resolutions are []"
+   },
+   "P3c_face_gt_edge": {
+    "criterion": "PREREG §3 P3c: f_face > f_edge at the same N and source",
+    "rows": {},
+    "verdict": "IKKE EVALUERBAR"
+   }
+  }
+ },
+ "resultat_sha256": "4e51a0f9431d766439cfb53075359a994f0cf8fe9205468191f9e32634c8ced0",
+ "sekunder": 6303.2,
+ "slag": "pool"
+}

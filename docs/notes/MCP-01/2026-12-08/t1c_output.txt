@@ -1,0 +1,30 @@
+T1c — q0-robusthet (diagonalen skal vaere k+n=m uansett q0 med alle q>0)
+  m=2 q0_standard    q0=['1/4', '1/4', '1/2']
+     foerste forskjell per grad: {0: None, 1: 1, 2: 0}  (ventet: grad k -> n = m-k = 2-k)
+     D3-brudd=0  q foerst=2 (ventet 2)  Phi foerst=1 (ventet 1)  -> OK
+  m=2 q0_lik_1/3     q0=['1/3', '1/3', '1/3']
+     foerste forskjell per grad: {0: None, 1: 1, 2: 0}  (ventet: grad k -> n = m-k = 2-k)
+     D3-brudd=0  q foerst=2 (ventet 2)  Phi foerst=1 (ventet 1)  -> OK
+  m=2 q0_asym        q0=['2/7', '3/14', '1/2']
+     foerste forskjell per grad: {0: None, 1: 1, 2: 0}  (ventet: grad k -> n = m-k = 2-k)
+     D3-brudd=0  q foerst=2 (ventet 2)  Phi foerst=1 (ventet 1)  -> OK
+  m=3 q0_standard    q0=['1/6', '1/6', '1/6', '1/2']
+     foerste forskjell per grad: {0: None, 1: 2, 2: 1, 3: 0}  (ventet: grad k -> n = m-k = 3-k)
+     D3-brudd=0  q foerst=3 (ventet 3)  Phi foerst=2 (ventet 2)  -> OK
+  m=3 q0_lik_1/3     q0=['1/4', '1/4', '1/4', '1/4']
+     foerste forskjell per grad: {0: None, 1: 2, 2: 1, 3: 0}  (ventet: grad k -> n = m-k = 3-k)
+     D3-brudd=0  q foerst=3 (ventet 3)  Phi foerst=2 (ventet 2)  -> OK
+  m=3 q0_asym        q0=['16/69', '1/6', '10/69', '21/46']
+     foerste forskjell per grad: {0: None, 1: 2, 2: 1, 3: 0}  (ventet: grad k -> n = m-k = 3-k)
+     D3-brudd=0  q foerst=3 (ventet 3)  Phi foerst=2 (ventet 2)  -> OK
+  m=4 q0_standard    q0=['1/8', '1/8', '1/8', '1/8', '1/2']
+     foerste forskjell per grad: {0: None, 1: 3, 2: 2, 3: 1, 4: 0}  (ventet: grad k -> n = m-k = 4-k)
+     D3-brudd=0  q foerst=4 (ventet 4)  Phi foerst=3 (ventet 3)  -> OK
+  m=4 q0_lik_1/3     q0=['1/5', '1/5', '1/5', '1/5', '1/5']
+     foerste forskjell per grad: {0: None, 1: 3, 2: 2, 3: 1, 4: 0}  (ventet: grad k -> n = m-k = 4-k)
+     D3-brudd=0  q foerst=4 (ventet 4)  Phi foerst=3 (ventet 3)  -> OK
+  m=4 q0_asym        q0=['216/1073', '150/1073', '128/1073', '117/1073', '462/1073']
+     foerste forskjell per grad: {0: None, 1: 3, 2: 2, 3: 1, 4: 0}  (ventet: grad k -> n = m-k = 4-k)
+     D3-brudd=0  q foerst=4 (ventet 4)  Phi foerst=3 (ventet 3)  -> OK
+
+SAMLET T1c: OK

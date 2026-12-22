@@ -17,11 +17,11 @@ Rules the pool enforces, so you do not have to remember them:
   here with type and limits; an `argv` element is either a literal or exactly
   one `{parameter}`.
 - The script runs with the repo root as working directory, no secrets in the
-  environment, and at most `tidsavbrudd_s` seconds (cap 6600).
+  environment, and at most `tidsavbrudd_s` seconds (cap 14400, 4 h; 6600 until 2026-12-11).
 - The result is the tail of stdout plus one `RESULTAT_JSON {...}` line.
   The line is written by Python's `json`, so a `NaN` in a result stays a bare
   `NaN`: the pool reads it, but a strict JSON reader (jq, `JSON.parse`) does
-  not. Three MCP-05 stages (s3b, s6d, s6c) have such values.
+  not. Six MCP-05 stages (s3b, s6d, s6c, s8, s8b, s8c) have such values.
 
 Order a job from either Hermes door:
 

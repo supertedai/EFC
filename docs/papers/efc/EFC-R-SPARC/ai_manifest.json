@@ -8,7 +8,7 @@
   "license": "CC-BY-4.0",
   "package_type": "ai-friendly-paper",
   "schema_version": "1.0",
-  "generated": "2026-07-26",
+  "generated": "2026-12-11",
   "track": "Spor 1 — Galactic/Cosmological",
   "regimes": [],
   "primary_pdf": "EFC-R-SPARC.pdf",
@@ -22,7 +22,7 @@
     },
     {
       "path": "EFC-R-SPARC.jsonld",
-      "bytes": 659
+      "bytes": 881
     },
     {
       "path": "EFC-R-SPARC.pdf",
@@ -43,10 +43,6 @@
     {
       "path": "data/parameters.json",
       "bytes": 3273
-    },
-    {
-      "path": "efc-r-sparc.jsonld",
-      "bytes": 663
     },
     {
       "path": "examples/demo_efc_r_sparc.py",
@@ -73,6 +69,6 @@
       "bytes": 7685
     }
   ],
-  "n_files": 15,
+  "n_files": 14,
   "n_pdfs": 1
 }

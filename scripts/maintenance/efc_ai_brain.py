@@ -1094,6 +1094,13 @@ def write_enriched_package(dirpath, idx):
     doi = idx.get("doi", "")
     pub_date = idx.get("date", date.today().isoformat())
     short_id = idx.get("id", "")
+    # Write into an existing JSON-LD whose name differs only in case, never
+    # beside it: on Linux a second file would be a case-only collision
+    # (kanban t_e505c64c, efc_verify C14).
+    for _n in sorted(os.listdir(dirpath)):
+        if _n.lower() == f"{short_id}.jsonld".lower():
+            short_id = _n[:-len(".jsonld")]
+            break
 
     # index.json
     with open(os.path.join(dirpath, "index.json"), "w") as f:

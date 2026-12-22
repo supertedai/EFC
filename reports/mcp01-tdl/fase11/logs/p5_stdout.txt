@@ -1,0 +1,13 @@
+packed 16 realisations in 2.9s
+selected faces: [5390, 4440, 4420, 4460, 4740, 4760, 4720, 12402, 12401, 12403, 12417, 12418, 12416, 4840, 4860, 4820]
+{
+  "D1_null_arm": "PASS",
+  "D3_budget": "PASS",
+  "D4_transfer_positive": {
+    "criterion": "delta_learned_minus_random > 0.05 on test would mean the cells carry transferable information",
+    "triggered": false
+  },
+  "C_all": "IKKE EN BUDSJETTARM",
+  "D2_instrument": "PASS"
+}
+seconds 275.87

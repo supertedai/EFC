@@ -1,0 +1,79 @@
+{
+  "prereg_sha256": "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f",
+  "registered": false,
+  "purpose": "post-hoc mechanism test for the P3a face-mode failure: is the plateau a boundary-geometry effect?",
+  "sphere_radius": 15.0,
+  "rows": [
+    {
+      "N": 15,
+      "h": 1.4285714285714286,
+      "mode": "edge",
+      "coexact_euclidean": 0.0009608966158777266,
+      "converged": true,
+      "seconds": 0.8
+    },
+    {
+      "N": 15,
+      "h": 1.4285714285714286,
+      "mode": "face",
+      "coexact_euclidean": 0.0012359464069683357,
+      "converged": true,
+      "seconds": 0.9
+    },
+    {
+      "N": 21,
+      "h": 1.0,
+      "mode": "edge",
+      "coexact_euclidean": 0.00038696304807583903,
+      "converged": true,
+      "seconds": 6.6
+    },
+    {
+      "N": 21,
+      "h": 1.0,
+      "mode": "face",
+      "coexact_euclidean": 0.0016591444067214356,
+      "converged": true,
+      "seconds": 7.1
+    },
+    {
+      "N": 31,
+      "h": 0.6666666666666666,
+      "mode": "edge",
+      "coexact_euclidean": 0.0004934504846212384,
+      "converged": true,
+      "seconds": 97.0
+    },
+    {
+      "N": 31,
+      "h": 0.6666666666666666,
+      "mode": "face",
+      "coexact_euclidean": 0.001870269210709985,
+      "converged": true,
+      "seconds": 103.6
+    }
+  ],
+  "fits": {
+    "edge": {
+      "f_by_N": [
+        0.0009608966158777266,
+        0.00038696304807583903,
+        0.0004934504846212384
+      ],
+      "monotone_decreasing": false,
+      "exponent_p": 0.8410167833968739,
+      "fit_r2": 0.4638182219620588
+    },
+    "face": {
+      "f_by_N": [
+        0.0012359464069683357,
+        0.0016591444067214356,
+        0.001870269210709985
+      ],
+      "monotone_decreasing": false,
+      "exponent_p": -0.5379034160149544,
+      "fit_r2": 0.9258633086065946
+    }
+  },
+  "seconds_total": 216.0
+}
