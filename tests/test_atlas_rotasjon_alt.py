@@ -44,7 +44,7 @@ def dekning() -> dict:
 
 def test_hver_akse_kan_roteres(atlas: dict) -> None:
     """En akse som tilbys skal svare — og svare like mange."""
-    assert len(atlas["noder"]) == 126
+    assert len(atlas["noder"]) == 125  # 2026-11-17: kosmos.stjerner pruned (d5a94e95)
     dode = []
     for sti, (antall, _) in sorted(atlas_lesing.akser(atlas).items()):
         try:
@@ -103,7 +103,8 @@ def test_hvert_domene_kan_roteres(atlas: dict, dekning: dict) -> None:
 def test_alle_domener_er_provd(atlas: dict, dekning: dict) -> None:
     """Forutsetningen: dekningsfilen skal dekke hvert domene atlaset kjenner."""
     dom = set(dekning["domener"])
-    assert len(dom) == 39, f"forventet 39 domener, fant {len(dom)}"
+    # 2026-11-17: kosmos.exoplanet (26eaf248) and kosmos.stjerner (d5a94e95) removed
+    assert len(dom) == 37, f"forventet 37 domener, fant {len(dom)}"
     kjente = {n.get("buss_domene") for n in atlas["noder"]} - {None}
     udekket = kjente - dom
     assert not udekket, (

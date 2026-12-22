@@ -127,14 +127,14 @@ def test_hver_node_har_tatt_stilling_til_falsifiserbarhet(nodes: list[dict]) -> 
     kan = [n["id"] for n in nodes if n.get("ville_falsifisere")]
     skylder = [n["id"] for n in nodes if n.get("falsifiserbarhet")]
     maa = [n["id"] for n in nodes if _grunn(n)]
-    assert len(nodes) == 126, f"the atlas changed size: {len(nodes)}"
+    assert len(nodes) == 125, f"the atlas changed size: {len(nodes)}"  # 2026-11-17: kosmos.stjerner pruned (d5a94e95)
     assert len(kan) == 31, (
         f"falsifiable: {len(kan)} — expected 31 (27 public + 4 "
         f"internal). If the number fell, a node lost its falsifier")
     assert len(skylder) == 4, (
         f"with a falsifiability status: {len(skylder)} — expected 4")
-    assert len(maa) == 91, (
-        f"with a written reason: {len(maa)} — expected 91. If the number fell, "
+    assert len(maa) == 90, (  # 2026-11-17: kosmos.stjerner pruned (d5a94e95)
+        f"with a written reason: {len(maa)} — expected 90. If the number fell, "
         f"a node has been given a falsifier; someone must have decided that")
     assert len(kan) + len(skylder) + len(maa) == len(nodes), (
         "at least one node has answered twice — see test_atlas_motsigelse.py")
@@ -179,8 +179,8 @@ def test_grunnen_er_en_deklarert_klasse(nodes: list[dict]) -> None:
         sett[nok] = t
 
     klasse = sorted(len(ids) for ids in tekster.values() if len(ids) > 1)
-    assert klasse == [27, 63], (
-        f"the classes changed: {klasse} - expected [27, 63]. A node moved "
+    assert klasse == [27, 62], (  # 2026-11-17: kosmos.stjerner pruned (d5a94e95)
+        f"the classes changed: {klasse} - expected [27, 62]. A node moved "
         f"between classes; that is a decision someone must make")
 
 def test_grunnen_navngir_ikke_feltet_den_erstatter(nodes: list[dict]) -> None:

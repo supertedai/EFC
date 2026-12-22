@@ -47,7 +47,7 @@ BASELINE_MOTORER_TOTALT = 32
 BASELINE_MOTORER_NAADD = 17
 BASELINE_EMNER_NAADD = 34
 BASELINE_DOMENER_NAADD = 12
-BASELINE_EMNER_TOTALT = 118
+BASELINE_EMNER_TOTALT = 115  # 2026-11-17: bus re-measured (c74c6d37)
 
 
 @pytest.fixture(scope="module")
@@ -402,7 +402,7 @@ class TestFalsifiserbarhetsSkillet:
         e = d["epistemisk"]
         assert "maaler_eller_observert" in e, "the instrument nodes are not named"
         n, t_ = e["maaler_eller_observert"]
-        assert n == t_ == 85, f"expected 80/80, got {n}/{t_}"
+        assert n == t_ == 84, f"expected 84/84, got {n}/{t_}"  # 2026-11-17: kosmos.stjerner pruned (d5a94e95)
 
 
 class TestMotornavnetErEntydig:
