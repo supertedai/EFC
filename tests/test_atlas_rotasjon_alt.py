@@ -44,7 +44,7 @@ def dekning() -> dict:
 
 def test_hver_akse_kan_roteres(atlas: dict) -> None:
     """En akse som tilbys skal svare — og svare like mange."""
-    assert len(atlas["noder"]) == 125  # 2026-11-17: kosmos.stjerner pruned (d5a94e95)
+    assert len(atlas["noder"]) == 127  # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
     dode = []
     for sti, (antall, _) in sorted(atlas_lesing.akser(atlas).items()):
         try:

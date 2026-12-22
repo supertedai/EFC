@@ -1,6 +1,6 @@
 # Atlas index
 
-> 115 published nodes · 52 without a group yet (20 observations, 18 regime nodes, 10 with an engine, 4 other) · 7 without evidence · 25 open questions
+> 117 published nodes · 54 without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other) · 8 without evidence · 25 open questions
 
 Each row is generated from the same bank as the atlas.
 
@@ -242,7 +242,11 @@ Each row is generated from the same bank as the atlas.
 - **EE · efc.efc_background_engine** — H(z) and the background fields phi, phi_dot, rho_m, lambda_dot
   perspective=paradigm · engine=efc_background · bus=not specified · S-axis=not measured · questions=0 · group=none (engine)
 - **LS · efc.lag_s** — the structure that the energy-flow field holds up
-  perspective=paradigm · engine=rotation · bus=not specified · S-axis=regime S>0 · sector S · clarity C(S) at S>0: structural… · questions=0 · group=none (regime)
+  perspective=paradigm · engine=not specified · bus=not specified · S-axis=regime S>0 · sector S · clarity C(S) at S>0: structural… · questions=0 · group=none (regime)
+- **SR · efc.lag_s_rotation** — the rotation curve V(R) of a galaxy, given its baryons
+  perspective=paradigm · engine=not specified · bus=no bus route measured for this node… · S-axis=sector S · clarity C(S) is not estimated by this form — it… · questions=0 · group=none (regime)
+- **SE · efc.lag_s_equilibrium** — whether rho(1 - S) is spatially constant in a structure
+  perspective=paradigm · engine=not specified · bus=no bus route measured for this node… · S-axis=sector S · clarity C(S) inside one static structure; the… · questions=0 · group=none (regime)
 - **LD · efc.lag_d** — the energy-flow field J_mu and its divergence
   perspective=paradigm · engine=efc_background · bus=not specified · S-axis=regime S>0 · sector D · clarity C(S) at S>0: dynamic clarity… · questions=0 · group=none (regime)
 - **C0 · efc.lag_c0** — the entropy field S and its boundaries
@@ -300,6 +304,8 @@ Each row is generated from the same bank as the atlas.
 - kosmos.asteroider — kosmos.asteroider
 - efc.efc_background_engine — efc.efc_background_engine
 - efc.lag_s — efc.lag_s
+- efc.lag_s_rotation — efc.lag_s_rotation
+- efc.lag_s_equilibrium — efc.lag_s_equilibrium
 - efc.lag_d — efc.lag_d
 - efc.lag_c0 — efc.lag_c0
 

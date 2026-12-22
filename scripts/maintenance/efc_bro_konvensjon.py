@@ -269,10 +269,6 @@ MOTOR_DELT: dict[str, tuple[str, str]] = {
     "h2o.droplet": (
         "efc.water_phase_engine",
         "phase node under h2o.triple_point; inherits the boundaries"),
-    "efc.lag_s": (
-        "efc.rotation_engine",
-        "the structure layer (halos, rotation curves) — the rotation engine "
-        "computes it"),
     "efc.lag_d": (
         "efc.efc_background_engine",
         "the dynamics layer (expansion, g+) — the background engine computes it"),

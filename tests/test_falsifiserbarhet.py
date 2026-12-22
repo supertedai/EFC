@@ -133,7 +133,7 @@ class TestFalsifiserbarhet:
         avventer = [n for n in _offentlige()
                     if (n.get("falsifiserbarhet") or {}).get("status")
                     in ("terskel_ikke_fastsatt", "stub")]
-        assert len(avventer) == 4, f"expected 4 without a fixed threshold, got {len(avventer)}"
+        assert len(avventer) == 5, f"expected 5 without a fixed threshold, got {len(avventer)}"  # 2026-12-22: + efc.lag_s_equilibrium (t_5e121999)
         for n in avventer:
             assert "ville_falsifisere" not in n, (
                 f"{n['id']} lacks a threshold BUT has a falsifier")
@@ -151,14 +151,14 @@ class TestFalsifiserbarhet:
         avventer = sum(1 for n in off
                        if (n.get("falsifiserbarhet") or {}).get("status")
                        in ("stub", "terskel_ikke_fastsatt"))
-        assert len(off) == 115, f"the public set changed: {len(off)}"  # 2026-11-17: kosmos.stjerner pruned (d5a94e95)
-        assert kan == 27, (
-            f"can be felled: {kan} — expected 27. 19 was wrong: 2 stubs and 6 "
+        assert len(off) == 117, f"the public set changed: {len(off)}"  # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
+        assert kan == 28, (
+            f"can be felled: {kan} — expected 28 (27 before the EFC-S split; + efc.lag_s_rotation). 19 was wrong: 2 stubs and 6 "
             f"framework nodes without a fixed threshold could not be felled")
-        assert avventer == 4, (
-            f"waiting: {avventer} — expected 4 (2 stubs + 2 without a fixed "
+        assert avventer == 5, (
+            f"waiting: {avventer} — expected 5 (2 stubs + 3 without a fixed "
             f"threshold). Five nodes got a criterion written and are thus FIXED; "
             f"the two categories are disjoint.")
-        assert kan + avventer == 31, (
+        assert kan + avventer == 33, (
             f"{kan} + {avventer} = {kan + avventer}, but there are 28 EFC nodes "
             f"among the public ones")

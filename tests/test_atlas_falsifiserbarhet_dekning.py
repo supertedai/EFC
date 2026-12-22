@@ -42,7 +42,7 @@ def test_alle_noder_har_falsifiserbarhetsavgjoerelse(noder: list[dict]) -> None:
         or bool(((n.get("stipulasjoner") or {}).get("ikke_falsifiserbar_grunn") or "").strip())
     ]
     uten = [n["id"] for n in noder if n not in avgjort]
-    assert len(avgjort) == len(noder) == 125, (  # 2026-11-17: kosmos.stjerner pruned (d5a94e95)
+    assert len(avgjort) == len(noder) == 127, (  # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
         f"{len(avgjort)}/{len(noder)} noder har falsifiserbarhetsavgjoerelse; "
         f"mangler: {uten[:8]}"
     )

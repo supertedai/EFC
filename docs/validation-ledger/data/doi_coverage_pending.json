@@ -1,7 +1,7 @@
 {
  "name": "EFC DOI atlas-ingest backlog (atlas scope, missing from atlas)",
  "schema": "efc-doi-coverage-pending/1",
- "input_digest": "311d8f197db6c41ab080a8518f8e03f0e63ae1847dbd2aeb3d810bcc9b25dc21",
+ "input_digest": "c14cda76ed80d0626d90bd1558626d774b37159a9246d76341a710ca4fa9eebe",
  "count": 59,
  "disposition": "semantic_mapping",
  "note": "Every atlas-scope (empirical) DOI that does not appear as a literal Figshare URL in the atlas union. Node mapping is semantic and is not auto-applied here. Each entry is pre-computed with DOI, title, categories and repo dirs so the mapping step only needs to approve a node link.",

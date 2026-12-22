@@ -84,6 +84,7 @@ KODER = {
     "kosmos.asteroider": "KA",
     "efc.efc_background_engine": "EE",
     "efc.lag_s": "LS",
+    "efc.lag_s_rotation": "SR", "efc.lag_s_equilibrium": "SE",
     "efc.lag_d": "LD",
     "efc.lag_c0": "C0",
     # Root and self-reference
@@ -190,6 +191,8 @@ PLASSERING = {
     "efc.lag_c0": ("ghost", 8),
     "efc.lag_d": ("ghost", 8),
     "efc.lag_s": ("ghost", 8),
+    "efc.lag_s_rotation": ("ghost", 8),
+    "efc.lag_s_equilibrium": ("ghost", 8),
     "efc.solar_flare_engine": ("ghost", 8),
     "h2o.droplet": ("ghost", 8),
     "h2o.gas": ("ghost", 8),

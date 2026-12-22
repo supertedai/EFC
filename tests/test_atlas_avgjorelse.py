@@ -127,12 +127,12 @@ def test_hver_node_har_tatt_stilling_til_falsifiserbarhet(nodes: list[dict]) -> 
     kan = [n["id"] for n in nodes if n.get("ville_falsifisere")]
     skylder = [n["id"] for n in nodes if n.get("falsifiserbarhet")]
     maa = [n["id"] for n in nodes if _grunn(n)]
-    assert len(nodes) == 125, f"the atlas changed size: {len(nodes)}"  # 2026-11-17: kosmos.stjerner pruned (d5a94e95)
-    assert len(kan) == 31, (
-        f"falsifiable: {len(kan)} — expected 31 (27 public + 4 "
+    assert len(nodes) == 127, f"the atlas changed size: {len(nodes)}"  # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
+    assert len(kan) == 32, (  # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
+        f"falsifiable: {len(kan)} — expected 32 (28 public + 4 "
         f"internal). If the number fell, a node lost its falsifier")
-    assert len(skylder) == 4, (
-        f"with a falsifiability status: {len(skylder)} — expected 4")
+    assert len(skylder) == 5, (  # 2026-12-22: + efc.lag_s_equilibrium (t_5e121999)
+        f"with a falsifiability status: {len(skylder)} — expected 5")
     assert len(maa) == 90, (  # 2026-11-17: kosmos.stjerner pruned (d5a94e95)
         f"with a written reason: {len(maa)} — expected 90. If the number fell, "
         f"a node has been given a falsifier; someone must have decided that")

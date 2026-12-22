@@ -392,8 +392,9 @@ class TestFalsifiserbarhetsSkillet:
         e = d["epistemisk"]
         assert "kan_felles" in e, "the distinction is missing"
         n, t_ = e["kan_felles"]
-        assert t_ == 31, f"the denominator must be the 31 EFC nodes, got {t_}"
-        assert n == 27, (
+        # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
+        assert t_ == 33, f"the denominator must be the 33 EFC nodes, got {t_}"
+        assert n == 28, (
             f"can be falsified: {n} of {t_} — expected 19 (9 pending, "
             f"48 measuring)")
 
