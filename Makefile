@@ -15,7 +15,17 @@ PYTHON ?= python3
 install:
 	uv sync --frozen --extra verify
 
-check:
+# The atlas generator is the build step for docs/efc-atlas/ (data.mjs,
+# INDEKS.md, SYSTEM.md, atlas.html). Measured 2026-12-22 (t_582d0728): it had
+# stopped on a code for a node removed from the bank (kosmos.stjerner, removed
+# 2026-11-17) and stayed broken for five weeks while `make check` was green,
+# because nothing here ran it. Run it, then require that the committed
+# surfaces equal what it builds.
+atlas-check:
+	$(PYTHON) scripts/maintenance/efc_atlas_generator.py
+	git diff --exit-code --stat -- docs/efc-atlas/
+
+check: atlas-check
 	$(PYTHON) scripts/maintenance/statement_graph_check.py
 	$(PYTHON) scripts/maintenance/validate_activity_log.py
 	$(PYTHON) scripts/maintenance/validate_risk_register.py
