@@ -6,13 +6,30 @@ Measured 2026-12-22 (t_582d0728): `efc_atlas_generator.py` stopped on
 whole time, because nothing in it ran the generator, and no CI job did
 either. These tests bind the two places the build now runs, so removing
 either one turns this file red instead of silently reopening the hole.
+
+Hardened 2026-12-22 (t_1f8ae492), after review of #770:
+* the comparison is `git status --porcelain`, not `git diff`, and it is run
+  here against a real git repository, so a deleted, added or changed surface
+  is shown to turn it red — not just asserted from the recipe text;
+* the CI step is read as YAML, so a step that is skipped (`if:`) or whose
+  failure is swallowed (`continue-on-error:`) is red, where a text match
+  would have passed it.
 """
 from __future__ import annotations
 
+import os
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
+import pytest
+import yaml
+
 ROT = Path(__file__).resolve().parents[1]
+WORKFLOW = ROT / ".github" / "workflows" / "efc-schema.yml"
+GENERERT = "docs/efc-atlas/"
+UTLOESERE = ("scripts/maintenance/efc_atlas_generator.py", "docs/efc-atlas/**")
 
 
 def _maal(tekst: str, navn: str) -> tuple[str, list[str]]:
@@ -31,15 +48,112 @@ def test_make_check_kjoerer_atlasbygget():
     _, oppskrift = _maal(tekst, "atlas-check")
     assert any("efc_atlas_generator.py" in ln for ln in oppskrift), (
         "atlas-check does not run the generator")
-    assert any(ln.startswith("git diff --exit-code") and "docs/efc-atlas/" in ln
+    assert any("git status --porcelain" in ln and GENERERT in ln
                for ln in oppskrift), (
-        "atlas-check does not compare the committed surfaces with the build")
+        "atlas-check does not compare the generated directory with "
+        "`git status --porcelain` — `git diff` misses deleted and new files")
 
 
-def test_ci_kjoerer_atlasbygget():
-    wf = (ROT / ".github" / "workflows" / "efc-schema.yml").read_text(encoding="utf-8")
-    assert re.search(r"^\s+run: make atlas-check\b", wf, re.M), (
-        "efc-schema.yml does not run `make atlas-check`")
-    for sti in ("scripts/maintenance/efc_atlas_generator.py", "docs/efc-atlas/**"):
-        assert wf.count(f'- "{sti}"') == 2, (
-            f"{sti} must trigger the job on both push and pull_request")
+# --- the comparison, measured against a real repository ----------------------
+
+def _git(cwd: Path, *args: str) -> None:
+    subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True,
+                   env={"GIT_CONFIG_GLOBAL": "/dev/null", "GIT_CONFIG_NOSYSTEM": "1",
+                        "HOME": str(cwd), "PATH": os.environ.get("PATH", "/usr/bin:/bin")})
+
+
+@pytest.fixture
+def lite_repo(tmp_path: Path) -> Path:
+    """A git repository with this Makefile and one committed surface.
+
+    `PYTHON=true` replaces the generator with a no-op, so what is measured is
+    only the comparison step: does it see what the generator left behind?
+    """
+    if not shutil.which("make"):
+        pytest.skip("make is not installed")
+    shutil.copy(ROT / "Makefile", tmp_path / "Makefile")
+    flate = tmp_path / GENERERT / "atlas" / "data.mjs"
+    flate.parent.mkdir(parents=True)
+    flate.write_text("export const X = 1;\n", encoding="utf-8")
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "-c", "user.name=t", "-c", "user.email=t@t",
+         "-c", "commit.gpgsign=false", "commit", "-qm", "base")
+    return tmp_path
+
+
+def _atlas_check(repo: Path) -> int:
+    return subprocess.run(["make", "-s", "atlas-check", "PYTHON=true"], cwd=repo,
+                          capture_output=True, text=True).returncode
+
+
+def test_sammenligningen_er_groenn_paa_et_rent_tre(lite_repo: Path):
+    assert _atlas_check(lite_repo) == 0, (
+        "the comparison is red on a clean tree — then red means nothing")
+
+
+@pytest.mark.parametrize("endring", ["endret", "slettet", "ny", "ny_i_ny_mappe"])
+def test_sammenligningen_ser_hver_endring(lite_repo: Path, endring: str):
+    flate = lite_repo / GENERERT / "atlas" / "data.mjs"
+    if endring == "endret":
+        flate.write_text("export const X = 2;\n", encoding="utf-8")
+    elif endring == "slettet":
+        flate.unlink()
+    elif endring == "ny":
+        (lite_repo / GENERERT / "INDEKS.md").write_text("new\n", encoding="utf-8")
+    else:
+        ny = lite_repo / GENERERT / "ny" / "side.html"
+        ny.parent.mkdir()
+        ny.write_text("<html></html>\n", encoding="utf-8")
+    assert _atlas_check(lite_repo) != 0, (
+        f"a {endring} surface leaves atlas-check green")
+
+
+# --- the CI step, read as YAML -------------------------------------------------
+
+def _workflow() -> dict:
+    data = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    # PyYAML reads the bare key `on` as the boolean True.
+    if "on" not in data and True in data:
+        data["on"] = data.pop(True)
+    return data
+
+
+def _atlassteg(wf: dict) -> list[tuple[str, dict, dict]]:
+    treff = []
+    for jobbnavn, jobb in (wf.get("jobs") or {}).items():
+        for steg in jobb.get("steps") or []:
+            if "make atlas-check" in str(steg.get("run", "")):
+                treff.append((jobbnavn, jobb, steg))
+    return treff
+
+
+def _slaar_av(verdi) -> bool:
+    """`continue-on-error` that is anything but absent or literally false."""
+    return verdi is not None and verdi is not False and str(verdi).lower() != "false"
+
+
+def test_ci_kjoerer_atlasbygget_og_feilen_teller():
+    wf = _workflow()
+    treff = _atlassteg(wf)
+    assert len(treff) == 1, (
+        f"expected exactly one CI step running `make atlas-check`, found {len(treff)}")
+    jobbnavn, jobb, steg = treff[0]
+    assert re.fullmatch(r"make atlas-check(\s+PYTHON=\S+)?", steg["run"].strip()), (
+        f"the step must run atlas-check and nothing that can mask its exit "
+        f"code (`|| true`, `; true`): {steg['run']!r}")
+    for navn, blokk in (("step", steg), (f"job {jobbnavn}", jobb)):
+        assert "if" not in blokk, (
+            f"the {navn} carries `if: {blokk['if']}` — the gate can be skipped")
+        assert not _slaar_av(blokk.get("continue-on-error")), (
+            f"the {navn} carries continue-on-error — a red gate would pass")
+
+
+def test_ci_utloeses_av_generatoren_og_flatene():
+    paa = _workflow()["on"]
+    for hendelse in ("push", "pull_request"):
+        blokk = paa.get(hendelse) or {}
+        assert "paths-ignore" not in blokk, f"{hendelse} uses paths-ignore"
+        stier = blokk.get("paths") or []
+        for sti in UTLOESERE:
+            assert sti in stier, f"{sti} does not trigger the job on {hendelse}"

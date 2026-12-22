@@ -21,9 +21,16 @@ install:
 # 2026-11-17) and stayed broken for five weeks while `make check` was green,
 # because nothing here ran it. Run it, then require that the committed
 # surfaces equal what it builds.
+#
+# `git status --porcelain`, not `git diff`: diff sees only changes to TRACKED
+# files, so a surface deleted from git and recreated by the generator (or a
+# new file it starts writing) left the diff empty and the gate green.
+# Porcelain also lists untracked and deleted paths (t_1f8ae492). It covers the
+# whole generated directory, so a stray untracked file there turns it red too;
+# on CI the checkout is clean.
 atlas-check:
 	$(PYTHON) scripts/maintenance/efc_atlas_generator.py
-	git diff --exit-code --stat -- docs/efc-atlas/
+	test -z "$$(git status --porcelain --untracked-files=all -- docs/efc-atlas/)" || { echo "atlas-check: the committed surfaces are not what the generator builds:"; git status --porcelain --untracked-files=all -- docs/efc-atlas/; exit 1; }
 
 check: atlas-check
 	$(PYTHON) scripts/maintenance/statement_graph_check.py
