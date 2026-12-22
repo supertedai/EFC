@@ -6,7 +6,7 @@ _Question status: **25 open · 0 resolved**._
 
 ## One paragraph
 
-Energy-Flow Cosmology: an entropic, structural atlas of the universe — from grid microphysics to society's energy flow. 115 nodes, 19 engine nodes. The NATS bus: 37 domains, measured 2026-11-17 by unknown (scripts/atlas_volum.py) — read by measurement code, and no schedule runs that measurement (0 of 21 workflow files). 52 of the 115 without a group yet (20 observations, 18 regime nodes, 10 with an engine, 4 other).
+Energy-Flow Cosmology: an entropic, structural atlas of the universe — from grid microphysics to society's energy flow. 117 nodes, 19 engine nodes. The NATS bus: 37 domains, measured 2026-11-17 by unknown (scripts/atlas_volum.py) — read by measurement code, and no schedule runs that measurement (0 of 21 workflow files). 54 of the 117 without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other).
 
 ## Decisions locked
 
@@ -28,8 +28,8 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 5. **Structures — H2O and chemistry** — Chapter 5 of 9 — a few structures at a time. _(adds efc-water-phase-engine, kjemi-periodesystemet)_
 6. **Society — energy flow** — Chapter 6 of 9 — a few structures at a time. _(adds efc-oekonomi-engine, efc-samfunn-engine, efc-enerflyt-engine, verden-arbeid, verden-demografi, verden-finans, verden-geopolitikk, verden-handel, verden-helse, verden-infrastruktur, verden-kommunikasjon, verden-lov, verden-militaer, verden-politikk, verden-sikkerhet, verden-teknologi, verden-transport, verden-utdanning, verden-klima-gdelt, verden-klima-worldbank, verden-miljo-mikrobiom, verden-miljo-gdelt, verden-oekonomi-worldbank, verden-oekonomi-imf, verden-oekonomi-gdelt, verden-klima-isbre)_
 7. **Epistemics** — Chapter 7 of 9 — a few structures at a time.
-8. **No group yet** — Chapter 8 of 9 — a few structures at a time. _(adds h2o-solid, h2o-liquid, h2o-gas, h2o-supercritical, h2o-triple-point, lys-sol, h2o-droplet, optikk-dispersjon, regnbue, regnbue-observator, efc-l1, efc-l2, efc-l3, obs-bao, obs-cmb-tt, obs-cmb-lensing, obs-bbn, obs-fsigma8, obs-s8, obs-eg, obs-isw, obs-ksz, obs-cluster-mass, obs-cluster-hmf, obs-rar, obs-bullet, obs-satellites, obs-jwst-ems, obs-gw-ct, obs-pta-gwb, obs-h0-tension, obs-w0wa, obs-cc, homo-fluxus, homo-homeostase-buffer, homo-feber-regime, homo-aksjonspotensial, homo-hjerte-syklus, homo-genregulering, homo-cellesyklus, homo-metabolisme, efc-solar-flare-engine, efc-jordskjelv-engine, homo-immunologi, homo-sovn-vaaken, homo-okologi, homo-evolusjon, kosmos-asteroider, efc-efc-background-engine, efc-lag-s, efc-lag-d, efc-lag-c0)_
-9. **The whole atlas** — Everything at once — 115 nodes, 52 of them without a group yet (20 observations, 18 regime nodes, 10 with an engine, 4 other), 79 relations.
+8. **No group yet** — Chapter 8 of 9 — a few structures at a time. _(adds h2o-solid, h2o-liquid, h2o-gas, h2o-supercritical, h2o-triple-point, lys-sol, h2o-droplet, optikk-dispersjon, regnbue, regnbue-observator, efc-l1, efc-l2, efc-l3, obs-bao, obs-cmb-tt, obs-cmb-lensing, obs-bbn, obs-fsigma8, obs-s8, obs-eg, obs-isw, obs-ksz, obs-cluster-mass, obs-cluster-hmf, obs-rar, obs-bullet, obs-satellites, obs-jwst-ems, obs-gw-ct, obs-pta-gwb, obs-h0-tension, obs-w0wa, obs-cc, homo-fluxus, homo-homeostase-buffer, homo-feber-regime, homo-aksjonspotensial, homo-hjerte-syklus, homo-genregulering, homo-cellesyklus, homo-metabolisme, efc-solar-flare-engine, efc-jordskjelv-engine, homo-immunologi, homo-sovn-vaaken, homo-okologi, homo-evolusjon, kosmos-asteroider, efc-efc-background-engine, efc-lag-s, efc-lag-s-rotation, efc-lag-s-equilibrium, efc-lag-d, efc-lag-c0)_
+9. **The whole atlas** — Everything at once — 117 nodes, 54 of them without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other), 79 relations.
 
 ## Structures
 
@@ -1715,6 +1715,34 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — hypotese / proxy / minoritet
 3. **Social mechanism** — our frame — replaces dark matter, which is a MINORITY position against LCDM
 
+#### SR · efc.lag_s_rotation _(not switched on)_
+
+**In one line.** the rotation curve V(R) of a galaxy, given its baryons · perspective: paradigm
+
+**What it does.** reports/sparc-rar/pool_nfw.py (efc_v), with k and g_dagger fitted by… — proxy chain: baryons -> g_bar = V_bar^2 / R -> g_bar -> mu = (1 + g_dagger/g_bar)^k -> V = V_bar…
+
+**How it's built.** Buffer role: the two shared parameters k and g_dagger: fitted once on training galaxies and… Epistemic: hypotese / proxy / minoritet. S-axis: sector S · clarity C(S) is not estimated by this form — it carries no S · EBE claim validity = f(S, L, proxy-chain).
+
+**Steps in execution.**
+
+1. **Perspective** — paradigm
+2. **Epistemics** — hypotese / proxy / minoritet
+3. **Social mechanism** — our frame — a screening law on the baryons, in the MOND/RAR family, set against the NFW halo that LCDM fits to the same…
+
+#### SE · efc.lag_s_equilibrium _(not switched on)_
+
+**In one line.** whether rho(1 - S) is spatially constant in a structure · perspective: paradigm
+
+**What it does.** none — analytic constraint; no engine evaluates it over profiles — proxy chain: rho(r) and S(r) -> E_f(r) = rho (1 - S) -> grad E_f
+
+**How it's built.** Buffer role: E0: the constant the structure holds, set per structure. Epistemic: hypotese / ingen / ingen. S-axis: sector S · clarity C(S) inside one static structure; the constraint does not fix the value of S, and the sign of the radial profile is open… · EBE claim validity = f(S, L, proxy-chain).
+
+**Steps in execution.**
+
+1. **Perspective** — paradigm
+2. **Epistemics** — hypotese / ingen / ingen
+3. **Social mechanism** — our frame — a theory-internal constraint; with no independent S measurement there is no community that has taken a…
+
 #### LD · efc.lag_d _(not switched on)_
 
 **In one line.** the energy-flow field J_mu and its divergence · perspective: paradigm
@@ -1806,7 +1834,7 @@ Reference by ID. ✓ resolved (with date) · otherwise open.
 
 **The bus is read by code, not consumed in drift.** `scripts/atlas_volum.py --maal` reads the JetStream streams' `state.subjects` through the house's own `verden_domener` (MCP) and writes `schema/nats_domener.snapshot.json` with its own provenance: 37 domains, measured 2026-11-17T10:39:34Z by unknown (scripts/atlas_volum.py). No schedule runs that measurement: 0 of 21 workflow files in `.github/workflows` reference it, so the snapshot ages by itself. Until a door holding the bus key measures again, the only alarm is `tests/test_atlas_dekning.py::test_snapshottet_har_ikke_gaatt_ut_paa_dato` at 90 days — a stale measurement that still answers, which is the failure mode the atlas exists to name.
 
-**Bus routes in the node bank.** 21 of the published nodes name a bus route; the other 94 say nothing. A named route is a connection the bank has taken a position on, not traffic the atlas has seen.
+**Bus routes in the node bank.** 23 of the published nodes name a bus route; the other 94 say nothing. A named route is a connection the bank has taken a position on, not traffic the atlas has seen.
 
 ## What the platform gives vs what we own
 

@@ -6,6 +6,15 @@
   "changes": [
     {
       "date": "2026-12-22",
+      "sha": "ef738f8abcf7",
+      "summary": "Atlas: split efc.lag_s into rotation-form and S-equilibrium child nodes",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "ef738f8abcf7"
+    },
+    {
+      "date": "2026-12-22",
       "sha": "a5410e345fd5",
       "summary": "𝒞_F: root files, source titles, the scalp result and script checks",
       "categories": {
@@ -567,7 +576,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "29da5a57da0a2563b6ba34949a17e5a893a7b675",
+    "last_processed_sha": "ef738f8abcf7591abe39fd4f3a717ed199905253",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }

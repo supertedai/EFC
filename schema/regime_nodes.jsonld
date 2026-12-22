@@ -9607,7 +9607,7 @@
               "hentet": "2026-09-18"
             }
           ],
-          "begrensning": "DOI establishes identity and persistence, not truth — and even this is not the ultimate",
+          "begrensning": "DOI establishes identity and persistence, not truth — and even this is not the ultimate. SPLIT 2026-12-22 (t_5e121999), after the SPARC/NFW comparison had been run: a test is recorded against the child whose form it ran — the screening form against efc.lag_s_rotation, the static constraint against efc.lag_s_equilibrium. Evidence is not inherited between this node and its children in either direction. ville_falsifisere is unchanged from before the split; measure.measurer still names SPARC and K, but no SPARC form is left on this node",
           "fullstendig": false
         }
       },
@@ -9638,7 +9638,7 @@
         "terskler": [
           "K = 4.4 +- 0.6 is taken from SPARC, not derived here"
         ],
-        "motor": "rotation",
+        "motor_status": "no engine of its own — sector index. The rotation engine (efc.rotation_engine, EFCRotation) does NOT compute this sector: src/efc/core/efc_core.py fixes rho = 1e-24 and S = 0.5 and the velocity it returns does not depend on its parameters (measured 2026-12-22). The sector's testable claims sit in efc.lag_s_rotation and efc.lag_s_equilibrium, each with its own engine status (split 2026-12-22, t_5e121999)",
         "alene_status": "the structure layer is the root of the chain — it has no lower EFC parent in this model"
       },
       "epistemikk": {
@@ -9672,6 +9672,212 @@
       "buss_domene": "kosmos.kosmologi",
       "synlighet": "offentlig",
       "ville_falsifisere": "would be falsified if rotation curves in SPARC can be explained equally well WITHOUT a scalar energy-flow field — or if K cannot be determined to 4.4 +- 0.6. Concretely: a galaxy whose curve requires a mass model that is not a potential well from the field."
+    },
+    {
+      "id": "efc.lag_s_rotation",
+      "regime": {
+        "name": "EFC-S rotation — the screening form mu = (1 + g_dagger/g_bar)^k",
+        "validity": "galaxy rotation curves where the baryonic acceleration g_bar is given by a mass model (SPARC: V_gas, V_disk, V_bul). The registered test regime is g_bar < g_dagger at reference Y.",
+        "law_form": "V = V_bar sqrt(mu), mu = (1 + g_dagger/g_bar)^k; k and g_dagger shared across galaxies. Y_disk and Y_bul are fitted per galaxy under frihet ups, and fixed at ydisk/ybul under frihet fast (pool_nfw.py)"
+      },
+      "phase": "regime_engine",
+      "measure": {
+        "target": "the rotation curve V(R) of a galaxy, given its baryons",
+        "measurer": "SPARC rotation curves (V_obs, errV) with the SPARC mass model (V_gas, V_disk, V_bul)",
+        "instrument": "reports/sparc-rar/pool_nfw.py (efc_v), with k and g_dagger fitted by reports/sparc-rar/pool_rar.py — NOT efc_inference/engine/rotation.py",
+        "proxy_chain": [
+          "baryons -> g_bar = V_bar^2 / R",
+          "g_bar -> mu = (1 + g_dagger/g_bar)^k -> V = V_bar sqrt(mu)",
+          "V against V_obs -> chi2 per galaxy"
+        ],
+        "placement": "theory space",
+        "compression": "one galaxy's curve -> one chi2 against a comparison model"
+      },
+      "episenter": "the low-acceleration edge of a galaxy, where g_bar falls below g_dagger and the form departs from Newton on the baryons alone",
+      "buffer": {
+        "role": "the two shared parameters k and g_dagger: fitted once on training galaxies and frozen, they carry the form from one galaxy to the next",
+        "note": "the model's, not an engine's"
+      },
+      "ontology": {
+        "assumes": [
+          "the baryonic mass model (Y_disk, Y_bul) gives g_bar",
+          "one screening law with the same k and g_dagger for every galaxy"
+        ],
+        "source": "reports/sparc-rar/pool_nfw.py; reports/sparc-rar/pool_rar.py",
+        "proveniens": {
+          "kilder": [
+            {
+              "type": "intern",
+              "ref": "reports/sparc-rar/pool_nfw.py",
+              "hentet": "2026-12-22"
+            },
+            {
+              "type": "intern",
+              "ref": "reports/sparc-rar/pool_rar.py",
+              "hentet": "2026-12-22"
+            }
+          ],
+          "begrensning": "DOI establishes identity and persistence, not truth — and the node was split out of efc.lag_s AFTER the SPARC/NFW comparison had been run (t_5e121999); the split names the form that was tested, it does not change the test, its registration or its outcome",
+          "fullstendig": false
+        }
+      },
+      "observer": {
+        "bandwidth": "the rotation curve is the window — it sees velocity against radius, not the field that would produce mu",
+        "awareness": "instrument_window",
+        "er_del_av_systemet": true
+      },
+      "emergence": {
+        "loop": "fit k and g_dagger on training galaxies -> freeze -> fit each held-out galaxy's Y -> compare its curve",
+        "properties": [
+          "flat outer rotation curve from baryons and one shared law"
+        ]
+      },
+      "fractal": {
+        "pattern": "every galaxy is read with the same law; only its baryons and Y differ"
+      },
+      "coupling": {
+        "local": "each galaxy's Y is fitted to its own curve",
+        "global": "k and g_dagger are shared by all galaxies"
+      },
+      "perspektiv": "paradigme",
+      "stipulasjoner": {
+        "stipulert_av_oss": true,
+        "terskler": [
+          "k and g_dagger are fitted on the training half, not derived",
+          "the decision rule (|dchi2| <= 2 is a tie, share margin 0.10, median beyond +-2, at least 30 held-out galaxies) is FORHAANDSREGISTRERING 2026-12-21 in reports/sparc-rar/pool_nfw.py, not set here"
+        ],
+        "buss_status": "no bus route measured for this node — the parent's kosmos.kosmologi is not inherited; set when the route is measured (t_5e121999)",
+        "motor_status": "no engine file in efc_inference/engine — the form is computed by reports/sparc-rar/pool_nfw.py (efc_v). EFCRotation (efc.rotation_engine) does not compute it (measured 2026-12-22)"
+      },
+      "epistemikk": {
+        "sannhetsstatus": "hypotese",
+        "evidensstatus": "proxy",
+        "konsensusstatus": "minoritet",
+        "sosial_mekanisme": "our frame — a screening law on the baryons, in the MOND/RAR family, set against the NFW halo that LCDM fits to the same curves",
+        "konsensus_er_ikke_sannhet": true
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "rom"
+        ],
+        "enheter": "rotation curve in km/s against radius in kpc; g in km^2 s^-2 kpc^-1",
+        "status": "avledet",
+        "alternativer": [
+          "baryons + NFW halo (LCDM)"
+        ],
+        "ebe_function": "claim validity = f(S, L, proxy-chain)",
+        "sektor": "S",
+        "klarhetsfunksjon": "C(S) is not estimated by this form — it carries no S"
+      },
+      "nivaa": {
+        "indeks": 1,
+        "forelder": "efc.lag_s",
+        "tidsskala": "cosmic time",
+        "lengdeskala": "kpc"
+      },
+      "synlighet": "offentlig",
+      "ville_falsifisere": "would be falsified if baryons + an NFW halo, with the same baryon freedom, fit held-out SPARC curves better under the rule registered in reports/sparc-rar/pool_nfw.py (FORHAANDSREGISTRERING). Does not test efc.lag_s_equilibrium, K or lensing."
+    },
+    {
+      "id": "efc.lag_s_equilibrium",
+      "regime": {
+        "name": "EFC-S equilibrium — rho(1 - S) = E0",
+        "validity": "static equilibrium of one structure, with E0 a spatial constant defined locally for that structure (theory/formal/efc-s-model §3)",
+        "law_form": "E_f = rho (1 - S), grad E_f = 0 => rho(1 - S) = E0 => rho = E0 / (1 - S)"
+      },
+      "phase": "regime_engine",
+      "measure": {
+        "target": "whether rho(1 - S) is spatially constant in a structure",
+        "measurer": "independent profiles of rho(r) and S(r) — none exists yet for S",
+        "instrument": "none — analytic constraint; no engine evaluates it over profiles",
+        "proxy_chain": [
+          "rho(r) and S(r) -> E_f(r) = rho (1 - S) -> grad E_f"
+        ],
+        "placement": "theory space",
+        "compression": "a whole structure -> one constant E0"
+      },
+      "episenter": "the static structure where the flow potential is flat",
+      "buffer": {
+        "role": "E0: the constant the structure holds, set per structure",
+        "note": "the theory's, not an engine's"
+      },
+      "ontology": {
+        "assumes": [
+          "a static scalar field with differentiable rho and S",
+          "E0 is constant within one structure, not across structures"
+        ],
+        "source": "theory/formal/efc-s-model/index.tex",
+        "proveniens": {
+          "kilder": [
+            {
+              "type": "intern",
+              "ref": "theory/formal/efc-s-model/index.tex",
+              "hentet": "2026-12-22"
+            }
+          ],
+          "begrensning": "DOI establishes identity and persistence, not truth — and the node was split out of efc.lag_s (t_5e121999); the constraint is the theory's own and is not changed here. src/efc/core/efc_core.py forms E_f = rho (1 - S) only with rho and S fixed, so no code tests it over profiles",
+          "fullstendig": false
+        }
+      },
+      "observer": {
+        "bandwidth": "only rho is reachable today; S has no independent measurement, so the constraint is not observed",
+        "awareness": "hypothesis_open",
+        "er_del_av_systemet": true
+      },
+      "emergence": {
+        "loop": "grad E_f = 0 ties rho and S together inside one structure",
+        "properties": [
+          "rho = E0 / (1 - S) (theory §4)",
+          "OPEN, not chosen here: with E0 > 0, rho = E0/(1 - S) gives rho' = E0 S'/(1 - S)^2, so rho rises where S rises — while efc-s-model §4 says that as entropy increases outward, density decreases. The sign conflict stands open in EFC#775 §4.2 (H1-H3)"
+        ]
+      },
+      "fractal": {
+        "pattern": "the same constraint in every connected structure, each with its own E0"
+      },
+      "coupling": {
+        "local": "the gradient of rho is tied to the gradient of S",
+        "global": "E0 is local to each structure; nothing ties E0 across structures"
+      },
+      "perspektiv": "paradigme",
+      "stipulasjoner": {
+        "stipulert_av_oss": false,
+        "terskler": [
+          "no thresholds of its own — the constraint is an equality, rho(1 - S) = E0; a tolerance for «constant» is not set until an independent S profile exists"
+        ],
+        "buss_status": "no bus route measured for this node — the parent's kosmos.kosmologi is not inherited; set when the route is measured (t_5e121999)",
+        "motor_status": "no engine — analytic constraint from theory/formal/efc-s-model. EFCRotation (efc.rotation_engine) does not compute it: efc_core fixes rho and S as constants (measured 2026-12-22)"
+      },
+      "epistemikk": {
+        "sannhetsstatus": "hypotese",
+        "evidensstatus": "ingen",
+        "konsensusstatus": "ingen",
+        "sosial_mekanisme": "our frame — a theory-internal constraint; with no independent S measurement there is no community that has taken a position on it",
+        "konsensus_er_ikke_sannhet": true
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "rom"
+        ],
+        "enheter": "S dimensionless; rho and E_f in density units",
+        "status": "avledet",
+        "alternativer": [
+          "time evolution of S, rho, E_f (EFC-D, theory §8)"
+        ],
+        "ebe_function": "claim validity = f(S, L, proxy-chain)",
+        "sektor": "S",
+        "klarhetsfunksjon": "C(S) inside one static structure; the constraint does not fix the value of S, and the sign of the radial profile is open (EFC#775 §4.2)"
+      },
+      "nivaa": {
+        "indeks": 1,
+        "forelder": "efc.lag_s",
+        "tidsskala": "static (no time evolution)",
+        "lengdeskala": "kpc to Mpc"
+      },
+      "synlighet": "offentlig",
+      "falsifiserbarhet": {
+        "status": "terskel_ikke_fastsatt",
+        "grunn": "THE THRESHOLD IS NOT fixed: no independent S(r) profile exists, so no tolerance for «rho(1 - S) is constant» can be set, and the sign of the radial profile is open (EFC#775 §4.2). Rotation curves do not test it: they measure neither rho(r) nor S(r)"
+      }
     },
     {
       "id": "efc.lag_d",
