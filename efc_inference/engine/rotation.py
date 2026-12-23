@@ -11,6 +11,7 @@ Physics:
 
 import numpy as np
 import sys
+import warnings
 from pathlib import Path
 
 from .base_engine import EFCEngine
@@ -37,6 +38,9 @@ class EFCRotation(EFCEngine):
     REQUIRED_PARAMS = ["entropy_scale", "length_scale",
                        "flow_constant", "velocity_scale"]
 
+    # Set by compute(): "efc_core", "fallback" or "invalid" (None before use).
+    last_branch = None
+
     @property
     def name(self) -> str:
         return "rotation"
@@ -53,6 +57,10 @@ class EFCRotation(EFCEngine):
         Returns:
             (N,) array of rotation velocities in km/s
         """
+        # Which branch produced the last curve: "efc_core", "fallback" or
+        # "invalid". A fit must read this; the fallback ignores entropy_scale
+        # and flow_constant entirely (t_3ba9a04d), so it is flagged, not silent.
+        self.last_branch = "invalid"
         if not self.validate_params(params_dict):
             return np.full_like(coordinates, np.nan)
 
@@ -69,6 +77,7 @@ class EFCRotation(EFCEngine):
             model = EFCModel(efc_params)
             v_rot = model.rotation_velocity(coordinates)
 
+            self.last_branch = "efc_core"
             return v_rot
 
         except ImportError:
@@ -76,6 +85,13 @@ class EFCRotation(EFCEngine):
             # v(r) = velocity_scale * sqrt(r / (r + length_scale))
             Ls = params_dict["length_scale"]
             Vs = params_dict["velocity_scale"]
+            self.last_branch = "fallback"
+            warnings.warn(
+                "EFCRotation fell back to the parametric curve "
+                "v = velocity_scale*sqrt(r/(r+length_scale)); entropy_scale "
+                "and flow_constant have no effect on this branch",
+                RuntimeWarning, stacklevel=2,
+            )
             return Vs * np.sqrt(coordinates / (coordinates + Ls))
 
         except Exception:

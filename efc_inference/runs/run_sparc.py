@@ -14,6 +14,8 @@ import os
 import json
 from pathlib import Path
 
+import numpy as np
+
 # Add project root to path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
@@ -57,6 +59,81 @@ def build_parameters() -> EFCParameterVector:
            prior=GaussianPrior(200.0, 100.0))
 
     return pv
+
+
+class InsensitiveFitError(RuntimeError):
+    """The rotation curve does not respond to the parameters being fitted.
+
+    Raised before sampling, never after: a posterior over a parameter the
+    model ignores is its prior, and a chi2 from such a fit is not a test of
+    EFC (t_3ba9a04d).
+    """
+
+
+def guard_fit_sensitivity(engine, params: EFCParameterVector, coordinates,
+                          rel_tol: float = 1e-6) -> dict:
+    """Refuse to fit when the curve ignores a free parameter.
+
+    Each free parameter is moved to its lower and upper bound with the others
+    held at their start values. The fit is refused if
+
+      * any evaluation came from the engine's fallback branch
+        (``engine.last_branch == "fallback"``), which ignores entropy_scale
+        and flow_constant by construction, or
+      * any free parameter changes no point of the curve by more than
+        ``rel_tol`` relative to the curve's scale across its full bound, or
+      * any evaluation at a bound returns a non-finite value (reported
+        separately: that is "not measurable", not "no effect").
+
+    Why rel_tol = 1e-6: on a ~100 km/s curve it is 1e-4 km/s, three to four
+    orders of magnitude below any SPARC velocity error (>~ 1 km/s), so a
+    parameter that moves the curve less than that over its WHOLE prior range
+    cannot be constrained by the data. It is also ten orders above float64
+    round-off (~1e-16), so rounding noise is never read as an effect.
+
+    Measured 2026-12-22 on 55287542: the efc_core branch returns
+    sqrt(|1e-24 * (1 - 0.5)| * r) for every parameter value, so all four
+    free parameters fail. Separately, 1.0 - S0 == 1.0 in float64 for every
+    S0 <= 1e-16, so entropy_scale in (1e-28, 1e-20) could not act through
+    (1 - S) even if the core used it.
+
+    Returns {param: max relative change} when the fit is allowed.
+    """
+    coords = np.asarray(coordinates, dtype=float)
+    base = params.to_dict()
+    effect, branches = {}, set()
+    for p in params.free_params:
+        curves = []
+        for value in p.bounds:
+            trial = dict(base)
+            trial[p.name] = value
+            curves.append(np.asarray(engine.compute(trial, coords), dtype=float))
+            branches.add(getattr(engine, "last_branch", None))
+        lo, hi = curves
+        if not (np.all(np.isfinite(lo)) and np.all(np.isfinite(hi))):
+            effect[p.name] = float("nan")
+            continue
+        scale = max(float(np.max(np.abs(lo))), float(np.max(np.abs(hi))))
+        diff = float(np.max(np.abs(hi - lo)))
+        effect[p.name] = diff / scale if scale > 0 else 0.0
+    if "fallback" in branches:
+        raise InsensitiveFitError(
+            "rotation engine used its parametric fallback branch "
+            "(v = velocity_scale*sqrt(r/(r+length_scale))); entropy_scale and "
+            "flow_constant have no effect there — fit refused")
+    unmeasured = sorted(n for n, e in effect.items() if np.isnan(e))
+    if unmeasured:
+        raise InsensitiveFitError(
+            "the rotation curve is not finite at the bounds of free "
+            f"parameter(s) {unmeasured}; sensitivity could not be measured "
+            "— fit refused")
+    dead = sorted(n for n, e in effect.items() if not (e > rel_tol))
+    if dead:
+        raise InsensitiveFitError(
+            "the rotation curve does not respond to free parameter(s) "
+            f"{dead} across their bounds (relative change {effect}); "
+            "fit refused")
+    return effect
 
 
 def build_meta() -> MetaController:
@@ -146,6 +223,10 @@ def run(args):
     logger.info("Parameters: %s", params)
     logger.info("Module: %s (%d data points)", module.name, module.n_data)
     logger.info("Meta layers: %s", meta.layer_names)
+
+    # Refuse before sampling if the curve ignores what is being fitted.
+    effect = guard_fit_sensitivity(engine, params, module.coordinates)
+    logger.info("Parameter sensitivity (max relative change): %s", effect)
 
     # Run sampler
     sampler = EFCSampler(params, modules=[module], meta=meta,

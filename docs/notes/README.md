@@ -29,6 +29,7 @@ docs/notes/
 ├── EFC_native_v2_graph_spec.md   # v2 graph kernel specification
 ├── growth_bug_2026.md            # Growth ODE friction correction + reproducer audit (2026-04-19)
 ├── bro-speilretning_klima-noden_t_6ec0b913.md  # Which side owns which field in an engine↔atlas bridge (2026-09-18)
+├── efc_s_sign_draft_t_3ba9a04d.md  # DRAFT, not adopted: EFC-S/H S domain, EFC-R sign, insensitive-fit guard (2026-12-22)
 └── README.md                     # This file
 ```
 
