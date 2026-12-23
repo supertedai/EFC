@@ -1,0 +1,92 @@
+{
+  "type": "efc-inferens-resultat",
+  "kilde": ".14 selvplan (selvplan.py, ADR-125) — hermes-opus/efc-arbeid/",
+  "trace_id": "sf3af5c2bd87d7847ad81431",
+  "slag": "efc_4probe_nuts",
+  "plattform": "arm64 Darwin 25.5.0",
+  "sekunder": 18.5,
+  "argv": [
+    "--varm",
+    "1000",
+    "--proev",
+    "4000",
+    "--kjeder",
+    "4",
+    "--seed",
+    "42"
+  ],
+  "data_sha256": "b3e68bbd5495e090192176a6351488a0c4c2f672e502bb8ffb5dc6ed3f8432b2",
+  "maalt": {
+    "r_hat_maks": 1.0003055269780972,
+    "min_ess": 13827.12226444017,
+    "divergenser": 0.0
+  },
+  "terskler": {
+    "r_hat": 1.01,
+    "min_ess": 400,
+    "divergenser": 0
+  },
+  "dom": "konvergert",
+  "begrunnelse": "R-hat 1.0003055269780972, ESS 13827, 0 divergenser",
+  "utdrag": "WARNING: Could not load chi table for VariantG: No module named 'efc_inference'\n  BAO: 14 pts with diagonal errors\nData: 70 total points\n  BAO: 14, Growth: 7, Hz: 9, SNIa: 40\nNUTS: 1000 warmup + 4000 samples, 4 chain(s), target_accept=0.8\nDevice: [CpuDevice(id=0), CpuDevice(id=1), CpuDevice(id=2), CpuDevice(id=3)]\n\nRunning EFC NUTS (float64, dense mass, reparametrized)...\n  EFC: 5.4s\n  alpha = -0.676 ± 0.407 (1.66σ)\n  Om = 0.2736 ± 0.0219\n  H0 = 68.42 ± 0.68\n  s8 = 0.8029 ± 0.0320\n\nRunning LCDM NUTS (float64, dense mass, reparametrized)...\n  LCDM: 4.3s\n\n  n_eff_min = 16116\n  r_hat_max = 0.9999\n============================================================\nRESULTS\n============================================================\nalpha = -0.676 ± 0.407 (1.66σ)\nP(alpha < 0) = 0.952\nΔAIC = 1.05  (negative = EFC favored)\nΔBIC = 3.30\nTime: EFC 5.4s, LCDM 4.3s\nTotal: 9.7s\n\n  Posterior chain: (16000, 4) → thinned to (1000, 4)\nRESULTAT_JSON {\"alpha_mean\": -0.6760864521430737, \"alpha_std\": 0.40667788628462276, \"alpha_significance\": 1.6624618031723988, \"alpha_p_negative\": 0.951625, \"om_mean\": 0.27361211850177586, \"om_std\": 0.021872256477872033, \"h0_mean\": 68.41944213773235, \"h0_std\": 0.6763562150094309, \"s8_mean\": 0.802911106306324, \"s8_std\": 0.03195918458122308, \"ll_max_efc\": 76.84390385168277, \"ll_max_lcdm\": 76.36913095280214, \"daic\": 1.0504542022387398, \"dbic\": 3.298949444288098, \"n_data\": 70.0, \"time_efc\": 5.397328853607178, \"time_lcdm\": 4.2730817794799805, \"n_eff_min\": 16115.543328480448, \"r_hat_max\": 0.9999390770853465, \"divergenser\": 0, \"variant\": \"4probe\", \"funksjon\": \"run_nuts_efc\", \"mcmc_instanser\": 2, \"kjeder\": 4, \"varm\": 1000, \"proev\": 4000, \"seed\": 42}\n==========================================================\nvariant          4probe (run_nuts_efc)\nR-hat maks       1.0003055269780972\nmin ESS          13827.12226444017\ndivergenser      0\nmodeller maalt   2\n==========================================================\n",
+  "skrevet": "2026-11-29T23:15:05Z",
+  "_lesemeg": "Landet av ruter.py på en gren. Ingen merge er gjort. Inn i validation-ledger gjennom den ENE skriveren der, ikke herfra (ADR-039 beslutning 1).",
+  "proveniens": {
+    "efc_repo": "supertedai/EFC",
+    "efc_commit": "bbe78fc0a9b66538b0df1bc006ec0e21371c0ab6",
+    "efc_commit_tid": 1795906990,
+    "paa_main": true,
+    "min_alder_s": 21600,
+    "godkjent_tid": 1795906990,
+    "main_venter": false,
+    "kode_blob_sha1": {
+      "efc_inference/runs/jax_efc_nuts.py": "d92e587df059241155886e8e9700d11f06186f69",
+      "efc_inference/data/bao/bao_starter.csv": "150e6f3707606ddf146e2708809bb93273c70329",
+      "efc_inference/data/growth/fs8_extended.csv": "7905c5a4b88930e8c5731b3735f3b4175988221c",
+      "efc_inference/data/hubble/hz_cosmic_chronometers.csv": "2f0b1d27acd886259cc5c203ce9503e786c51b31",
+      "efc_inference/data/snia/pantheon_binned.csv": "66d3c7de167eaa2f032e8f31f91dfc901d3ba523",
+      "efc_inference/data/snia/pantheon_binned_covtotal.npy": "04a1bf1f75c0f35a01670558c12696f5fdf4b32a"
+    },
+    "fingeravtrykk": "f3af5c2bd87d7847ad81431c8f6eeff747829285b3044e5499419d65446543b5",
+    "selvplan_versjon": "7d02995c388e51f5",
+    "underlag": {
+      "nats": {
+        "sha256": "c4bc9015c551df7d8b50fc03090edcf909847f2a637cf5bf17bdac633e00e57e",
+        "laget_unix": 1795990020
+      },
+      "minne": {
+        "sha256": "9f36bb85c6892dec55eac59ffd546e581b924f57f7de413629624f4eac2a9e6c",
+        "laget_unix": 1795990024
+      }
+    }
+  },
+  "resultat": {
+    "alpha_mean": -0.6760864521430737,
+    "alpha_std": 0.40667788628462276,
+    "alpha_significance": 1.6624618031723988,
+    "alpha_p_negative": 0.951625,
+    "om_mean": 0.27361211850177586,
+    "om_std": 0.021872256477872033,
+    "h0_mean": 68.41944213773235,
+    "h0_std": 0.6763562150094309,
+    "s8_mean": 0.802911106306324,
+    "s8_std": 0.03195918458122308,
+    "ll_max_efc": 76.84390385168277,
+    "ll_max_lcdm": 76.36913095280214,
+    "daic": 1.0504542022387398,
+    "dbic": 3.298949444288098,
+    "n_data": 70.0,
+    "time_efc": 5.397328853607178,
+    "time_lcdm": 4.2730817794799805,
+    "n_eff_min": 16115.543328480448,
+    "r_hat_max": 0.9999390770853465,
+    "divergenser": 0,
+    "variant": "4probe",
+    "funksjon": "run_nuts_efc",
+    "mcmc_instanser": 2,
+    "kjeder": 4,
+    "varm": 1000,
+    "proev": 4000,
+    "seed": 42
+  }
+}
