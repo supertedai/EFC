@@ -5,6 +5,15 @@
   "period_days": 7,
   "changes": [
     {
+      "date": "2026-12-23",
+      "sha": "6b97771bfe49",
+      "summary": "EFC-S/H: reject S outside [0,1], guard insensitive fits, leave EFC-R sign open (draft)",
+      "categories": {
+        "papers": 1
+      },
+      "id": "6b97771bfe49"
+    },
+    {
       "date": "2026-12-22",
       "sha": "ef738f8abcf7",
       "summary": "Atlas: split efc.lag_s into rotation-form and S-equilibrium child nodes",
@@ -576,7 +585,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "ef738f8abcf7591abe39fd4f3a717ed199905253",
+    "last_processed_sha": "6b97771bfe4943f04192f90af16ba1824d77bcf4",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
