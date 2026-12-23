@@ -170,6 +170,19 @@ def gamma_prime_of_rho(gamma0: float, rho_over_crit: float) -> float:
 #: stopped at rho_crit (status + z_rho_crit), and the points after are NaN.
 VEGG_EPS = 1e-9
 
+#: Statuses that leave usable coverage on the returned grid. ``"ok"`` is the
+#: full solution; ``"rho_crit_reached"`` stopped honestly at the domain wall
+#: (finite up to ``z_rho_crit``, NaN after). Every other status means NO
+#: coverage — and finite numbers on the grid never overrule that status.
+#: This is the gate; ``np.isfinite`` is not (it is true for a destroyed
+#: solution, t_6fdf2f77).
+COVERAGE_STATUSES = ("ok", "rho_crit_reached")
+
+
+def _has_coverage(status: str) -> bool:
+    """True only for statuses that leave usable coverage on the grid."""
+    return status in COVERAGE_STATUSES
+
 
 def _x_num(rho_over_crit: float) -> float:
     """rho/rho_crit clipped to the wall (VEGG_EPS inside rho_crit)."""
@@ -220,9 +233,22 @@ def _V0_fra_lukning(params: dict, nonminimal_sign: float,
 # The solution
 # ---------------------------------------------------------------------------
 
-@dataclass
+@dataclass(frozen=True)
 class BackgroundSolution:
-    """The background on a z-grid. NaN where the solver has no coverage."""
+    """The background on a z-grid. NaN where the solver has no coverage.
+
+    Invariant: a solution constructed with a non-coverage status carries no
+    numbers — the state arrays are replaced by fresh all-NaN arrays and the
+    diagnostics are dropped (``__post_init__``). The arrays are the raw
+    measurement record; every derived read (``diagnostics``, the diagnostic
+    properties, ``mu_kz_inputs``, ``EFCBackgroundEngine.compute``) goes
+    through ``has_coverage``. The record is frozen so the invariant cannot be
+    broken by ordinary attribute assignment.
+    """
+
+    #: ndarray fields have no useful field hash: keep the record unhashable,
+    #: as it was before freezing.
+    __hash__ = None  # type: ignore[assignment]
 
     z: np.ndarray
     a: np.ndarray
@@ -234,25 +260,75 @@ class BackgroundSolution:
     lam_dot: np.ndarray        # d lam/d tau
     status: str
     z_rho_crit: float | None
-    diagnostics: dict
+    #: Raw measurement record. Read through the ``diagnostics`` property: a
+    #: failed status or an all-NaN grid must never present these as valid.
+    _diagnostics_raw: dict
     honesty: dict
     params: dict
     nonminimal_sign: float
 
+    def __post_init__(self) -> None:
+        """Enforce the coverage invariant at construction (t_6fdf2f77).
+
+        ``solve()`` already returns all-NaN for a failed integration; this also
+        makes ``replace(solution, status=<failed>)`` carry no stale numbers,
+        and keeps the diagnostics from travelling with a failed status. New
+        arrays are used so a shared reference (``replace`` passes the same
+        objects) can never null the source solution.
+        """
+        if not _has_coverage(self.status):
+            for navn in ("a", "E", "rho_m", "phi", "phi_dot", "lam",
+                         "lam_dot"):
+                arr = np.full_like(
+                    np.asarray(getattr(self, navn), dtype=float), np.nan)
+                object.__setattr__(self, navn, arr)
+            object.__setattr__(self, "_diagnostics_raw", {})
+
     # -- derived, named measures -------------------------------------------
+
+    @property
+    def has_coverage(self) -> bool:
+        """True only when status says coverage AND the grid carries finite E.
+
+        The two can disagree only when a caller constructs or mutates the
+        dataclass by hand; every read surface then fails closed instead of
+        trusting either half alone (t_6fdf2f77).
+        """
+        return _has_coverage(self.status) and bool(np.any(np.isfinite(self.E)))
+
+    @property
+    def diagnostics(self) -> dict:
+        """The measured diagnostics — empty when the solution has no coverage.
+
+        ``_diagnostics_raw`` is the measurement record; this read never
+        presents it as valid for a failed status or an all-NaN grid.
+        """
+        if not self.has_coverage:
+            return {}
+        return self._diagnostics_raw
 
     @property
     def lcdm_max_rel_error(self) -> float | None:
         """Max |E_solver/E_LCDM - 1| — only defined when the solution IS
         the LCDM limit: alpha = gamma0 = 0 AND phi_dot = lambda_dot = 0 at
         z = 0 (otherwise the stiff kinetic energy is not zero and the
-        background is not LCDM). Otherwise None — not 0."""
+        background is not LCDM). Otherwise None — not 0.
+
+        A solution without coverage has no defined limit: None, never the
+        previous run's measured number. The single gate is the ``diagnostics``
+        property, which is empty without coverage.
+        """
         return self.diagnostics.get("lcdm_max_rel_error")
 
     @property
     def h_consistency_max_rel(self) -> float:
-        """Max |E_integrated - E_from_eq12|/E along the solution."""
-        return self.diagnostics["h_consistency_max_rel"]
+        """Max |E_integrated - E_from_eq12|/E along the solution.
+
+        NaN when the solution has no coverage — a failed status never presents
+        the previous run's measured number as valid. The single gate is the
+        ``diagnostics`` property, which is empty without coverage.
+        """
+        return self.diagnostics.get("h_consistency_max_rel", float("nan"))
 
     def mu_kz_inputs(self, z: float) -> dict:
         """The background inputs the mu(k,z) module needs, at redshift z.
@@ -267,8 +343,10 @@ class BackgroundSolution:
         def _at_z(arr):
             return float(np.interp(z, self.z, arr))
 
-        valid = np.isfinite(self.E)
         keys = ("phi_bar", "phi_dot_bar", "rho_bar", "lambda_dot_bar")
+        if not self.has_coverage:
+            return {k: float("nan") for k in keys}
+        valid = np.isfinite(self.E)
         if not np.any(valid) or z > float(np.nanmax(self.z[valid])):
             return {k: float("nan") for k in keys}
         return {
@@ -476,9 +554,19 @@ class EFCBackgroundSolver:
         z_rho_crit = None
         if res.t_events and len(res.t_events[0]) > 0:
             z_rho_crit = float(res.t_events[0][0])
-        status = "rho_crit_reached" if z_rho_crit is not None else "ok"
-        if not res.success and status == "ok":
-            status = f"integration_failed: {res.message}"
+        if z_rho_crit is not None:
+            status = "rho_crit_reached"
+        elif not res.success:
+            # solve_ivp can return with success=False instead of raising. Its
+            # dense output then still interpolates numbers for z it never
+            # covered — raw values from a destroyed solution. The grid is NaN
+            # in BOTH failure branches: «NaN where the solver has no coverage».
+            return self._empty_grid(
+                z_grid, honesty,
+                status=f"integration_failed: {res.message}",
+                z_rho_crit=None)
+        else:
+            status = "ok"
 
         valid = z_grid <= (z_rho_crit if z_rho_crit is not None
                            else float(z_max) + 1e-12)
@@ -494,7 +582,7 @@ class EFCBackgroundSolver:
             out.lam[valid] = Y[5]
             out.lam_dot[valid] = Y[6]
 
-        out.diagnostics = self._diagnostics(out)
+        object.__setattr__(out, "_diagnostics_raw", self._diagnostics(out))
         return out
 
     def _empty_grid(self, z_grid, honesty, status, z_rho_crit
@@ -504,7 +592,7 @@ class EFCBackgroundSolver:
             z=z_grid.copy(), a=nan.copy(), E=nan.copy(), rho_m=nan.copy(),
             phi=nan.copy(), phi_dot=nan.copy(), lam=nan.copy(),
             lam_dot=nan.copy(), status=status, z_rho_crit=z_rho_crit,
-            diagnostics={}, honesty=honesty, params=dict(self.params),
+            _diagnostics_raw={}, honesty=honesty, params=dict(self.params),
             nonminimal_sign=self.nonminimal_sign)
 
     # -- the measurements --------------------------------------------------
@@ -602,6 +690,8 @@ class EFCBackgroundEngine(EFCEngine):
             params_dict, nonminimal_sign=params_dict.get(
                 "nonminimal_sign", NONMINIMAL_SIGN_DEFAULT))
         sol = solver.solve(z_max=float(np.max(z)), n_points=2001)
+        if not sol.has_coverage:
+            return np.full_like(z, np.nan)
         ok = np.isfinite(sol.E)
         if not np.any(ok):
             return np.full_like(z, np.nan)
