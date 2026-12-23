@@ -497,3 +497,101 @@ def test_mu_kz_inngangene_utenfor_domenet_er_nan():
     sol = EFCBackgroundSolver(params).solve(z_max=1.0, n_points=101)
     innganger = sol.mu_kz_inputs(z=1.0)
     assert all(np.isnan(v) for v in innganger.values())
+
+
+# ---------------------------------------------------------------------------
+# 8. The root choice in _E_from_constraint: the plus branch, not E > 0
+#    (card t_2033975e — a documentation defect, not a physics change)
+# ---------------------------------------------------------------------------
+
+def _rotter(u, X, alpha=1.0):
+    """Builds eq. (12) with F = 1, b = sigma alpha u and the wanted X.
+
+    rho_m = 0 gives x = 0, hence K = k0 = 1; phi = 0 gives F = 1; w = lam = 0
+    gives rho_lambda = 0. Then X = u^2/6 + V0, so V0 follows from X. The
+    coefficients are chosen to be legible against the card's table — the
+    state is not claimed to be physically viable.
+    """
+    V0 = X - u ** 2 / 6.0
+    solver = EFCBackgroundSolver({**LCDM, "alpha": alpha, "V0": V0})
+    F = 1.0 + alpha * 0.0
+    b = solver.nonminimal_sign * alpha * u
+    disk = b ** 2 + 4.0 * F * X
+    begge = ((b - np.sqrt(disk)) / (2.0 * F),
+             (b + np.sqrt(disk)) / (2.0 * F))
+    return solver._E_from_constraint(0.0, 0.0, u, 0.0, 0.0), begge
+
+
+def test_plussgrenen_returneres_ogsaa_naar_den_er_negativ():
+    """LOCK: the plus branch is returned, even when it is negative.
+
+    Measured 2026-12-04 against `_E_from_constraint` (card t_2033975e):
+
+        F   b    X      code returns   both roots              E > 0 ?
+        1   -1   -0.1   -0.112702      -0.887298, -0.112702    no
+        1   +1   -0.1    0.887298       0.112702,  0.887298    yes
+        1    0    0.5    0.707107      -0.707107,  0.707107    yes
+        1   -2    0.1    0.048809      -2.048809,  0.048809    yes
+
+    This test pins the CURRENT behaviour. It is not an endorsement: if it
+    fails, the root selection was changed. That is question (b) in the card
+    — a behavioural change with its own review — and must not arrive as a
+    side effect of a documentation fix.
+    """
+    tilfeller = (
+        (-1.0, -0.1, -0.1127016653792583,
+         (-0.8872983346207417, -0.1127016653792583)),
+        (+1.0, -0.1, 0.8872983346207417,
+         (0.1127016653792583, 0.8872983346207417)),
+        (0.0, +0.5, 0.7071067811865476,
+         (-0.7071067811865476, 0.7071067811865476)),
+        (-2.0, +0.1, 0.04880884817015163,
+         (-2.04880884817015163, 0.04880884817015163)),
+    )
+    for u, X, forventet, begge_forventet in tilfeller:
+        E, begge = _rotter(u, X)
+        assert np.isclose(E, forventet, rtol=1e-12, atol=0.0), (u, X, E)
+        assert np.allclose(begge, begge_forventet, rtol=1e-12, atol=0.0), \
+            (u, X, begge)
+        # exactly the plus branch, not the other root and not a sign filter
+        assert np.isclose(E, begge[1], rtol=1e-15, atol=0.0), (u, X, E, begge)
+
+    # The negative case really is negative — the lock is not vacuous.
+    assert _rotter(-1.0, -0.1)[0] < 0.0
+
+    # Disk < 0 is still NaN: that half of the old docstring was true.
+    solver = EFCBackgroundSolver({**LCDM, "alpha": 1.0, "V0": -0.5})
+    assert np.isnan(solver._E_from_constraint(0.0, 0.0, 0.0, 0.0, 0.0))
+
+
+def test_docstringen_lover_E_over_null_men_koden_returnerer_plussgrenen():
+    """THE MEASURED DISCREPANCY — question (a) in card t_2033975e.
+
+    The docstring said: "The physical root (E > 0) is chosen. No real root
+    -> NaN." For alpha != 0 both halves of that sentence could be false. With
+    F = 1, b = -1, X = -0.1 the equation has two REAL roots and BOTH are
+    negative: there is no E > 0 to choose, and the state is not a
+    no-real-root case — yet the code returned -0.1127016653792583.
+
+    The docstring now says what the code does (the plus branch, an algebraic
+    convention) and points at the integrator, where E > 0 is enforced. This
+    test keeps both halves visible in the suite: the code fact and the
+    documentation fact.
+    """
+    E, begge = _rotter(-1.0, -0.1)
+    assert begge[0] < 0.0 and begge[1] < 0.0, begge
+    assert np.isfinite(E) and E < 0.0, E
+
+    doc = EFCBackgroundSolver._E_from_constraint.__doc__ or ""
+    # the claim that was measured false is gone ...
+    assert "The physical root (E > 0) is chosen" not in doc
+    # ... and is replaced by what the code does and where the guard lives
+    assert "plus branch" in doc.lower(), doc
+    assert "_dy_dz" in doc, doc
+
+    # E > 0 is enforced in the ODE right-hand side, not in the root function.
+    solver = EFCBackgroundSolver({**LCDM, "alpha": 1.0,
+                                  "V0": -0.1 - 1.0 / 6.0})
+    y = np.array([1.0, -0.5, LCDM["Omega_m"], 0.0, 0.0, 0.0, 0.0])
+    with pytest.raises(RuntimeError):
+        solver._dy_dz(0.0, y)
