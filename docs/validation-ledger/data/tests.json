@@ -524,7 +524,7 @@
         "also_phenomenological": null,
         "data_source": "Future fσ8 measurements at z > 1.5 (DESI DR2+ ELG/QSO, Euclid, Roman). Sealed prediction hash: 7a850cfa58477701. Freeze timestamp: 2026-02-18T05:07:13.",
         "prediction": "fσ8 crossover at z_cross = 2.04 ± 0.07. DH_rd(z=1.0): EFC = 16.527 vs ΛCDM = 17.466 (3.1σ separation). DH_rd(z=0.7): EFC = 19.797 vs ΛCDM = 20.719 (2.3σ). fσ8(z=0.7): EFC = 0.430 vs ΛCDM = 0.449 (2.0σ). Hash: 7a850cfa58477701.",
-        "notes": "GRC Triad Contract v2 kill-test. Sealed blind prediction, hash-verified. Awaiting DESI DR2+ data at z > 1.5. No pipeline build needed — only future data comparison.",
+        "notes": "GRC Triad Contract v2 kill-test. Sealed blind prediction, hash-verified. Awaiting DESI DR2+ data at z > 1.5. No pipeline build needed — only future data comparison. 2026-12-13 settlement verification (kanban t_ec8c5c41): NOT settled against the baseline — status remains PENDING. Measured: arbiter suite re-run 20/20 passed on synthetic measurements (validates the judge, not the settlement); live bus read shows the settlement subject kosmos.kosmologi.oppgjoer.efc-fs8-arbiter EMPTY (published only on PASS/FAIL), prediction message (VERDEN_PROGNOSE seq 31058) still arbiter:nei / waiting on DESI DR2 full-shape, baseline table (VERDEN_TILSTAND seqs 5813-5817) pre-DESI RSD only (eBOSS DR16, DESI DR1); pipelines/efc/grav_bridge/data/fs8_extended.csv has no DESI DR2 row. The published DR2 Ly-alpha full-shape result (2026-07-30) is a different tracer and cannot pass the galaxy-RSD verdict.",
         "quantitative_result": null,
         "last_synced": "2026-02-20T08:26:45.384000000+00:00",
         "status_detail": "PENDING"
