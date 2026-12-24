@@ -175,6 +175,159 @@
       "argv": ["--N", "{n}", "--source", "{source}", "--mode", "{mode}", "--domene", "{domene}",
                "--R", "9.0", "--tol", "1e-4"],
       "tidsavbrudd_s": 14400
+    },
+    "efc_c_bridge": {
+      "beskrivelse": "EFC-C Bridge (Hetzner card t_51b21d23): the delayed, saturating return of section 7.2 of docs/drafts/EFC_C_Ontological_Clarification_Ef_is_Consciousness_DRAFT_2026-12-21.md, same equations as docs/drafts/verify_efc_c_bridge.py. Modes: reproduser (runs the reference script unchanged; the only shim is np.trapz = np.trapezoid on NumPy 2), sveip (hysteresis loop area for a, sweep duration, solver and tolerance), folder (fold locations and equilibrium stability on 41 values of a), hukommelse (section 8 crossed preparations with a local buffer and an external return, separately and combined: initial slope and x after a hold), historikk (the same u reached from below and from above, then held). An illustrative 0D model: measures, does not judge; the state variables are not field quantities.",
+      "skript": "reports/efc-c-bridge/pool_bridge.py",
+      "filer": [
+        "docs/drafts/verify_efc_c_bridge.py"
+      ],
+      "krever": [
+        "numpy",
+        "scipy"
+      ],
+      "parametre": {
+        "modus": {
+          "type": "valg",
+          "valg": [
+            "reproduser",
+            "sveip",
+            "folder",
+            "hukommelse",
+            "historikk"
+          ],
+          "standard": "reproduser"
+        },
+        "a": {
+          "type": "float",
+          "min": 0.0,
+          "max": 1.0,
+          "standard": 0.36
+        },
+        "varighet": {
+          "type": "float",
+          "min": 1.0,
+          "max": 1000000.0,
+          "standard": 300.0
+        },
+        "metode": {
+          "type": "valg",
+          "valg": [
+            "LSODA",
+            "Radau",
+            "DOP853",
+            "BDF"
+          ],
+          "standard": "LSODA"
+        },
+        "rtol": {
+          "type": "float",
+          "min": 1e-12,
+          "max": 0.0001,
+          "standard": 1e-10
+        },
+        "punkter": {
+          "type": "int",
+          "min": 101,
+          "max": 60001,
+          "standard": 30001
+        },
+        "u": {
+          "type": "float",
+          "min": 0.0,
+          "max": 1.0,
+          "standard": 0.4
+        },
+        "a_min": {
+          "type": "float",
+          "min": 0.0,
+          "max": 1.0,
+          "standard": 0.3
+        },
+        "a_max": {
+          "type": "float",
+          "min": 0.0,
+          "max": 1.0,
+          "standard": 0.4
+        },
+        "a_lokal": {
+          "type": "float",
+          "min": 0.0,
+          "max": 1.0,
+          "standard": 0.0
+        },
+        "a_ekstern": {
+          "type": "float",
+          "min": 0.0,
+          "max": 1.0,
+          "standard": 0.36
+        },
+        "tau_lokal": {
+          "type": "float",
+          "min": 0.1,
+          "max": 1000.0,
+          "standard": 2.0
+        },
+        "tau_ekstern": {
+          "type": "float",
+          "min": 0.1,
+          "max": 1000.0,
+          "standard": 2.0
+        },
+        "z_lav": {
+          "type": "float",
+          "min": 0.0,
+          "max": 1.0,
+          "standard": 0.2
+        },
+        "z_hoey": {
+          "type": "float",
+          "min": 0.0,
+          "max": 1.0,
+          "standard": 0.8
+        },
+        "hold": {
+          "type": "float",
+          "min": 0.0,
+          "max": 1000000.0,
+          "standard": 1000.0
+        }
+      },
+      "argv": [
+        "--modus",
+        "{modus}",
+        "--a",
+        "{a}",
+        "--varighet",
+        "{varighet}",
+        "--metode",
+        "{metode}",
+        "--rtol",
+        "{rtol}",
+        "--punkter",
+        "{punkter}",
+        "--u",
+        "{u}",
+        "--a_min",
+        "{a_min}",
+        "--a_max",
+        "{a_max}",
+        "--a_lokal",
+        "{a_lokal}",
+        "--a_ekstern",
+        "{a_ekstern}",
+        "--tau_lokal",
+        "{tau_lokal}",
+        "--tau_ekstern",
+        "{tau_ekstern}",
+        "--z_lav",
+        "{z_lav}",
+        "--z_hoey",
+        "{z_hoey}",
+        "--hold",
+        "{hold}"
+      ],
+      "tidsavbrudd_s": 3600
     }
   }
 }
