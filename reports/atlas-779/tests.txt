@@ -76,3 +76,7 @@ tests/test_doi_coverage_register.py
 tests/test_workflows_parse.py
 tests/test_atlas_layers.py
 tests/test_atlas_engine_scopes.py
+tests/test_atlas_projections.py
+tests/test_atlas_revision.py
+tests/test_atlas_rotation.py
+tests/test_atlas_units.py

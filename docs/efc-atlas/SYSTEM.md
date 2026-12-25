@@ -173,11 +173,23 @@ Source `efc_inference/engine/grid_mikro.py#GridMikroEngine.compute`
 
 **Engine limitation.** Restricted: the efc_core branch ignores the four tested parameters. Do not use it for parameter fitting.
 
+**Software check scope** · Conditional EFC-R circular velocity (km/s)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+The reference is an input. The exponential entropy profile is empirical. Only the products alpha*S_c and alpha*S_inf enter. This is separate from the uniform kernel and the SPARC screening test.
+
+Galaxy scales with a resolved nonzero entropy gradient. Supply kpc radii, signed baryonic potential in (km/s)^2, reference radius, derivative, alpha and entropy profile.
+
+Differentiate the full effective potential, test both gradient signs and the change of potential zero. Reject negative squared speeds.
+
+Source `efc_inference/engine/rotation.py#EFCRotation.efc_r_velocity`
+
 **In one line.** v(r) — rotation velocity as a function of radius · perspective: paradigm
 
-**What it does.** the observation side is galaxy spectra; the engine computes the curve — proxy chain: spectral lines -> v(r) (observation) -> v(r) -> EFC parameters (inference)
+**What it does.** the observation side is galaxy spectra; the engine computes the curve — proxy chain: spectral lines -> v(r) (observation) -> referenced potential and entropy profile -> v(r)…
 
-**How it's built.** Buffer role: the matter buffer of the galaxy keeps the curve flat through the coupling field… Epistemic: hypotese / proxy / minoritet.
+**How it's built.** Buffer role: The baryonic potential is supplied. A flat curve is not guaranteed. Epistemic: hypotese / proxy / minoritet.
 
 **Steps in execution.**
 
@@ -239,13 +251,25 @@ Source `efc_inference/engine/growth.py#EFCGrowth.compute`
 
 #### LN · efc.lensing_engine
 
-**Engine limitation.** Unavailable: lensing compute() is not implemented.
+**Engine limitation.** Lensing compute() is not implemented for EFC.
+
+**Software check scope** · Circular PIEMD convergence at projected radius (dimensionless)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+No angular conversion, EFC correction or CMB lensing prediction. A projected lens model is required.
+
+One lens, projected radius in kpc, velocity dispersion in km/s, 0 < core < cut, positive critical density in Msun/kpc^2.
+
+Central convergence, radial profile, dispersion squared and inverse critical surface density.
+
+Source `efc_inference/engine/lensing.py#EFCLensing.piemd_kappa`
 
 **In one line.** kappa(theta) — convergence as a function of angular position · perspective: paradigm
 
-**What it does.** the observation side is weak lensing; the engine computes nothing yet — proxy chain: shear -> kappa (observation) -> kappa -> EFC parameters (awaiting the physics)
+**What it does.** Weak lensing. piemd_kappa evaluates a circular single-lens baseline. — proxy chain: lens parameters -> Sigma(R) -> Sigma(R)/Sigma_crit -> kappa(R)
 
-**How it's built.** Buffer role: the structure's mass buffer bends light — the mechanism is observed, the engine… Epistemic: hypotese / proxy / minoritet.
+**How it's built.** Buffer role: The supplied lens sets the surface density. Epistemic: hypotese / proxy / minoritet.
 
 **Steps in execution.**
 
@@ -255,13 +279,25 @@ Source `efc_inference/engine/growth.py#EFCGrowth.compute`
 
 #### CL · efc.cluster_engine
 
-**Engine limitation.** Unavailable: cluster compute() is not implemented.
+**Engine limitation.** Cluster compute() is not implemented for EFC.
+
+**Software check scope** · Conditional halo abundance per logarithmic mass interval (h^3/Mpc^3)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+The prescription and spectrum must be supplied. This does not infer either from alpha_cluster or predict EFC collapse.
+
+One redshift. Supply masses in Msun/h, comoving mean density, sigma and logarithmic slopes at the same masses.
+
+Press-Schechter and Sheth-Tormen peak heights, density scaling and conversion to dn/dM via dn_dmass.
+
+Source `efc_inference/engine/cluster.py#EFCCluster.dn_dln_mass`
 
 **In one line.** n(M,z) — the halo mass function · perspective: paradigm
 
-**What it does.** the observation side is halo counts; the engine computes nothing yet — proxy chain: halo counts -> n(M,z) (observation) -> n(M,z) -> EFC parameters (awaiting the physics)
+**What it does.** Halo counts. Conditional mass functions require a supplied spectrum. — proxy chain: sigma and slope -> dn/dlnM with PS or ST -> dn/dlnM -> dn/dM
 
-**How it's built.** Buffer role: the halos are the structure's densest buffers — observed, not modelled here yet. Epistemic: hypotese / proxy / minoritet.
+**How it's built.** Buffer role: The mean density sets the abundance scale. Epistemic: hypotese / proxy / minoritet.
 
 **Steps in execution.**
 
@@ -277,11 +313,11 @@ Source `efc_inference/engine/growth.py#EFCGrowth.compute`
 
 Checks run separately. This description reports no result and adds no evidence.
 
-Unit normalization is unresolved. Algebra only at supplied background values. The sub-horizon condition needs an external check.
+The active mu expression changes under a unit conversion. Only delta_phi for supplied density perturbations and the exact zero-source mu limit pass the tested unit checks. The caller must check k/a >> H.
 
 Quasi-static k/a >> H, k > 0, F > 0 and 0 <= rho < rho_crit.
 
-GR limit, rational responses, fixed k/a, velocity sign and density wall.
+Check the fixed-unit arithmetic, signed Eq. 17 delta_phi under a unit change and mu_zero_source = 1/F at gamma0 = 0.
 
 Source `efc_inference/engine/mu_kz.py#MuKZEngine.compute`
 
@@ -1781,23 +1817,23 @@ Source `efc_inference/engine/solar_flare.py#SolarFlareEngine.compute`
 
 #### JS · efc.jordskjelv_engine _(no group yet)_
 
-> **Unit restriction** · Blocked for seismic moment and magnitude. The computed stress times area is a force in N. Slip needs a length to give N m.
+**Engine limitation.** A seismic moment requires independent slip in metres. Stress drop over rigidity is strain.
 
-**Software check scope** · Released stress drop times rupture area (N)
+**Software check scope** · Released seismic moment (N m)
 
 Checks run separately. This description reports no result and adds no evidence.
 
-The engine labels its output as seismic moment. Stress drop divided by shear modulus is strain. A length is missing for slip in metres and moment in N m. Neither physical moment nor moment magnitude is verified.
+Stress drop over rigidity is strain. No slip length is inferred. Without slip_m, only recurrence is available. No event forecast.
 
-Nonnegative stress in Pa, constant loading, fixed stress drop.
+Nonnegative stress in Pa. Positive rigidity, rupture area, threshold, loading rate and supplied mean slip in metres.
 
-Check threshold, recurrence in years, area scaling and shear-modulus cancellation.
+Threshold, recurrence, magnitude and linear scaling in area, rigidity and supplied slip.
 
 Source `efc_inference/engine/jordskjelv.py#JordskjelvEngine.compute`
 
 **In one line.** recurrence time, seismic moment, moment magnitude · perspective: paradigm
 
-**What it does.** JordskjelvEngine (efc_inference/engine/jordskjelv.py) — proxy chain: charge rate -> recurrence time -> stress drop -> slip -> M0 -> Mw (Kanamori)
+**What it does.** JordskjelvEngine (efc_inference/engine/jordskjelv.py) — proxy chain: charge rate -> recurrence time -> rigidity + rupture area + supplied mean slip -> M0 -> Mw…
 
 **How it's built.** Buffer role: the fault is the buffer: the stress charges and is held until the threshold is… Epistemic: hypotese / proxy / minoritet.
 

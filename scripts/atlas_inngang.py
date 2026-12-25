@@ -198,12 +198,17 @@ def read(repo: str | Path, word_or_node: str, ref: str = STANDARD_REF) -> str:
                 try:
                     view = engine_view(node, scope)
                 except ValueError as exc:
-                    raise EntryError(str(exc)) from exc
-                lines.extend([
-                    f"  Local check (not run): {view['observable']} [{view['unit']}]",
-                    f"  Regime: {view['regime']}", f"  Check: {view['check']}",
-                    f"  Limits: {view['limits']}", f"  Source: {view['source']}",
-                ])
+                    # The current reader must not certify an earlier catalogue
+                    # using today's rules, or display a stale unit as usable.
+                    if sha == git(repo, "rev-parse", "HEAD").strip():
+                        raise EntryError(str(exc)) from exc
+                    lines.append("  Local check unavailable: scope at this revision is unreviewed.")
+                else:
+                    lines.extend([
+                        f"  Local check (not run): {view['observable']} [{view['unit']}]",
+                        f"  Regime: {view['regime']}", f"  Check: {view['check']}",
+                        f"  Limits: {view['limits']}", f"  Source: {view['source']}",
+                    ])
         if warning := engine_caution(node["id"]):
             lines.append(f"  {warning}")
         for r in atlas.get("relations", []):

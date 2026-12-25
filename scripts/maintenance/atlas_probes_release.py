@@ -20,14 +20,20 @@ def _release(probe, engine, params, threshold, at_threshold, at_double):
 
 def _quake(engine, params):
     p = Probe("jordskjelv")
-    q = dict(params, terskel=2e6, areal=3e6, lade_rate=12500., skjaermodul=4e10)
-    # A drop of 2 MPa across 3 km^2 sets a fixed force scale of 6 TN.
-    # No conversion of strain to slip can be justified from these inputs.
-    _release(p, engine, q, 2e6, 6e12, 6e12)
-    p.close("double_area", engine.compute(dict(q, areal=6e6), [3e6]), [12e12])
-    p.close("shear_cancels", engine.compute(dict(q, skjaermodul=2e10), [3e6]), [6e12])
-    p.close("double_drop", engine.compute(dict(q, terskel=4e6), [3e6, 4e6]), [0., 12e12])
-    p.close("recurrence_years", engine.gjentakelsestid(q), 160.)
+    q = dict(params, terskel=2e6, areal=3e6, lade_rate=12500., skjaermodul=4e10,
+             slip_m=.25)
+    # A 0.25 m mean slip over 3 km^2 at 40 GPa gives 3e16 N m.
+    _release(p, engine, q, 2e6, 3e16, 3e16)
+    p.close("double_area", engine.compute(dict(q, areal=6e6), [3e6]), [6e16])
+    p.close("half_shear", engine.compute(dict(q, skjaermodul=2e10), [3e6]), [1.5e16])
+    p.close("double_slip", engine.compute(dict(q, slip_m=.5), [3e6]), [6e16])
+    p.close("trigger_only", engine.compute(dict(q, terskel=4e6), [3e6, 4e6]), [0., 3e16])
+    p.close("magnitude", engine.magnitude(q), (math.log10(3e16) - 9.1) * 2/3)
+    missing = {k: v for k, v in q.items() if k != "slip_m"}
+    p.require("no_implied_slip", np.isnan(engine.compute(missing, [4e6])).all()
+              and np.isnan(engine.magnitude(missing)))
+    p.require("invalid_slip", np.isnan(engine.compute(dict(q, slip_m=-1.), [4e6])).all())
+    p.close("recurrence_years", engine.gjentakelsestid(missing), 160.)
     p.close("double_loading_rate", engine.gjentakelsestid(dict(q, lade_rate=25000.)), 80.)
     return p.report()
 

@@ -34,17 +34,19 @@ def test_public_result_matches_scope(module):
     assert len(spec["cases"]) >= 4
     assert any(r["kind"] == "numeric" for r in result["checks"])
     assert result["scope"]["source"] == spec["source"]
-    restricted = module in ("jordskjelv", "mu_kz")
-    assert result["scope"]["blocked"] is restricted
-    assert result["status"] == ("blocked_units" if restricted else "implementation_checked")
+    assert result["scope"]["blocked"] is (module == "mu_kz")
+    assert result["status"] == {
+        "cluster": "blocked_stub", "lensing": "blocked_stub",
+        "rotation": "blocked_parameter_blind", "mu_kz": "blocked_units",
+    }.get(module, "implementation_checked")
     json.dumps(result, allow_nan=False)
 
 
 def test_units_are_a_separate_gate():
     quake = checks.check_local(*inputs("jordskjelv"))
-    assert quake["unit_audit"] == {"declared": "N m", "derived": "N",
-                                   "missing": "slip length", "consistent": False}
-    assert quake["scope"]["unit"] == "N"
+    assert quake["unit_audit"] == {"declared": "N m", "derived": "Pa m^2 m",
+                                   "required_input": "slip_m", "consistent": True}
+    assert quake["scope"]["unit"] == "N m"
     mu = checks.check_local(*inputs("mu_kz"))["unit_audit"]
     assert not mu["invariant"]
     assert mu["original"] == pytest.approx(19/33)
@@ -52,8 +54,8 @@ def test_units_are_a_separate_gate():
 
 
 def test_scope_is_local_and_entry_is_versioned():
-    assert len(BY_MODULE) == len(SCOPES) == 16
-    assert sum(NODES[n]["synlighet"] == "offentlig" for n in SCOPES) == 15
+    assert len(BY_MODULE) == len(SCOPES) == 19
+    assert sum(NODES[n]["synlighet"] == "offentlig" for n in SCOPES) == 18
     assert not {edge["object"] for edge in BANK["relations"]
                 if edge["predicate"] == "COMPUTED_BY"} & SCOPES.keys()
     for target, spec in SCOPES.items():

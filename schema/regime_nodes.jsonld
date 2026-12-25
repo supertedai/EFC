@@ -4518,24 +4518,24 @@
       "id": "efc.rotation_engine",
       "regime": {
         "name": "The rotation engine — galaxy rotation",
-        "validity": "rotation curves v(r) from the EFC kernel (fallback: parametric) — entropy scale 1.0, length scale 1.0, velocity scale 200.0; flat rotation WITHOUT a dark-matter assumption — read as the L2 regime's local test (analogy, not proven)",
-        "law_form": "v(r) via efc_core; fallback v = vs*sqrt(r/(r+ls)) — numerical curve, no table"
+        "validity": "Uniform kernel diagnostic (entropy scale 1.0, length scale 1.0, velocity scale 200.0). Neither legacy branch permits a four-parameter fit. Separate EFC-R calculation requires a referenced baryonic potential, its derivative and a nonzero entropy gradient at galaxy scales.",
+        "law_form": "Legacy efc_core with fixed density and entropy, flagged fallback v = vs*sqrt(r/(r+ls)). Conditional efc_r_velocity uses v^2 = r d[Phi_N (1 + alpha S)]/dr."
       },
       "phase": "regime_engine",
       "measure": {
         "target": "v(r) — rotation velocity as a function of radius",
-        "measurer": "EFCRotation (efc_core + parametric fallback)",
+        "measurer": "EFCRotation.compute (legacy) or explicit efc_r_velocity",
         "instrument": "the observation side is galaxy spectra; the engine computes the curve",
         "proxy_chain": [
           "spectral lines -> v(r) (observation)",
-          "v(r) -> EFC parameters (inference)"
+          "referenced potential and entropy profile -> v(r) (conditional)"
         ],
         "placement": "the engine classifies the local structure of the L2 regime — the galaxy as gravitational space",
-        "compression": "one rotation curve -> four EFC parameters"
+        "compression": "one speed per radius, no fitted parameters"
       },
       "episenter": "the radius framework: the flatness of the curve is the test — hypothesis, not a verdict",
       "buffer": {
-        "role": "the matter buffer of the galaxy keeps the curve flat through the coupling field — interpretation, not measurement",
+        "role": "The baryonic potential is supplied. A flat curve is not guaranteed",
         "note": "the buffer belongs to the model, not to the engine."
       },
       "ontology": {
@@ -4544,7 +4544,7 @@
           "rotation curves are a pure gravitational measurement",
           "the EFC core is correct for the galaxy scale"
         ],
-        "source": "efc_core; parametric fallback — efc_inference/engine/rotation.py",
+        "source": "efc_inference/engine/rotation.py and theory/formal/efc-r-model/minimal_spec.tex",
         "proveniens": {
           "kilder": [
             {
@@ -4568,10 +4568,9 @@
         "er_del_av_systemet": true
       },
       "emergence": {
-        "loop": "mass -> coupling field -> flat rotation — the flatness of the curve is the signature of the loop",
+        "loop": "Potential and empirical entropy profile -> conditional speed",
         "properties": [
-          "v_flat",
-          "r_scale"
+          "v(r)"
         ]
       },
       "fractal": {
@@ -4604,7 +4603,7 @@
           "masse",
           "tid"
         ],
-        "enheter": "engine-specific (SI)",
+        "enheter": "legacy diagnostic in code units, EFC-R in kpc and km/s",
         "status": "avledet",
         "alternativer": [
           "coordinate-free formulations",
@@ -4874,25 +4873,25 @@
       "id": "efc.lensing_engine",
       "regime": {
         "name": "The lensing engine — kappa(theta) [stub]",
-        "validity": "STUB: the convergence kappa(theta) — the physics is NOT implemented (alpha_lens=0.0, kappa_EFC=0.0); the engine describes the contract, not the computation — no measurement is claimed",
-        "law_form": "(contract: kappa(theta) from alpha_lens/kappa_EFC — awaiting implementation)"
+        "validity": "EFC angular prediction stub (alpha_lens=0.0, kappa_EFC=0.0). piemd_kappa computes a circular baseline for a supplied lens at projected radii R >= 0 with 0 < core < cut and Sigma_crit > 0.",
+        "law_form": "PIEMD baseline kappa(R) = Sigma(R)/Sigma_crit. No EFC angular closure."
       },
       "phase": "regime_engine",
       "measure": {
         "target": "kappa(theta) — convergence as a function of angular position",
         "measurer": "EFCLensing (stub — compute() raises NotImplementedError)",
-        "instrument": "the observation side is weak lensing; the engine computes nothing yet",
+        "instrument": "Weak lensing. piemd_kappa evaluates a circular single-lens baseline.",
         "proxy_chain": [
-          "shear -> kappa (observation)",
-          "kappa -> EFC parameters (awaiting the physics)"
+          "lens parameters -> Sigma(R)",
+          "Sigma(R)/Sigma_crit -> kappa(R)"
         ],
-        "placement": "the place of the engine in L2 is reserved, not taken",
-        "compression": "no compression yet — the contract is defined, the value is not"
+        "placement": "No prediction for the CMB lensing potential.",
+        "compression": "Circular symmetry excludes directional structure."
       },
-      "episenter": "the angular frame: the lensing is the L2 structure's mapping — the contract stands, the physics waits",
+      "episenter": "Projected radius in the lens plane.",
       "buffer": {
-        "role": "the structure's mass buffer bends light — the mechanism is observed, the engine does not model it yet",
-        "note": "the buffer belongs to reality, not to the engine."
+        "role": "The supplied lens sets the surface density",
+        "note": "No change in the mass distribution is inferred."
       },
       "ontology": {
         "assumes": [
@@ -4900,7 +4899,7 @@
           "weak lensing is a valid imaging instrument",
           "The EFC deformation can be translated into kappa — unverified"
         ],
-        "source": "stub contract; efc_inference/engine/lensing.py",
+        "source": "Conditional baseline in docs/papers/efc/bullet_cluster_efc/src/asig_2d_piemd.py. EFC lensing parameters alone are insufficient.",
         "proveniens": {
           "kilder": [
             {
@@ -4924,23 +4923,23 @@
         "er_del_av_systemet": true
       },
       "emergence": {
-        "loop": "mass -> curvature -> kappa — the loop is observed, not modelled here",
+        "loop": "The PIEMD baseline specifies the mass profile externally.",
         "properties": []
       },
       "fractal": {
-        "pattern": "mapping as regime — the same pattern as the observation chains in the atlas (analogy)",
-        "note": "the stub carries the pattern without the computation."
+        "pattern": "Observed projection of a spatial distribution.",
+        "note": "No inter-regime inference."
       },
       "coupling": {
-        "local": "the contract is local per line of sight",
-        "global": "kappa is the L2 mapping — coupled to obs.cmb_lensing (OBSERVED_IN, when the physics exists)",
-        "empathy_note": "the stub knows what it cannot do — and says so."
+        "local": "Convergence per supplied radius.",
+        "global": "The CMB lensing observation has an OBSERVED_THROUGH link only.",
+        "empathy_note": "The EFC contribution remains unspecified."
       },
       "perspektiv": "paradigme",
       "stipulasjoner": {
         "stipulert_av_oss": true,
         "terskler": [
-          "the kappa map — observed, not modelled — stub boundary"
+          "The EFC angular map is unresolved."
         ],
         "motor": "lensing"
       },
@@ -4956,7 +4955,7 @@
           "rom",
           "tid"
         ],
-        "enheter": "engine-specific (SI)",
+        "enheter": "R in kpc, dispersion in km/s, Sigma_crit in Msun/kpc^2, kappa dimensionless",
         "status": "avledet",
         "alternativer": [
           "coordinate-free formulations",
@@ -4980,25 +4979,25 @@
       "id": "efc.cluster_engine",
       "regime": {
         "name": "The cluster engine — n(M,z) [stub]",
-        "validity": "STUB: the mass function n(M,z) — the physics is NOT implemented (Omega_m=0.3, sigma8=0.8, alpha_cluster=0.0); the engine describes the contract, not the computation — no measurement is claimed",
-        "law_form": "(contract: n(M,z) from Omega_m/sigma8/alpha_cluster — awaiting implementation)"
+        "validity": "EFC cluster prediction stub (Omega_m=0.3, sigma8=0.8, alpha_cluster=0.0). Conditional PS or ST at one redshift requires supplied positive masses, mean density, rms fluctuations and their signed logarithmic slopes.",
+        "law_form": "dn/dlnM = (rho_m/M) f(sigma) |d ln sigma/d ln M|. dn/dM = (dn/dlnM)/M. No alpha_cluster closure."
       },
       "phase": "regime_engine",
       "measure": {
         "target": "n(M,z) — the halo mass function",
         "measurer": "EFCCluster (stub — compute() raises NotImplementedError)",
-        "instrument": "the observation side is halo counts; the engine computes nothing yet",
+        "instrument": "Halo counts. Conditional mass functions require a supplied spectrum.",
         "proxy_chain": [
-          "halo counts -> n(M,z) (observation)",
-          "n(M,z) -> EFC parameters (awaiting the physics)"
+          "sigma and slope -> dn/dlnM with PS or ST",
+          "dn/dlnM -> dn/dM"
         ],
-        "placement": "the place of the engine in L2 is reserved, not taken",
-        "compression": "no compression yet — the contract is defined, the value is not"
+        "placement": "No EFC growth or collapse model is selected.",
+        "compression": "Each sample specifies an abundance per logarithmic or linear mass."
       },
-      "episenter": "the mass space: the halo mass function is the count of the L2 structure — the contract stands, the physics waits",
+      "episenter": "The chosen mass coordinate sets the abundance units.",
       "buffer": {
-        "role": "the halos are the structure's densest buffers — observed, not modelled here yet",
-        "note": "the buffer belongs to reality, not to the engine."
+        "role": "The mean density sets the abundance scale",
+        "note": "No halo formation history is inferred."
       },
       "ontology": {
         "assumes": [
@@ -5006,7 +5005,7 @@
           "the halo mass function is a valid structure instrument",
           "The EFC deformation can be translated into n(M,z) — unverified"
         ],
-        "source": "stub contract; efc_inference/engine/cluster.py",
+        "source": "Conditional baseline in docs/papers/efc/jwst_hmf_prereg_v4/src/jwst_hmf_prereg_v4.py. EFC cluster parameters alone are insufficient.",
         "proveniens": {
           "kilder": [
             {
@@ -5030,23 +5029,23 @@
         "er_del_av_systemet": true
       },
       "emergence": {
-        "loop": "density -> collapse -> clusters — the loop is observed, not modelled here",
+        "loop": "Growth and the spectrum are external inputs.",
         "properties": []
       },
       "fractal": {
-        "pattern": "counting as regime — the same pattern as the observation chains in the atlas (analogy)",
-        "note": "the stub carries the pattern without the computation."
+        "pattern": "Abundance as a function of halo mass.",
+        "note": "No inter-regime inference."
       },
       "coupling": {
-        "local": "the contract is local per mass bin",
-        "global": "n(M,z) is the count of the L2 structure — coupled to obs.klynger (OBSERVED_IN, when the physics exists)",
-        "empathy_note": "the stub knows what it cannot do — and says so."
+        "local": "The conditional abundance is local per mass sample.",
+        "global": "The cluster observations have OBSERVED_THROUGH links only.",
+        "empathy_note": "The EFC contribution remains unspecified."
       },
       "perspektiv": "paradigme",
       "stipulasjoner": {
         "stipulert_av_oss": true,
         "terskler": [
-          "counting as regime — observed, not modelled — stub limit"
+          "No EFC collapse threshold is inferred."
         ],
         "motor": "cluster"
       },
@@ -5063,7 +5062,7 @@
           "masse",
           "tid"
         ],
-        "enheter": "engine-specific (SI)",
+        "enheter": "M in Msun/h, dn/dlnM in h^3/Mpc^3, dn/dM in h^4/(Mpc^3 Msun)",
         "status": "avledet",
         "alternativer": [
           "coordinate-free formulations",
@@ -6144,8 +6143,8 @@
       "id": "efc.jordskjelv_engine",
       "regime": {
         "name": "The Earth's holding->release (fault buffer)",
-        "validity": "holding: stress < 3000000.0 Pa — the fault charges, no release; release: stress >= 3000000.0 Pa — the buffer is released. IDEALIZED regime model (Burridge-Knopoff-style charging): the release happens at a fixed threshold and the whole stress drop is released. Invalid input (negative or non-finite stress) is outside the window and gives NaN — never a guess: the buffer charges from stress = 0. Does NOT predict single earthquakes.",
-        "law_form": "recurrence time = threshold / charge rate; M0 = mu * A * (threshold/mu); Mw = (2/3)(log10 M0 - 9.1)"
+        "validity": "holding: stress < 3000000.0 Pa — the fault charges, no release; release: stress >= 3000000.0 Pa — the buffer is released. IDEALIZED regime model (Burridge-Knopoff-style charging): the release happens at a fixed threshold. Moment and magnitude require independently supplied mean slip in metres (slip_m). Missing or nonpositive slip gives NaN. Stress drop divided by rigidity is strain. Invalid input (negative or non-finite stress) is outside the window and gives NaN — never a guess: the buffer charges from stress = 0. Does NOT predict single earthquakes.",
+        "law_form": "recurrence time = threshold / charge rate; M0 [N m] = mu [Pa] * A [m^2] * slip_m [m]; Mw = (2/3)(log10 M0 - 9.1)"
       },
       "phase": "computation_engine",
       "measure": {
@@ -6154,10 +6153,10 @@
         "instrument": "JordskjelvEngine (efc_inference/engine/jordskjelv.py)",
         "proxy_chain": [
           "charge rate -> recurrence time",
-          "stress drop -> slip -> M0 -> Mw (Kanamori)"
+          "rigidity + rupture area + supplied mean slip -> M0 -> Mw (Kanamori)"
         ],
         "placement": "the fault's stress buffer — the engine computes one stress point at a time",
-        "compression": "charge rate + threshold + area -> (t_rep, M0, Mw)"
+        "compression": "charge rate + threshold -> t_rep, rigidity + area + slip_m -> M0, Mw"
       },
       "episenter": "the threshold: the point where the fault releases what it has held — the analogy to the neuron's V_th and the sun's b_crit is the form's own",
       "buffer": {
@@ -6183,7 +6182,7 @@
         }
       },
       "observer": {
-        "bandwidth": "the engine sees only voltage and charge rate — no friction law, no pore pressure",
+        "bandwidth": "supplied stress, loading, rigidity, area and slip — no friction law, no pore pressure",
         "awareness": "instrument_window",
         "er_del_av_systemet": true
       },
@@ -6229,7 +6228,7 @@
           "rom",
           "tid"
         ],
-        "enheter": "motor-specific (SI)",
+        "enheter": "Pa, Pa/year, years, m^2, slip in m, seismic moment in N m",
         "status": "avledet",
         "alternativer": [
           "coordinate-free formulations"
@@ -6711,8 +6710,8 @@
       "id": "efc.mu_kz_engine",
       "perspektiv": "paradigme",
       "regime": {
-        "name": "The action's derived Poisson coupling mu(k,z)",
-        "validity": "Quasi-static sub-horizon regime (eq. 24-31), condition: k/a >> H — the modes lie deep inside the horizon so that time derivatives can be neglected. THE BACKGROUND IS INPUT, NOT DERIVED: phi_bar, phi_dot_bar, rho_bar and lambda_dot_bar are parameters — a self-consistent EFC background is not solved (the action paper's own limitation). The ansatz mu(a) remains the reference in the growth engine until the background is found. mu < 1 applies ONLY in the stiffness-dominated regime with F > 0, eps terms small against 1 and R > 0 — not universally.",
+        "name": "The action's Poisson coupling mu(k,z) in fixed code units",
+        "validity": "Quasi-static sub-horizon regime (eq. 24-31), condition: k/a >> H — the modes lie deep inside the horizon so that time derivatives can be neglected. THE BACKGROUND IS INPUT, NOT DERIVED: phi_bar, phi_dot_bar, rho_bar and lambda_dot_bar are parameters. The general expression changes with the mass unit and is restricted to code diagnostics. The separate Eq. 17 perturbation takes delta_rho. For gamma0 = 0 and F > 0, Eq. 28 reduces to 1/F. Growth uses its own source.",
         "law_form": "mu = (1 + eps_F + eps_K) / (F (1 + R)) with eps_F (24), eps_K (26), R (29); F = 1 + alpha*phi; K = K0/(1-rho/rho_crit); Gamma' per eq. 48"
       },
       "phase": "computation_engine",
@@ -6727,7 +6726,7 @@
         "placement": "one (a, k) point at a time in the quasi-static regime",
         "compression": "background + (a,k) -> mu"
       },
-      "episenter": "the dominance of stiffness: when R dominates the denominator (with F > 0, eps terms small against 1, R > 0) mu < 1 — the paper's prediction, now computable in the engine layer",
+      "episenter": "stiffness suppresses the fixed-unit response when the denominator dominates",
       "buffer": {
         "role": "the validity range is the module's buffer: quasi-static sub-horizon — outside it the module declares nothing",
         "note": "the module declares the background as input instead of pretending it is derived."
@@ -6740,7 +6739,7 @@
           "the action (eq. 1) and the quasi-static expressions (eq. 24-31) are correctly derived in the paper",
           "the background quantities are given from outside — the module does not derive them"
         ],
-        "source": "EFC Relativistic Action (eq. 2, 24-31, 47-48) — ported from the paper's src/efc_relativistic.py",
+        "source": "EFC Relativistic Action (eq. 2, 17, 24-31, 47-48) — ported from the paper's src/efc_relativistic.py",
         "proveniens": {
           "kilder": [
             {
@@ -6759,7 +6758,7 @@
         "er_del_av_systemet": true
       },
       "emergence": {
-        "loop": "background -> eps terms -> mu -> the growth engine's fσ8 — the coupling L-029 asked for",
+        "loop": "background -> eps terms -> fixed-unit mu, with no injection into growth",
         "properties": [
           "mu",
           "eta",
@@ -6772,7 +6771,7 @@
       },
       "coupling": {
         "local": "each (a,k) point is computed locally",
-        "global": "the module feeds the growth engine with the derived mu — COUPLED_TO efc.growth_engine",
+        "global": "COUPLED_TO efc.growth_engine is a candidate link. No injection is implemented.",
         "empathy_note": "the module knows what it does not know: the background."
       },
       "stipulasjoner": {
@@ -6780,7 +6779,7 @@
         "terskler": [
           "rho >= rho_crit -> K diverges — stiffness boundary",
           "regime condition: k/a >> H — validity boundary",
-          "mu < 1 -> stiffness-dominated — regime condition"
+          "Active mu is a fixed-unit diagnostic only"
         ],
         "motor": "mu_kz"
       },
@@ -6797,7 +6796,7 @@
           "masse",
           "tid"
         ],
-        "enheter": "engine-specific (SI)",
+        "enheter": "fixed code units for active mu, natural units for Eq. 17",
         "status": "avledet",
         "alternativer": [
           "coordinate-free formulations",

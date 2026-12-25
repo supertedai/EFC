@@ -32,9 +32,12 @@ class EFCParameters:
 # EFC modell
 # -------------------------
 class EFCModel:
-    def __init__(self, params: EFCParameters):
+    def __init__(self, params: EFCParameters, *, seed_global: bool = True):
         self.params = params
-        np.random.seed(params.seed)
+        # Preserve the legacy simulation default. A deterministic readout
+        # must not reset the random stream of the caller.
+        if seed_global:
+            np.random.seed(params.seed)
 
     # -------------------------
     # Full state (S, ∇S, Ef)

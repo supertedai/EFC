@@ -53,13 +53,12 @@ CALCULATIONS = {
 def engine_caution(node_id: str) -> str:
     """Limit what can be inferred from a file association."""
     return {
-        "efc.jordskjelv_engine": ("Blocked for seismic moment and magnitude. The computed "
-                                  "stress times area is a force in N. Slip needs a length to give N m."),
+        "efc.jordskjelv_engine": "A seismic moment requires independent slip in metres. Stress drop over rigidity is strain.",
         "efc.mu_kz_engine": ("Blocked for physical interpretation across units. The nominally "
                               "dimensionless response changes under a unit rescaling."),
         "efc.lag_c0": "UNCERTAIN: the climate model has no verified clarity-layer coupling.",
-        "efc.cluster_engine": "Unavailable: cluster compute() is not implemented.",
-        "efc.lensing_engine": "Unavailable: lensing compute() is not implemented.",
+        "efc.cluster_engine": "Cluster compute() is not implemented for EFC.",
+        "efc.lensing_engine": "Lensing compute() is not implemented for EFC.",
         "efc.rotation_engine": ("Restricted: the efc_core branch ignores the four tested "
                                 "parameters. Do not use it for parameter fitting."),
     }.get(node_id, "")
@@ -124,7 +123,10 @@ ENGINE_OUTPUTS = {
     "grid_mikro": ("Gamma(rho) in scenario B+", "same as Gamma0"),
     "growth": ("f(z) sigma8(z)", "dimensionless"),
     "hubble": ("H(z)", "km/s/Mpc"),
-    "jordskjelv": ("Released stress drop times rupture area", "N"),
+    "cluster": ("Conditional halo abundance per logarithmic mass interval", "h^3/Mpc^3"),
+    "lensing": ("Circular PIEMD convergence at projected radius", "dimensionless"),
+    "rotation": ("Conditional EFC-R circular velocity", "km/s"),
+    "jordskjelv": ("Released seismic moment", "N m"),
     "klima": ("Warm radiative equilibrium temperature", "K"),
     "mu_kz": ("mu(k,z) from (a,k)", "fixed code units"),
     "oekonomi": ("Leverage regime code", "dimensionless (0/1/2)"),
@@ -139,22 +141,40 @@ ENGINE_OUTPUTS = {
 }
 
 SCOPE_FILE = "scripts/atlas_engine_scopes.json"
-UNIT_BLOCKS = frozenset({"jordskjelv", "mu_kz"})
+UNIT_BLOCKS = frozenset({"mu_kz"})
+
+# The primary engine interface stays blocked where the theory is incomplete.
+# A restricted operator can only be called by its explicitly reviewed name.
+CONDITIONAL_METHODS = {
+    "lensing": ("piemd_kappa",),
+    "cluster": ("dn_dln_mass", "dn_dmass"),
+    "rotation": ("efc_r_velocity",),
+    "mu_kz": ("delta_phi", "mu_zero_source"),
+}
+
+
+def scope_method(module):
+    if module == "mu_kz":
+        return "compute"  # also exercise the original fixed-unit diagnostic
+    return CONDITIONAL_METHODS.get(module, ("compute",))[0]
 
 
 # Protect the full reviewed interpretation, including prose limitations, against
 # one-sided changes in the JSON catalogue. Change these only in a scope review.
 REVIEWED_SCOPES = {
+    "cluster": "92759ab536cc0b68ec79c54b49ed3f1819b0e5c846673e8af043260f54d1c56b",
     "enerflyt": "7af4e857ce6ae235c618a78170df18ab6620d4b79f69cef9588fed7771caf34b",
     "grid_mikro": "7a5b045b1ac8dcb130243385cb0ef2a64a3a5ffb7c0e355dd6343cb0912c1a6e",
     "growth": "b73ba04577f4c7c8163e7dc956a9435ffce2d2c6cd25bee451b5af27dfb5915c",
     "hubble": "214114ed1c012f16cdb89678a60acebe09df42e2dea8fc65eb5a5e15058cc2d8",
-    "jordskjelv": "c39d59b0e3534e311c025c4f315f805e115582729666758077667a272060f8f7",
+    "jordskjelv": "c647cbcc51dadf0da5f5c5114f1fabf22e6ecd834ff20c54e44ea5bf5e060667",
     "klima": "b47a7f9050fef959a837b20a1ff1610e123f213fa973027ef282170fce1589d1",
-    "mu_kz": "30f28a31b20b6c104d02fea964868c39686318ff852bc41cdb27411643f34df4",
+    "lensing": "955b5247710332594b9c23e31f8c53884e61d344fe41585f6113ba23d95470b2",
+    "mu_kz": "25786ed4ee6350b0f3418363872fdc3843c5fac159502b4bc9175c074d29717f",
     "oekonomi": "c6da0ee3bb7e84f13dc2bd5e3c56693b178803ffebdc92c2c0dda8eacc7f424d",
     "orbital": "c6f0339501d8344468587b45cd8603067fd88de249e483d43209a1d59397cba3",
     "romvaer": "6682979283e7a5dacaf4eb6e53bec783e6b5266cf44d44f2494b606f97144fd0",
+    "rotation": "417e9b16360d890cba10f57751ffef0bb70cbfcd6ab85498f299ac1d2719ca24",
     "samfunn": "115532ee57f4799bf3ed484e7b3ee3a692c27090b55141de60a421abf2e858d0",
     "solar_flare": "36637021f280f1590415fc24896f3fee77736ddd2a2fd29525031b958e31a571",
     "tidevann": "bcadeef82e62900a70b4177f892032035a57958ad46fd3f35639a1765b490bf0",
@@ -181,7 +201,7 @@ def engine_view(node, spec):
             or ENGINE_OUTPUTS.get(module) != (spec["observable"], spec["unit"])
             or spec["atlas_target"] != (node.get("measure") or {}).get("target")
             or not spec["source"].startswith(f"efc_inference/engine/{module}.py#")
-            or not spec["source"].endswith(".compute")):
+            or not spec["source"].endswith("." + scope_method(module))):
         raise ValueError(f"{node.get('id')}: invalid engine scope, target or unit")
     cases = spec["cases"]
     if (not isinstance(cases, list) or len(cases) < 3

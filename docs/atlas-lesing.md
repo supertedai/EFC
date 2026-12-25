@@ -176,16 +176,20 @@ an initial check. The release check rejects a runnable bridge left at
 to the stated observable, regime, fixture and probes. Only the direct
 EFC-D calculation is a cross-node contract.
 
-Sixteen other engines have local scopes in
-`scripts/atlas_engine_scopes.json`. Each lists its observable, unit,
-domain, limitations and mandatory probes. None creates a new graph edge.
-Fourteen pass in scope. Two remain `blocked_units` despite passing their
-arithmetic tests. The earthquake expression gives a force where a
-moment is expected. The dimensionless mu response changes under the
-tested change of mass units. The two unimplemented engines report
-`blocked_stub`. The tested rotation branch reports
-`blocked_parameter_blind` and cannot support parameter estimation.
-No command changes an evidence record.
+Nineteen engines have local scopes in `scripts/atlas_engine_scopes.json`.
+Each lists its observable, unit, domain, limitations and mandatory probes.
+These local scopes add no graph edges. With EFC-D, sixteen default
+interfaces pass in scope. Seismic moment now requires independent mean
+slip in metres. A missing slip leaves the recurrence estimate available.
+
+A bridge's top-level `status` applies to its default `compute` contract.
+Where this remains blocked, `checked_methods` lists the separate operations
+tested with supplied inputs. The general mu response remains `blocked_units`.
+The uniform rotation kernel is `blocked_parameter_blind`. Lensing and cluster
+are `blocked_stub` for predictions from EFC parameters alone. Their circular
+lens and mass-function calculations can be invoked explicitly. The
+revision runner documented in PR 779 returns the exact commit
+and both kinds of result. No command changes an evidence record.
 
 A new calculation requires both a reviewed scope in
 `scripts/atlas_contracts.py` and an independent numerical probe in

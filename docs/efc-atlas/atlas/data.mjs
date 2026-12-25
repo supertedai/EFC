@@ -1635,8 +1635,8 @@ export const NODES = [
     "ghost": false,
     "evidence": "proxy",
     "one": "v(r) \u2014 rotation velocity as a function of radius \u00b7 perspective: paradigm",
-    "what": "the observation side is galaxy spectra; the engine computes the curve \u2014 proxy chain: spectral lines -> v(r) (observation) -> v(r) -> EFC parameters (inference)",
-    "how": "Buffer role: the matter buffer of the galaxy keeps the curve flat through the coupling field\u2026 Epistemic: hypotese / proxy / minoritet.",
+    "what": "the observation side is galaxy spectra; the engine computes the curve \u2014 proxy chain: spectral lines -> v(r) (observation) -> referenced potential and entropy profile -> v(r)\u2026",
+    "how": "Buffer role: The baryonic potential is supplied. A flat curve is not guaranteed. Epistemic: hypotese / proxy / minoritet.",
     "sAxis": {
       "regime": null,
       "sector": null,
@@ -1659,6 +1659,15 @@ export const NODES = [
       ]
     ],
     "cond": [],
+    "engineCheck": {
+      "observable": "Conditional EFC-R circular velocity",
+      "unit": "km/s",
+      "regime": "Galaxy scales with a resolved nonzero entropy gradient. Supply kpc radii, signed baryonic potential in (km/s)^2, reference radius, derivative, alpha and entropy profile.",
+      "check": "Differentiate the full effective potential, test both gradient signs and the change of potential zero. Reject negative squared speeds.",
+      "limits": "The reference is an input. The exponential entropy profile is empirical. Only the products alpha*S_c and alpha*S_inf enter. This is separate from the uniform kernel and the SPARC screening test.",
+      "source": "efc_inference/engine/rotation.py#EFCRotation.efc_r_velocity",
+      "blocked": false
+    },
     "engineCaution": "Restricted: the efc_core branch ignores the four tested parameters. Do not use it for parameter fitting."
   },
   {
@@ -1774,8 +1783,8 @@ export const NODES = [
     "ghost": false,
     "evidence": "proxy",
     "one": "kappa(theta) \u2014 convergence as a function of angular position \u00b7 perspective: paradigm",
-    "what": "the observation side is weak lensing; the engine computes nothing yet \u2014 proxy chain: shear -> kappa (observation) -> kappa -> EFC parameters (awaiting the physics)",
-    "how": "Buffer role: the structure's mass buffer bends light \u2014 the mechanism is observed, the engine\u2026 Epistemic: hypotese / proxy / minoritet.",
+    "what": "Weak lensing. piemd_kappa evaluates a circular single-lens baseline. \u2014 proxy chain: lens parameters -> Sigma(R) -> Sigma(R)/Sigma_crit -> kappa(R)",
+    "how": "Buffer role: The supplied lens sets the surface density. Epistemic: hypotese / proxy / minoritet.",
     "sAxis": {
       "regime": null,
       "sector": null,
@@ -1798,7 +1807,16 @@ export const NODES = [
       ]
     ],
     "cond": [],
-    "engineCaution": "Unavailable: lensing compute() is not implemented."
+    "engineCheck": {
+      "observable": "Circular PIEMD convergence at projected radius",
+      "unit": "dimensionless",
+      "regime": "One lens, projected radius in kpc, velocity dispersion in km/s, 0 < core < cut, positive critical density in Msun/kpc^2.",
+      "check": "Central convergence, radial profile, dispersion squared and inverse critical surface density.",
+      "limits": "No angular conversion, EFC correction or CMB lensing prediction. A projected lens model is required.",
+      "source": "efc_inference/engine/lensing.py#EFCLensing.piemd_kappa",
+      "blocked": false
+    },
+    "engineCaution": "Lensing compute() is not implemented for EFC."
   },
   {
     "id": "efc-cluster-engine",
@@ -1815,8 +1833,8 @@ export const NODES = [
     "ghost": false,
     "evidence": "proxy",
     "one": "n(M,z) \u2014 the halo mass function \u00b7 perspective: paradigm",
-    "what": "the observation side is halo counts; the engine computes nothing yet \u2014 proxy chain: halo counts -> n(M,z) (observation) -> n(M,z) -> EFC parameters (awaiting the physics)",
-    "how": "Buffer role: the halos are the structure's densest buffers \u2014 observed, not modelled here yet. Epistemic: hypotese / proxy / minoritet.",
+    "what": "Halo counts. Conditional mass functions require a supplied spectrum. \u2014 proxy chain: sigma and slope -> dn/dlnM with PS or ST -> dn/dlnM -> dn/dM",
+    "how": "Buffer role: The mean density sets the abundance scale. Epistemic: hypotese / proxy / minoritet.",
     "sAxis": {
       "regime": null,
       "sector": null,
@@ -1839,7 +1857,16 @@ export const NODES = [
       ]
     ],
     "cond": [],
-    "engineCaution": "Unavailable: cluster compute() is not implemented."
+    "engineCheck": {
+      "observable": "Conditional halo abundance per logarithmic mass interval",
+      "unit": "h^3/Mpc^3",
+      "regime": "One redshift. Supply masses in Msun/h, comoving mean density, sigma and logarithmic slopes at the same masses.",
+      "check": "Press-Schechter and Sheth-Tormen peak heights, density scaling and conversion to dn/dM via dn_dmass.",
+      "limits": "The prescription and spectrum must be supplied. This does not infer either from alpha_cluster or predict EFC collapse.",
+      "source": "efc_inference/engine/cluster.py#EFCCluster.dn_dln_mass",
+      "blocked": false
+    },
+    "engineCaution": "Cluster compute() is not implemented for EFC."
   },
   {
     "id": "homo-fluxus",
@@ -2225,7 +2252,7 @@ export const NODES = [
     "ghost": true,
     "evidence": "proxy",
     "one": "recurrence time, seismic moment, moment magnitude \u00b7 perspective: paradigm",
-    "what": "JordskjelvEngine (efc_inference/engine/jordskjelv.py) \u2014 proxy chain: charge rate -> recurrence time -> stress drop -> slip -> M0 -> Mw (Kanamori)",
+    "what": "JordskjelvEngine (efc_inference/engine/jordskjelv.py) \u2014 proxy chain: charge rate -> recurrence time -> rigidity + rupture area + supplied mean slip -> M0 -> Mw\u2026",
     "how": "Buffer role: the fault is the buffer: the stress charges and is held until the threshold is\u2026 Epistemic: hypotese / proxy / minoritet.",
     "sAxis": {
       "regime": null,
@@ -2250,15 +2277,15 @@ export const NODES = [
     ],
     "cond": [],
     "engineCheck": {
-      "observable": "Released stress drop times rupture area",
-      "unit": "N",
-      "regime": "Nonnegative stress in Pa, constant loading, fixed stress drop.",
-      "check": "Check threshold, recurrence in years, area scaling and shear-modulus cancellation.",
-      "limits": "The engine labels its output as seismic moment. Stress drop divided by shear modulus is strain. A length is missing for slip in metres and moment in N m. Neither physical moment nor moment magnitude is verified.",
+      "observable": "Released seismic moment",
+      "unit": "N m",
+      "regime": "Nonnegative stress in Pa. Positive rigidity, rupture area, threshold, loading rate and supplied mean slip in metres.",
+      "check": "Threshold, recurrence, magnitude and linear scaling in area, rigidity and supplied slip.",
+      "limits": "Stress drop over rigidity is strain. No slip length is inferred. Without slip_m, only recurrence is available. No event forecast.",
       "source": "efc_inference/engine/jordskjelv.py#JordskjelvEngine.compute",
-      "blocked": true
+      "blocked": false
     },
-    "engineCaution": "Blocked for seismic moment and magnitude. The computed stress times area is a force in N. Slip needs a length to give N m."
+    "engineCaution": "A seismic moment requires independent slip in metres. Stress drop over rigidity is strain."
   },
   {
     "id": "homo-immunologi",
@@ -2463,8 +2490,8 @@ export const NODES = [
       "observable": "mu(k,z) from (a,k)",
       "unit": "fixed code units",
       "regime": "Quasi-static k/a >> H, k > 0, F > 0 and 0 <= rho < rho_crit.",
-      "check": "GR limit, rational responses, fixed k/a, velocity sign and density wall.",
-      "limits": "Unit normalization is unresolved. Algebra only at supplied background values. The sub-horizon condition needs an external check.",
+      "check": "Check the fixed-unit arithmetic, signed Eq. 17 delta_phi under a unit change and mu_zero_source = 1/F at gamma0 = 0.",
+      "limits": "The active mu expression changes under a unit conversion. Only delta_phi for supplied density perturbations and the exact zero-source mu limit pass the tested unit checks. The caller must check k/a >> H.",
       "source": "efc_inference/engine/mu_kz.py#MuKZEngine.compute",
       "blocked": true
     },

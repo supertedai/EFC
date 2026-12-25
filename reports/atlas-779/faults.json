@@ -686,14 +686,14 @@
   "M43": [
     "Ignore the selected rupture area",
     "efc_inference/engine/jordskjelv.py",
-    "params[\"skjaermodul\"] * params[\"areal\"] * d",
-    "params[\"skjaermodul\"] * 3e6 * d"
+    "moment = mu * area * slip",
+    "moment = mu * 3.e6 * slip"
   ],
   "M44": [
     "Report quake recurrence in months instead of years",
     "efc_inference/engine/jordskjelv.py",
-    "float(params[\"terskel\"] / params[\"lade_rate\"])",
-    "float(12 * params[\"terskel\"] / params[\"lade_rate\"])"
+    "years = float(params[\"terskel\"]) / float(params[\"lade_rate\"])",
+    "years = 12. * float(params[\"terskel\"]) / float(params[\"lade_rate\"])"
   ],
   "M45": [
     "Use the peak rather than integrated magnetic energy density",
@@ -922,5 +922,251 @@
     "efc_inference/engine/hubble.py",
     "params_dict[\"H0\"] <= 0",
     "params_dict[\"H0\"] < 0"
+  ],
+  "B01": [
+    "Apply an extra half to projected convergence",
+    "efc_inference/engine/lensing.py",
+    "(2 * gravity * critical)",
+    "(4 * gravity * critical)"
+  ],
+  "B02": [
+    "Lose the velocity square",
+    "efc_inference/engine/lensing.py",
+    "dispersion * dispersion",
+    "dispersion"
+  ],
+  "B03": [
+    "Substitute the core for the cut radius",
+    "efc_inference/engine/lensing.py",
+    "np.hypot(radius, cut)",
+    "np.hypot(radius, core)"
+  ],
+  "B04": [
+    "Admit a degenerate pair of radii",
+    "efc_inference/engine/lensing.py",
+    "core < cut or critical",
+    "core <= cut or critical"
+  ],
+  "B05": [
+    "Admit a negative projected radius",
+    "efc_inference/engine/lensing.py",
+    "radius < 0",
+    "radius < -1"
+  ],
+  "B06": [
+    "Allow negative critical surface density",
+    "efc_inference/engine/lensing.py",
+    "or critical <= 0",
+    "or critical == 0"
+  ],
+  "B07": [
+    "Replace the fixed collapse threshold",
+    "efc_inference/engine/cluster.py",
+    "nu = 1.686 / rms",
+    "nu = 1.0 / rms"
+  ],
+  "B08": [
+    "Drop the ST peak-height coefficient",
+    "efc_inference/engine/cluster.py",
+    "q = 0.707 * nu**2",
+    "q = nu**2"
+  ],
+  "B09": [
+    "Invert the ST correction exponent",
+    "efc_inference/engine/cluster.py",
+    "q**-0.3",
+    "q**0.3"
+  ],
+  "B10": [
+    "Return a signed abundance",
+    "efc_inference/engine/cluster.py",
+    "f * np.abs(slope)",
+    "f * slope"
+  ],
+  "B11": [
+    "Confuse logarithmic and linear mass intervals",
+    "efc_inference/engine/cluster.py",
+    "per_log / np.asarray(mass, dtype=float)",
+    "per_log"
+  ],
+  "B12": [
+    "Ignore the supplied mean density",
+    "efc_inference/engine/cluster.py",
+    "float(rho_m) / masses",
+    "8.e10 / masses"
+  ],
+  "B13": [
+    "Silently choose ST for an unsupported prescription",
+    "efc_inference/engine/cluster.py",
+    "elif prescription == \"ST\":",
+    "elif prescription != \"PS\":"
+  ],
+  "B14": [
+    "Broadcast mismatched mass samples",
+    "efc_inference/engine/cluster.py",
+    "v.shape != samples[0].shape",
+    "False"
+  ],
+  "Q01": [
+    "Replace fault slip by dimensionless strain",
+    "efc_inference/engine/jordskjelv.py",
+    "moment = mu * area * slip",
+    "moment = area * float(params[\"terskel\"])"
+  ],
+  "Q02": [
+    "Freeze slip at the fixture value",
+    "efc_inference/engine/jordskjelv.py",
+    "moment = mu * area * slip",
+    "moment = mu * area * .25"
+  ],
+  "Q03": [
+    "Change the N m magnitude zero point",
+    "efc_inference/engine/jordskjelv.py",
+    "(2 / 3) * (np.log10(m0) - 9.1)",
+    "(2 / 3) * (np.log10(m0) - 9.0)"
+  ],
+  "Q04": [
+    "Accept zero fault scale",
+    "efc_inference/engine/jordskjelv.py",
+    "or value <= 0):",
+    "or value < 0):"
+  ],
+  "Q05": [
+    "Silently hold below threshold when slip is missing",
+    "efc_inference/engine/jordskjelv.py",
+    "if not self.validate_params(params_dict):",
+    "if False:"
+  ],
+  "Q06": [
+    "Lose the sign of the Eq. 17 perturbation",
+    "efc_inference/engine/mu_kz.py",
+    "(perturbation / critical)",
+    "(abs(perturbation) / critical)"
+  ],
+  "Q07": [
+    "Use inverse wave number in Eq. 17",
+    "efc_inference/engine/mu_kz.py",
+    "response = (amplitude / float(k) / float(k))",
+    "response = (amplitude / float(k))"
+  ],
+  "Q08": [
+    "Evaluate all field perturbations at unit scale factor",
+    "efc_inference/engine/mu_kz.py",
+    "scale = float(a) / (1.0 + rho / critical)",
+    "scale = 1. / (1.0 + rho / critical)"
+  ],
+  "Q09": [
+    "Treat a small active source as the exact zero-source limit",
+    "efc_inference/engine/mu_kz.py",
+    "if amplitude != 0:",
+    "if abs(amplitude) > 1e-12:"
+  ],
+  "Q10": [
+    "Drop 1/F in the zero-source limit",
+    "efc_inference/engine/mu_kz.py",
+    "return _scalar(1.0 / coupling, \"mu\")",
+    "return _scalar(1.0, \"mu\")"
+  ],
+  "Q11": [
+    "Include the density wall in the restricted limits",
+    "efc_inference/engine/mu_kz.py",
+    "if not 0 <= rho < critical:",
+    "if not 0 <= rho <= critical:"
+  ],
+  "Q12": [
+    "Admit zero scale factor to Eq. 17",
+    "efc_inference/engine/mu_kz.py",
+    "if _scalar(a, \"a\") <= 0 or _scalar(k, \"k\") <= 0:",
+    "if _scalar(a, \"a\") < 0 or _scalar(k, \"k\") <= 0:"
+  ],
+  "Q13": [
+    "Accept negative gravitational coupling in the zero-source limit",
+    "efc_inference/engine/mu_kz.py",
+    "if coupling <= 0:",
+    "if coupling == 0:"
+  ],
+  "Q14": [
+    "Allow a zero scale factor in the fixed-unit diagnostic",
+    "efc_inference/engine/mu_kz.py",
+    "if not (a > 0 and k > 0):",
+    "if not (a >= 0 and k > 0):"
+  ],
+  "V01": [
+    "Reverse the signed EFC-R gradient term",
+    "efc_inference/engine/rotation.py",
+    " + alpha * phi * slope)",
+    " - alpha * phi * slope)"
+  ],
+  "V02": [
+    "Drop the product-rule term",
+    "efc_inference/engine/rotation.py",
+    " + alpha * phi * slope)",
+    ")"
+  ],
+  "V03": [
+    "Omit the entropy length in the derivative",
+    "efc_inference/engine/rotation.py",
+    "slope = delta * np.exp(-x) / r_S",
+    "slope = delta * np.exp(-x)"
+  ],
+  "V04": [
+    "Force the entropy profile to increase",
+    "efc_inference/engine/rotation.py",
+    "delta = S_inf - S_c",
+    "delta = abs(S_inf - S_c)"
+  ],
+  "V05": [
+    "Confuse acceleration with squared speed",
+    "efc_inference/engine/rotation.py",
+    "speed2 = r * (grad",
+    "speed2 = (grad"
+  ],
+  "V06": [
+    "Clip a negative squared speed",
+    "efc_inference/engine/rotation.py",
+    "if not np.isfinite(speed2).all() or np.any(speed2 < 0):",
+    "speed2 = np.maximum(speed2, 0.)\n        if not np.isfinite(speed2).all():"
+  ],
+  "V07": [
+    "Ignore a sampled potential reference mismatch",
+    "efc_inference/engine/rotation.py",
+    "if not zero > 0 or np.any(phi[r == zero] != 0):",
+    "if not zero > 0:"
+  ],
+  "V08": [
+    "Treat a homogeneous S field as a valid EFC-R regime",
+    "efc_inference/engine/rotation.py",
+    " or np.any(slope == 0)",
+    ""
+  ],
+  "V09": [
+    "Allow an out-of-range asymptotic entropy",
+    "efc_inference/engine/rotation.py",
+    " or not 0 <= S_inf <= 1",
+    ""
+  ],
+  "V10": [
+    "Select the fallback when a dependency is missing",
+    "efc_inference/engine/rotation.py",
+    "if exc.name not in {\"efc\", \"efc.core\", \"efc.core.efc_core\"}:",
+    "if False:"
+  ],
+  "V11": [
+    "Conceal the legacy fallback from the fit guard",
+    "efc_inference/engine/rotation.py",
+    "self.last_branch = \"fallback\"",
+    "self.last_branch = \"efc_core\""
+  ],
+  "Q15": [
+    "Let negative kinetic stiffness enter the diagnostic",
+    "efc_inference/engine/mu_kz.py",
+    " and params_dict[\"K0\"] >= 0",
+    ""
+  ],
+  "V12": [
+    "Reset the caller random stream when reading the rotation curve",
+    "efc_inference/engine/rotation.py",
+    "EFCModel(parameters, seed_global=False)",
+    "EFCModel(parameters, seed_global=True)"
   ]
 }

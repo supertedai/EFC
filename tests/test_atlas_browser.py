@@ -16,7 +16,7 @@ ATLAS = ROOT / "docs/efc-atlas"
 BANK = json.loads((ROOT / "schema/regime_nodes.jsonld").read_text(encoding="utf-8"))
 PUBLIC = {n["id"]: n for n in BANK["nodes"] if n["synlighet"] == "offentlig"}
 EDGES = [r for r in BANK["relations"] if {r["subject"], r["object"]} <= PUBLIC.keys()]
-BLOCKED = {"efc.jordskjelv_engine", "efc.mu_kz_engine"}
+BLOCKED = {"efc.mu_kz_engine"}
 NOTICE = "Checks run separately. This description reports no result and adds no evidence."
 
 
@@ -29,7 +29,7 @@ def public_scopes():
 
 def test_software_scopes_and_visibility_in_public_files():
     scopes = public_scopes()
-    assert len(scopes) == 15
+    assert len(scopes) == 18
     private = {n["id"] for n in BANK["nodes"]} - PUBLIC.keys()
     assert "efc.victron_cccv_engine" in private
     for filename in ("atlas.html", "atlas/data.mjs", "SYSTEM.md"):
@@ -102,7 +102,10 @@ def test_static_engine_scopes_stay_on_their_own_nodes(browser):
         warning = page.locator("#body .engine-caution.blocked")
         assert warning.is_visible() == (name in BLOCKED)
         if name == "efc.jordskjelv_engine":
-            assert all(word in warning.inner_text() for word in ("seismic moment", "magnitude", "N m"))
+            assert "slip_m" in card.inner_text()
+            assert "N m" in card.inner_text()
+        elif name == "efc.mu_kz_engine":
+            assert "unit rescaling" in warning.inner_text()
         card.locator("summary").click()
         assert all(value in card.inner_text() for value in spec.values())
     assert not errors

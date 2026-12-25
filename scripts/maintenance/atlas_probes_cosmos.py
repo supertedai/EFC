@@ -116,6 +116,16 @@ def _mu(engine, params):
     with np.errstate(invalid="ignore"):
         wall = engine.compute(dict(active, rho_bar=4.), ak)
     p.require("density_wall", np.isnan(wall).all())
+    # Eq. 17 and the exact zero-source limit have independent unit tests.
+    zero = dict(active, gamma0=0.)
+    p.close("zero_source_mu", engine.mu_zero_source(zero, 1., 2.), .5)
+    p.raises("no_active_source", ValueError, lambda: engine.mu_zero_source(active, 1., 2.))
+    p.close("signed_perturbation", engine.delta_phi(active, 1., 2., -.125), -1/32)
+    p.close("scale_factor", engine.delta_phi(active, .5, 2., .125), 1/128)
+    scaled = dict(active, gamma0=36., rho_bar=32., rho_crit=64.)
+    p.close("mass_unit_invariance", engine.delta_phi(scaled, 1., 4., 2.), 1/32)
+    p.raises("perturbation_wall", ValueError,
+             lambda: engine.delta_phi(dict(active, rho_bar=4.), 1., 2., .125))
     return p.report()
 
 

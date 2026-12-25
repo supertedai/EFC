@@ -113,6 +113,9 @@ TARGETS = {
     'U': [UI],
     'L': [LAYERS],
     'M': [LOCAL],
+    'Q': ['tests/test_atlas_units.py'],
+    'V': ['tests/test_atlas_rotation.py'],
+    'B': ['tests/test_atlas_projections.py'],
     'C': ['tests/test_atlas_engine_checks.py'],
     'P': ['tests/test_atlas_engine_checks.py::test_plot_dependency_does_not_select_rotation_law'],
 }
@@ -222,9 +225,13 @@ def run(key):
             if (group == 'M' and match.group(1) == tests[0]
                     and f'ProbeMismatch: {module}:' in output):
                 return finish('detected', match.group(1))
-            if (key == 'C02' and 'unexpected capability before numerical checks' in output
+            if (key in ('C01', 'C02') and 'unexpected capability before numerical checks' in output
                     and match.group(1) == ENG):
                 return finish('detected', match.group(1))
+            if group in ('B', 'V', 'Q'):
+                if assertion and match.group(1).startswith(tests[0] + '::'):
+                    return finish('detected', match.group(1))
+                return finish('error', 'expected an assertion in the selected engine tests')
             if assertion and (not rejection) and group != 'M':
                 return finish('detected', match.group(1))
         return finish('error', 'inspect log')

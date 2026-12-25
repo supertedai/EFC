@@ -16,9 +16,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "scripts/maintenance")]
 
 from atlas_contracts import (  # noqa: E402
-    CALCULATIONS, ENGINE_OUTPUTS, SCOPE_FILE, engine_view, validate_relations,
+    CALCULATIONS, CONDITIONAL_METHODS, ENGINE_OUTPUTS, SCOPE_FILE, engine_view,
+    scope_method, validate_relations,
 )
 from atlas_probes_balance import PROBES as BALANCE  # noqa: E402
+from atlas_probes_conditional import PROBES as CONDITIONAL  # noqa: E402
 from atlas_probes_cosmos import PROBES as COSMOS, mu_unit_audit  # noqa: E402
 from atlas_probes_physical import PROBES as PHYSICAL  # noqa: E402
 from atlas_probes_release import PROBES as RELEASE  # noqa: E402
@@ -120,13 +122,13 @@ def _smoke(module, engine, params):
     return {"status": "smoke_only"}
 
 
-PROBES = {**BALANCE, **COSMOS, **PHYSICAL, **RELEASE}
+PROBES = {**BALANCE, **COSMOS, **PHYSICAL, **RELEASE, **CONDITIONAL}
 
 
 def load_scopes():
     scopes = json.loads((ROOT / SCOPE_FILE).read_text(encoding="utf-8"))
     targets = {key for key, (path, _, _) in sync.BROER.items()
-               if Path(path).stem not in _STUBS | {"rotation", "efc_background"}}
+               if Path(path).stem != "efc_background"}
     modules = {Path(sync.BROER[key][0]).stem for key in targets}
     if (scopes.keys() != targets or PROBES.keys() != modules
             or ENGINE_OUTPUTS.keys() != modules or len(targets) != len(modules)):
@@ -140,7 +142,7 @@ def check_local(node, spec, engine, params):
     target = node["id"]
     path, cls, _ = sync.BROER[target]
     module = Path(path).stem
-    if (spec["module"] != module or spec["source"] != f"{path}#{cls}.compute"
+    if (spec["module"] != module or spec["source"] != f"{path}#{cls}.{scope_method(module)}"
             or type(engine).__name__ != cls
             or type(engine).__module__ != f"efc_inference.engine.{module}"):
         raise ValueError(f"{target}: mismatched implementation")
@@ -148,13 +150,18 @@ def check_local(node, spec, engine, params):
     if (not isinstance(rows, list) or [r["name"] for r in rows] != spec["cases"]
             or not any(r["kind"] == "numeric" for r in rows)):
         raise ValueError(f"{target}: incomplete numerical checks")
-    status = "blocked_units" if view["blocked"] else "implementation_checked"
+    # Keep the default interface and the narrower operation in separate fields.
+    status = {"mu_kz": "blocked_units", "rotation": "blocked_parameter_blind",
+              "cluster": "blocked_stub", "lensing": "blocked_stub"}.get(
+                  module, "implementation_checked")
     result = {"status": status, "scope": view, "checks": rows}
+    if module in CONDITIONAL_METHODS:
+        result["checked_methods"] = list(CONDITIONAL_METHODS[module])
     if module == "mu_kz":
         result["unit_audit"] = mu_unit_audit(engine, params)
     elif module == "jordskjelv":
-        result["unit_audit"] = {"declared": "N m", "derived": "N",
-                                "missing": "slip length", "consistent": False}
+        result["unit_audit"] = {"declared": "N m", "derived": "Pa m^2 m",
+                                "required_input": "slip_m", "consistent": True}
     return result
 
 
@@ -182,12 +189,17 @@ def check_engines(bank):
             raise ValueError(f"{target}: engine self-description and atlas disagree")
         report = _smoke(module, engine, p)
         if target in scopes:
-            if report["status"] != "smoke_only":
+            expected = ("blocked_stub" if module in _STUBS else
+                        "blocked_parameter_blind" if module == "rotation" else "smoke_only")
+            if report["status"] != expected:
                 raise ValueError(f"{target}: unexpected capability before numerical checks")
             if (live["measure"]["target"] != nodes[target]["measure"]["target"]
                     or live["synlighet"] != nodes[target]["synlighet"]):
                 raise ValueError(f"{target}: inconsistent target or visibility")
-            report = check_local(nodes[target], scopes[target], engine, p)
+            local = check_local(nodes[target], scopes[target], engine, p)
+            if expected != "smoke_only" and local["status"] != expected:
+                raise ValueError(f"{target}: conditional method promoted to full computation")
+            report.update(local)
         bridges[target] = {"module": module, "parameters_from": source,
                            **report, "transfers_evidence": False}
         bound[target] = engine, p
