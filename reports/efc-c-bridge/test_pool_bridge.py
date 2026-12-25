@@ -35,6 +35,33 @@ def test_likevekter_og_stabilitet_som_utkastet():
     assert [e["stabil"] for e in lv] == [True, False, True]
 
 
+def test_likevekter_paa_gridpunkt_telles():
+    # At u = 0.5 mu is exactly 1, and the equilibria for a = 0.34 are 0.05, 0.12
+    # and 0.2. On the default grid 0.05 and 0.2 make F exactly 0, so a strict
+    # sign test dropped them (pool job acdd45c42a14 listed only 0.12).
+    xs = np.linspace(0.0, 1.5, 300001)
+    v = B.F(xs, 0.5, 0.34)
+    assert set(np.round(xs[v == 0], 12)) >= {0.05, 0.2}
+    rot = B.likevekter(0.5, 0.34)
+    assert [round(e["x"], 9) for e in rot] == [0.05, 0.12, 0.2]
+    assert [e["stabil"] for e in rot] == [True, False, True]
+
+
+def test_roetter_teller_eksakt_null_en_gang():
+    xs = np.linspace(-1.0, 1.0, 21)          # 0.0 is a grid point
+    assert B.roetter(lambda x: x, xs) == [0.0]
+    assert B.roetter(lambda x: x - 0.05, xs) == pytest.approx([0.05])
+    assert B.roetter(lambda x: (x - 0.5) * (x + 0.5) * x, xs) == pytest.approx([-0.5, 0.0, 0.5])
+
+
+def test_historikk_ender_paa_listede_likevekter_ved_mu_1():
+    _, r = kjoer("--modus", "historikk", "--a", "0.34", "--u", "0.5", "--hold", "3000")
+    h = r["resultat"]["historier"]
+    assert h["nedenfra"]["naermeste_likevekt"]["x"] == pytest.approx(0.05, abs=1e-9)
+    assert h["ovenfra"]["naermeste_likevekt"]["x"] == pytest.approx(0.2, abs=1e-9)
+    assert h["nedenfra"]["naermeste_likevekt"]["stabil"] and h["ovenfra"]["naermeste_likevekt"]["stabil"]
+
+
 @pytest.mark.parametrize("a,ned,opp,tol", [(0.36, 0.294251, 0.515631, 5e-7),
                                            (0.34, 0.44905, 0.56736, 5e-6),
                                            (0.38, 0.13092, 0.47125, 5e-6)])

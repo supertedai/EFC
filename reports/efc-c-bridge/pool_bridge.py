@@ -98,13 +98,26 @@ def F(x, u, a):
     return 0.01 + 0.04 * u + a * H(x) - mu(u) * x
 
 
+def roetter(f, xs: np.ndarray) -> list[float]:
+    """Roots of f on the grid xs, sorted.
+
+    A sign change between two neighbouring points is refined with brentq. A grid
+    point where f is exactly 0 is a root in its own right: the strict test
+    v[i] * v[i+1] < 0 is 0 on both sides of it, so it would otherwise be skipped.
+    This happens for real: at u = 0.5 mu is exactly 1 and the equilibria for
+    a = 0.34 are 0.05, 0.12 and 0.2, two of which fall on the default grid.
+    """
+    v = f(xs)
+    ut = [float(xs[i]) for i in np.nonzero(v == 0)[0]]
+    ut += [brentq(f, xs[i], xs[i + 1]) for i in np.nonzero(v[:-1] * v[1:] < 0)[0]]
+    return sorted(ut)
+
+
 def likevekter(u: float, a: float) -> list[dict]:
     """Equilibria in x at fixed u, with stability from mu - a H'(x)."""
     xs = np.linspace(0.0, 1.5, 300001)
-    v = F(xs, u, a)
     ut = []
-    for i in np.nonzero(v[:-1] * v[1:] < 0)[0]:
-        r = brentq(lambda x: F(x, u, a), xs[i], xs[i + 1])
+    for r in roetter(lambda x: F(x, u, a), xs):
         d = mu(u) - a * Hp(r)
         ut.append({"x": r, "mu_minus_aHp": d, "stabil": bool(d > 0)})
     return ut
@@ -119,9 +132,7 @@ def folder_u(a: float) -> list[float]:
         return a * Hp(x) - mu(u_av_x(x))
 
     xs = np.linspace(1e-4, 1.0, 200001)
-    gs = gap(xs)
-    idx = np.nonzero(gs[:-1] * gs[1:] < 0)[0]
-    return sorted(u_av_x(brentq(gap, xs[i], xs[i + 1])) for i in idx)
+    return sorted(u_av_x(x) for x in roetter(gap, xs))
 
 
 def rhs(t, y, a, ufun):
