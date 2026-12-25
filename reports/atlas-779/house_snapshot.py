@@ -14,13 +14,18 @@ import sys
 import tempfile
 
 
+def edited_bytes(source, edit):
+    """Translate the runner's declaration to its expected bytes for verification."""
+    return source.replace(edit["fra"].encode(), edit["til"].encode(), 1)
+
+
 def fingerprint(root, targets, replacement=None):
     """Identify the input bytes before a build, independent of run order."""
     digest = hashlib.sha256()
     for path in sorted(targets):
         data = (root / path).read_bytes()
         if replacement and path == replacement["fil"]:
-            data = data.replace(replacement["fra"].encode(), replacement["til"].encode(), 1)
+            data = edited_bytes(data, replacement)
         digest.update(path.encode() + b"\0" + hashlib.sha256(data).digest())
     return digest.hexdigest()
 

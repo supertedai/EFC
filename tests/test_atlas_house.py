@@ -21,6 +21,7 @@ def house(monkeypatch):
 
 
 def test_independent_edits_represent_the_same_195_inputs(house, tmp_path):
+    from house_snapshot import edited_bytes
     declarations = house.declarations(ROOT)
     assert {name: len(group) for name, group in declarations.items()} == {
         **house.COUNTS, "A": 22}
@@ -41,7 +42,7 @@ def test_independent_edits_represent_the_same_195_inputs(house, tmp_path):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(source)
             apply(tmp_path, edit["navn"])
-            result = source.replace(edit["fra"].encode(), edit["til"].encode(), 1)
+            result = edited_bytes(source, edit)
             if group in {"S", "D"}:
                 # Compare canonical JSON including the distinction between booleans and numbers.
                 assert json.dumps(json.loads(result), sort_keys=True) == json.dumps(
