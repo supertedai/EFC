@@ -234,3 +234,13 @@ tests/test_atlas_revision.py
 tests/test_atlas_rotation.py
 tests/test_atlas_units.py
 theory/formal/efc-r-model/minimal_spec.tex
+scripts/maintenance/efc_atlas_calculate.py
+tests/test_atlas_calculate.py
+reports/atlas-779/house_check.py
+reports/atlas-779/house_snapshot.py
+reports/atlas-779/structural_cases.py
+reports/atlas-779/operator_faults.json
+reports/atlas-779/faults.json
+reports/atlas-779/replay.py
+reports/atlas-779/paths.txt
+tests/test_atlas_house.py

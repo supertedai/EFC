@@ -31,6 +31,7 @@ mu_zero_source() evaluates the source-free limit of Eq. 28 only.
 from __future__ import annotations
 
 import math
+from fractions import Fraction
 from numbers import Real
 
 import numpy as np
@@ -197,10 +198,22 @@ class MuKZEngine(EFCEngine):
         """
         rho, critical, amplitude = _check_mode(params, a, k)
         perturbation = _scalar(delta_rho, "delta_rho")
-        # Combine density and wavenumber ratios before multiplying (Eqs. 17, 48).
+        if amplitude == 0 or perturbation == 0:
+            return 0.
+        # Fast path in ordinary units. Two ratios can separately underflow
+        # and overflow although their product is well within float range.
         response = (amplitude / float(k) / float(k)) * (perturbation / critical)
         scale = float(a) / (1.0 + rho / critical)
         value = response * scale * scale
+        tiny = np.finfo(float).tiny
+        if (not math.isfinite(value) or abs(value) < tiny or abs(response) < tiny
+                or abs(perturbation) / critical < tiny or scale < tiny
+                or abs(amplitude / float(k) / float(k)) < tiny):
+            # Preserve the exact float inputs and round only the final
+            # scalar. _scalar rejects nonzero results outside float range.
+            value = (Fraction(amplitude) * Fraction(perturbation) * Fraction(critical)
+                     * (Fraction(float(a)) / Fraction(float(k))
+                        / (Fraction(critical) + Fraction(rho))) ** 2)
         return _scalar(value, "delta_phi")
 
     def mu_zero_source(self, params: dict, a: float, k: float) -> float:

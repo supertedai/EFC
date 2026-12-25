@@ -1,0 +1,90 @@
+{
+  "A01": [
+    " or request[\"node\"] != op.node",
+    ""
+  ],
+  "A02": [
+    " or request[\"regime\"] != op.regime",
+    ""
+  ],
+  "A03": [
+    " or request.keys() != Request.__annotations__.keys()",
+    ""
+  ],
+  "A04": [
+    "if request[\"units\"] != op.units:",
+    "if False:"
+  ],
+  "A05": [
+    " or inputs.keys() != required:",
+    " or not required <= inputs.keys():"
+  ],
+  "A06": [
+    "type(x) not in (float, int, Decimal)",
+    "type(x) not in (bool, float, int, Decimal)"
+  ],
+  "A07": [
+    " or coupling <= 0:",
+    ":"
+  ],
+  "A08": [
+    "checks.validate_relations(bank[\"nodes\"], bank[\"relations\"])",
+    "pass"
+  ],
+  "A09": [
+    "} != reviewed:",
+    "} != reviewed and False:"
+  ],
+  "A10": [
+    "if method not in report.get(\"checked_methods\", ()) or not report[\"status\"].startswith(\"blocked_\"):",
+    "if False:"
+  ],
+  "A11": [
+    "transfers_evidence=False",
+    "transfers_evidence=True"
+  ],
+  "A12": [
+    "default_status=report[\"status\"]",
+    "default_status=\"implementation_checked\""
+  ],
+  "A13": [
+    "value=value.tolist()",
+    "value=(value * 2).tolist()"
+  ],
+  "A14": [
+    "unit=op.output_unit",
+    "unit=\"arbitrary\""
+  ],
+  "A15": [
+    "shape or value.dtype.kind not in \"fiu\"",
+    "shape or value.dtype.kind not in \"fiub\""
+  ],
+  "A16": [
+    "if value.shape != shape or value.dtype.kind",
+    "if value.dtype.kind"
+  ],
+  "A17": [
+    " or not np.isfinite(value).all():",
+    ":"
+  ],
+  "A18": [
+    "if len(obj) != len(pairs):",
+    "if False:"
+  ],
+  "A19": [
+    "parse_float=Decimal",
+    "parse_float=float"
+  ],
+  "A20": [
+    "args[name] = math.inf",
+    "args[name] = 1e-9"
+  ],
+  "A21": [
+    "args[\"prescription\"] = inputs[\"prescription\"]",
+    "args[\"prescription\"] = \"PS\""
+  ],
+  "A22": [
+    "row[\"units\"] = op.units.copy()",
+    "pass"
+  ]
+}
