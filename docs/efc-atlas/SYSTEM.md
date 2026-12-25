@@ -2,7 +2,7 @@
 
 _**One source, two views.** This atlas is generated from regime_nodes.jsonld — the bank is the truth; the atlas is its mirror._
 
-_Question status: **25 open · 0 resolved**._
+_Node questions · **25 open · 0 routed · 0 resolved**. Unresolved calculations · **1**._
 
 ## One paragraph
 
@@ -159,6 +159,8 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 #### RO · efc.rotation_engine
 
+**Engine limitation.** Restricted: the efc_core branch ignores the four tested parameters. Do not use it for parameter fitting.
+
 **In one line.** v(r) — rotation velocity as a function of radius · perspective: paradigm
 
 **What it does.** the observation side is galaxy spectra; the engine computes the curve — proxy chain: spectral lines -> v(r) (observation) -> v(r) -> EFC parameters (inference)
@@ -201,6 +203,8 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 #### LN · efc.lensing_engine
 
+**Engine limitation.** Unavailable: lensing compute() is not implemented.
+
 **In one line.** kappa(theta) — convergence as a function of angular position · perspective: paradigm
 
 **What it does.** the observation side is weak lensing; the engine computes nothing yet — proxy chain: shear -> kappa (observation) -> kappa -> EFC parameters (awaiting the physics)
@@ -214,6 +218,8 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 3. **Social mechanism** — Lensing is measured by Planck/ACT/SPT and carried by them; this node is our CONTRACT (a stub) — it claims no…
 
 #### CL · efc.cluster_engine
+
+**Engine limitation.** Unavailable: cluster compute() is not implemented.
 
 **In one line.** n(M,z) — the halo mass function · perspective: paradigm
 
@@ -963,7 +969,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 ### No group yet
 
-#### SO · h2o.solid _(not switched on)_
+#### SO · h2o.solid _(no group yet)_
 
 **In one line.** thermodynamic phase · perspective: academia
 
@@ -981,7 +987,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 - **Q-SO1** h2o.solid: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 
-#### LI · h2o.liquid _(not switched on)_
+#### LI · h2o.liquid _(no group yet)_
 
 **In one line.** thermodynamic phase · perspective: academia
 
@@ -999,7 +1005,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 - **Q-LI1** h2o.liquid: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 
-#### GA · h2o.gas _(not switched on)_
+#### GA · h2o.gas _(no group yet)_
 
 **In one line.** thermodynamic phase · perspective: academia
 
@@ -1017,7 +1023,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 - **Q-GA1** h2o.gas: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 
-#### SC · h2o.supercritical _(not switched on)_
+#### SC · h2o.supercritical _(no group yet)_
 
 **In one line.** thermodynamic state (not 'phase' — the boundary is gone) · perspective: academia
 
@@ -1035,7 +1041,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 - **Q-SC1** h2o.supercritical: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 
-#### TP · h2o.triple_point _(not switched on)_
+#### TP · h2o.triple_point _(no group yet)_
 
 **In one line.** the temperature scale's reference point · perspective: academia
 
@@ -1053,7 +1059,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 - **Q-TP1** h2o.triple_point: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 
-#### LY · lys.sol _(not switched on)_
+#### LY · lys.sol _(no group yet)_
 
 **In one line.** electromagnetic radiation · perspective: academia
 
@@ -1071,7 +1077,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 - **Q-LY1** lys.sol: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 
-#### DR · h2o.droplet _(not switched on)_
+#### DR · h2o.droplet _(no group yet)_
 
 **In one line.** drop shape and refractive index · perspective: academia
 
@@ -1089,7 +1095,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 - **Q-DR1** h2o.droplet: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 
-#### OP · optikk.dispersjon _(not switched on)_
+#### OP · optikk.dispersjon _(no group yet)_
 
 **In one line.** the refractive index n(lambda) · perspective: academia
 
@@ -1107,7 +1113,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 - **Q-OP1** optikk.dispersjon: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 
-#### RB · regnbue _(not switched on)_
+#### RB · regnbue _(no group yet)_
 
 **In one line.** the bow's angle and colour order · perspective: academia
 
@@ -1125,7 +1131,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 - **Q-RB1** regnbue: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 
-#### OB · regnbue.observator _(not switched on)_
+#### OB · regnbue.observator _(no group yet)_
 
 **In one line.** the arc as a direction and colour pattern · perspective: academia
 
@@ -1143,7 +1149,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 - **Q-OB1** regnbue.observator: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 
-#### L1 · efc.l1 _(not switched on)_
+#### L1 · efc.l1 _(no group yet)_
 
 **In one line.** CMB anisotropies and BAO scale · perspective: paradigm
 
@@ -1161,7 +1167,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 - **Q-L11** efc.l1: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 
-#### L2 · efc.l2 _(not switched on)_
+#### L2 · efc.l2 _(no group yet)_
 
 **In one line.** fsigma8, P(k), weak lensing (S8) · perspective: paradigm
 
@@ -1179,7 +1185,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 - **Q-L21** efc.l2: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 
-#### L3 · efc.l3 _(not switched on)_
+#### L3 · efc.l3 _(no group yet)_
 
 **In one line.** the far-future state · perspective: paradigm
 
@@ -1197,7 +1203,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 - **Q-L31** efc.l3: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 
-#### BA · obs.bao _(not switched on)_
+#### BA · obs.bao _(no group yet)_
 
 **In one line.** the BAO scale (r_d ~ 147 Mpc comoving) · perspective: consensus
 
@@ -1211,7 +1217,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — The BAO peak was canonized via SDSS/BOSS/eBOSS and DESI — large collaborations with NSF/DOE funding; the survey…
 
-#### TT · obs.cmb_tt _(not switched on)_
+#### TT · obs.cmb_tt _(no group yet)_
 
 **In one line.** the temperature/polarisation spectrum · perspective: consensus
 
@@ -1225,7 +1231,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — The CMB temperature spectrum is carried by the Planck collaboration's institutional authority — the result was canonised…
 
-#### LC · obs.cmb_lensing _(not switched on)_
+#### LC · obs.cmb_lensing _(no group yet)_
 
 **In one line.** the lensing potential · perspective: consensus
 
@@ -1239,7 +1245,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — The lensing consensus is carried by Planck and ACT/SPT — two competing instrument groups that confirm each other…
 
-#### BB · obs.bbn _(not switched on)_
+#### BB · obs.bbn _(no group yet)_
 
 **In one line.** the deuterium/hydrogen ratio · perspective: consensus
 
@@ -1253,7 +1259,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — BBN is canonised in textbooks and carried by the aesthetic connection with the CMB — re-testing it yields little…
 
-#### F8 · obs.fsigma8 _(not switched on)_
+#### F8 · obs.fsigma8 _(no group yet)_
 
 **In one line.** the growth rate fsigma8 · perspective: consensus
 
@@ -1267,7 +1273,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — the fσ8 measurements come from large survey collaborations — the career paths lie in the collaborations, and systematics…
 
-#### S8 · obs.s8 _(not switched on)_
+#### S8 · obs.s8 _(no group yet)_
 
 **In one line.** S8 = sigma8 sqrt(omega_m/0.3) · perspective: consensus
 
@@ -1281,7 +1287,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — The S8 tension is disputed BETWEEN instrument traditions — two communities with their own careers read the same data…
 
-#### EG · obs.eg _(not switched on)_
+#### EG · obs.eg _(no group yet)_
 
 **In one line.** the E_G crossing · perspective: consensus
 
@@ -1295,7 +1301,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — EG measurements depend on few instruments — the narrative is carried by a small group of specialists with high…
 
-#### IS · obs.isw _(not switched on)_
+#### IS · obs.isw _(no group yet)_
 
 **In one line.** the ISW signal · perspective: consensus
 
@@ -1309,7 +1315,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — The ISW signal is weak and was long disputed — the consensus grew with the authority of the CMB tradition, not with new…
 
-#### KS · obs.ksz _(not switched on)_
+#### KS · obs.ksz _(no group yet)_
 
 **In one line.** the kSZ signal · perspective: consensus
 
@@ -1323,7 +1329,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — kSZ is a young tradition — the consensus is institutional before it is replicated; few groups have the instruments
 
-#### CM · obs.cluster_mass _(not switched on)_
+#### CM · obs.cluster_mass _(no group yet)_
 
 **In one line.** M_500 from several channels · perspective: consensus
 
@@ -1337,7 +1343,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — The halo masses depend on X-ray/weak-lensing calibrations from a few large collaborations — the consensus inherits their…
 
-#### HM · obs.cluster_hmf _(not switched on)_
+#### HM · obs.cluster_hmf _(no group yet)_
 
 **In one line.** the halo mass density function · perspective: consensus
 
@@ -1351,7 +1357,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — The halo function is anchored in numerical simulations with their own code traditions — the consensus is carried by the…
 
-#### RA · obs.rar _(not switched on)_
+#### RA · obs.rar _(no group yet)_
 
 **In one line.** a_obs vs a_bar · perspective: consensus
 
@@ -1365,7 +1371,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — RAR (radial acceleration relation) is contested in the MOND debate — two communities with incompatible narratives read…
 
-#### BU · obs.bullet _(not switched on)_
+#### BU · obs.bullet _(no group yet)_
 
 **In one line.** the mass-gas offset · perspective: consensus
 
@@ -1379,7 +1385,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — The Bullet Cluster is read in the MOND debate — two frames with their own career paths; the image is the same, the story…
 
-#### SL · obs.satellites _(not switched on)_
+#### SL · obs.satellites _(no group yet)_
 
 **In one line.** the subhalo population · perspective: consensus
 
@@ -1393,7 +1399,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — The satellite problem is carried by the simulation tradition vs the observers — a known point of tension where the…
 
-#### JW · obs.jwst_ems _(not switched on)_
+#### JW · obs.jwst_ems _(no group yet)_
 
 **In one line.** the galaxy mass function at z>10 · perspective: consensus
 
@@ -1407,7 +1413,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — The JWST findings are new and are negotiated OPENLY — every «unexpected» finding yields publicity and thereby an…
 
-#### GW · obs.gw_ct _(not switched on)_
+#### GW · obs.gw_ct _(no group yet)_
 
 **In one line.** c_T from GW170817 · perspective: consensus
 
@@ -1421,7 +1427,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — Gravitational waves are a young, rapidly institutionalized tradition — the LIGO/Virgo/KAGRA collaborations hold a…
 
-#### PA · obs.pta_gwb _(not switched on)_
+#### PA · obs.pta_gwb _(no group yet)_
 
 **In one line.** the GW background at nHz · perspective: consensus
 
@@ -1435,7 +1441,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — The PTA consensus is built by a few large collaborations with decade-long data sets — the data are private until…
 
-#### H0 · obs.h0_tension _(not switched on)_
+#### H0 · obs.h0_tension _(no group yet)_
 
 **In one line.** H0 from two independent channels · perspective: consensus
 
@@ -1449,7 +1455,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — The Hubble tension is CURRENTLY contested — distance scale vs CMB, two career paths; every new measurement shifts the…
 
-#### W0 · obs.w0wa _(not switched on)_
+#### W0 · obs.w0wa _(no group yet)_
 
 **In one line.** the w(z) parametrisation · perspective: consensus
 
@@ -1463,7 +1469,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — the dark-energy parametrisation is a consensus CONVENTION more than a measurement — the narrative is carried by the…
 
-#### CC · obs.cc _(not switched on)_
+#### CC · obs.cc _(no group yet)_
 
 **In one line.** the size of the vacuum energy · perspective: consensus
 
@@ -1477,7 +1483,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — modellrelativ / proxy / institusjonell
 3. **Social mechanism** — the cluster count's consensus is carried by the mass-calibration chain — a long chain of assumptions each of which is…
 
-#### HF · homo.fluxus _(not switched on)_
+#### HF · homo.fluxus _(no group yet)_
 
 **In one line.** R — the internal reflection coefficient · perspective: paradigm
 
@@ -1491,7 +1497,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — hypotese / proxy / minoritet
 3. **Social mechanism** — Homo Fluxus v1/v2 are OUR DOIs, and the placement «the human as the L3 carrier» is the framework's hypothesis; the…
 
-#### HO · homo.homeostase_buffer _(not switched on)_
+#### HO · homo.homeostase_buffer _(no group yet)_
 
 **In one line.** deviation from setpoint (ΔT, ΔpH, Δglucose) · perspective: academia
 
@@ -1505,7 +1511,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — stottet / replikert / institusjonell
 3. **Social mechanism** — Levin 2019 (biology) — peer-reviewed and canonised in textbooks. THE ANALOGY to EFC is our own and is not carried by the…
 
-#### FE · homo.feber_regime _(not switched on)_
+#### FE · homo.feber_regime _(no group yet)_
 
 **In one line.** body temperature against setpoint · perspective: academia
 
@@ -1519,7 +1525,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — stottet / replikert / institusjonell
 3. **Social mechanism** — physiology (standard) — peer-reviewed and canonised in textbooks. The ANALOGY to EFC is our own and is not carried by…
 
-#### AP · homo.aksjonspotensial _(not switched on)_
+#### AP · homo.aksjonspotensial _(no group yet)_
 
 **In one line.** the membrane potential V(t) against the threshold · perspective: academia
 
@@ -1533,7 +1539,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — stottet / replikert / institusjonell
 3. **Social mechanism** — neurophysiology (standard) — peer-reviewed and textbook-canonized. The ANALOGY to EFC is our own and is not carried by…
 
-#### HJ · homo.hjerte_syklus _(not switched on)_
+#### HJ · homo.hjerte_syklus _(no group yet)_
 
 **In one line.** stroke volume, frequency, minute volume · perspective: academia
 
@@ -1547,7 +1553,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — stottet / replikert / institusjonell
 3. **Social mechanism** — cardiology (standard) — peer-reviewed and textbook-canonized. The ANALOGY to EFC is our own and is not carried by the…
 
-#### GN · homo.genregulering _(not switched on)_
+#### GN · homo.genregulering _(no group yet)_
 
 **In one line.** expression level per gene (mRNA/protein) · perspective: academia
 
@@ -1561,7 +1567,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — stottet / replikert / institusjonell
 3. **Social mechanism** — molecular biology (standard) — peer-reviewed and textbook-canonized. The atlas uses it as established, not as its own…
 
-#### CY · homo.cellesyklus _(not switched on)_
+#### CY · homo.cellesyklus _(no group yet)_
 
 **In one line.** phase per cell (G1/S/G2/M) · perspective: academia
 
@@ -1575,7 +1581,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — stottet / replikert / institusjonell
 3. **Social mechanism** — cell biology (standard) — peer-reviewed and canonised in textbooks. THE ANALOGY to EFC is our own and is not carried by…
 
-#### ME · homo.metabolisme _(not switched on)_
+#### ME · homo.metabolisme _(no group yet)_
 
 **In one line.** ATP/ADP ratio, O₂ consumption, substrate flux · perspective: academia
 
@@ -1589,7 +1595,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — stottet / replikert / institusjonell
 3. **Social mechanism** — biochemistry (standard) — peer-reviewed and canonized in textbooks. The ANALOGY to EFC is our own and is not carried by…
 
-#### SF · efc.solar_flare_engine _(not switched on)_
+#### SF · efc.solar_flare_engine _(no group yet)_
 
 **In one line.** charging time, released energy, GOES class · perspective: paradigm
 
@@ -1603,7 +1609,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — hypotese / proxy / minoritet
 3. **Social mechanism** — The GOES scale and the storm watch are carried by NOAA/SWPC, who would lose from a wrong warning; our buffer model is…
 
-#### JS · efc.jordskjelv_engine _(not switched on)_
+#### JS · efc.jordskjelv_engine _(no group yet)_
 
 **In one line.** recurrence time, seismic moment, moment magnitude · perspective: paradigm
 
@@ -1617,7 +1623,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — hypotese / proxy / minoritet
 3. **Social mechanism** — Seismology carries the physics (Reid, Burridge-Knopoff) and has learned not to promise timing; our threshold model is…
 
-#### IM · homo.immunologi _(not switched on)_
+#### IM · homo.immunologi _(no group yet)_
 
 **In one line.** activation status, antibody titre, memory population · perspective: academia
 
@@ -1631,7 +1637,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — stottet / replikert / institusjonell
 3. **Social mechanism** — immunology (standard: Janeway/Matzinger) — peer-reviewed and textbook-canonized. The atlas uses it as established, not…
 
-#### SV · homo.sovn_vaaken _(not switched on)_
+#### SV · homo.sovn_vaaken _(no group yet)_
 
 **In one line.** sleep stage (awake/NREM/REM), homeostatic pressure · perspective: academia
 
@@ -1645,7 +1651,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — stottet / replikert / institusjonell
 3. **Social mechanism** — sleep physiology (standard: Borbely, Steriade) — peer-reviewed and textbook-canonized. The ANALOGY to EFC is our own and…
 
-#### OE · homo.okologi _(not switched on)_
+#### OE · homo.okologi _(no group yet)_
 
 **In one line.** state variables (nutrients, coverage, species composition) · perspective: academia
 
@@ -1659,7 +1665,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — stottet / replikert / institusjonell
 3. **Social mechanism** — regime-shift ecology (Scheffer) — peer-reviewed and canonised in textbooks. The atlas uses it as established, not as its…
 
-#### EV · homo.evolusjon _(not switched on)_
+#### EV · homo.evolusjon _(no group yet)_
 
 **In one line.** rate of change in phenotype/species (morphological and molecular… · perspective: academia
 
@@ -1673,7 +1679,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — stottet / replikert / institusjonell
 3. **Social mechanism** — evolutionary biology (standard) — peer-reviewed and canonised in textbooks. The ANALOGY to EFC is our own and is not…
 
-#### KA · kosmos.asteroider _(not switched on)_
+#### KA · kosmos.asteroider _(no group yet)_
 
 **In one line.** impact probability and Palermo cumulative per object · perspective: consensus
 
@@ -1687,7 +1693,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — stottet / proxy / institusjonell
 3. **Social mechanism** — JPL Sentry as consensus channel
 
-#### EE · efc.efc_background_engine _(not switched on)_
+#### EE · efc.efc_background_engine _(no group yet)_
 
 **In one line.** H(z) and the background fields phi, phi_dot, rho_m, lambda_dot · perspective: paradigm
 
@@ -1701,7 +1707,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — hypotese / ingen / minoritet
 3. **Social mechanism** — The self-consistent EFC background exists only in our own paper (DOI 31876324); no external group solves these…
 
-#### LS · efc.lag_s _(not switched on)_
+#### LS · efc.lag_s _(no group yet)_
 
 **In one line.** the structure that the energy-flow field holds up · perspective: paradigm
 
@@ -1715,7 +1721,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — hypotese / proxy / minoritet
 3. **Social mechanism** — our frame — replaces dark matter, which is a MINORITY position against LCDM
 
-#### SR · efc.lag_s_rotation _(not switched on)_
+#### SR · efc.lag_s_rotation _(no group yet)_
 
 **In one line.** the rotation curve V(R) of a galaxy, given its baryons · perspective: paradigm
 
@@ -1729,7 +1735,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — hypotese / proxy / minoritet
 3. **Social mechanism** — our frame — a screening law on the baryons, in the MOND/RAR family, set against the NFW halo that LCDM fits to the same…
 
-#### SE · efc.lag_s_equilibrium _(not switched on)_
+#### SE · efc.lag_s_equilibrium _(no group yet)_
 
 **In one line.** whether rho(1 - S) is spatially constant in a structure · perspective: paradigm
 
@@ -1743,7 +1749,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — hypotese / ingen / ingen
 3. **Social mechanism** — our frame — a theory-internal constraint; with no independent S measurement there is no community that has taken a…
 
-#### LD · efc.lag_d _(not switched on)_
+#### LD · efc.lag_d _(no group yet)_
 
 **In one line.** the energy-flow field J_mu and its divergence · perspective: paradigm
 
@@ -1757,7 +1763,9 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **Epistemics** — hypotese / proxy / minoritet
 3. **Social mechanism** — our frame — replaces dark energy, which is consensus in LCDM
 
-#### C0 · efc.lag_c0 _(not switched on)_
+#### C0 · efc.lag_c0 _(no group yet)_
+
+**Engine limitation.** UNCERTAIN: the climate model has no verified clarity-layer coupling.
 
 **In one line.** the entropy field S and its boundaries · perspective: paradigm
 
@@ -1780,7 +1788,9 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 ## Declared relations
 
-Each row preserves the stored direction. ANALOGOUS_TO is symmetric. These links carry no evidence between nodes.
+Use these links for navigation. ANALOGOUS_TO is symmetric. All other arrows follow the stored direction.
+
+Only COMPUTED_BY identifies a physical calculation with a defined scope. Evidence stays with the node that declares it under epistemics.
 
 | Subject | Relation | Object |
 |---|---|---|
@@ -1865,7 +1875,7 @@ Each row preserves the stored direction. ANALOGOUS_TO is symmetric. These links 
 | `kosmos.kosmologi_desi_bao` | `INSTANCE_OF` | `obs.bao` |
 | `efc.lag_d` | `COMPUTED_BY` | `efc.efc_background_engine` |
 
-### efc.lag_d → efc.efc_background_engine
+### Physical calculation · efc.lag_d → efc.efc_background_engine
 
 **H(z) = H0 E(z)** (km/s/Mpc)
 
@@ -1905,9 +1915,13 @@ Payload shapes are what the design implies, not measured traffic.
 |---|---|---|---|
 | 1 | VU → TR | activity level | `{"emne":"kosmos.jord.tilstand.usgs-vulkan"}` |
 
+## Unresolved calculations
+
+- efc.lag_d → efc.efc_background_engine · H2 energy-flow and entropy feedback · g, T unspecified
+
 ## Questions — index
 
-Reference by ID. ✓ resolved (with date) · otherwise open.
+Node questions by ID. ✓ resolved · → routed · otherwise open.
 
 - **Q-L01** (L0) efc.l0: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)
 - **Q-GH1** (GH) efc.grid_higgs: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)

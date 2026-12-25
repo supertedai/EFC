@@ -1,5 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
@@ -131,6 +132,28 @@ details > *:not(summary){margin-top:8px}
 .halo{animation:halo 1.6s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){.halo{animation:none}}
 @media (max-width:1100px){#main{grid-template-columns:200px 1fr 360px}}
+#body{overflow-wrap:anywhere}
+#panel,#index,#canvasWrap,#body{min-height:0;min-width:0}
+#flowSel{flex-wrap:wrap;max-width:calc(100% - 24px)}
+@media (max-width:900px){
+  #app{height:100dvh;min-height:0;grid-template-rows:auto minmax(0,1fr)}
+  #main{grid-template-columns:158px minmax(0,1fr) 310px}
+  #stats,#hint{display:none!important}
+  #controls{width:100%;justify-content:center;flex-wrap:wrap;border:none;padding:7px}
+  #controls button{padding:6px;font-size:10px}
+}
+@media (max-width:759px){
+  #main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(120px,2fr) minmax(150px,3fr);overflow:auto}
+  #index{display:flex;align-items:center;gap:7px;overflow:auto;padding:7px;border:0;border-bottom:1px solid var(--ink)}
+  #index h4{display:none}
+  #index .ix{margin:0;width:auto;flex:none;align-items:center}
+  #panel{border-left:0;border-top:1.5px solid var(--ink)}
+  #body{padding:10px 14px 28px}
+  #rail .title{display:none}
+  #flowSel button{font-size:9px}
+  #tabs button{font-size:10px;padding:8px 4px}
+  .relation button{max-width:54%}
+}
 </style>
 
 <div id="app">
@@ -205,19 +228,22 @@ function buildWorldScene(){
   const c=CH[S.ch];
   if(c.flow){ c.flow.forEach((h,i)=>{ let bend=bendFor(h[0],h[1]); const rev=c.flow.findIndex(x=>x[0]===h[1]&&x[1]===h[0]); if(rev>-1&&rev<i) bend=bend==='xy'?'yx':'xy'; sceneHops.push({flow:'ch',idx:i,from:h[0],to:h[1],label:h[2],payload:h[3],bend}); }); }
   else { FLOWS.forEach(f=>{ if(S.flowSel!=='both'&&f.id!==S.flowSel)return; f.hops.forEach((h,i)=>sceneHops.push({flow:f.id,idx:i,from:h[0],to:h[1],label:h[2],payload:h[3],bend:h[4]||'xy'})); }); }
+  // Early chapters can hide one or both endpoints of an illustrative packet.
+  sceneHops=sceneHops.filter(h=>hopPath(h));
 }
 function bendFor(a,b){ const t=FLOWS.flatMap(f=>f.hops||[]).find(h=>h[0]===a&&h[1]===b); return t?(t[4]||'xy'):'yx'; }
 function buildInsideScene(n){
   const steps=n.steps||[]; sceneNodes=steps.map((s,i)=>({id:'s'+i,code:String(i+1),name:s[0],short:s[0],desc:s[1],gx:2+i*3.4,gy:2+i*0.6,w:2,d:2,h:34,inside:true}));
   sceneHops=[]; for(let i=0;i<steps.length-1;i++) sceneHops.push({flow:'inside',idx:i,from:'s'+i,to:'s'+(i+1),label:steps[i][0]+' → '+steps[i+1][0],payload:{step:i+1,handsOff:steps[i+1][0]},bend:'xy'});
 }
+// Both drawing and packet inspection resolve the same visible endpoints.
 function hopPath(h){
   const key=k=>n=>n.id===k||n.code===k;
   const A=sceneNodes.find(key(h.from)), B=sceneNodes.find(key(h.to)); if(!A||!B) return null;
   const [ax,ay]=center(A), [bx,by]=center(B); const mid = h.bend==='xy' ? [bx,ay] : [ax,by];
   const g=[[ax,ay],mid,[bx,by]].filter((p,i,arr)=>i===0||p[0]!==arr[i-1][0]||p[1]!==arr[i-1][1]);
   const scr=g.map(p=>P(p[0],p[1],0)); let len=0; const seg=[]; for(let i=1;i<scr.length;i++){const l=Math.hypot(scr[i][0]-scr[i-1][0],scr[i][1]-scr[i-1][1]);seg.push(l);len+=l;}
-  return {grid:g,scr,seg,len};
+  return {A,B,grid:g,scr,seg,len};
 }
 function pointAt(path,t){ let d=t*path.len; for(let i=0;i<path.seg.length;i++){ if(d<=path.seg[i]||i===path.seg.length-1){const u=path.seg[i]?Math.min(1,d/path.seg[i]):1;const a=path.scr[i],b=path.scr[i+1];return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];} d-=path.seg[i]; } return path.scr[0]; }
 
@@ -283,7 +309,9 @@ function drawNode(n){
 }
 
 /* ---------------- PACKETS ---------------- */
-function initPackets(){ S.packets=[]; const flows=[...new Set(sceneHops.map(h=>h.flow))]; flows.forEach(f=>S.packets.push({flow:f,hop:0,t:0,speed:.5,pause:0})); S.selPacket=null; }
+function initPackets(){
+  for(const id of ['btnFlow','btnStep']) document.getElementById(id).disabled=!sceneHops.length;
+  S.packets=[]; const flows=[...new Set(sceneHops.map(h=>h.flow))]; flows.forEach(f=>S.packets.push({flow:f,hop:0,t:0,speed:.5,pause:0})); S.selPacket=null; }
 function hopsOf(flow){ return sceneHops.filter(h=>h.flow===flow); }
 function drawPackets(){
   const pg=world.querySelector('#pkts'); if(!pg)return; pg.innerHTML='';
@@ -308,10 +336,19 @@ function nodeChip(id){ const n=byId[id]; return `<button class="chip${n.ghost?' 
 // Live navigation uses the same public rows as the text atlas. Clicking an
 // incoming edge changes the selected node, never the stored predicate.
 const byName = new Map(NODES.map(n => [n.name, n]));
+const pendingCalculations=RELATIONS.filter(r=>r.predicate==='COMPUTED_BY' && r.calculation?.unresolved);
+function calculationQuestions(visible) {
+  const pending=pendingCalculations.filter(r=>visible.has(byName.get(r.subject).id) && visible.has(byName.get(r.object).id));
+  if(!pending.length) return '';
+  return `<h3 class="sec">Unresolved calculations · ${pending.length}</h3>`+pending.map(r=>{
+    const u=r.calculation.unresolved;
+    return `<p>${esc(r.subject)} → ${esc(r.object)}<br><b>${esc(u.hypothesis)}</b> · ${esc(u.parameters.join(', '))} ${esc(u.status)}</p>`;
+  }).join('');
+}
 function relationPanel(n) {
   const links=RELATIONS.filter(r=>r.subject===n.name || r.object===n.name);
   const panel=document.createElement('section');
-  panel.innerHTML=`<h3 class="sec">Declared relations · ${links.length}</h3><div class="sub">Links carry no evidence between nodes.</div>`;
+  panel.innerHTML=`<h3 class="sec">Navigation · ${links.length} declared links</h3><div class="sub">Links carry no evidence between nodes.</div>`;
   if (!links.length) panel.querySelector('.sub').textContent='No public relations recorded.';
   for (const r of links) {
     const forward=r.subject===n.name;
@@ -337,7 +374,7 @@ function relationPanel(n) {
     const s=c.sensitivity, u=c.unresolved;
     const scope=document.createElement('div');
     scope.className='scope';
-    scope.innerHTML=`<p><b>${esc(c.observable)}</b> · ${esc(c.unit)}</p><p>${esc(c.limits)}</p>
+    scope.innerHTML=`<h3 class="sec">Physical calculation</h3><p><b>${esc(c.observable)}</b> · ${esc(c.unit)}</p><p>${esc(c.limits)}</p>
       ${u ? `<p><b>${esc(u.hypothesis)} · ${esc(u.parameters.join(', '))} ${esc(u.status)}</b></p>` : ''}
       <details><summary>Regime, checks and sources</summary>
         <p>${esc(c.regime)}</p><p>${esc(c.check)}</p><code>${esc(c.source)}</code>
@@ -351,8 +388,8 @@ function relationPanel(n) {
 function renderPanel(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
   if(S.selPacket!=null && S.packets[S.selPacket]){ const p=S.packets[S.selPacket]; const hs=hopsOf(p.flow); const h=hs[p.hop];
-    const A=sceneNodes.find(n=>n.id===h.from), B=sceneNodes.find(n=>n.id===h.to); const flowName=p.flow==='ch'?CH[S.ch].title:p.flow==='inside'?'inside '+byId[S.inside].name:(FLOWS.find(f=>f.id===p.flow)||{}).name;
-    body.innerHTML=`<div class="eyebrow">Data packet · ${esc(flowName)} · hop ${p.hop+1} of ${hs.length}</div><h1 class="t">${esc(h.label)}</h1>
+    const {A,B}=h.path; const flowName=p.flow==='ch'?CH[S.ch].title:p.flow==='inside'?'inside '+byId[S.inside].name:(FLOWS.find(f=>f.id===p.flow)||{}).name;
+    body.innerHTML=`<div class="eyebrow">Illustrative packet · ${esc(flowName)} · hop ${p.hop+1} of ${hs.length}</div><h1 class="t">${esc(h.label)}</h1>
     <div class="pk"><div class="lbl">Route</div><div class="route">${esc(A.code)} ${esc(A.name)} &nbsp;→&nbsp; ${esc(B.code)} ${esc(B.name)}</div><div class="lbl">Payload (representative)</div><pre>${esc(JSON.stringify(h.payload,null,2))}</pre></div>
     <p>Payload shapes are what the design implies, not measured traffic.</p>
     <div class="actions"><button class="ctl" onclick="stepOnce()">Trace one step</button><button class="ctl" onclick="S.selPacket=null;S.playing=true;syncFlowBtn();renderPanel();drawPackets()">Release & play</button><button class="ctl" onclick="select('${esc(B.id)}')">Open ${esc(B.code)}</button></div>`; return; }
@@ -362,7 +399,10 @@ function renderPanel(){
     body.innerHTML=`<div class="eyebrow">Inside ${esc(parent.code)} · ${esc(parent.name)} · step ${i+1} of ${parent.steps.length}</div><h1 class="t">${esc(n.name)}</h1><p class="lede">${esc(n.desc)}</p>
     <h3 class="sec">All steps</h3>${parent.steps.map((s,j)=>`<div class="step ${j===i?'cur':''}"><div class="no">${j+1}</div><div class="tx"><b>${esc(s[0])}</b> — ${esc(s[1])}</div></div>`).join('')}
     <div class="actions"><button class="ctl" onclick="comeOut()">← Come back out</button></div>`; return; }
-  const status = n.ghost?'<span class="chip ghost static">Not switched on</span>':`<span class="chip static">${n.group==='loop'?'turn loop':n.group==='mem'?'memory':'supporting'}</span>`;
+  const group=GROUPS.find(g=>g.id===n.group);
+  const status=`<span class="chip static${n.ghost?' ghost':''}">${esc(group.title)}</span>
+    <span class="node-evidence">Evidence on this node · ${esc(n.evidence ?? 'unspecified')}</span>
+    ${n.engineCaution?`<div class="engine-caution"><b>Engine limitation.</b> ${esc(n.engineCaution)}</div>`:''}`;
   const pinned=S.selected===n.id;
   let content='';
   if(S.tab==='what') content=`<p class="lede">${n.one}</p><details${pinned?' open':''}><summary>Read more</summary><p>${n.what}</p></details>${n.steps?`<details><summary>Steps in execution</summary>${n.steps.map((s,j)=>`<div class="step"><div class="no">${j+1}</div><div class="tx"><b>${esc(s[0])}</b> — ${esc(s[1])}</div></div>`).join('')}</details>`:''}`;
@@ -375,7 +415,16 @@ function renderPanel(){
 function renderChapterPanel(){
   const c=CH[S.ch]; const last=S.ch===CH.length-1;
   if(S.tab==='how'){ body.innerHTML=HOW_HTML; return; }
-  if(S.tab==='cond'){ body.innerHTML=`<div class="eyebrow">${esc(TITLE)}</div><h1 class="t">Open questions</h1><div class="sub">${last?'everything unresolved, by structure':'for the structures revealed so far'}</div>`+NODES.filter(n=>revealedIds().includes(n.id)&&n.cond&&n.cond.length).map(n=>`<h3 class="sec">${n.code} · ${esc(n.name)}${n.ghost?' <span class="chip ghost static">later</span>':''}</h3>${qHtml(n.cond)}`).join(''); return; }
+  if(S.tab==='cond'){
+    const visible=new Set(revealedIds());
+    const nodes=NODES.filter(n=>visible.has(n.id) && n.cond?.length);
+    body.innerHTML=`<div class="eyebrow">${esc(TITLE)}</div><h1 class="t">Open questions</h1>
+      <div class="sub">${last?'All public nodes':'Nodes revealed so far'}</div>
+      ${calculationQuestions(visible)}
+      <h3 class="sec">Node questions · ${nodes.reduce((a,n)=>a+qOpen(n),0)} open</h3>`
+      +nodes.map(n=>`<h3 class="sec">${n.code} · ${esc(n.name)}</h3>${qHtml(n.cond)}`).join('');
+    return;
+  }
   const chips = last ? '' : `<h3 class="sec">New in this chapter</h3><div>${c.reveal.map(nodeChip).join('')}</div>`;
   const nav=`<div class="actions"><button class="ctl" onclick="prevCh()" ${S.ch===0?'disabled':''}>◂ Back</button><button class="ctl primary" onclick="nextCh()" ${last?'disabled':''}>${S.ch===CH.length-2?'Show the whole system ▸':'Next ▸'}</button></div>`;
   body.innerHTML=`<div class="eyebrow">Chapter ${S.ch+1} of ${CH.length}</div><h1 class="t">${esc(c.title)}</h1><p class="lede">${c.lede}</p>${c.story}${chips}${nav}
@@ -386,7 +435,7 @@ document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',
 /* ---------------- STATS ---------------- */
 function renderStats(){ const el=document.getElementById('stats'); const open=NODES.reduce((a,n)=>a+qOpen(n),0), routed=NODES.reduce((a,n)=>a+(n.cond||[]).filter(c=>c.to).length,0), res=NODES.reduce((a,n)=>a+(n.cond||[]).filter(c=>c.r).length,0);
   const dyn={chapter:`${S.ch+1} / ${CH.length}`, shown:`${revealedIds().length} / ${NODES.length}`, questions:`${open} open · ${routed} routed · ${res} resolved`};
-  const all=[...(STATS||[]), {k:'Chapter',v:dyn.chapter},{k:'Structures shown',v:dyn.shown},{k:'Open questions',v:dyn.questions,grow:true}];
+  const all=[...(STATS||[]), {k:'Chapter',v:dyn.chapter},{k:'Structures shown',v:dyn.shown},{k:'Node questions',v:dyn.questions,grow:true},{k:'Open calculations',v:pendingCalculations.length}];
   el.innerHTML=all.map(s=>`<div class="stat${s.grow?' grow':''}"><div class="k">${s.k}</div><div class="v">${s.v}</div></div>`).join('');
   Array.from(el.children).forEach((card,i)=>{ card.title=all[i].k+' · '+all[i].v; });
 }
@@ -407,19 +456,23 @@ function renderIndex(){
 function renderRail(){ const r=document.getElementById('rail'); if(S.view!=='world'){ r.innerHTML=`<span class="title">THE SYSTEM &nbsp;›&nbsp; <b>${esc(byId[S.inside].code)} ${esc(byId[S.inside].name)}</b> &nbsp;·&nbsp; steps in execution</span>`; document.getElementById('flowSel').style.display='none'; return; }
   r.innerHTML=CH.map((c,i)=>`<button class="ch ${i===S.ch?'on':i<S.ch?'done':''} ${i>S.maxCh+1?'locked':''}" title="${esc(c.title)}" onclick="gotoCh(${i})">${i+1}</button>`).join('')+`<span class="title">chapter ${S.ch+1} · <b>${esc(CH[S.ch].title)}</b></span>`;
   const fs=document.getElementById('flowSel'); fs.style.display = S.ch===CH.length-1?'flex':'none';
-  if(!fs.dataset.built){ fs.innerHTML=[...FLOWS.map(f=>`<button data-f="${f.id}">${f.name}</button>`),'<button data-f="both">All flows</button>'].join(''); fs.dataset.built='1'; fs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{S.flowSel=b.dataset.f;buildWorldScene();initPackets();render();})); }
+  if(!fs.dataset.built){ fs.innerHTML=[...FLOWS.map(f=>`<button data-f="${f.id}">${f.name}</button>`),'<button data-f="both">All flows</button>'].join(''); fs.dataset.built='1'; fs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{S.flowSel=b.dataset.f;buildWorldScene();initPackets();render();renderPanel();})); }
   fs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===S.flowSel));
   document.getElementById('btnBack').disabled=S.ch===0; document.getElementById('btnNext').disabled=S.ch===CH.length-1;
 }
 
 /* ---------------- NAV ---------------- */
-function select(id){ S.selected=id; S.selPacket=null; renderIndex(); renderPanel(); render(); }
+function select(id){
+  S.selected=id; S.selPacket=null; renderIndex(); renderPanel(); render();
+  body.scrollTop=0;
+  document.querySelector('.ix.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
 function gotoCh(i){ i=Math.max(0,Math.min(CH.length-1,i)); if(S.view!=='world'){S.view='world';S.inside=null;} S.ch=i; S.maxCh=Math.max(S.maxCh,i); S.selected=null; S.hover=null; S.tab='what'; buildWorldScene(); initPackets(); S.playing=true; syncFlowBtn(); renderIndex(); render(); renderPanel(); fitView(true); }
 function nextCh(){ gotoCh(S.ch+1); } function prevCh(){ gotoCh(S.ch-1); }
 function goInside(id){ const n=byId[id]; if(!n||!n.steps)return; S.view='inside'; S.inside=id; S.selected='s0'; buildInsideScene(n); initPackets(); fitView(true); renderIndex(); render(); renderPanel(); }
 function comeOut(){ const was=S.inside; S.view='world'; S.inside=null; buildWorldScene(); initPackets(); S.selected=was; fitView(true); renderIndex(); render(); renderPanel(); }
 function orderList(){ return S.view==='world'?sceneNodes.map(n=>n.id):sceneNodes.map(n=>n.id); }
-document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'||e.target.closest?.('.relation,summary'))return; const L=orderList(); let i=L.indexOf(S.selected);
+document.addEventListener('keydown',e=>{ if(e.target.closest?.('button,input,summary'))return; const L=orderList(); let i=L.indexOf(S.selected);
   if(e.key==='ArrowDown'){e.preventDefault();select(L[Math.min(L.length-1,i+1)]);}
   else if(e.key==='ArrowUp'){e.preventDefault();select(L[Math.max(0,i-1)]);}
   else if(e.key==='ArrowRight'){e.preventDefault(); if(S.view==='world'&&S.selected)goInside(S.selected);}
@@ -468,7 +521,7 @@ document.getElementById('zout').onclick=()=>{const r=svg.getBoundingClientRect()
 window.addEventListener('resize',()=>fitView(false));
 
 /* ---------------- TIP ---------------- */
-function showTip(e,n){ tip.style.display='block'; tip.textContent=n.inside?n.desc:(n.ghost?'Later · ':'')+n.name+' — '+(n.one||'').replace(/<[^>]+>/g,''); moveTip(e); }
+function showTip(e,n){ tip.style.display='block'; tip.textContent=n.inside?n.desc:(n.ghost?'No group yet · ':'')+n.name+' — '+(n.one||'').replace(/<[^>]+>/g,''); moveTip(e); }
 function moveTip(e){ const r=svg.getBoundingClientRect(); let x=e.clientX-r.left+14,y=e.clientY-r.top+14; if(x+290>r.width)x-=300; if(y+60>r.height)y-=70; tip.style.left=x+'px'; tip.style.top=y+'px'; }
 function hideTip(){ tip.style.display='none'; }
 

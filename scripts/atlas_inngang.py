@@ -8,6 +8,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+if __package__:
+    from .atlas_contracts import engine_caution, validate_relations
+else:
+    from atlas_contracts import engine_caution, validate_relations
+
 # The ref and path constants keep their names: atlas_navigasjon.py:30,33 and
 # atlas_volum.py:64,66 define the same ones with the same values — the atlas
 # tools read as one family, and a rename is one decision for all the modules,
@@ -116,6 +121,10 @@ def read(repo: str | Path, word_or_node: str, ref: str = STANDARD_REF) -> str:
     # same answer can come from two different states once the ref moves.
     sha = git(repo, "rev-parse", ref).strip()
     atlas = json_ref(repo, sha, NODE_STI)
+    try:
+        validate_relations(atlas.get("nodes"), atlas.get("relations", []))
+    except ValueError as exc:
+        raise EntryError(f"{sha}:{NODE_STI} {exc}") from exc
     node = next((n for n in atlas.get("nodes", [])
                  if n.get("id") == word_or_node), None)
     nats = json_ref(repo, sha, NATS_STI).get("domener", {})
@@ -180,11 +189,17 @@ def read(repo: str | Path, word_or_node: str, ref: str = STANDARD_REF) -> str:
                          + (" (derived from the naming convention node-id -> "
                             "engine name, not from a declared coupling)"
                             if engine else ""))
+        if warning := engine_caution(node["id"]):
+            lines.append(f"  {warning}")
         for r in atlas.get("relations", []):
             if r["subject"] == node["id"] and r["predicate"] == "COMPUTED_BY":
                 c = r["calculation"]
                 lines.append(f"  COMPUTED_BY {r['object']} — {c['observable']} [{c['unit']}]")
                 lines.append(f"  Scope: {c['limits']}")
+                lines.append(f"  Regime: {c['regime']}")
+                lines.append("  Declared calculation only. No evidence transfer.")
+                if declared not in engines:
+                    lines.append("  BLOCKED: registered implementation unavailable.")
                 if u := c.get("unresolved"):
                     lines.append(f"  {u['hypothesis']} — {', '.join(u['parameters'])} {u['status']}")
         domain = node.get("buss_domene")

@@ -135,9 +135,52 @@ An existing node with no rows returns an empty list. Unknown nodes fail.
 The complete repository export includes internal nodes. The published atlas
 only shows relations with two public endpoints.
 
-Use the export for the declared graph. Hops also follow shared attributes
-and parent links for navigation. Only ANALOGOUS_TO is symmetric.
-COMPUTED_BY points from a claim to an engine for the specified observable.
-It carries no empirical support. A local derivative in a solver cannot by
-itself identify a feedback gain or a response time. The calculation lists
-the parameters that remain open and a check on the implementation.
+## Navigation, calculation and evidence
+
+Choose what a downstream reader may use. Every JSON response names the
+Git commit and sets `transfers_evidence` to false.
+
+```sh
+python3 scripts/atlas_lesing.py --ref HEAD --layer navigation --hop efc.lag_d:2
+python3 scripts/atlas_lesing.py --ref HEAD --layer declared --hop efc.lag_d:2
+python3 scripts/atlas_lesing.py --ref HEAD --layer physics --node efc.lag_d
+python3 scripts/atlas_lesing.py --ref HEAD --layer evidence --node efc.lag_d
+```
+
+| Selection | What the result means |
+|---|---|
+| navigation | Find candidates. Shared domains, parents and similar attributes can shorten the path. This is the default for the original hop command. |
+| declared | Follow stored edges only. Only ANALOGOUS_TO permits traversal in both directions. |
+| physics | Read the direct, outgoing COMPUTED_BY contract. No transitive inference. The reader does not execute code from the selected Git reference. |
+| evidence | Read the selected node's own evidence status and any local settlement. An evidence query cannot traverse edges. A pending outcome stays pending. |
+
+For example, the short route from EFC-D to the Hubble engine is a domain
+match. The declared path goes through the background engine. Only the
+background engine has a scoped calculation for EFC-D. It outputs H(z) in
+kilometres per second per megaparsec. Its internal integrator uses E(z)
+equal to H(z) divided by H0. The derivative of the source term leaves the
+feedback gain g and time ratio T open.
+
+## Checking a trusted checkout
+
+```sh
+python3 scripts/maintenance/efc_bro_synk.py --sjekk
+python3 scripts/maintenance/efc_atlas_check_engines.py
+```
+
+The first command compares the declared fields. The second exercises each
+registered bridge using synthetic coordinates and the parameter fixture
+named by the bridge. A repeatable finite result earns only `smoke_only`.
+The two unimplemented engines report `blocked_stub`. The tested rotation
+branch reports `blocked_parameter_blind` and cannot support parameter
+estimation. Only a scoped calculation with passing numerical probes earns
+`implementation_checked`. All these statuses describe software behaviour.
+No command changes an evidence record.
+
+A new calculation requires both a reviewed scope in
+`scripts/atlas_contracts.py` and an independent numerical probe in
+`scripts/maintenance/efc_atlas_check_engines.py`. The release check requires
+exact agreement among declared pairs, reviewed contracts, registered
+modules and probes. A second edge assigning expansion to the water engine
+fails even if both the class and file exist. The scope includes prose
+restrictions, so wording changes must be reviewed alongside the contract.

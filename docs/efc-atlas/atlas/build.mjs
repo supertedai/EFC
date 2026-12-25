@@ -24,15 +24,16 @@ const md = (s) =>
     .replace(/&gt;/g, '>')
     .trim();
 const groupTitle = Object.fromEntries(GROUPS.map((g) => [g.id, g.title]));
-const cnt = { open: 0, res: 0 };
-NODES.forEach((n) => (n.cond || []).map(Q).forEach((c) => (c.r || c.to ? cnt.res++ : cnt.open++)));
+const cnt = { open: 0, res: 0, routed: 0 };
+NODES.forEach((n) => (n.cond || []).map(Q).forEach((c) => (c.r ? cnt.res++ : c.to ? cnt.routed++ : cnt.open++)));
 
 // ---------- SYSTEM.md ----------
 function buildSystemMd() {
   const out = [];
   out.push(`# ${META.title} — System Definition`, '');
   out.push(META.intro, '');
-  out.push(`_Question status: **${cnt.open} open · ${cnt.res} resolved**._`, '');
+  const pending = RELATIONS.filter(r => r.calculation?.unresolved);
+  out.push(`_Node questions · **${cnt.open} open · ${cnt.routed} routed · ${cnt.res} resolved**. Unresolved calculations · **${pending.length}**._`, '');
   out.push('## One paragraph', '', META.onePara, '');
   out.push('## Decisions locked', '', '| Axis | Decision | ADR |', '|---|---|---|');
   DECISIONS.forEach((d) => out.push(`| ${d.axis} | ${d.decision} | ${d.adr} |`));
@@ -48,7 +49,8 @@ function buildSystemMd() {
   for (const g of GROUPS) {
     out.push(`### ${g.title}${g.id === 'off' ? ' (designed for, not built)' : ''}`, '');
     for (const n of NODES.filter((n) => n.group === g.id)) {
-      out.push(`#### ${n.code} · ${n.name}${n.ghost ? ' _(not switched on)_' : ''}`, '');
+      out.push(`#### ${n.code} · ${n.name}${n.ghost ? ' _(no group yet)_' : ''}`, '');
+      if (n.engineCaution) out.push(`**Engine limitation.** ${n.engineCaution}`, '');
       out.push(`**In one line.** ${md(n.one)}`, '');
       out.push(`**What it does.** ${md(n.what)}`, '');
       out.push(`**How it's built.** ${md(n.how)}`, '');
@@ -70,7 +72,8 @@ function buildSystemMd() {
     }
   }
   out.push('## Declared relations', '',
-    'Each row preserves the stored direction. ANALOGOUS_TO is symmetric. These links carry no evidence between nodes.', '',
+    'Use these links for navigation. ANALOGOUS_TO is symmetric. All other arrows follow the stored direction.', '',
+    'Only COMPUTED_BY identifies a physical calculation with a defined scope. Evidence stays with the node that declares it under epistemics.', '',
     '| Subject | Relation | Object |', '|---|---|---|');
   for (const r of RELATIONS) {
     out.push(`| \`${r.subject}\` | \`${r.predicate}\` | \`${r.object}\` |`);
@@ -78,7 +81,7 @@ function buildSystemMd() {
   out.push('');
   for (const {subject, object, calculation: c} of RELATIONS) {
     if (!c) continue;
-    out.push(`### ${subject} → ${object}`, '', `**${c.observable}** (${c.unit})`, '',
+    out.push(`### Physical calculation · ${subject} → ${object}`, '', `**${c.observable}** (${c.unit})`, '',
       c.regime, '', c.limits, '', `Source \`${c.source}\``, '', c.check, '');
     const s = c.sensitivity, u = c.unresolved;
     if (s) out.push(`Local derivative of \`${s.output}\` with respect to \`${s.input}\` is \`${s.derivative}\` (${s.unit}). ${s.assumptions}`, '', `Source \`${s.source}\``, '');
@@ -90,8 +93,15 @@ function buildSystemMd() {
     f.hops.forEach((h, i) => out.push(`| ${i + 1} | ${h[0]} → ${h[1]} | ${h[2]} | \`${JSON.stringify(h[3]).replace(/\|/g, '\\|')}\` |`));
     out.push('');
   }
-  out.push('## Questions — index', '', 'Reference by ID. ✓ resolved (with date) · otherwise open.', '');
-  index.forEach(([id, code, c]) => out.push(c.r ? `- ~~**${id}**~~ (${code}) ✓ ${md(c.r)}` : `- **${id}** (${code}) ${md(c.q)}`));
+  if (pending.length) {
+    out.push('## Unresolved calculations', '');
+    for (const { subject, object, calculation: { unresolved: u } } of pending) {
+      out.push(`- ${subject} → ${object} · ${u.hypothesis} · ${u.parameters.join(', ')} ${u.status}`);
+    }
+    out.push('');
+  }
+  out.push('## Questions — index', '', 'Node questions by ID. ✓ resolved · → routed · otherwise open.', '');
+  index.forEach(([id, code, c]) => out.push(c.r ? `- ~~**${id}**~~ (${code}) ✓ ${md(c.r)}` : `- **${id}** (${code}) ${md(c.q)}${c.to ? ' → ' + md(c.to) : ''}`));
   out.push('');
   // The atlas's own holes, next to the questions it already declares. Carried
   // as data (META.busHull) so the generator owns the numbers and this file owns
@@ -113,7 +123,7 @@ function buildAtlasHtml() {
   const decisionsHtml = DECISIONS.map((d) => `<li><b>${d.axis}.</b> ${md(d.decision).replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/`(.*?)`/g, '<code>$1</code>').replace(/\[(.*?)\]\((.*?)\)/g, '$1')}</li>`).join('');
   const data = [
     `const GROUPS = ${JSON.stringify(GROUPS)};`,
-    `const NODES = ${JSON.stringify(NODES)};`,
+    `const NODES = ${JSON.stringify(NODES).replace(/</g, '\\u003c')};`,
     `const RELATIONS = ${JSON.stringify(RELATIONS).replace(/</g, '\\u003c')};`,
     `const FLOWS = ${JSON.stringify(FLOWS)};`,
     `const CH = ${JSON.stringify(CH)};`,

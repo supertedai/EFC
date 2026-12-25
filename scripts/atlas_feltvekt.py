@@ -217,8 +217,11 @@ def _prober(repo: pathlib.Path, ref: str, atlas: dict,
     rader = [_svar(gen._node_rad, n, i) for i, n in enumerate(noder)]
     dekning = av.les_fra_ref(repo, ref)
     hull = av.hull(dekning["dekning"].get("domener", {}), dekning["snapshot"])
+    # Compare only acceptance/refusal here. Comparing raw nodes would
+    # classify every field as consumed by the loader.
     return {
         "atlas_lesing": {
+            "load": _svar(lambda: bool(al.les_atlas(repo, ref))),
             "akser": _svar(al.akser, atlas),
             "oversikt": _svar(al.oversikt, atlas),
             "maaleformer": _svar(al.maaleformer, atlas),
@@ -295,7 +298,12 @@ def maal(repo: str | pathlib.Path = ROT, ref: str = al.STANDARD_REF, *,
             _git(tmp, "-c", "commit.gpgsign=false", "commit", "-q", "-m",
                  f"empty {f}")
             mut = _git(tmp, "rev-parse", "HEAD").strip()
-            atlas_mut = al.les_atlas(tmp, mut)
+            # Mutants deliberately lack required fields. Read their exact raw
+            # rows from Git so that one reader's refusal cannot pre-empt the
+            # others. Probe the real loader separately, inside _svar.
+            raw = json.loads(_vis(tmp, mut, "schema/regime_nodes.jsonld"))
+            atlas_mut = dict(atlas_grunn, noder=raw["nodes"], ref=mut, commit=mut,
+                             relasjoner=raw.get("relations", []), kilde=f"git:{mut}")
 
             before = _prober(tmp, grunn, atlas_grunn, ider, naaler_)
             after = _prober(tmp, mut, atlas_mut, ider, naaler_)
