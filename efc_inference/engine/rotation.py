@@ -66,8 +66,8 @@ class EFCRotation(EFCEngine):
             Never use either legacy branch for parameter estimation.
         """
         # Which branch produced the last curve: "efc_core", "fallback" or
-        # "invalid". A fit must read this; the fallback ignores entropy_scale
-        # and flow_constant entirely (t_3ba9a04d), so it is flagged, not silent.
+        # "invalid". The fallback ignores entropy_scale and flow_constant.
+        # Check last_branch before interpreting any curve.
         self.last_branch = "invalid"
         coordinates = _real(coordinates, "radii", 1)
         if (not self.validate_params(params_dict)
@@ -135,7 +135,10 @@ class EFCRotation(EFCEngine):
         with np.errstate(over="ignore", invalid="ignore", under="ignore"):
             x = r / r_S
             delta = S_inf - S_c
-            entropy = S_c - delta * np.expm1(-x)
+            # Preserve both endpoint weights. Subtracting from S_c can
+            # round a decreasing exponential tail to zero even while S'
+            # is resolved and alpha*S is appreciable.
+            entropy = S_c * np.exp(-x) - S_inf * np.expm1(-x)
             slope = delta * np.exp(-x) / r_S
             if not np.isfinite(slope).all() or np.any(slope == 0):
                 raise ValueError("EFC-R requires a resolved nonzero entropy gradient")

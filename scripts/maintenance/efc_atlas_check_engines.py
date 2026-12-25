@@ -83,6 +83,31 @@ def _expansion(engine, params):
     return {"initial_slope_error": float(abs(slope - predicted))}
 
 
+def _vapour_boundary(engine, params):
+    """Check P_sat in Pa against a separate integral on each subinterval."""
+    t = np.array([273.16, 295., 335., 373.15])
+    y = np.asarray(engine.compute(params, np.r_[273.159, t, 373.151]))
+    if y.shape != (6,) or not np.isnan(y[[0, -1]]).all():
+        raise ValueError("P_sat must reject extrapolation")
+    pressure = y[1:-1]
+    if (not np.isfinite(pressure).all() or pressure[0] != 611.657
+            or not np.all(np.diff(pressure) > 0)):
+        raise ValueError("P_sat failed the Pa anchor or monotonicity check")
+
+    # The engine integrates from the triple point using a trapezoidal rule.
+    # Compare adjacent ratios with Gauss-Legendre quadrature, using the
+    # reference constants independently of the engine's parameter mapping.
+    x, weights = np.polynomial.legendre.leggauss(8)
+    half = np.diff(t) / 2
+    temp = t[:-1, None] + half[:, None] * (1 + x)
+    latent = 2.257e6 * ((647.096 - temp) / (647.096 - 373.15))**0.33
+    integral = half * ((latent / (461.5 * temp**2)) @ weights)
+    error = np.max(np.abs(np.diff(np.log(pressure)) - integral))
+    if not error < 2e-6:
+        raise ValueError("P_sat violates the reference Clausius-Clapeyron integral")
+    return {"max_log_pressure_ratio_error": float(error)}
+
+
 # One executable physical check per allowed pair. New entries require review.
 _CHECKS = {("efc.lag_d", "efc.efc_background_engine"): _expansion}
 

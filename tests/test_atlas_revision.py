@@ -1,11 +1,20 @@
 """A checkout must match its reviewed revision before any engine runs."""
+from collections import Counter
+from copy import deepcopy
+from itertools import product
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
+import numpy as np
 import pytest
+
+from scripts.maintenance import efc_atlas_routes as routes
+from scripts.maintenance.atlas_homo_checks import CASES, check_homo
+from scripts.maintenance.atlas_probe import ProbeMismatch
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT / "reports/atlas-779/check_revision.py"
@@ -52,3 +61,206 @@ def test_references_still_contain_the_reviewed_contracts():
     action = json.loads((papers / "EFC_Relativistic_Action_Field_Equations_Perturbation_"
                          "Theory_and_Extraction/index.json").read_text())
     assert "delta_phi = (a^2/k^2) Gamma'(rho_bar) delta_rho" in json.dumps(action)
+
+
+BANK = routes.engines.convention.les_atlas(ROOT)
+
+
+def test_every_module_has_one_disposition_and_no_evidence_is_transferred():
+    data = routes.inventory(BANK)
+    assert Counter(x["kind"] for x in data["routes"].values()) == {
+        "engine": 20, "synthetic_only": 12, "calculation": 1,
+        "association_only": 8, "no_calculation": 86,
+    }
+    assert len(data["routes"]) == len(BANK["nodes"])
+    assert sum(len(x.get("methods", [])) for x in data["routes"].values()) == 6
+    assert data["routes"]["efc.water_phase_engine"]["calculated_for"] == []
+    assert data["routes"]["efc.rotation_engine"]["calculated_for"] == []
+    assert data["routes"]["efc.lag_c0"]["kind"] == "association_only"
+    assert data["routes"]["efc.lag_d"]["contract"]["unresolved"]["status"] == "unspecified"
+    assert json.loads(json.dumps(data, allow_nan=False)) == data
+    data["routes"]["efc.lag_d"]["contract"]["unresolved"]["parameters"].append("extra")
+    pair = ("efc.lag_d", "efc.efc_background_engine")
+    assert routes.engines.CALCULATIONS[pair]["unresolved"]["parameters"] == ["g", "T"]
+
+
+def test_inventory_rejects_an_unreviewed_module_change():
+    original = deepcopy(BANK)
+    next(n for n in original["nodes"] if n["id"] == "h2o.gas")["stipulasjoner"]["motor"] = "hubble"
+    with pytest.raises(ValueError, match="association"):
+        routes.inventory(original)
+
+
+@pytest.mark.parametrize("name,values,unit", [
+    ("efc.lag_d", "10", "1"), ("efc.lag_d", [True], "1"),
+    ("h2o.liquid", ["_3___0_0_"], "K"),
+    ("efc.lag_d", ["0", "2.00000000000000001"], "1"),
+    ("efc.lag_d", ["-1e-400"], "1"), ("efc.lag_d", ["1e-400"], "1"),
+    ("efc.lag_d", ["1"], "K"), ("h2o.liquid", ["300"], "C"), ("h2o.liquid", ["300"], "K"),
+    ("h2o.liquid", ["373.150000000000001"], "K"), ("h2o.liquid", ["NaN"], "K"),
+    ("h2o.liquid", ["300"], None), ("h2o.liquid", None, "K"),
+    ("h2o.solid", ["300"], "K"), ("h2o.gas", ["300"], "K"),
+    ("efc.water_phase_engine", ["300"], "K"), ("efc.lag_c0", ["0"], "1"),
+    ("efc.lag_s_rotation", ["0"], "1"), ("homo.fluxus", ["0"], "1"),
+    ("entropy feedback", ["0"], "1"),
+])
+def test_no_implicit_route_unit_or_extrapolation(name, values, unit):
+    with pytest.raises(ValueError):
+        routes.inspect_node(BANK, name, values, unit)
+
+
+def test_calculation_matches_scoped_observable():
+    liquid = routes.inspect_node(BANK, "h2o.liquid", ["300", "273.16"], "K", preview_water=True)
+    assert liquid["route"]["kind"] == liquid["calculation"]["kind"] == "candidate_preview"
+    assert liquid["route"]["declared"] is False
+    assert liquid["route"]["checks"]["max_log_pressure_ratio_error"] < 2e-6
+    assert liquid["transfers_evidence"] is False
+    assert liquid["calculation"]["output_unit"] == "Pa"
+    assert liquid["calculation"]["values"] == pytest.approx([3536.9, 611.657], rel=.02)
+    history = routes.inspect_node(BANK, "efc.lag_d", ["1", "0", "1"], "1")
+    assert history["transfers_evidence"] is False
+    assert history["calculation"]["output_unit"] == "km/s/Mpc"
+    first, h0, again = history["calculation"]["values"]
+    assert first == again and first > h0 == 70.
+    assert history["calculation"]["kind"] == "reference_fixture"
+
+
+def test_runner_against_clean_snapshot(tmp_path, monkeypatch):
+    # Work across filesystems without cloning the entire publication archive.
+    suite = ROOT / "reports/atlas-779"
+    monkeypatch.syspath_prepend(str(suite))
+    from house_snapshot import checkout
+
+    work, inputs = tmp_path / "src", tmp_path / "inputs"
+    paths = (suite / "paths.txt").read_text().splitlines()
+    paths += ["scripts/maintenance/efc_atlas_routes.py", "scripts/maintenance/atlas_homo_checks.py"]
+    for name in paths:
+        target = inputs / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / name, target)
+    checkout(inputs, work, build=False)
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=work, text=True).strip()
+
+    for term in ("tilbakekobling", "entropitilbakekobling"):
+        proc = subprocess.run([sys.executable, "-B", "reports/atlas-779/check_revision.py",
+                               "--expect", head, "--emne", term], cwd=work, text=True,
+                              capture_output=True, check=True)
+        answer = json.loads(proc.stdout)
+        assert answer["execution"] == "not_run" and answer["query"] == term
+        assert answer["transfers_evidence"] is False
+        assert {r["id"] for r in answer["search"]["treff"] if r["trefftype"] == "kant"} == {
+            "efc.lag_d", "efc.efc_background_engine"}
+
+    def run(name):
+        return subprocess.run([sys.executable, "-B", "reports/atlas-779/check_revision.py",
+                               "--expect", head, "--node", name, "--preview-water", "--values", "300",
+                               "--input-unit", "K"], cwd=work, capture_output=True, text=True)
+    ok = run("h2o.liquid")
+    assert ok.returncode == 0, ok.stderr
+    result = json.loads(ok.stdout)
+    assert result["revision"] == head and result["calculation"]["output_unit"] == "Pa"
+    refused = run("h2o.gas")
+    assert refused.returncode and not refused.stdout and "requires the liquid node" in refused.stderr
+
+
+@pytest.mark.parametrize("name,temp,unit", [
+    ("h2o.liquid", "_3___0_0_", "K"), ("h2o.liquid", "NaN", "K"),
+    ("h2o.liquid", "373.150000000000001", "K"), ("h2o.liquid", "300", "C"),
+    ("efc.lag_d", "1", "1"), ("h2o.solid", "300", "K"),
+])
+def test_preview_never_crosses_the_declared_scope(name, temp, unit):
+    with pytest.raises(ValueError):
+        routes.inspect_node(BANK, name, [temp], unit, preview_water=True)
+
+
+def test_preview_does_not_publish_a_relation_or_mutate_the_contract():
+    bank = deepcopy(BANK)
+    result = routes.inspect_node(bank, "h2o.liquid", preview_water=True)
+    assert result["route"]["declared"] is False
+    assert bank == BANK
+    assert routes.WATER not in routes.engines.CALCULATIONS
+    assert routes.inspect_node(bank, "h2o.liquid")["route"]["kind"] == "association_only"
+
+
+def test_synthetic_bindings_remain_separate_from_curated_claims():
+    bank = deepcopy(BANK)
+    result = check_homo(bank)
+    assert bank == BANK and json.loads(json.dumps(result, allow_nan=False)) == result
+    assert len(result) == 12
+    for key, row in result.items():
+        assert row["status"] == "synthetic_checked"
+        assert row["module"] == key.split(".")[1]
+        assert row["source"].startswith(f"efc_inference/engine/{row['module']}.py#")
+        assert row["parameters_from"] in {"tests/test_biology_engines.py",
+                                          "tests/test_biologi_motorer.py",
+                                          "tests/test_biologi_engines.py"}
+        assert row["observable"] and row["unit"]
+        assert row["transfers_evidence"] is False
+        names = {r["name"] for r in row["checks"]}
+        assert {"module", "identity", "anchors", "outside_domain", "repeat"} <= names
+        if key == "homo.homeostase_buffer":
+            assert row["parameter_status"] == "none_required"
+            assert row["text_status"] == "curated_difference"
+            assert "validity" in row["different_regime_fields"]
+        else:
+            assert row["parameter_status"] == "no_canonical_source"
+            assert "missing_parameters" in names
+
+
+@pytest.mark.parametrize("key", sorted(CASES))
+@pytest.mark.parametrize("fault", ["module", "anchors", "outside_domain"])
+def test_bad_binding_output_or_domain_is_detected(key, fault, monkeypatch):
+    bank = deepcopy(BANK)
+    if fault == "module":
+        node = next(n for n in bank["nodes"] if n["id"] == key)
+        node["stipulasjoner"]["motor"] = "water"
+    else:
+        engine = CASES[key].engine
+        compute = engine.compute
+
+        def changed(self, params, coordinates):
+            out = compute(self, params, coordinates)
+            if fault == "anchors":
+                out[0] += 1
+            else:
+                out[-1] = 0
+            return out
+
+        monkeypatch.setattr(engine, "compute", changed)
+    with pytest.raises(ProbeMismatch, match=f"{key}: {fault}"):
+        check_homo(bank)
+
+
+@pytest.mark.parametrize("fault", ["missing", "duplicate", "extra"])
+def test_inventory_must_be_reviewed(fault):
+    bank = deepcopy(BANK)
+    node = next(n for n in bank["nodes"] if n["id"] == "homo.fluxus")
+    if fault == "missing":
+        bank["nodes"].remove(node)
+    else:
+        bank["nodes"].append(node if fault == "duplicate" else {"id": "homo.unknown"})
+    with pytest.raises(ValueError, match="homo"):
+        check_homo(bank)
+
+
+def test_fluxus_cannot_be_promoted_by_a_successful_probe():
+    bank = deepcopy(BANK)
+    node = next(n for n in bank["nodes"] if n["id"] == "homo.fluxus")
+    node["epistemikk"]["sannhetsstatus"] = "stottet"
+    with pytest.raises(ProbeMismatch, match="hypothesis"):
+        check_homo(bank)
+
+
+@pytest.mark.parametrize("flags", product([True, False], repeat=3))
+def test_first_failed_checkpoint_blocks_all_later_states(flags):
+    case = CASES["homo.cellesyklus"]
+    engine = case.engine()
+    gates = ("g1_checkpoint_passed", "g2_checkpoint_passed", "spindle_checkpoint_passed")
+    params = {**case.params, **dict(zip(gates, flags))}
+    # Preserve the old interval boundaries. Only the first closed gate matters.
+    stop = (0, 2, 3)[flags.index(False)] if False in flags else 4
+    expected = list(range(stop)) + [4] * (4 - stop)
+    result = engine.compute(params, np.array([-1., 1., 9., 16., 20., 21.]))
+    assert np.isnan(result[[0, -1]]).all()
+    assert result[1:-1].tolist() == expected
+    assert engine.classify(params, 20.) == ("M" if all(flags) else "G0")

@@ -30,7 +30,7 @@ set -eu
 : "${EXPECTED:?Set the reviewed full commit ID}"
 work=$(mktemp -d)
 git init -q "$work/src"
-git -C "$work/src" fetch --no-tags --depth=1 https://github.com/supertedai/EFC.git refs/pull/779/head
+git -C "$work/src" fetch --no-tags --depth=1 https://github.com/supertedai/EFC.git "$EXPECTED"
 test "$(git -C "$work/src" rev-parse FETCH_HEAD)" = "$EXPECTED"
 git -C "$work/src" checkout -q --detach "$EXPECTED"
 cd "$work/src"
@@ -46,6 +46,60 @@ Read each `bridges` entry's `status` for the default interface. A restricted
 entry can also supply `checked_methods`. A partial calculation never unlocks
 a different method. For the wider suite use the commands at the top or replay
 with `python3 reports/atlas-779/replay.py . "$work/replay"`.
+
+## Resolving nodes in an isolated checkout
+
+Use the same independently reviewed `EXPECTED` as above. The local JSON report
+now separates three questions. Which software was exercised? Which directed
+calculation can a source node request? What evidence belongs to that source?
+The runner answers the first two and never changes the third.
+
+```sh
+python3 -B reports/atlas-779/check_revision.py --expect "$EXPECTED" --emne "tilbakekobling"
+python3 -B reports/atlas-779/check_revision.py --expect "$EXPECTED" --node efc.rotation_engine
+python3 -B reports/atlas-779/check_revision.py --expect "$EXPECTED" --node homo.fluxus
+python3 -B reports/atlas-779/check_revision.py --expect "$EXPECTED" --node efc.lag_d --input-unit 1 --values 0 1
+python3 -B reports/atlas-779/check_revision.py --expect "$EXPECTED" --node h2o.liquid --preview-water --input-unit K --values 273.16 300
+```
+
+The declared expansion calculation and the separate water preview use the repository reference parameters. No fitting
+or live data are involved. The CLI rejects the entire request on an unknown
+node, wrong unit, unreviewed direction or out-of-window coordinate.
+
+| Source | Output | Checked input window | Limit |
+| --- | --- | --- | --- |
+| `efc.lag_d` | Expansion rate in km/s/Mpc | Redshift 0 to 2 | No independent entropy dynamics or estimate of g and T |
+| `h2o.liquid` | Saturation pressure in Pa | Temperature 273.16 to 373.15 K | Liquid-vapour boundary only. The triple point is an input |
+
+The water calculation requires `--preview-water` and returns
+`kind=candidate_preview` and `declared=false`. The atlas still has a single
+directed computation edge. The preview never writes a relation.
+The water probe compares adjacent log pressure ratios with a separate
+Gauss-Legendre integration of the same constitutive law. This checks the
+implementation. It provides no independent experimental measurement.
+The gas node also refers to sublimation, and the other water nodes describe
+different domains. None inherits this calculation. A climate temperature
+does not compute the clarity field. Orbital energy does not give impact risk.
+
+The topic-only mode translates the exact Norwegian search terms
+`tilbakekobling` and `entropitilbakekobling` for lookup. It runs no calculation.
+
+Without `--node` or `--emne` the report includes all 127 local routes, including internal
+nodes. Keep it local. The public atlas continues to exclude internal nodes.
+
+| Kind | Count | Behaviour |
+| --- | ---: | --- |
+| engine | 20 | 16 checked defaults and four blocked defaults with six restricted operations |
+| synthetic_only | 12 | Explicitly named example cases with reference outputs, rejection and repeatability checks |
+| calculation | 1 | Directed, unit-checked calculation using the reference fixtures |
+| association_only | 8 | File association with no executable edge |
+| no_calculation | 86 | No approved route |
+
+The 12 examples exercise abstract models. Eleven lack a canonical parameter
+source. The remaining example needs no parameters. The report shows differences
+between generated regime text and curated text. It leaves both intact. Example
+output units describe only the exercised method. A passing example grants no
+permission to route other nodes or promote any hypothesis.
 
 ## Local engine checks
 

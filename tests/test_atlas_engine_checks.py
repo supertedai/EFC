@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import Counter
 from copy import deepcopy
+import math
 from pathlib import Path
 import sys
 
@@ -13,6 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts/maintenance"))
 
 import efc_atlas_check_engines as checks  # noqa: E402
+from efc_inference.engine.cluster import EFCCluster
+from efc_inference.engine.lensing import EFCLensing
+from efc_inference.engine.mu_kz import MuKZEngine
+from efc_inference.engine.rotation import EFCRotation
 from efc_inference.engine.efc_background import EFCBackgroundEngine  # noqa: E402
 
 
@@ -64,6 +69,25 @@ def test_release_requires_an_edge_for_every_check_and_vice_versa(monkeypatch):
     monkeypatch.setattr(checks, "_CHECKS", {})
     with pytest.raises(ValueError, match="declarations, contracts and probes"):
         checks.check_engines(bank)
+
+
+@pytest.mark.parametrize("fault", ["pressure_scale", "flat_tail", "right_scale_wrong_curve"])
+def test_water_contract_rejects_unit_domain_and_shape_drift(fault):
+    path, cls, fixture = checks.sync.BROER["efc.water_phase_engine"]
+    _, params = checks.convention.kanoniske_parametre(ROOT, path, cls, fixture)
+    engine = checks.sync.motoren(path, cls)
+
+    class WrongCurve:
+        def compute(self, p, t):
+            if fault == "flat_tail":
+                return engine.compute(p, np.clip(t, 273.16, 373.15))
+            if fault == "pressure_scale":
+                return engine.compute(p, t) / 1000
+            # A positive, monotone curve in Pa with the correct anchor.
+            return engine.compute(dict(p, watson_exponent=0.), t)
+
+    with pytest.raises(ValueError, match="P_sat"):
+        checks._vapour_boundary(WrongCurve(), params)
 
 
 def test_numerical_probe_rejects_disabled_coupling(monkeypatch):
@@ -119,3 +143,78 @@ np.testing.assert_array_equal(*results)
     proc = subprocess.run([sys.executable, "-c", script], cwd=ROOT, capture_output=True,
                           text=True, timeout=30)
     assert proc.returncode == 0, proc.stderr
+
+
+def test_decreasing_entropy_preserves_the_tail_at_the_potential_zero():
+    # S = exp(-40), so alpha*S = 1. The Phi_N*S' term is zero here.
+    v = EFCRotation.efc_r_velocity(
+        [40.], phi_n=[0.], dphi_n_dr=[1.], potential_reference=40.,
+        alpha=math.exp(40.), S_c=1., S_inf=0., r_S=1.)
+    assert v[0] ** 2 == pytest.approx(80., rel=1e-14)
+
+
+def test_piemd_preserves_a_finite_ratio_when_the_sum_of_lengths_overflows():
+    # PIEMD is unchanged when lengths and critical density scale inversely.
+    def convergence(scale):
+        return EFCLensing.piemd_kappa(
+            [scale], core_kpc=.1*scale, cut_kpc=.4*scale,
+            sigma0_km_s=1., sigma_crit=1.e8/scale)[0]
+
+    assert convergence(1.e308) == pytest.approx(convergence(1.), rel=1e-12, abs=0)
+
+
+def test_lens_zero_dispersion_is_distinct_from_numerical_underflow():
+    lens = dict(radius_kpc=[1.e150], core_kpc=1., cut_kpc=2., sigma_crit=1.e9)
+    assert EFCLensing.piemd_kappa(**lens, sigma0_km_s=0.)[0] == 0.
+    with pytest.raises(ValueError, match="numerical range"):
+        EFCLensing.piemd_kappa(**lens, sigma0_km_s=180.)
+
+
+@pytest.mark.parametrize("prescription", ["PS", "ST"])
+@pytest.mark.parametrize("linear", [False, True])
+def test_rare_halo_exponential_can_underflow_before_the_final_abundance(prescription, linear):
+    # Choose sqrt(q)=39. Split the exponential into two representable
+    # factors to evaluate the reference independently of the log fallback.
+    st = prescription == "ST"
+    sigma = 1.686 * math.sqrt(.707 if st else 1.) / 39
+    mass = 1.e-15
+    op = EFCCluster.dn_dmass if linear else EFCCluster.dn_dln_mass
+    result = op([mass, 1.], rho_m=1.e10, sigma=[sigma, sigma],
+                dlnsigma_dlnm=[-.5, 0.], prescription=prescription)
+    half = math.exp(-39**2 / 4)
+    ref = (1.e10 / mass) * 39 / math.sqrt(2*math.pi) * half * half
+    if st:
+        ref *= .3222 * (1 + 39**-.6)
+    assert result[0] == pytest.approx(ref / mass if linear else ref, rel=2e-12, abs=0)
+    assert result[1] == 0.
+
+
+@pytest.mark.parametrize("op", [EFCCluster.dn_dmass, EFCCluster.dn_dln_mass])
+def test_unrepresentable_halo_abundance_is_not_a_flat_spectrum(op):
+    with pytest.raises(ValueError, match="numerical range"):
+        op([1.e12], rho_m=1.e10, sigma=[.01], dlnsigma_dlnm=[-.5], prescription="PS")
+
+
+def test_source_free_mu_preserves_a_small_positive_coupling():
+    # Exact binary inputs give F = 1 - (1+x)(1-x-2^-53).
+    x = 2.**-27
+    params = dict(gamma0=0., rho_bar=1., rho_crit=2.,
+                  alpha=1+x, phi_bar=-(1-x-2.**-53))
+    mu = MuKZEngine().mu_zero_source(params, 1., 1.)
+    assert mu == pytest.approx(1 / (x*x + (1+x)*2.**-53), rel=1e-14)
+
+
+def test_halo_density_and_slope_cancel_across_intermediate_underflow():
+    kwargs = dict(mass=[1.], sigma=[1.686 / 23.98], prescription="PS")
+    reference = EFCCluster.dn_dln_mass(**kwargs, rho_m=1., dlnsigma_dlnm=[-1.])
+    scaled = EFCCluster.dn_dln_mass(**kwargs, rho_m=1.e-200, dlnsigma_dlnm=[-1.e200])
+    assert scaled[0] == pytest.approx(reference[0], rel=2e-12, abs=0.)
+
+
+def test_subnormal_st_peak_height_preserves_the_leading_term():
+    sigma = 6.e161
+    root_q = math.sqrt(.707) * 1.686 / sigma
+    reference = .3222 * math.sqrt(2/math.pi) * (root_q + root_q**.4)
+    actual = EFCCluster.dn_dln_mass([1.], rho_m=1., sigma=[sigma],
+                                     dlnsigma_dlnm=[-1.], prescription="ST")
+    assert actual[0] == pytest.approx(reference, rel=2e-12, abs=0.)

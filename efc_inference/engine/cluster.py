@@ -28,6 +28,15 @@ class EFCCluster(EFCEngine):
         slope at the same masses and choose Press-Schechter (PS) or
         Sheth-Tormen (ST). The collapse threshold is fixed at 1.686.
         """
+        return EFCCluster._abundance(mass, rho_m, sigma, dlnsigma_dlnm, prescription, linear=False)
+
+    @classmethod
+    def dn_dmass(cls, mass, *, rho_m, sigma, dlnsigma_dlnm, prescription) -> np.ndarray:
+        """Return dn/dM in h^4/(Mpc^3 Msun) using dlnM/dM = 1/M."""
+        return cls._abundance(mass, rho_m, sigma, dlnsigma_dlnm, prescription, linear=True)
+
+    @staticmethod
+    def _abundance(mass, rho_m, sigma, dlnsigma_dlnm, prescription, *, linear):
         if (np.ndim(rho_m) or np.asarray(rho_m).dtype.kind not in "uif"
                 or not np.isfinite(float(rho_m)) or rho_m <= 0):
             raise ValueError("Expected a finite positive mean density")
@@ -39,7 +48,7 @@ class EFCCluster(EFCEngine):
         if np.any(masses <= 0) or np.any(rms <= 0):
             raise ValueError("Masses and rms fluctuations must be positive")
 
-        with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+        with np.errstate(over="ignore", invalid="ignore", divide="ignore", under="ignore"):
             nu = 1.686 / rms
             if prescription == "PS":
                 f = np.sqrt(2 / np.pi) * nu * np.exp(-0.5 * nu**2)
@@ -48,21 +57,33 @@ class EFCCluster(EFCEngine):
                 f = 0.3222 * np.sqrt(2 * q / np.pi) * (1 + q**-0.3) * np.exp(-0.5 * q)
             else:
                 raise ValueError("Choose PS or ST explicitly")
-            per_log = float(rho_m) / masses * f * np.abs(slope)
-        if not np.isfinite(per_log).all():
-            raise ValueError("Logarithmic mass function outside numerical range")
-        return per_log
-
-    @classmethod
-    def dn_dmass(cls, mass, *, rho_m, sigma, dlnsigma_dlnm, prescription) -> np.ndarray:
-        """Return dn/dM in h^4/(Mpc^3 Msun) using dlnM/dM = 1/M."""
-        per_log = cls.dn_dln_mass(mass, rho_m=rho_m, sigma=sigma,
-                                 dlnsigma_dlnm=dlnsigma_dlnm, prescription=prescription)
-        with np.errstate(over="ignore", invalid="ignore"):
-            per_mass = per_log / np.asarray(mass, dtype=float)
-        if not np.isfinite(per_mass).all():
-            raise ValueError("Linear mass function outside numerical range")
-        return per_mass
+            density_ratio = float(rho_m) / masses
+            per_log = density_ratio * f * np.abs(slope)
+            result = per_log / np.asarray(mass, dtype=float) if linear else per_log
+            # A rare halo's exponential can underflow before the density
+            # and mass factors restore a representable abundance. Combine
+            # all factors in log space for affected samples only.
+            result[slope == 0] = 0.
+            tiny = np.finfo(float).tiny
+            # A later multiplier can amplify rounding of a subnormal
+            # intermediate even if the final sample looks normal.
+            unsafe = ((density_ratio < tiny) | (density_ratio * f < tiny)
+                      | (np.abs(per_log) < tiny) | (f < tiny) | ~np.isfinite(result))
+            peak = q if prescription == "ST" else nu**2
+            retry = (slope != 0) & (unsafe | (peak < tiny) | (peak > -2*np.log(tiny)))
+            if retry.any():
+                log_nu = np.log(1.686) - np.log(rms[retry])
+                log_q = 2 * log_nu
+                if prescription == "ST":
+                    log_q += np.log(.707)
+                log_f = .5 * (np.log(2 / np.pi) + log_q - np.exp(log_q))
+                if prescription == "ST":
+                    log_f += np.log(.3222) + np.logaddexp(0, -.3 * log_q)
+                result[retry] = np.exp(log_f + np.log(float(rho_m)) + np.log(np.abs(slope[retry]))
+                                       - (2 if linear else 1) * np.log(masses[retry]))
+        if not np.isfinite(result).all() or np.any((slope != 0) & (result == 0)):
+            raise ValueError("Mass function outside numerical range")
+        return result
 
     def compute(self, params_dict: dict, coordinates: np.ndarray) -> np.ndarray:
         """The parameter-only cluster prediction requires an EFC closure."""
