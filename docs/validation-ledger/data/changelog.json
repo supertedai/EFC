@@ -5,6 +5,15 @@
   "period_days": 7,
   "changes": [
     {
+      "date": "2026-12-25",
+      "sha": "7163a4ac6651",
+      "summary": "Separate atlas navigation, scoped calculations and node-local evidence",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "7163a4ac6651"
+    },
+    {
       "date": "2026-12-23",
       "sha": "cbb48ecb9b97",
       "summary": "Maintenance: refresh SPARC paper ai_manifest after efc_r_correct.py change",
@@ -594,7 +603,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "cbb48ecb9b971aa1450584d0f3ff6e27c9bf1757",
+    "last_processed_sha": "7163a4ac665113e5187754e285625dbf85936c27",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }

@@ -83,3 +83,28 @@ def test_smoke_test_rejects_wrong_output_shape():
 
     with pytest.raises(ValueError, match="unexpected shape"):
         checks._smoke("water", BadEngine(), {})
+
+
+def test_plot_dependency_does_not_select_rotation_law():
+    """A cold import must use the very same core on both calls, without plotting."""
+    import subprocess
+
+    script = """
+import sys
+import numpy as np
+sys.modules['matplotlib'] = None
+from efc_inference.engine.rotation import EFCRotation
+
+engine = EFCRotation()
+p = dict(entropy_scale=1., flow_constant=1., length_scale=1., velocity_scale=200.)
+radii = np.array([1., 5., 10., 20.])
+results, branches = [], []
+for _ in range(2):
+    results.append(engine.compute(p, radii))
+    branches.append(engine.last_branch)
+assert branches == ['efc_core', 'efc_core'], branches
+np.testing.assert_array_equal(*results)
+"""
+    proc = subprocess.run([sys.executable, "-c", script], cwd=ROOT, capture_output=True,
+                          text=True, timeout=30)
+    assert proc.returncode == 0, proc.stderr

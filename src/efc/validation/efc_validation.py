@@ -5,7 +5,6 @@ Validation utilities for EFC rotation curves and SPARC comparison.
 
 import json
 import numpy as np
-import matplotlib.pyplot as plt
 from pathlib import Path
 
 from ..core.efc_core import EFCModel, EFCParameters
@@ -37,7 +36,9 @@ def validate_rotation_curve(model: EFCModel, outdir: Path):
 
     r, v = rotation_curve_efc(model)
 
-    # Plot
+    # Plotting is optional for callers that only import the rotation kernel.
+    import matplotlib.pyplot as plt
+
     fig, ax = plt.subplots(figsize=(6, 4))
     ax.plot(r, v, linewidth=2, label="EFC rotation curve")
     ax.set_xlabel("r (kpc)")
@@ -77,7 +78,9 @@ def compare_with_sparc(
     # EFC prediction
     r_efc, v_efc = rotation_curve_efc(model, r_max=max(r_data) * 1.1)
 
-    # Plot
+    # Plotting is optional for callers that only import the rotation kernel.
+    import matplotlib.pyplot as plt
+
     fig, ax = plt.subplots(figsize=(6, 4))
     ax.scatter(r_data, v_data, s=20, label="SPARC data")
     ax.plot(r_efc, v_efc, linewidth=2, label="EFC prediction")

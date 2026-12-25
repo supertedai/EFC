@@ -149,31 +149,7 @@ jobs:
       - name: Unit tests for the schema gate, the atlas readers, and workflow parsing
         env:
           ATLAS_BROWSER_REQUIRED: "1"
-        run: >-
-          python3 -m pytest
-          tests/test_efc_schema_check.py
-          tests/test_workflows_parse.py
-          tests/test_regime_node_schema.py
-          tests/test_usikkerhetslag.py
-          tests/test_repo_konfigurasjon.py
-          tests/test_efc_provenance.py
-          tests/test_bro_konvensjon.py
-          tests/test_atlas_lag_s_splitt.py
-          tests/test_holding_release_motorer.py
-          tests/test_atlas_kilder.py
-          tests/test_atlas_arbiter_konnektor.py
-          tests/test_atlas_oppslag.py
-          tests/test_atlas_check_gate.py
-          tests/test_public_agent.py
-          tests/test_efc_schema_endret.py
-          tests/test_atlas_feltvekt.py
-          tests/test_atlas_layers.py
-          tests/test_atlas_engine_checks.py
-          tests/test_atlas_browser.py
-          tests/test_atlas_relasjonsretning.py
-          tests/test_efc_background.py
-          tests/test_doi_coverage_register.py
-          -q
+        run: python3 -m pytest tests/test_efc_schema_check.py tests/test_workflows_parse.py tests/test_regime_node_schema.py tests/test_usikkerhetslag.py tests/test_repo_konfigurasjon.py tests/test_efc_provenance.py tests/test_bro_konvensjon.py tests/test_atlas_lag_s_splitt.py tests/test_holding_release_motorer.py tests/test_atlas_kilder.py tests/test_atlas_arbiter_konnektor.py tests/test_atlas_oppslag.py tests/test_atlas_check_gate.py tests/test_public_agent.py tests/test_efc_schema_endret.py tests/test_atlas_feltvekt.py tests/test_atlas_layers.py tests/test_atlas_engine_checks.py tests/test_atlas_browser.py tests/test_atlas_relasjonsretning.py tests/test_efc_background.py tests/test_doi_coverage_register.py -q
 
   schema-gate:
     needs: [changes, schema]
