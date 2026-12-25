@@ -1,0 +1,1260 @@
+{
+  "id": "717b91b90b80",
+  "slag": "pool",
+  "jobb": "efc_c_bridge",
+  "repo": "supertedai/EFC",
+  "param": {
+    "modus": "folder",
+    "a_min": 0.39,
+    "a_max": 0.4
+  },
+  "exit": 0,
+  "sekunder": 1.4,
+  "plattform": "arm64 Darwin 25.5.0",
+  "argv": [
+    "--modus",
+    "folder",
+    "--a",
+    "0.36",
+    "--varighet",
+    "300.0",
+    "--metode",
+    "LSODA",
+    "--rtol",
+    "1e-10",
+    "--punkter",
+    "30001",
+    "--u",
+    "0.4",
+    "--a_min",
+    "0.39",
+    "--a_max",
+    "0.4",
+    "--a_lokal",
+    "0.0",
+    "--a_ekstern",
+    "0.36",
+    "--tau_lokal",
+    "2.0",
+    "--tau_ekstern",
+    "2.0",
+    "--z_lav",
+    "0.2",
+    "--z_hoey",
+    "0.8",
+    "--hold",
+    "1000.0"
+  ],
+  "utdrag": "68812274244, \"to_folder_i_0_1\": false, \"likevekter_ved_u\": [{\"x\": 0.043886737600857234, \"mu_minus_aHp\": 0.2150496699739589, \"stabil\": true}, {\"x\": 0.07930147130199068, \"mu_minus_aHp\": -0.1674694125902334, \"stabil\": false}, {\"x\": 0.29645464824002077, \"mu_minus_aHp\": 0.4322988358150953, \"stabil\": true}], \"bistabil_ved_u\": true}, {\"a\": 0.39725, \"folder_u\": [-0.015326096947934275, 0.4374934720518859], \"fallende_u\": -0.015326096947934275, \"stigende_u\": 0.4374934720518859, \"to_folder_i_0_1\": false, \"likevekter_ved_u\": [{\"x\": 0.04394036602542687, \"mu_minus_aHp\": 0.2137592188211478, \"stabil\": true}, {\"x\": 0.07909872337417838, \"mu_minus_aHp\": -0.16683209063760507, \"stabil\": false}, {\"x\": 0.29685178361626596, \"mu_minus_aHp\": 0.4332843255609572, \"stabil\": true}], \"bistabil_ved_u\": true}, {\"a\": 0.3975, \"folder_u\": [-0.017477497697369327, 0.43703077199231427], \"fallende_u\": -0.017477497697369327, \"stigende_u\": 0.43703077199231427, \"to_folder_i_0_1\": false, \"likevekter_ved_u\": [{\"x\": 0.043994446388400756, \"mu_minus_aHp\": 0.2124617022813321, \"stabil\": true}, {\"x\": 0.07889609329232752, \"mu_minus_aHp\": -0.1661846990007445, \"stabil\": false}, {\"x\": 0.2972483492081605, \"mu_minus_aHp\": 0.4342663929458265, \"stabil\": true}], \"bistabil_ved_u\": true}, {\"a\": 0.39775000000000005, \"folder_u\": [-0.01962975433175027, 0.4365687791345769], \"fallende_u\": -0.01962975433175027, \"stigende_u\": 0.4365687791345769, \"to_folder_i_0_1\": false, \"likevekter_ved_u\": [{\"x\": 0.0440489872517545, \"mu_minus_aHp\": 0.2111569982284549, \"stabil\": true}, {\"x\": 0.0786935680513818, \"mu_minus_aHp\": -0.16552713742651237, \"stabil\": false}, {\"x\": 0.29764434945876544, \"mu_minus_aHp\": 0.4352450606311402, \"stabil\": true}], \"bistabil_ved_u\": true}, {\"a\": 0.398, \"folder_u\": [-0.021782864739312912, 0.43610749157281065], \"fallende_u\": -0.021782864739312912, \"stigende_u\": 0.43610749157281065, \"to_folder_i_0_1\": false, \"likevekter_ved_u\": [{\"x\": 0.04410399743926298, \"mu_minus_aHp\": 0.20984498093489845, \"stabil\": true}, {\"x\": 0.07849113443948014, \"mu_minus_aHp\": -0.16485930181015918, \"stabil\": false}, {\"x\": 0.2980397887561777, \"mu_minus_aHp\": 0.43622035102601453, \"stabil\": true}], \"bistabil_ved_u\": true}, {\"a\": 0.39825, \"folder_u\": [-0.02393682681690257, 0.43564690740936707], \"fallende_u\": -0.02393682681690257, \"stigende_u\": 0.43564690740936707, \"to_folder_i_0_1\": false, \"likevekter_ved_u\": [{\"x\": 0.044159486047685305, \"mu_minus_aHp\": 0.20852552092048615, \"stabil\": true}, {\"x\": 0.0782887790257779, \"mu_minus_aHp\": -0.16418108404795606, \"stabil\": false}, {\"x\": 0.2984346714344708, \"mu_minus_aHp\": 0.43719228629133, \"stabil\": true}], \"bistabil_ved_u\": true}, {\"a\": 0.3985, \"folder_u\": [-0.026091638469917786, 0.43518702475476145], \"fallende_u\": -0.026091638469917786, \"stigende_u\": 0.43518702475476145, \"to_folder_i_0_1\": false, \"likevekter_ved_u\": [{\"x\": 0.044215462458576674, \"mu_minus_aHp\": 0.20719848479310143, \"stabil\": true}, {\"x\": 0.07808648814776449, \"mu_minus_aHp\": -0.1634923718821364, \"stabil\": false}, {\"x\": 0.2988290017746124, \"mu_minus_aHp\": 0.4381608883437219, \"stabil\": true}], \"bistabil_ved_u\": true}, {\"a\": 0.39875000000000005, \"folder_u\": [-0.028247297612259376, 0.43472784172761875], \"fallende_u\": -0.028247297612259376, \"stigende_u\": 0.43472784172761875, \"to_folder_i_0_1\": false, \"likevekter_ved_u\": [{\"x\": 0.044271936350770834, \"mu_minus_aHp\": 0.20586373508035338, \"stabil\": true}, {\"x\": 0.07788424789784873, \"mu_minus_aHp\": -0.1627930487362892, \"stabil\": false}, {\"x\": 0.2992227840053622, \"mu_minus_aHp\": 0.4391261788594887, \"stabil\": true}], \"bistabil_ved_u\": true}, {\"a\": 0.399, \"folder_u\": [-0.03040380216627462, 0.4342693564546243], \"fallende_u\": -0.03040380216627462, \"stigende_u\": 0.4342693564546243, \"to_folder_i_0_1\": false, \"likevekter_ved_u\": [{\"x\": 0.044328917713499304, \"mu_minus_aHp\": 0.20452113005284311, \"stabil\": true}, {\"x\": 0.07768204410933392, \"mu_minus_aHp\": -0.1620829935417869, \"stabil\": false}, {\"x\": 0.29961602230415085, \"mu_minus_aHp\": 0.44008817927841803, \"stabil\": true}], \"bistabil_ved_u\": true}, {\"a\": 0.39925, \"folder_u\": [-0.032561150062710154, 0.4338115670704696], \"fallende_u\": -0.032561150062710154, \"stigende_u\": 0.4338115670704696, \"to_folder_i_0_1\": false, \"likevekter_ved_u\": [{\"x\": 0.04438641686047344, \"mu_minus_aHp\": 0.20317052353431075, \"stabil\": true}, {\"x\": 0.07747986234159569, \"mu_minus_aHp\": -0.16136208055363044, \"stabil\": false}, {\"x\": 0.3000087207979403, \"mu_minus_aHp\": 0.441046910807534, \"stabil\": true}], \"bistabil_ved_u\": true}, {\"a\": 0.3995, \"folder_u\": [-0.034719339240655726, 0.43335447171780456], \"fallende_u\": -0.034719339240655726, \"stigende_u\": 0.43335447171780456, \"to_folder_i_0_1\": false, \"likevekter_ved_u\": [{\"x\": 0.04444444444444445, \"mu_minus_aHp\": 0.20181176470588225, \"stabil\": true}, {\"x\": 0.07727768786449885, \"mu_minus_aHp\": -0.16063017915562794, \"stabil\": false}, {\"x\": 0.30040088356406514, \"mu_minus_aHp\": 0.44200239442476785, \"stabil\": true}], \"bistabil_ved_u\": true}, {\"a\": 0.39975000000000005, \"folder_u\": [-0.03687836764749367, 0.43289806854718466], \"fallende_u\": -0.03687836764749367, \"stigende_u\": 0.43289806854718466, \"to_folder_i_0_1\": false, \"likevekter_ved_u\": [{\"x\": 0.04450301147298699, \"mu_minus_aHp\": 0.20044469789352237, \"stabil\": true}, {\"x\": 0.07707550564198817, \"mu_minus_aHp\": -0.15988715365412287, \"stabil\": false}, {\"x\": 0.3007925146310565, \"mu_minus_aHp\": 0.4429546508825505, \"stabil\": true}], \"bistabil_ved_u\": true}, {\"a\": 0.4, \"folder_u\": [-0.03903823323885078, 0.43244235571702255], \"fallende_u\": -0.03903823323885078, \"stigende_u\": 0.43244235571702255, \"to_folder_i_0_1\": false, \"likevekter_ved_u\": [{\"x\": 0.04456212932495661, \"mu_minus_aHp\": 0.19906916234688454, \"stabil\": true}, {\"x\": 0.0768733003146554, \"mu_minus_aHp\": -0.1591328630584421, \"stabil\": false}, {\"x\": 0.3011836179794483, \"mu_minus_aHp\": 0.44390370071133267, \"stabil\": true}], \"bistabil_ved_u\": true}], \"a_med_to_folder_i_0_1\": [0.39, 0.39525], \"merknad\": \"grid of 41 values; the interval ends are grid points, not solved boundaries\"}}\n",
+  "feil": "",
+  "kilde": "pool",
+  "regnenode_navn": "mini14",
+  "bestilt_av": "morten",
+  "profil": "default",
+  "lagt_ut": 1798200894,
+  "resultat": {
+    "jobb": "efc_c_bridge",
+    "modus": "folder",
+    "parametre": {
+      "modus": "folder",
+      "a": 0.36,
+      "varighet": 300.0,
+      "metode": "LSODA",
+      "rtol": 1e-10,
+      "punkter": 30001,
+      "u": 0.4,
+      "a_min": 0.39,
+      "a_max": 0.4,
+      "a_lokal": 0.0,
+      "a_ekstern": 0.36,
+      "tau_lokal": 2.0,
+      "tau_ekstern": 2.0,
+      "z_lav": 0.2,
+      "z_hoey": 0.8,
+      "hold": 1000.0
+    },
+    "modell_kilde": "docs/drafts/EFC_C_Ontological_Clarification_Ef_is_Consciousness_DRAFT_2026-12-21.md §7.2-8",
+    "skript_sha256": "10ee400c8c0c0da1e6a841e06f6168f7b19456f4e47494962305f05dab16f56e",
+    "python": "3.12.14",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "sekunder": 0.184,
+    "resultat": {
+      "u": 0.4,
+      "rader": [
+        {
+          "a": 0.39,
+          "folder_u": [
+            0.04668239951513251,
+            0.45122828202640375
+          ],
+          "fallende_u": 0.04668239951513251,
+          "stigende_u": 0.45122828202640375,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04254036791068665,
+              "mu_minus_aHp": 0.24871977666671685,
+              "stabil": true
+            },
+            {
+              "x": 0.08507450279280562,
+              "mu_minus_aHp": -0.18153454555487247,
+              "stabil": false
+            },
+            {
+              "x": 0.2850835419949206,
+              "mu_minus_aHp": 0.40321476888814867,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39025,
+          "folder_u": [
+            0.04455677878675403,
+            0.4507442051224393
+          ],
+          "fallende_u": 0.04455677878675403,
+          "stigende_u": 0.4507442051224393,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.0425840164911831,
+              "mu_minus_aHp": 0.2475886581063511,
+              "stabil": true
+            },
+            {
+              "x": 0.08486371935801833,
+              "mu_minus_aHp": -0.1811507218174504,
+              "stabil": false
+            },
+            {
+              "x": 0.28549869272222567,
+              "mu_minus_aHp": 0.40430645832994105,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.3905,
+          "folder_u": [
+            0.042430236928522054,
+            0.4502608945189164
+          ],
+          "fallende_u": 0.042430236928522054,
+          "stigende_u": 0.4502608945189164,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04262795171235399,
+              "mu_minus_aHp": 0.24645286312833425,
+              "stabil": true
+            },
+            {
+              "x": 0.08465337037317247,
+              "mu_minus_aHp": -0.18075848348801205,
+              "stabil": false
+            },
+            {
+              "x": 0.2859131223589158,
+              "mu_minus_aHp": 0.4053939686311355,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39075000000000004,
+          "folder_u": [
+            0.040302776327479,
+            0.44977834804651057
+          ],
+          "fallende_u": 0.040302776327479,
+          "stigende_u": 0.44977834804651057,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04267217770982882,
+              "mu_minus_aHp": 0.24531233105666528,
+              "stabil": true
+            },
+            {
+              "x": 0.08444344523529562,
+              "mu_minus_aHp": -0.18035780086474795,
+              "stabil": false
+            },
+            {
+              "x": 0.286326837372346,
+              "mu_minus_aHp": 0.4064773316121375,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.391,
+          "folder_u": [
+            0.038174399360270235,
+            0.4492965635458707
+          ],
+          "fallende_u": 0.038174399360270235,
+          "stigende_u": 0.4492965635458707,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.042716698714605705,
+              "mu_minus_aHp": 0.24416699987603485,
+              "stabil": true
+            },
+            {
+              "x": 0.08423393333843496,
+              "mu_minus_aHp": -0.17994864249467146,
+              "stabil": false
+            },
+            {
+              "x": 0.2867398441374432,
+              "mu_minus_aHp": 0.4075565786798949,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39125,
+          "folder_u": [
+            0.036045108393217624,
+            0.448815538867548
+          ],
+          "fallende_u": 0.036045108393217624,
+          "stigende_u": 0.448815538867548,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04276151905619642,
+              "mu_minus_aHp": 0.2430168061885848,
+              "stabil": true
+            },
+            {
+              "x": 0.08402482406877076,
+              "mu_minus_aHp": -0.1795309751393992,
+              "stabil": false
+            },
+            {
+              "x": 0.2871521489385322,
+              "mu_minus_aHp": 0.40863174083568976,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.3915,
+          "folder_u": [
+            0.033914905782389565,
+            0.4483352718719287
+          ],
+          "fallende_u": 0.033914905782389565,
+          "stigende_u": 0.4483352718719287,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04280664316575075,
+              "mu_minus_aHp": 0.24186168517112971,
+              "stabil": true
+            },
+            {
+              "x": 0.0838161067996523,
+              "mu_minus_aHp": -0.17910476373904394,
+              "stabil": false
+            },
+            {
+              "x": 0.2875637579711134,
+              "mu_minus_aHp": 0.4097028486827321,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39175000000000004,
+          "folder_u": [
+            0.03178379387366564,
+            0.4478557604291673
+          ],
+          "fallende_u": 0.03178379387366564,
+          "stigende_u": 0.4478557604291673,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04285207557939371,
+              "mu_minus_aHp": 0.2407015705293989,
+              "stabil": true
+            },
+            {
+              "x": 0.08360777088654159,
+              "mu_minus_aHp": -0.17866997137410023,
+              "stabil": false
+            },
+            {
+              "x": 0.2879746773435969,
+              "mu_minus_aHp": 0.41076993243357074,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.392,
+          "folder_u": [
+            0.029651775002811975,
+            0.4473770024191188
+          ],
+          "fallende_u": 0.029651775002811975,
+          "stigende_u": 0.4473770024191188,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.042897820941668004,
+              "mu_minus_aHp": 0.2395363944509009,
+              "stabil": true
+            },
+            {
+              "x": 0.08339980566187818,
+              "mu_minus_aHp": -0.17822655922536912,
+              "stabil": false
+            },
+            {
+              "x": 0.2883849130789935,
+              "mu_minus_aHp": 0.41183302191732474,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39225,
+          "folder_u": [
+            0.027518851495540043,
+            0.446898995731272
+          ],
+          "fallende_u": 0.027518851495540043,
+          "stigende_u": 0.446898995731272,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04294388400920313,
+              "mu_minus_aHp": 0.23836608755462696,
+              "stabil": true
+            },
+            {
+              "x": 0.08319220042978827,
+              "mu_minus_aHp": -0.17777448653142724,
+              "stabil": false
+            },
+            {
+              "x": 0.2887944711165643,
+              "mu_minus_aHp": 0.41289214658674267,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.3925,
+          "folder_u": [
+            0.025385025667576028,
+            0.4464217382646845
+          ],
+          "fallende_u": 0.025385025667576028,
+          "stigende_u": 0.4464217382646845,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04299026965439358,
+              "mu_minus_aHp": 0.23719057884081418,
+              "stabil": true
+            },
+            {
+              "x": 0.08298494446075064,
+              "mu_minus_aHp": -0.17731371054424594,
+              "stabil": false
+            },
+            {
+              "x": 0.2892033573134274,
+              "mu_minus_aHp": 0.4139473355250819,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39275000000000004,
+          "folder_u": [
+            0.023250299824730727,
+            0.4459452279279177
+          ],
+          "fallende_u": 0.023250299824730727,
+          "stigende_u": 0.4459452279279177,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.043036982869383976,
+              "mu_minus_aHp": 0.2360097956363837,
+              "stabil": true
+            },
+            {
+              "x": 0.08277802698608173,
+              "mu_minus_aHp": -0.17684418648212175,
+              "stabil": false
+            },
+            {
+              "x": 0.2896115774461299,
+              "mu_minus_aHp": 0.4149986174528434,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.393,
+          "folder_u": [
+            0.021114676262964177,
+            0.4454694626389727
+          ],
+          "fallende_u": 0.021114676262964177,
+          "stigende_u": 0.4454694626389727,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04308402877009834,
+              "mu_minus_aHp": 0.23482366353994877,
+              "stabil": true
+            },
+            {
+              "x": 0.08257143719233007,
+              "mu_minus_aHp": -0.17636586748037608,
+              "stabil": false
+            },
+            {
+              "x": 0.29001913721217476,
+              "mu_minus_aHp": 0.4160460207343202,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39325,
+          "folder_u": [
+            0.018978157268442326,
+            0.4449944403252244
+          ],
+          "fallende_u": 0.018978157268442326,
+          "stigende_u": 0.4449944403252244,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.043131412600636417,
+              "mu_minus_aHp": 0.23363210636163112,
+              "stabil": true
+            },
+            {
+              "x": 0.08236516421547177,
+              "mu_minus_aHp": -0.17587870453914323,
+              "stabil": false
+            },
+            {
+              "x": 0.290426042231518,
+              "mu_minus_aHp": 0.4170895733840181,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.3935,
+          "folder_u": [
+            0.0168407451176128,
+            0.44452015892336133
+          ],
+          "fallende_u": 0.0168407451176128,
+          "stigende_u": 0.44452015892336133,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.043179139737591014,
+              "mu_minus_aHp": 0.23243504606429133,
+              "stabil": true
+            },
+            {
+              "x": 0.08215919713501842,
+              "mu_minus_aHp": -0.17538264646883195,
+              "stabil": false
+            },
+            {
+              "x": 0.29083229804802463,
+              "mu_minus_aHp": 0.41812930307290685,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39375000000000004,
+          "folder_u": [
+            0.014702442077262116,
+            0.44404661637932097
+          ],
+          "fallende_u": 0.014702442077262116,
+          "stigende_u": 0.44404661637932097,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.043227215694858864,
+              "mu_minus_aHp": 0.2312324026977336,
+              "stabil": true
+            },
+            {
+              "x": 0.08195352496791186,
+              "mu_minus_aHp": -0.17487763983245763,
+              "stabil": false
+            },
+            {
+              "x": 0.2912379101308915,
+              "mu_minus_aHp": 0.4191652371345326,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.394,
+          "folder_u": [
+            0.012563250404579724,
+            0.44357381064822876
+          ],
+          "fallende_u": 0.012563250404579724,
+          "stigende_u": 0.44357381064822876,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04327564612837027,
+              "mu_minus_aHp": 0.2300240943343832,
+              "stabil": true
+            },
+            {
+              "x": 0.08174813666225793,
+              "mu_minus_aHp": -0.1743636288850754,
+              "stabil": false
+            },
+            {
+              "x": 0.2916428838760369,
+              "mu_minus_aHp": 0.42019740257098914,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39425,
+          "folder_u": [
+            0.010423172347219907,
+            0.44310173969433486
+          ],
+          "fallende_u": 0.010423172347219907,
+          "stigende_u": 0.44310173969433486,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04332443684135861,
+              "mu_minus_aHp": 0.22881003699728775,
+              "stabil": true
+            },
+            {
+              "x": 0.0815430210908646,
+              "mu_minus_aHp": -0.17384055551003907,
+              "stabil": false
+            },
+            {
+              "x": 0.2920472246074556,
+              "mu_minus_aHp": 0.42122582605874836,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.3945,
+          "folder_u": [
+            0.00828221014336544,
+            0.4426304014909559
+          ],
+          "fallende_u": 0.00828221014336544,
+          "stigende_u": 0.4426304014909559,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04337359378957414,
+              "mu_minus_aHp": 0.22759014458925164,
+              "stabil": true
+            },
+            {
+              "x": 0.08133816704457805,
+              "mu_minus_aHp": -0.17330835915195264,
+              "stabil": false
+            },
+            {
+              "x": 0.29245093757854296,
+              "mu_minus_aHp": 0.4222505339543575,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39475000000000005,
+          "folder_u": [
+            0.006140366021786564,
+            0.442159794020413
+          ],
+          "fallende_u": 0.006140366021786564,
+          "stigende_u": 0.442159794020413,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.043423123086925045,
+              "mu_minus_aHp": 0.226364328815991,
+              "stabil": true
+            },
+            {
+              "x": 0.08113356322539908,
+              "mu_minus_aHp": -0.1727669767461284,
+              "stabil": false
+            },
+            {
+              "x": 0.2928540279733877,
+              "mu_minus_aHp": 0.42327155230000724,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.395,
+          "folder_u": [
+            0.003997642201907882,
+            0.4416899152739714
+          ],
+          "fallende_u": 0.003997642201907882,
+          "stigende_u": 0.4416899152739714,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.043473031011328975,
+              "mu_minus_aHp": 0.22513249910653554,
+              "stabil": true
+            },
+            {
+              "x": 0.08092919823936509,
+              "mu_minus_aHp": -0.17221634264436436,
+              "stabil": false
+            },
+            {
+              "x": 0.29325650090803507,
+              "mu_minus_aHp": 0.42428890682897447,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39525,
+          "folder_u": [
+            0.0018540408938571178,
+            0.44122076325178294
+          ],
+          "fallende_u": 0.0018540408938571178,
+          "stigende_u": 0.44122076325178294,
+          "to_folder_i_0_1": true,
+          "likevekter_ved_u": [
+            {
+              "x": 0.043523324010846444,
+              "mu_minus_aHp": 0.22389456252983597,
+              "stabil": true
+            },
+            {
+              "x": 0.0807250605891801,
+              "mu_minus_aHp": -0.17165638853682652,
+              "stabil": false
+            },
+            {
+              "x": 0.29365836143171925,
+              "mu_minus_aHp": 0.42530262297093724,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.3955,
+          "folder_u": [
+            -0.0002904357014656067,
+            0.4407523359628261
+          ],
+          "fallende_u": -0.0002904357014656067,
+          "stigende_u": 0.4407523359628261,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04357400871011269,
+              "mu_minus_aHp": 0.22265042370736854,
+              "stabil": true
+            },
+            {
+              "x": 0.0805211386665803,
+              "mu_minus_aHp": -0.17108704336985525,
+              "stabil": false
+            },
+            {
+              "x": 0.29405961452806895,
+              "mu_minus_aHp": 0.42631272585717683,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39575000000000005,
+          "folder_u": [
+            -0.0024357853923269975,
+            0.44028463142484886
+          ],
+          "fallende_u": -0.0024357853923269975,
+          "stigende_u": 0.44028463142484886,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.0436250919170838,
+              "mu_minus_aHp": 0.221399984721517,
+              "stabil": true
+            },
+            {
+              "x": 0.08031742074441088,
+              "mu_minus_aHp": -0.17050823325942743,
+              "stabil": false
+            },
+            {
+              "x": 0.2944602651162833,
+              "mu_minus_aHp": 0.4273192403256547,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.396,
+          "folder_u": [
+            -0.004582005996113881,
+            0.43981764766430953
+          ],
+          "fallende_u": -0.004582005996113881,
+          "stigende_u": 0.43981764766430953,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.043676580630125035,
+              "mu_minus_aHp": 0.22014314501935506,
+              "stabil": true
+            },
+            {
+              "x": 0.08011389496839376,
+              "mu_minus_aHp": -0.16991988140001624,
+              "stabil": false
+            },
+            {
+              "x": 0.2948603180522828,
+              "mu_minus_aHp": 0.4283221909259852,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39625,
+          "folder_u": [
+            -0.006729095339262162,
+            0.43935138271632196
+          ],
+          "fallende_u": -0.006729095339262162,
+          "stigende_u": 0.43935138271632196,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04372848204539549,
+              "mu_minus_aHp": 0.21887980131253215,
+              "stabil": true
+            },
+            {
+              "x": 0.07991054934858068,
+              "mu_minus_aHp": -0.16932190796868873,
+              "stabil": false
+            },
+            {
+              "x": 0.29525977812983345,
+              "mu_minus_aHp": 0.4293216019242957,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.3965,
+          "folder_u": [
+            -0.00887705125720905,
+            0.4388858346245961
+          ],
+          "fallende_u": -0.00887705125720905,
+          "stigende_u": 0.4388858346245961,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.043780803564753924,
+              "mu_minus_aHp": 0.21760984746997714,
+              "stabil": true
+            },
+            {
+              "x": 0.07970737175043016,
+              "mu_minus_aHp": -0.16871423002389951,
+              "stabil": false
+            },
+            {
+              "x": 0.2956586500816443,
+              "mu_minus_aHp": 0.4303174973079741,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39675000000000005,
+          "folder_u": [
+            -0.011025871594326157,
+            0.43842100144138385
+          ],
+          "fallende_u": -0.011025871594326157,
+          "stigende_u": 0.43842100144138385,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.043833552803852656,
+              "mu_minus_aHp": 0.21633317440836997,
+              "stabil": true
+            },
+            {
+              "x": 0.0795043498855454,
+              "mu_minus_aHp": -0.16809676139906515,
+              "stabil": false
+            },
+            {
+              "x": 0.2960569385804426,
+              "mu_minus_aHp": 0.4313099007903225,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.397,
+          "folder_u": [
+            -0.01317555420387354,
+            0.4379568812274244
+          ],
+          "fallende_u": -0.01317555420387354,
+          "stigende_u": 0.4379568812274244,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.043886737600857234,
+              "mu_minus_aHp": 0.2150496699739589,
+              "stabil": true
+            },
+            {
+              "x": 0.07930147130199068,
+              "mu_minus_aHp": -0.1674694125902334,
+              "stabil": false
+            },
+            {
+              "x": 0.29645464824002077,
+              "mu_minus_aHp": 0.4322988358150953,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39725,
+          "folder_u": [
+            -0.015326096947934275,
+            0.4374934720518859
+          ],
+          "fallende_u": -0.015326096947934275,
+          "stigende_u": 0.4374934720518859,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04394036602542687,
+              "mu_minus_aHp": 0.2137592188211478,
+              "stabil": true
+            },
+            {
+              "x": 0.07909872337417838,
+              "mu_minus_aHp": -0.16683209063760507,
+              "stabil": false
+            },
+            {
+              "x": 0.29685178361626596,
+              "mu_minus_aHp": 0.4332843255609572,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.3975,
+          "folder_u": [
+            -0.017477497697369327,
+            0.43703077199231427
+          ],
+          "fallende_u": -0.017477497697369327,
+          "stigende_u": 0.43703077199231427,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.043994446388400756,
+              "mu_minus_aHp": 0.2124617022813321,
+              "stabil": true
+            },
+            {
+              "x": 0.07889609329232752,
+              "mu_minus_aHp": -0.1661846990007445,
+              "stabil": false
+            },
+            {
+              "x": 0.2972483492081605,
+              "mu_minus_aHp": 0.4342663929458265,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39775000000000005,
+          "folder_u": [
+            -0.01962975433175027,
+            0.4365687791345769
+          ],
+          "fallende_u": -0.01962975433175027,
+          "stigende_u": 0.4365687791345769,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.0440489872517545,
+              "mu_minus_aHp": 0.2111569982284549,
+              "stabil": true
+            },
+            {
+              "x": 0.0786935680513818,
+              "mu_minus_aHp": -0.16552713742651237,
+              "stabil": false
+            },
+            {
+              "x": 0.29764434945876544,
+              "mu_minus_aHp": 0.4352450606311402,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.398,
+          "folder_u": [
+            -0.021782864739312912,
+            0.43610749157281065
+          ],
+          "fallende_u": -0.021782864739312912,
+          "stigende_u": 0.43610749157281065,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04410399743926298,
+              "mu_minus_aHp": 0.20984498093489845,
+              "stabil": true
+            },
+            {
+              "x": 0.07849113443948014,
+              "mu_minus_aHp": -0.16485930181015918,
+              "stabil": false
+            },
+            {
+              "x": 0.2980397887561777,
+              "mu_minus_aHp": 0.43622035102601453,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39825,
+          "folder_u": [
+            -0.02393682681690257,
+            0.43564690740936707
+          ],
+          "fallende_u": -0.02393682681690257,
+          "stigende_u": 0.43564690740936707,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.044159486047685305,
+              "mu_minus_aHp": 0.20852552092048615,
+              "stabil": true
+            },
+            {
+              "x": 0.0782887790257779,
+              "mu_minus_aHp": -0.16418108404795606,
+              "stabil": false
+            },
+            {
+              "x": 0.2984346714344708,
+              "mu_minus_aHp": 0.43719228629133,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.3985,
+          "folder_u": [
+            -0.026091638469917786,
+            0.43518702475476145
+          ],
+          "fallende_u": -0.026091638469917786,
+          "stigende_u": 0.43518702475476145,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.044215462458576674,
+              "mu_minus_aHp": 0.20719848479310143,
+              "stabil": true
+            },
+            {
+              "x": 0.07808648814776449,
+              "mu_minus_aHp": -0.1634923718821364,
+              "stabil": false
+            },
+            {
+              "x": 0.2988290017746124,
+              "mu_minus_aHp": 0.4381608883437219,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39875000000000005,
+          "folder_u": [
+            -0.028247297612259376,
+            0.43472784172761875
+          ],
+          "fallende_u": -0.028247297612259376,
+          "stigende_u": 0.43472784172761875,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.044271936350770834,
+              "mu_minus_aHp": 0.20586373508035338,
+              "stabil": true
+            },
+            {
+              "x": 0.07788424789784873,
+              "mu_minus_aHp": -0.1627930487362892,
+              "stabil": false
+            },
+            {
+              "x": 0.2992227840053622,
+              "mu_minus_aHp": 0.4391261788594887,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.399,
+          "folder_u": [
+            -0.03040380216627462,
+            0.4342693564546243
+          ],
+          "fallende_u": -0.03040380216627462,
+          "stigende_u": 0.4342693564546243,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.044328917713499304,
+              "mu_minus_aHp": 0.20452113005284311,
+              "stabil": true
+            },
+            {
+              "x": 0.07768204410933392,
+              "mu_minus_aHp": -0.1620829935417869,
+              "stabil": false
+            },
+            {
+              "x": 0.29961602230415085,
+              "mu_minus_aHp": 0.44008817927841803,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39925,
+          "folder_u": [
+            -0.032561150062710154,
+            0.4338115670704696
+          ],
+          "fallende_u": -0.032561150062710154,
+          "stigende_u": 0.4338115670704696,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04438641686047344,
+              "mu_minus_aHp": 0.20317052353431075,
+              "stabil": true
+            },
+            {
+              "x": 0.07747986234159569,
+              "mu_minus_aHp": -0.16136208055363044,
+              "stabil": false
+            },
+            {
+              "x": 0.3000087207979403,
+              "mu_minus_aHp": 0.441046910807534,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.3995,
+          "folder_u": [
+            -0.034719339240655726,
+            0.43335447171780456
+          ],
+          "fallende_u": -0.034719339240655726,
+          "stigende_u": 0.43335447171780456,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04444444444444445,
+              "mu_minus_aHp": 0.20181176470588225,
+              "stabil": true
+            },
+            {
+              "x": 0.07727768786449885,
+              "mu_minus_aHp": -0.16063017915562794,
+              "stabil": false
+            },
+            {
+              "x": 0.30040088356406514,
+              "mu_minus_aHp": 0.44200239442476785,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.39975000000000005,
+          "folder_u": [
+            -0.03687836764749367,
+            0.43289806854718466
+          ],
+          "fallende_u": -0.03687836764749367,
+          "stigende_u": 0.43289806854718466,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04450301147298699,
+              "mu_minus_aHp": 0.20044469789352237,
+              "stabil": true
+            },
+            {
+              "x": 0.07707550564198817,
+              "mu_minus_aHp": -0.15988715365412287,
+              "stabil": false
+            },
+            {
+              "x": 0.3007925146310565,
+              "mu_minus_aHp": 0.4429546508825505,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        },
+        {
+          "a": 0.4,
+          "folder_u": [
+            -0.03903823323885078,
+            0.43244235571702255
+          ],
+          "fallende_u": -0.03903823323885078,
+          "stigende_u": 0.43244235571702255,
+          "to_folder_i_0_1": false,
+          "likevekter_ved_u": [
+            {
+              "x": 0.04456212932495661,
+              "mu_minus_aHp": 0.19906916234688454,
+              "stabil": true
+            },
+            {
+              "x": 0.0768733003146554,
+              "mu_minus_aHp": -0.1591328630584421,
+              "stabil": false
+            },
+            {
+              "x": 0.3011836179794483,
+              "mu_minus_aHp": 0.44390370071133267,
+              "stabil": true
+            }
+          ],
+          "bistabil_ved_u": true
+        }
+      ],
+      "a_med_to_folder_i_0_1": [
+        0.39,
+        0.39525
+      ],
+      "merknad": "grid of 41 values; the interval ends are grid points, not solved boundaries"
+    }
+  },
+  "proveniens": {
+    "efc_repo": "supertedai/EFC",
+    "repo": "supertedai/EFC",
+    "efc_commit": "9ac309c27e4b4a1de29f97be12a796706a680d0b",
+    "godkjent_tid": 1798120803,
+    "paa_main": true,
+    "min_alder_s": 21600,
+    "main_venter": false,
+    "kode_blob_sha1": {
+      "regnepool/manifest.json": "cc26f5005c9ab6a4cd7aba8252d94f4512e95259",
+      "reports/efc-c-bridge/pool_bridge.py": "ff7afade83eef5fdd7f11917ac25d6b9b20dd05c",
+      "docs/drafts/verify_efc_c_bridge.py": "673614c4d431e4cd26800ac428c94c30082eb790"
+    },
+    "selvplan_versjon": "ed016a788dfa14d2"
+  },
+  "kort": "t_51b21d23",
+  "modell": "ukjent",
+  "regnenode": "mini14",
+  "resultat_sha256": "00ab297da3200d3769a8644bf6cdd8078b518ea38cf9230f93076289a5d072e3"
+}
