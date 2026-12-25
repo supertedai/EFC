@@ -196,3 +196,86 @@ def test_layer_exports_and_search(atlas):
     for needle in ("COMPUTED_BY", "H2 energy-flow and entropy feedback"):
         hits = reader.finn(ROOT, needle, "HEAD")["treff"]
         assert {t["id"] for t in hits if t["trefftype"] == "relasjon"} == {CLAIM, MOTOR}
+
+
+def _finn_med(monkeypatch, atlas, endre, needle):
+    changed = deepcopy(atlas)
+    endre(changed)
+    monkeypatch.setattr(reader, "les_atlas", lambda *a, **k: changed)
+    return reader.finn(ROOT, needle, "HEAD")
+
+
+def test_topic_search_reaches_endpoints_through_the_calculation(atlas):
+    result = reader.finn(ROOT, "entropy feedback", "HEAD")
+    assert not result["hull"] and not result["for_bredt"]
+    via = f"{CLAIM} COMPUTED_BY {MOTOR}"
+    edge_hits = {t["id"]: t for t in result["treff"] if t["trefftype"] == "kant"}
+    assert set(edge_hits) == {CLAIM, MOTOR}
+    assert all(t["via"] == via for t in edge_hits.values())
+    broad = reader.finn(ROOT, "entropy", "HEAD")["treff"]
+    others = [t for t in broad if t["trefftype"] != "kant"]
+    assert others and all("via" not in t for t in others)
+    # A word that also stands in loose prose elsewhere: the edge ranks first.
+    # Visibility sorts before id within a rank; both endpoints are public.
+    hits = reader.finn(ROOT, "entropy", "HEAD")["treff"]
+    assert {t["synlighet"] for t in hits[:2]} == {"offentlig"}
+    assert [t["id"] for t in hits[:2]] == sorted([CLAIM, MOTOR])
+
+
+def test_topic_search_in_calculation_is_whole_word_only(monkeypatch, atlas):
+    def plant(a):
+        edge = next(r for r in a["relasjoner"] if r["predicate"] == "COMPUTED_BY")
+        edge["calculation"]["limits"] += " Zzqxsolver applies."
+    hits = _finn_med(monkeypatch, atlas, plant, "zzqx")["treff"]
+    assert not [t for t in hits if t["trefftype"] == "kant"]
+    hits = _finn_med(monkeypatch, atlas, plant, "zzqxsolver")["treff"]
+    assert {t["id"] for t in hits if t["trefftype"] == "kant"} == {CLAIM, MOTOR}
+
+
+def test_topic_search_does_not_match_across_fields(monkeypatch, atlas):
+    def plant(a):
+        edge = next(r for r in a["relasjoner"] if r["predicate"] == "COMPUTED_BY")
+        # `check` precedes `limits` in the stored order, so a joined text
+        # would read «... zzqxleft zzqxright ...».
+        keys = list(edge["calculation"])
+        assert keys.index("check") + 1 == keys.index("limits")
+        edge["calculation"]["check"] += " zzqxleft"
+        edge["calculation"]["limits"] = "zzqxright " + edge["calculation"]["limits"]
+    hits = _finn_med(monkeypatch, atlas, plant, "zzqxleft zzqxright")["treff"]
+    assert not [t for t in hits if t["trefftype"] == "kant"]
+
+
+def test_topic_search_reads_nested_calculation_fields(monkeypatch, atlas):
+    def plant(a):
+        edge = next(r for r in a["relasjoner"] if r["predicate"] == "COMPUTED_BY")
+        edge["calculation"]["unresolved"]["parameters"].append("zzqxparam")
+    hits = _finn_med(monkeypatch, atlas, plant, "zzqxparam")["treff"]
+    assert {t["id"] for t in hits if t["trefftype"] == "kant"} == {CLAIM, MOTOR}
+
+
+def test_topic_search_never_reads_edge_notes(monkeypatch, atlas):
+    def plant(a):
+        edge = next(r for r in a["relasjoner"] if r.get("note"))
+        edge["note"] += " zzqxnote"
+        edge["calculation_note"] = "zzqxnote"
+    result = _finn_med(monkeypatch, atlas, plant, "zzqxnote")
+    assert result["hull"] and not result["treff"]
+
+
+def test_topic_search_cli_prints_the_edge(atlas):
+    out = subprocess.run([sys.executable, "scripts/atlas_lesing.py", "--ref", "HEAD",
+                          "--emne", "entropy feedback"],
+                         cwd=ROOT, text=True, capture_output=True)
+    assert out.returncode == 0, out.stderr
+    assert f"via: {CLAIM} COMPUTED_BY {MOTOR}" in out.stdout
+    assert "(kant)" in out.stdout
+
+
+def test_edge_hits_do_not_silence_the_too_broad_warning(atlas):
+    # The calculation block contains function words; one shared word must
+    # not make a broad search look precise.
+    for word in ("the", "and", "with"):
+        result = reader.finn(ROOT, word, "HEAD")
+        assert any(t["trefftype"] == "kant" for t in result["treff"]), word
+        assert result["for_bredt"] and result["raad"], word
+    assert not reader.finn(ROOT, "entropy feedback", "HEAD")["for_bredt"]
