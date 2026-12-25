@@ -6,6 +6,15 @@
   "changes": [
     {
       "date": "2026-12-25",
+      "sha": "838902264550",
+      "summary": "Check conditional rotation, lensing and halo abundance and correct the seismic moment units",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "838902264550"
+    },
+    {
+      "date": "2026-12-25",
       "sha": "7163a4ac6651",
       "summary": "Separate atlas navigation, scoped calculations and node-local evidence",
       "categories": {
@@ -603,7 +612,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "7163a4ac665113e5187754e285625dbf85936c27",
+    "last_processed_sha": "8389022645505df4fc0bdeeb43d5e7ebda9f3498",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
