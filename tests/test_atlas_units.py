@@ -140,3 +140,20 @@ def test_integer_inputs_do_not_break_finite_check():
     e = JordskjelvEngine()
     assert e.seismisk_moment(dict(FAULT, areal=10**20)) == pytest.approx(1.e30)
     assert np.isnan(e.seismisk_moment(dict(FAULT, areal=10**500)))
+
+
+def test_eq17_extreme_intermediate_ratios_keep_the_signed_result():
+    engine = MuKZEngine()
+    field = dict(FIELD, rho_crit=1e300, rho_bar=5e299, gamma0=1e300)
+    # A density ratio of 1e-400 rounds to zero in binary64. The complete
+    # expression still has a representable value and must keep its sign.
+    for sign in (-1., 1.):
+        value = engine.delta_phi(field, 1., 1., sign * 1e-100)
+        assert value == pytest.approx(sign * 1e-100 / 2.25, abs=0., rel=1e-14)
+    assert engine.delta_phi(field, 1., 1e-150, 0.) == 0.
+    assert engine.delta_phi(field, 1e-150, 1e-150, 1e-100) == pytest.approx(
+        1e-100 / 2.25, abs=0., rel=1e-14)
+    with pytest.raises(ValueError):
+        engine.delta_phi(field, 1e-300, 1., 1e-100)
+    with pytest.raises(ValueError):
+        engine.delta_phi(field, 1., 1e-300, 1e-100)

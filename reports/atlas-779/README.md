@@ -140,3 +140,85 @@ mutation anchors, timeouts and unexpected errors require inspection.
 A nonzero exit means a control failed, a case survived or an error occurred.
 These are selected faults. A clean run makes no claim about all possible
 mutations or the empirical validity of a model.
+
+## Running a restricted calculation
+
+From a trusted checkout, list the six reviewed operations and their units.
+
+```sh
+python3 -B scripts/maintenance/efc_atlas_calculate.py --list
+```
+
+Pass one JSON request on standard input. This synthetic lens example returns
+two dimensionless convergence values for supplied projected radii.
+
+```sh
+python3 -B scripts/maintenance/efc_atlas_calculate.py <<'JSON'
+{
+  "node": "efc.lensing_engine",
+  "method": "piemd_kappa",
+  "regime": "circular_projected_lens",
+  "inputs": {
+    "radius_kpc": [0, 4], "sigma0_km_s": 180,
+    "core_kpc": 3, "cut_kpc": 12, "sigma_crit": 2000000000
+  },
+  "units": {
+    "radius_kpc": "kpc", "sigma0_km_s": "km/s",
+    "core_kpc": "kpc", "cut_kpc": "kpc", "sigma_crit": "Msun/kpc^2"
+  }
+}
+JSON
+```
+
+Supply all fields listed for the method. Arrays must be aligned. For halo
+counts also set `inputs.prescription` to `PS` or `ST`. Supply the rotation
+potential zero in kpc or use the literal string `"infinity"`. For the field
+operators, M is one common natural mass unit. The caller must establish the
+regime, including the quasi-static condition where required. A unit label
+is a declaration. The program cannot verify the provenance of a number.
+
+The command runs the implementation probes and retains the blocked default
+status, method, source, limits, output unit and `transfers_evidence: false`.
+An unreviewed method, a mismatched unit, or an out-of-domain request fails.
+None of these operations opens the four unresolved default predictions.
+
+## Independent text-mutation check
+
+This optional command needs an independently supplied, trusted
+`mutasjonstest.py` with the JSON declaration and JUnit interface. It executes
+that file as supplied and records its SHA-256. No external tool is installed
+or downloaded here. Set EXPECTED to the reviewed full commit ID, TOOL to
+the absolute tool path, and OUT to a **new** directory outside the checkout.
+Use the same prerequisites as the browser suite above.
+
+```sh
+python3 -B reports/atlas-779/house_check.py --expect "${EXPECTED:?}" \
+    --tool "${TOOL:?}" --out "${OUT:?}" --workers 2
+python3 -B reports/atlas-779/house_check.py --expect "${EXPECTED:?}" \
+    --tool "${TOOL:?}" --out "${OUT:?}-operators" --groups A
+```
+
+The first command measures the original 195 cases. The second measures
+22 extra faults in the new interface. To repeat only the 61 cases that
+previously lacked an independent result, add `--groups R I L S D G U`
+to the first command and use another new output directory.
+
+- R, I and L read committed snapshots. S also exercises the Git-backed
+  schema test. Each pytest process gets its own temporary repository.
+- S and D use 20 single-span text edits. A separate regression compares
+  the resulting JSON to the original replay. D tests the data contract
+  directly. A rejected generator invocation cannot count as a failed test.
+- G and U rebuild the public views from the actual edited sources
+  before testing. The controls use the same build path. Chromium is required.
+- The opt-in pytest plugin preserves the selected tests and copies their
+  JUnit reports. It does not change exit codes. The tool owns the raw verdict.
+  Each group has a clean control. Input fingerprints associate each XML
+  file with its mutation independently of execution order.
+
+Read `manifest.json`, `cases.csv` and each group's `house.log` and XML.
+A nonzero exit requires investigation. Check the raw verdict and the
+separate audit column. A missing report, skipped test, collection error,
+unmatched test or unexpected failure such as a browser timeout cannot
+pass the audit. The two runners share test assertions and fault definitions.
+Their agreement measures reproducibility for those faults. Experimental
+validation and the wider regression suite remain separate checks.
