@@ -125,6 +125,18 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 #### GE · efc.grid_mikro_engine
 
+**Software check scope** · Gamma(rho) in scenario B+ (same as Gamma0)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+The amplitude is supplied. The response alone gives no time or length scale.
+
+Nonnegative density and positive rho_crit in matching units.
+
+Square-root activation, half-saturation, scenario A contrast and density rescaling.
+
+Source `efc_inference/engine/grid_mikro.py#GridMikroEngine.compute`
+
 **In one line.** Gamma(rho) and Deff(rho) · perspective: paradigm
 
 **What it does.** no direct one — microphysical derivation, model-dependent — proxy chain: density -> grid-mode occupancy -> entropy production — a pure theory chain
@@ -175,6 +187,18 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 #### HB · efc.hubble_engine
 
+**Software check scope** · H(z) (km/s/Mpc)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+The fixed expansion gate differs from the EFC-D field solver.
+
+Default flat Variant A, z >= 0, H0 > 0 and positive E^2.
+
+Matter-only law, flat LCDM, H(0) and signed gate response at z=1.
+
+Source `efc_inference/engine/hubble.py#EFCHubble.compute`
+
 **In one line.** H(z) — the expansion rate · perspective: paradigm
 
 **What it does.** the observation side is BAO/chronometers; the engine computes the rate — proxy chain: BAO/SNIa -> H(z) (observation) -> H(z) -> EFC parameters (inference)
@@ -188,6 +212,18 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 3. **Social mechanism** — H(z) is measured by the distance-ladder and CMB collaborations; the deformation E²(a) with alpha_cosmo is OUR law form…
 
 #### GR · efc.growth_engine
+
+**Software check scope** · f(z) sigma8(z) (dimensionless)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+No modified Poisson channel in this variant. No inference about other variants.
+
+Linear growing mode in default Variant A, 0.001 <= a <= 1 and mu=1.
+
+Matter-only growth, amplitude scaling and a separate flux integral with the gate active.
+
+Source `efc_inference/engine/growth.py#EFCGrowth.compute`
 
 **In one line.** fσ8(z) — growth rate times amplitude · perspective: paradigm
 
@@ -235,6 +271,20 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 #### MK · efc.mu_kz_engine
 
+> **Unit restriction** · Blocked for physical interpretation across units. The nominally dimensionless response changes under a unit rescaling.
+
+**Software check scope** · mu(k,z) from (a,k) (fixed code units)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+Unit normalization is unresolved. Algebra only at supplied background values. The sub-horizon condition needs an external check.
+
+Quasi-static k/a >> H, k > 0, F > 0 and 0 <= rho < rho_crit.
+
+GR limit, rational responses, fixed k/a, velocity sign and density wall.
+
+Source `efc_inference/engine/mu_kz.py#MuKZEngine.compute`
+
 **In one line.** mu(k,z) — the effective Poisson coupling · perspective: paradigm
 
 **What it does.** MuKZEngine (efc_inference/engine/mu_kz.py) — proxy chain: background inputs -> eps_F, eps_K, R -> eps_F, eps_K, R -> mu (eq. 28)
@@ -248,6 +298,18 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 3. **Social mechanism** — The equations come from our own action paper; the module is OUR port of them, and because the background is INPUT rather…
 
 #### RV · efc.romvaer_engine
+
+**Software check scope** · Expected Kp from solar wind (dimensionless Kp index)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+The fitted correlation and storm bins do not establish a causal flare-to-storm link.
+
+Finite Bz in nT, finite nonnegative speed in km/s, linear proxy capped at 9.
+
+Check field direction, equal driving, normalization, saturation and discharge ticks.
+
+Source `efc_inference/engine/romvaer.py#RomvaerEngine.compute`
 
 **In one line.** expected Kp, storm level, discharge trajectory · perspective: paradigm
 
@@ -263,6 +325,18 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 #### OR · efc.orbital_engine
 
+**Software check scope** · Specific orbital energy (J/kg)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+No perturbations. Energy alone cannot validate eccentricity or establish resonance.
+
+Ideal two-body motion with a signed semimajor axis in metres.
+
+Circular energy, axis and mass scaling, unbound sign and zero-axis rejection.
+
+Source `efc_inference/engine/orbital.py#OrbitalEngine.compute`
+
 **In one line.** period, velocity, specific energy, Hill sphere · perspective: paradigm
 
 **What it does.** OrbitalEngine (efc_inference/engine/orbital.py) — proxy chain: a, e -> T (Kepler) -> a, r -> v (vis-viva) -> eps = -GM/(2a) -> holding/release
@@ -276,6 +350,18 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 3. **Social mechanism** — Kepler, vis-viva and the Hill sphere are textbook consensus carried by celestial mechanics; reading «bound = holding…
 
 #### KL · efc.klima_engine
+
+**Software check scope** · Warm radiative equilibrium temperature (K)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+No circulation or spatial dynamics. No inference of an EFC clarity coupling.
+
+Zero-dimensional energy balance with fixed emissivity, above 273.15 K.
+
+Power balance, solar scaling, thermal inertia independence and freezing cutoff.
+
+Source `efc_inference/engine/klima.py#KlimaEngine.compute`
 
 **In one line.** equilibrium temperature, time constant, regime switch · perspective: paradigm
 
@@ -291,6 +377,18 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 #### TI · efc.tidevann_engine
 
+**Software check scope** · Tidal acceleration (m/s^2)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+No basin response, coastal height or dissipation history.
+
+Leading-order radial gravity gradient at positive separation much larger than radius.
+
+Numerical derivative of point-mass gravity, distance and mass scaling.
+
+Source `efc_inference/engine/tidevann.py#TidevannEngine.compute`
+
 **In one line.** tidal acceleration, tidal height, Roche limit, phase-lock status · perspective: paradigm
 
 **What it does.** TidevannEngine (efc_inference/engine/tidevann.py) — proxy chain: m_obj, r -> a_t (differential gravity) -> a_t -> h (open-ocean proxy) -> periods ->…
@@ -304,6 +402,18 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 3. **Social mechanism** — The equilibrium tide and the Roche limit are textbook matter carried by oceanography; the charge/discharge reading of…
 
 #### TR · efc.transient_engine
+
+**Software check scope** · Released binding energy at the supplied core mass (J)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+The binding energy is an idealized budget. The unit-peak lightcurve has an imposed knee and gives no radiated fraction or event forecast.
+
+Nonnegative core mass in kg, fixed positive radius in m, imposed mass threshold.
+
+Check the energy scale, mass and radius response, hold time and lightcurve shape.
+
+Source `efc_inference/engine/transient.py#TransientEngine.compute`
 
 **In one line.** hold time, released energy, the lightcurve's form · perspective: paradigm
 
@@ -565,6 +675,18 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 #### WA · efc.water_phase_engine
 
+**Software check scope** · Saturation vapour pressure (Pa)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+No extrapolation toward the critical point. Other phase boundaries require separate checks.
+
+Liquid-vapour boundary for water from 273.16 K through 373.15 K.
+
+Pressure anchors, local latent heat, constant-heat integral and calibration bounds.
+
+Source `efc_inference/engine/water.py#WaterPhaseEngine.compute`
+
 **In one line.** phase boundaries P_sat(T), T_m(P), P_sub(T) · perspective: paradigm
 
 **What it does.** WaterPhaseEngine (efc_inference/engine/water.py) — proxy chain: P_sat(T) via Watson L_v(T) -> T_m(P) via dv_melt = 1/rho_vann - 1/rho_is -> P_sub(T) via…
@@ -599,6 +721,18 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 #### OK · efc.oekonomi_engine
 
+**Software check scope** · Leverage regime code (dimensionless (0/1/2))
+
+Checks run separately. This description reports no result and adds no evidence.
+
+The thresholds and confidence term are prescribed. No empirical crisis probability.
+
+Nonnegative leverage, ordered thresholds and annual rates.
+
+Exact class boundaries, shifted thresholds and linear annual drift.
+
+Source `efc_inference/engine/oekonomi.py#OekonomiEngine.compute`
+
 **In one line.** financial regime (hedge/speculative/ponzi), leverage drift · perspective: paradigm
 
 **What it does.** OekonomiEngine (efc_inference/engine/oekonomi.py) — proxy chain: leverage ratio -> regime (two thresholds) -> stable years -> leverage drift (the Minsky…
@@ -613,6 +747,18 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 #### SA · efc.samfunn_engine
 
+**Software check scope** · Rate ratio R0 (dimensionless)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+Synthetic fractions only. No population inference or forecast.
+
+Homogeneous fraction model, rates per day with positive denominator. Uniform time steps.
+
+Common time rescaling, threshold equality, zero-transfer limit and balance of fractions.
+
+Source `efc_inference/engine/samfunn.py#SamfunnEngine.compute`
+
 **In one line.** R0, outbreak status, the epidemic trajectory · perspective: paradigm
 
 **What it does.** SamfunnEngine (efc_inference/engine/samfunn.py) — proxy chain: beta, gamma -> R0 -> R0 -> outbreak status (threshold 1) -> the SIR trajectory -> the…
@@ -626,6 +772,18 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 3. **Social mechanism** — Kermack-McKendrick and infectious-disease epidemiology carry the R0 picture; our homogeneous SIR is a FORM model…
 
 #### EF · efc.enerflyt_engine
+
+**Software check scope** · Storage drift P - C - L (energy per unit time)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+S is an energy buffer. A negative step result is a deficit. No entropy or crisis forecast.
+
+One idealized buffer, a common flow unit and a unit time step.
+
+Energy balance, sign, scale, threshold and empty-store response.
+
+Source `efc_inference/engine/enerflyt.py#EnerFlytEngine.compute`
 
 **In one line.** the buffer S and the drift dS/dt = P - C - L · perspective: paradigm
 
@@ -1597,6 +1755,18 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 
 #### SF · efc.solar_flare_engine _(no group yet)_
 
+**Software check scope** · Released magnetic energy at the supplied field strength (J)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+The energy bins are a GOES class proxy. The model does not compute peak X-ray flux.
+
+Nonnegative field magnitude in T, fixed volume in m^3, full release at threshold.
+
+Check the magnetic energy scale, quadratic response, volume and charging time.
+
+Source `efc_inference/engine/solar_flare.py#SolarFlareEngine.compute`
+
 **In one line.** charging time, released energy, GOES class · perspective: paradigm
 
 **What it does.** SolarFlareEngine (efc_inference/engine/solar_flare.py) — proxy chain: B -> magnetic energy (E = B^2/(2 mu_0) * V) -> energy -> GOES class (calibration proxy…
@@ -1610,6 +1780,20 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 3. **Social mechanism** — The GOES scale and the storm watch are carried by NOAA/SWPC, who would lose from a wrong warning; our buffer model is…
 
 #### JS · efc.jordskjelv_engine _(no group yet)_
+
+> **Unit restriction** · Blocked for seismic moment and magnitude. The computed stress times area is a force in N. Slip needs a length to give N m.
+
+**Software check scope** · Released stress drop times rupture area (N)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+The engine labels its output as seismic moment. Stress drop divided by shear modulus is strain. A length is missing for slip in metres and moment in N m. Neither physical moment nor moment magnitude is verified.
+
+Nonnegative stress in Pa, constant loading, fixed stress drop.
+
+Check threshold, recurrence in years, area scaling and shear-modulus cancellation.
+
+Source `efc_inference/engine/jordskjelv.py#JordskjelvEngine.compute`
 
 **In one line.** recurrence time, seismic moment, moment magnitude · perspective: paradigm
 

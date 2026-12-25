@@ -430,5 +430,497 @@
     "src/efc/validation/efc_validation.py",
     "import numpy as np",
     "import numpy as np\nimport matplotlib.pyplot as plt"
+  ],
+  "M01": [
+    "Turn energy losses into gains",
+    "efc_inference/engine/enerflyt.py",
+    "drift = p - c - tap",
+    "drift = p - c + tap"
+  ],
+  "M02": [
+    "Flag equality as below the storage threshold",
+    "efc_inference/engine/enerflyt.py",
+    "buffer_etter < terskel",
+    "buffer_etter <= terskel"
+  ],
+  "M03": [
+    "Drop depletion from storage update",
+    "efc_inference/engine/enerflyt.py",
+    "buffer_etter = s + drift",
+    "buffer_etter = s + max(0., drift)"
+  ],
+  "M04": [
+    "Keep exact first threshold in the lower class",
+    "efc_inference/engine/oekonomi.py",
+    "if gjeldsgrad < params[\"gjeldsgrad_hedge\"]:",
+    "if gjeldsgrad <= params[\"gjeldsgrad_hedge\"]:"
+  ],
+  "M05": [
+    "Use compounding instead of linear drift",
+    "efc_inference/engine/oekonomi.py",
+    "(1.0 + drift_rate * stabile_aar)",
+    "(1.0 + drift_rate) ** stabile_aar"
+  ],
+  "M06": [
+    "Keep exact second threshold in the middle class",
+    "efc_inference/engine/oekonomi.py",
+    "if gjeldsgrad < params[\"gjeldsgrad_ponzi\"]:",
+    "if gjeldsgrad <= params[\"gjeldsgrad_ponzi\"]:"
+  ],
+  "M07": [
+    "Drop the time step from the first balance",
+    "efc_inference/engine/samfunn.py",
+    "s + ds * dt",
+    "s + ds"
+  ],
+  "M08": [
+    "Misclassify exact equality",
+    "efc_inference/engine/samfunn.py",
+    "if r0 > 1:",
+    "if r0 >= 1:"
+  ],
+  "M09": [
+    "Return a rate instead of a ratio",
+    "efc_inference/engine/samfunn.py",
+    "out.append(self.r0(p))",
+    "out.append(p['beta'])"
+  ],
+  "M10": [
+    "Use a fixed H0 normalization",
+    "efc_inference/engine/hubble.py",
+    "H0 = params_dict[\"H0\"]",
+    "H0 = 70."
+  ],
+  "M11": [
+    "Report squared expansion in rate units",
+    "efc_inference/engine/hubble.py",
+    "H0 * np.sqrt(E2)",
+    "H0 * E2"
+  ],
+  "M12": [
+    "Reverse the expansion gate deformation",
+    "efc_inference/engine/hubble.py",
+    "self.cosmology.e_squared(a, params_dict)",
+    "self.cosmology.e_squared(a, dict(params_dict, alpha_cosmo=-params_dict['alpha_cosmo']))"
+  ],
+  "M13": [
+    "Reflect negative expansion squares into positive rates",
+    "efc_inference/engine/hubble.py",
+    "np.where(E2 > 0, H0 * np.sqrt(E2), np.nan)",
+    "H0 * np.sqrt(np.abs(E2))"
+  ],
+  "M14": [
+    "Drop the growth normalization today",
+    "efc_inference/engine/growth.py",
+    "sigma8_z = s8 * D_i / D_at_1",
+    "sigma8_z = s8 * D_i"
+  ],
+  "M15": [
+    "Ignore the active gate in the growth solver",
+    "efc_inference/engine/growth.py",
+    "return self._compute(params_dict, coordinates)",
+    "return self._compute(dict(params_dict, alpha_cosmo=0.), coordinates)"
+  ],
+  "M16": [
+    "Replace logarithmic growth by ordinary derivative",
+    "efc_inference/engine/growth.py",
+    "f_i = ai * Dp_i / D_i",
+    "f_i = Dp_i / D_i"
+  ],
+  "M17": [
+    "Reject the valid starting scale factor",
+    "efc_inference/engine/growth.py",
+    "if ai < self._A_INI or ai > 1.0:",
+    "if ai <= self._A_INI or ai > 1.0:"
+  ],
+  "M18": [
+    "Lose the sign of the background velocity",
+    "efc_inference/engine/mu_kz.py",
+    "K_bar * phi_dot_bar * a ** 2",
+    "K_bar * abs(phi_dot_bar) * a ** 2"
+  ],
+  "M19": [
+    "Omit the density scale in the source derivative",
+    "efc_inference/engine/mu_kz.py",
+    "params[\"rho_crit\"] * (1.0 + x) ** 2",
+    "(1.0 + x) ** 2"
+  ],
+  "M20": [
+    "Use a quadratic stiffness wave-number scaling",
+    "efc_inference/engine/mu_kz.py",
+    "M_Pl ** 2 * F_bar * k ** 4",
+    "M_Pl ** 2 * F_bar * k ** 2"
+  ],
+  "M21": [
+    "Remove the effective Planck factor from the final denominator",
+    "efc_inference/engine/mu_kz.py",
+    " / (F_bar * (1.0 + R))",
+    " / (1.0 + R)"
+  ],
+  "M22": [
+    "Select the linear scenario instead of B+ in compute",
+    "efc_inference/engine/grid_mikro.py",
+    "self.gamma(p, scenario=\"B_plus\")",
+    "self.gamma(p, scenario=\"A\")"
+  ],
+  "M23": [
+    "Confuse the grid amplitude with its canonical fixture",
+    "efc_inference/engine/grid_mikro.py",
+    "G0 = float(params[\"Gamma0\"])",
+    "G0 = 2.0"
+  ],
+  "M24": [
+    "Drop the root from the density of states",
+    "efc_inference/engine/grid_mikro.py",
+    "return float(math.sqrt(rho / rho_crit))",
+    "return float(rho / rho_crit)"
+  ],
+  "M25": [
+    "Misplace the saturation scale in scenario A",
+    "efc_inference/engine/grid_mikro.py",
+    "G0 * rho / (rho + rho_crit)",
+    "G0 * rho / (rho + 2.0 * rho_crit)"
+  ],
+  "M26": [
+    "Drop secondary mass in orbital energy",
+    "efc_inference/engine/orbital.py",
+    "m_tot = params_dict[\"M_sentral\"] + params_dict[\"m_objekt\"]",
+    "m_tot = params_dict[\"M_sentral\"]"
+  ],
+  "M27": [
+    "Suppress the sign of the hyperbolic semimajor axis",
+    "efc_inference/engine/orbital.py",
+    "a = float(row[0])",
+    "a = abs(float(row[0]))"
+  ],
+  "M28": [
+    "Bias energy by eccentricity",
+    "efc_inference/engine/orbital.py",
+    "* m_tot / (2.0 * a)",
+    "* m_tot * (1.0 - row[1]**2) / (2.0 * a)"
+  ],
+  "M29": [
+    "Use inverse-square scaling for differential gravity",
+    "efc_inference/engine/tidevann.py",
+    "/ params[\"avstand\"] ** 3)",
+    "/ params[\"avstand\"] ** 2)"
+  ],
+  "M30": [
+    "Drop the radial gravity gradient factor",
+    "efc_inference/engine/tidevann.py",
+    "2 * params[\"G\"] * params[\"m_objekt\"]",
+    "params[\"G\"] * params[\"m_objekt\"]"
+  ],
+  "M31": [
+    "Accept negative separations",
+    "efc_inference/engine/tidevann.py",
+    "if float(r) <= 0:",
+    "if float(r) == 0:"
+  ],
+  "M32": [
+    "Truncate liquid-vapour calibration below the upper endpoint",
+    "efc_inference/engine/water.py",
+    "(t >= t0) & (t <= tmax)",
+    "(t >= t0) & (t < tmax)"
+  ],
+  "M33": [
+    "Ignore the Watson exponent override",
+    "efc_inference/engine/water.py",
+    "n = float(params.get(\"watson_exponent\", WATSON_EXPONENT_DEFAULT))\n        tc =",
+    "n = WATSON_EXPONENT_DEFAULT\n        tc ="
+  ],
+  "M34": [
+    "Shift the calibrated latent-heat exponent",
+    "efc_inference/engine/water.py",
+    "WATSON_EXPONENT_DEFAULT = 0.33",
+    "WATSON_EXPONENT_DEFAULT = 0.335"
+  ],
+  "M35": [
+    "Return Celsius from a kelvin interface",
+    "efc_inference/engine/klima.py",
+    "t_eq if t_eq > 273.15 else np.nan",
+    "t_eq - 273.15 if t_eq > 273.15 else np.nan"
+  ],
+  "M36": [
+    "Round the freezing point down",
+    "efc_inference/engine/klima.py",
+    "t_eq if t_eq > 273.15 else np.nan",
+    "t_eq if t_eq > 273.0 else np.nan"
+  ],
+  "M37": [
+    "Freeze the solar flux at the test fixture value",
+    "efc_inference/engine/klima.py",
+    "s = params[\"solarkonstant\"]",
+    "s = 1361.0"
+  ],
+  "M38": [
+    "Drop the flat-current plateau requirement",
+    "efc_inference/engine/victron.py",
+    "if not (plateau and decaying and near_limit):",
+    "if not (decaying and near_limit):"
+  ],
+  "M39": [
+    "Use sample number instead of elapsed time",
+    "efc_inference/engine/victron.py",
+    "dt_mid = t[2:] - t[:-2]",
+    "dt_mid = 2.0"
+  ],
+  "M40": [
+    "Accept an isolated dip without checking persistence",
+    "efc_inference/engine/victron.py",
+    "if dec >= cv_need:",
+    "if dec >= 0:"
+  ],
+  "M41": [
+    "Strict quake trigger excludes the declared threshold",
+    "efc_inference/engine/jordskjelv.py",
+    "spenning >= params_dict[\"terskel\"]",
+    "spenning > params_dict[\"terskel\"]"
+  ],
+  "M42": [
+    "Scale released drop with local stress above threshold",
+    "efc_inference/engine/jordskjelv.py",
+    "ut[kritisk] = self.seismisk_moment(params_dict)",
+    "ut[kritisk] = self.seismisk_moment(params_dict) * spenning[kritisk] / params_dict[\"terskel\"]"
+  ],
+  "M43": [
+    "Ignore the selected rupture area",
+    "efc_inference/engine/jordskjelv.py",
+    "params[\"skjaermodul\"] * params[\"areal\"] * d",
+    "params[\"skjaermodul\"] * 3e6 * d"
+  ],
+  "M44": [
+    "Report quake recurrence in months instead of years",
+    "efc_inference/engine/jordskjelv.py",
+    "float(params[\"terskel\"] / params[\"lade_rate\"])",
+    "float(12 * params[\"terskel\"] / params[\"lade_rate\"])"
+  ],
+  "M45": [
+    "Use the peak rather than integrated magnetic energy density",
+    "efc_inference/engine/solar_flare.py",
+    "b[valid] ** 2 / (2 * params[\"mu_0\"])",
+    "b[valid] ** 2 / params[\"mu_0\"]"
+  ],
+  "M46": [
+    "Freeze flare energy at the trigger field",
+    "efc_inference/engine/solar_flare.py",
+    "self.magnetisk_energi(params_dict, b[critical])",
+    "self.utlost_energi(params_dict)"
+  ],
+  "M47": [
+    "Drop the field threshold endpoint",
+    "efc_inference/engine/solar_flare.py",
+    "b >= params_dict[\"b_crit\"]",
+    "b > params_dict[\"b_crit\"]"
+  ],
+  "M48": [
+    "Shift proxy energy bin boundaries by one endpoint",
+    "efc_inference/engine/solar_flare.py",
+    "if energy < energy_per_class[k]:",
+    "if energy <= energy_per_class[k]:"
+  ],
+  "M49": [
+    "Use the binding energy of a uniform sphere instead of the declared scale",
+    "efc_inference/engine/transient.py",
+    "params[\"G\"] * m[valid] ** 2",
+    "0.6 * params[\"G\"] * m[valid] ** 2"
+  ],
+  "M50": [
+    "Hold the initial radius fixed for all transients",
+    "efc_inference/engine/transient.py",
+    "m[valid] ** 2 / params[\"radius\"]",
+    "m[valid] ** 2 / 4e4"
+  ],
+  "M51": [
+    "Freeze released energy at threshold mass",
+    "efc_inference/engine/transient.py",
+    "self.bindingsenergi(params_dict, mass[critical])",
+    "self.utlost_energi(params_dict)"
+  ],
+  "M52": [
+    "Exchange the rise and tail timescales after the knee",
+    "efc_inference/engine/transient.py",
+    "t[tail_mask] - t_stig) / t_hale",
+    "t[tail_mask] - t_stig) / t_stig"
+  ],
+  "M53": [
+    "Let both magnetic polarities charge the proxy",
+    "efc_inference/engine/romvaer.py",
+    "if bz >= 0:",
+    "bz = -abs(bz)\n        if bz >= 0:"
+  ],
+  "M54": [
+    "Saturate Kp one class too early",
+    "efc_inference/engine/romvaer.py",
+    "min(9.0, charging_current)",
+    "min(8.0, charging_current)"
+  ],
+  "M55": [
+    "Ignore calibrated Kp gain",
+    "efc_inference/engine/romvaer.py",
+    "(params[\"lade_koeffisient\"]",
+    "(0.7"
+  ],
+  "M56": [
+    "Use hourly instead of three-hour discharge increments",
+    "efc_inference/engine/romvaer.py",
+    "kp - rate * tikk",
+    "kp - 3 * rate * tikk"
+  ],
+  "M57": [
+    "central mass fixed",
+    "efc_inference/engine/orbital.py",
+    "params_dict[\"M_sentral\"] + params_dict[\"m_objekt\"]",
+    "5.9722e24 + params_dict[\"m_objekt\"]"
+  ],
+  "M58": [
+    "ignore column",
+    "efc_inference/engine/orbital.py",
+    "coords = coords.reshape(1, -1)",
+    "coords = coords.reshape(-1, 1)"
+  ],
+  "M59": [
+    "bad length",
+    "efc_inference/engine/orbital.py",
+    "return np.array(out)",
+    "return np.array(out + [0.]) if len(coords) > 1 else np.array(out)"
+  ],
+  "M60": [
+    "radius fixed",
+    "efc_inference/engine/tidevann.py",
+    "* params[\"radius_sentral\"]\n                     / params[\"avstand\"]",
+    "* 6371000.0\n                     / params[\"avstand\"]"
+  ],
+  "M61": [
+    "drop negative rows",
+    "efc_inference/engine/tidevann.py",
+    "return np.array(out)",
+    "return np.array(out)[:3]"
+  ],
+  "M62": [
+    "emissivity fixed",
+    "efc_inference/engine/klima.py",
+    "(incoming / (params[\"emissivitet\"]",
+    "(incoming / (0.61"
+  ],
+  "M63": [
+    "ignore threshold",
+    "efc_inference/engine/enerflyt.py",
+    "buffer_etter < terskel",
+    "buffer_etter < 7.0"
+  ],
+  "M64": [
+    "zero buffer",
+    "efc_inference/engine/enerflyt.py",
+    "s == 0.0 and drift < 0.0",
+    "s == 0.0"
+  ],
+  "M65": [
+    "clamp negative drift",
+    "efc_inference/engine/enerflyt.py",
+    "buffer_etter = s + drift",
+    "buffer_etter = max(0.0,s + drift)"
+  ],
+  "M66": [
+    "drift unsigned",
+    "efc_inference/engine/oekonomi.py",
+    "(1.0 + drift_rate * stabile_aar)",
+    "(1.0 + (confidence_term-abs(params[\"rente\"]-params[\"inntektsavkastning\"])) * stabile_aar)"
+  ],
+  "M67": [
+    "drift fixed",
+    "efc_inference/engine/oekonomi.py",
+    "(1.0 + drift_rate * stabile_aar)",
+    "(1.0 + .03 * stabile_aar)"
+  ],
+  "M68": [
+    "fixed start",
+    "efc_inference/engine/oekonomi.py",
+    "return float(gjeldsgrad * (1.0",
+    "return float(2. * (1.0"
+  ],
+  "M69": [
+    "low confirmation",
+    "efc_inference/engine/victron.py",
+    "cv_win, cv_need = 3, 2",
+    "cv_win, cv_need = 3, 1"
+  ],
+  "M70": [
+    "strict confirmation",
+    "efc_inference/engine/victron.py",
+    "cv_win, cv_need = 3, 2",
+    "cv_win, cv_need = 3, 3"
+  ],
+  "M71": [
+    "fixed knee",
+    "efc_inference/engine/victron.py",
+    "labels[knee_idx:] = 1",
+    "labels[8:] = 1"
+  ],
+  "M72": [
+    "short plateau",
+    "efc_inference/engine/victron.py",
+    "min_cc = 5",
+    "min_cc = 4"
+  ],
+  "M73": [
+    "use valid only",
+    "efc_inference/engine/water.py",
+    "for i in np.flatnonzero(ok):",
+    "for i in range(len(ok)):"
+  ],
+  "M74": [
+    "slightly expanded",
+    "efc_inference/engine/water.py",
+    "(t <= tmax)",
+    "(t <= tmax + .005)"
+  ],
+  "M75": [
+    "Include equality in the warm regime",
+    "efc_inference/engine/klima.py",
+    "t_eq if t_eq > 273.15",
+    "t_eq if t_eq >= 273.15"
+  ],
+  "M76": [
+    "Hardcode the water gas constant",
+    "efc_inference/engine/water.py",
+    "r = params[\"gas_constant\"]\n        p0 =",
+    "r = 461.5\n        p0 ="
+  ],
+  "M77": [
+    "Ignore missing magnetic and wind inputs",
+    "efc_inference/engine/romvaer.py",
+    "not np.isfinite([bz, hastighet, gain]).all()",
+    "False"
+  ],
+  "M78": [
+    "Allow negative wind speed",
+    "efc_inference/engine/romvaer.py",
+    "or hastighet < 0 or gain < 0",
+    "or gain < 0"
+  ],
+  "M79": [
+    "Let the discharge rate go negative",
+    "efc_inference/engine/romvaer.py",
+    "or rate < 0 or tikk < 0",
+    "or tikk < 0"
+  ],
+  "M80": [
+    "Accept a storm threshold below the first scale level",
+    "efc_inference/engine/romvaer.py",
+    "not 5 <= threshold <= 9",
+    "not 0 <= threshold <= 9"
+  ],
+  "M81": [
+    "Accept a negative redshift outside the atlas domain",
+    "efc_inference/engine/hubble.py",
+    "(z >= 0.)",
+    "(z > -1.)"
+  ],
+  "M82": [
+    "Allow zero H0",
+    "efc_inference/engine/hubble.py",
+    "params_dict[\"H0\"] <= 0",
+    "params_dict[\"H0\"] < 0"
   ]
 }

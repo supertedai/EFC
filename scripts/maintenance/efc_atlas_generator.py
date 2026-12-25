@@ -816,7 +816,7 @@ def hoved() -> int:
     scripts = str(ROT / "scripts")
     if scripts not in sys.path:
         sys.path.insert(0, scripts)
-    from atlas_contracts import engine_caution, validate_relations
+    from atlas_contracts import SCOPE_FILE, engine_caution, engine_view, validate_relations
     try:
         validate_relations(alle, atlas.get("relations", []))
     except ValueError as exc:
@@ -882,7 +882,11 @@ def hoved() -> int:
     motorer = sum(1 for n in noder if "_engine" in str(n.get("id", "")))
 
     rader = [_node_rad(n, i) for i, n in enumerate(noder)]
+    scopes = json.loads((ROT / SCOPE_FILE).read_text(encoding="utf-8"))
+    public = {n["id"]: n for n in noder}
     for r in rader:
+        if r["name"] in scopes:
+            r["engineCheck"] = engine_view(public[r["name"]], scopes[r["name"]])
         warning = engine_caution(r["name"])
         if warning:
             r["engineCaution"] = warning

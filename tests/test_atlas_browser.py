@@ -16,6 +16,36 @@ ATLAS = ROOT / "docs/efc-atlas"
 BANK = json.loads((ROOT / "schema/regime_nodes.jsonld").read_text(encoding="utf-8"))
 PUBLIC = {n["id"]: n for n in BANK["nodes"] if n["synlighet"] == "offentlig"}
 EDGES = [r for r in BANK["relations"] if {r["subject"], r["object"]} <= PUBLIC.keys()]
+BLOCKED = {"efc.jordskjelv_engine", "efc.mu_kz_engine"}
+NOTICE = "Checks run separately. This description reports no result and adds no evidence."
+
+
+def public_scopes():
+    specs = json.loads((ROOT / "scripts/atlas_engine_scopes.json").read_text(encoding="utf-8"))
+    fields = ("observable", "unit", "regime", "check", "limits", "source")
+    return {name: {key: spec[key] for key in fields}
+            for name, spec in specs.items() if name in PUBLIC}
+
+
+def test_software_scopes_and_visibility_in_public_files():
+    scopes = public_scopes()
+    assert len(scopes) == 15
+    private = {n["id"] for n in BANK["nodes"]} - PUBLIC.keys()
+    assert "efc.victron_cccv_engine" in private
+    for filename in ("atlas.html", "atlas/data.mjs", "SYSTEM.md"):
+        text = (ATLAS / filename).read_text(encoding="utf-8")
+        assert all(name not in text for name in private)
+        assert "victron" not in text.lower()
+    md = (ATLAS / "SYSTEM.md").read_text(encoding="utf-8")
+    sections = {section.splitlines()[0].split(" · ")[1].split()[0]: section
+                for section in md.split("\n#### ")[1:]}
+    assert {name for name, s in sections.items() if "**Software check scope**" in s} == scopes.keys()
+    for name, spec in scopes.items():
+        section = sections[name]
+        assert NOTICE in section
+        assert f"**Software check scope** · {spec['observable']} ({spec['unit']})" in section
+        assert all(value in section for value in spec.values())
+        assert ("> **Unit restriction**" in section) == (name in BLOCKED)
 
 
 def test_published_contract_in_text():
@@ -53,6 +83,30 @@ def page_for(browser, mobile=False):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto((ATLAS / "atlas.html").as_uri())
     return page, errors
+
+
+def test_static_engine_scopes_stay_on_their_own_nodes(browser):
+    page, errors = page_for(browser)
+    page.locator("#rail .ch").last.click()
+    scopes = public_scopes()
+    exported = page.evaluate("""() => Object.fromEntries(
+        NODES.filter(n => n.engineCheck).map(n => [n.name, n.engineCheck]))""")
+    assert exported == {name: dict(spec, blocked=name in BLOCKED) for name, spec in scopes.items()}
+    for name, spec in scopes.items():
+        page.evaluate("name => select(byName.get(name).id)", name)
+        card = page.locator("#body .engine-check")
+        assert card.count() == 1 and card.is_visible()
+        assert card.locator(".unit").inner_text() == spec["unit"]
+        assert NOTICE in card.inner_text()
+        assert not card.locator("button").count()
+        warning = page.locator("#body .engine-caution.blocked")
+        assert warning.is_visible() == (name in BLOCKED)
+        if name == "efc.jordskjelv_engine":
+            assert all(word in warning.inner_text() for word in ("seismic moment", "magnitude", "N m"))
+        card.locator("summary").click()
+        assert all(value in card.inner_text() for value in spec.values())
+    assert not errors
+    page.close()
 
 
 def test_public_directions_jump_targets_and_local_evidence(browser):

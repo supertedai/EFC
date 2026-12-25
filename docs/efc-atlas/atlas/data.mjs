@@ -521,7 +521,16 @@ export const NODES = [
         "The H2O phase boundaries are the IAPWS standard's institutional consensus; the EFC engine is OUR recomputation of them\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Saturation vapour pressure",
+      "unit": "Pa",
+      "regime": "Liquid-vapour boundary for water from 273.16 K through 373.15 K.",
+      "check": "Pressure anchors, local latent heat, constant-heat integral and calibration bounds.",
+      "limits": "No extrapolation toward the critical point. Other phase boundaries require separate checks.",
+      "source": "efc_inference/engine/water.py#WaterPhaseEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-l0",
@@ -1690,7 +1699,16 @@ export const NODES = [
         "H(z) is measured by the distance-ladder and CMB collaborations; the deformation E\u00b2(a) with alpha_cosmo is OUR law form\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "H(z)",
+      "unit": "km/s/Mpc",
+      "regime": "Default flat Variant A, z >= 0, H0 > 0 and positive E^2.",
+      "check": "Matter-only law, flat LCDM, H(0) and signed gate response at z=1.",
+      "limits": "The fixed expansion gate differs from the EFC-D field solver.",
+      "source": "efc_inference/engine/hubble.py#EFCHubble.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-growth-engine",
@@ -1730,7 +1748,16 @@ export const NODES = [
         "The f\u03c38 numbers are carried by the survey collaborations (BOSS/DESI); the growth ODE with the EFC-deformed H is ours\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "f(z) sigma8(z)",
+      "unit": "dimensionless",
+      "regime": "Linear growing mode in default Variant A, 0.001 <= a <= 1 and mu=1.",
+      "check": "Matter-only growth, amplitude scaling and a separate flux integral with the gate active.",
+      "limits": "No modified Poisson channel in this variant. No inference about other variants.",
+      "source": "efc_inference/engine/growth.py#EFCGrowth.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-lensing-engine",
@@ -2172,7 +2199,16 @@ export const NODES = [
         "The GOES scale and the storm watch are carried by NOAA/SWPC, who would lose from a wrong warning; our buffer model is\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Released magnetic energy at the supplied field strength",
+      "unit": "J",
+      "regime": "Nonnegative field magnitude in T, fixed volume in m^3, full release at threshold.",
+      "check": "Check the magnetic energy scale, quadratic response, volume and charging time.",
+      "limits": "The energy bins are a GOES class proxy. The model does not compute peak X-ray flux.",
+      "source": "efc_inference/engine/solar_flare.py#SolarFlareEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-jordskjelv-engine",
@@ -2212,7 +2248,17 @@ export const NODES = [
         "Seismology carries the physics (Reid, Burridge-Knopoff) and has learned not to promise timing; our threshold model is\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Released stress drop times rupture area",
+      "unit": "N",
+      "regime": "Nonnegative stress in Pa, constant loading, fixed stress drop.",
+      "check": "Check threshold, recurrence in years, area scaling and shear-modulus cancellation.",
+      "limits": "The engine labels its output as seismic moment. Stress drop divided by shear modulus is strain. A length is missing for slip in metres and moment in N m. Neither physical moment nor moment magnitude is verified.",
+      "source": "efc_inference/engine/jordskjelv.py#JordskjelvEngine.compute",
+      "blocked": true
+    },
+    "engineCaution": "Blocked for seismic moment and magnitude. The computed stress times area is a force in N. Slip needs a length to give N m."
   },
   {
     "id": "homo-immunologi",
@@ -2412,7 +2458,17 @@ export const NODES = [
         "The equations come from our own action paper; the module is OUR port of them, and because the background is INPUT rather\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "mu(k,z) from (a,k)",
+      "unit": "fixed code units",
+      "regime": "Quasi-static k/a >> H, k > 0, F > 0 and 0 <= rho < rho_crit.",
+      "check": "GR limit, rational responses, fixed k/a, velocity sign and density wall.",
+      "limits": "Unit normalization is unresolved. Algebra only at supplied background values. The sub-horizon condition needs an external check.",
+      "source": "efc_inference/engine/mu_kz.py#MuKZEngine.compute",
+      "blocked": true
+    },
+    "engineCaution": "Blocked for physical interpretation across units. The nominally dimensionless response changes under a unit rescaling."
   },
   {
     "id": "efc-romvaer-engine",
@@ -2452,7 +2508,16 @@ export const NODES = [
         "The Kp scale and the storm classification are carried by NOAA/SWPC; the linear charging form is our idealization, and\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Expected Kp from solar wind",
+      "unit": "dimensionless Kp index",
+      "regime": "Finite Bz in nT, finite nonnegative speed in km/s, linear proxy capped at 9.",
+      "check": "Check field direction, equal driving, normalization, saturation and discharge ticks.",
+      "limits": "The fitted correlation and storm bins do not establish a causal flare-to-storm link.",
+      "source": "efc_inference/engine/romvaer.py#RomvaerEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-oekonomi-engine",
@@ -2492,7 +2557,16 @@ export const NODES = [
         "The Minsky tradition (one of several in economics) carries the regime-shift picture; the coupling to buffer and energy\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Leverage regime code",
+      "unit": "dimensionless (0/1/2)",
+      "regime": "Nonnegative leverage, ordered thresholds and annual rates.",
+      "check": "Exact class boundaries, shifted thresholds and linear annual drift.",
+      "limits": "The thresholds and confidence term are prescribed. No empirical crisis probability.",
+      "source": "efc_inference/engine/oekonomi.py#OekonomiEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-orbital-engine",
@@ -2532,7 +2606,16 @@ export const NODES = [
         "Kepler, vis-viva and the Hill sphere are textbook consensus carried by celestial mechanics; reading \u00abbound = holding\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Specific orbital energy",
+      "unit": "J/kg",
+      "regime": "Ideal two-body motion with a signed semimajor axis in metres.",
+      "check": "Circular energy, axis and mass scaling, unbound sign and zero-axis rejection.",
+      "limits": "No perturbations. Energy alone cannot validate eccentricity or establish resonance.",
+      "source": "efc_inference/engine/orbital.py#OrbitalEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-klima-engine",
@@ -2572,7 +2655,16 @@ export const NODES = [
         "The Budyko-Sellers tradition and the climate field carry the energy balance; our 0D model is IDEALIZED and says itself\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Warm radiative equilibrium temperature",
+      "unit": "K",
+      "regime": "Zero-dimensional energy balance with fixed emissivity, above 273.15 K.",
+      "check": "Power balance, solar scaling, thermal inertia independence and freezing cutoff.",
+      "limits": "No circulation or spatial dynamics. No inference of an EFC clarity coupling.",
+      "source": "efc_inference/engine/klima.py#KlimaEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-samfunn-engine",
@@ -2612,7 +2704,16 @@ export const NODES = [
         "Kermack-McKendrick and infectious-disease epidemiology carry the R0 picture; our homogeneous SIR is a FORM model\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Rate ratio R0",
+      "unit": "dimensionless",
+      "regime": "Homogeneous fraction model, rates per day with positive denominator. Uniform time steps.",
+      "check": "Common time rescaling, threshold equality, zero-transfer limit and balance of fractions.",
+      "limits": "Synthetic fractions only. No population inference or forecast.",
+      "source": "efc_inference/engine/samfunn.py#SamfunnEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-tidevann-engine",
@@ -2652,7 +2753,16 @@ export const NODES = [
         "The equilibrium tide and the Roche limit are textbook matter carried by oceanography; the charge/discharge reading of\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Tidal acceleration",
+      "unit": "m/s^2",
+      "regime": "Leading-order radial gravity gradient at positive separation much larger than radius.",
+      "check": "Numerical derivative of point-mass gravity, distance and mass scaling.",
+      "limits": "No basin response, coastal height or dissipation history.",
+      "source": "efc_inference/engine/tidevann.py#TidevannEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-transient-engine",
@@ -2692,7 +2802,16 @@ export const NODES = [
         "The transient stream (ALeRCE/ZTF) is carried by the observatory community; the collapse branch and the threshold model\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Released binding energy at the supplied core mass",
+      "unit": "J",
+      "regime": "Nonnegative core mass in kg, fixed positive radius in m, imposed mass threshold.",
+      "check": "Check the energy scale, mass and radius response, hold time and lightcurve shape.",
+      "limits": "The binding energy is an idealized budget. The unit-peak lightcurve has an imposed knee and gives no radiated fraction or event forecast.",
+      "source": "efc_inference/engine/transient.py#TransientEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-enerflyt-engine",
@@ -2732,7 +2851,16 @@ export const NODES = [
         "Conservation in the energy accounts is physics, carried by the statistics; the coupling to society's buffers is OUR\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Storage drift P - C - L",
+      "unit": "energy per unit time",
+      "regime": "One idealized buffer, a common flow unit and a unit time step.",
+      "check": "Energy balance, sign, scale, threshold and empty-store response.",
+      "limits": "S is an energy buffer. A negative step result is a deficit. No entropy or crisis forecast.",
+      "source": "efc_inference/engine/enerflyt.py#EnerFlytEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-grid-higgs",
@@ -2938,7 +3066,16 @@ export const NODES = [
         "Two of our own DOIs (31942821/31942800) are the only carrier; scenario B+ is the framework's hypothesis and L-031 stands\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Gamma(rho) in scenario B+",
+      "unit": "same as Gamma0",
+      "regime": "Nonnegative density and positive rho_crit in matching units.",
+      "check": "Square-root activation, half-saturation, scenario A contrast and density rescaling.",
+      "limits": "The amplitude is supplied. The response alone gives no time or length scale.",
+      "source": "efc_inference/engine/grid_mikro.py#GridMikroEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-sort-hull",

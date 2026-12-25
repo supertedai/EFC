@@ -101,6 +101,7 @@ RULES = 'tests/test_regime_node_schema.py'
 LAYERS = 'tests/test_atlas_layers.py'
 ENG = 'tests/test_atlas_engine_checks.py::test_registry_checks_every_bridge_without_promoting_smoke_or_evidence'
 UI = 'tests/test_atlas_browser.py'
+LOCAL = 'tests/test_atlas_engine_scopes.py::test_public_result_matches_scope'
 TARGETS = {
     'R': [DECL, LAYERS],
     'I': [DECL, LAYERS],
@@ -111,6 +112,7 @@ TARGETS = {
           UI + '::test_published_contract_in_text'],
     'U': [UI],
     'L': [LAYERS],
+    'M': [LOCAL],
     'C': ['tests/test_atlas_engine_checks.py'],
     'P': ['tests/test_atlas_engine_checks.py::test_plot_dependency_does_not_select_rotation_law'],
 }
@@ -142,6 +144,9 @@ def run(key):
     control = key.startswith('control-')
     group = key[-1] if control else key[0]
     tests = TARGETS[group]
+    if group == 'M' and not control:
+        module = Path(mut[key][1]).stem
+        tests = [f"{LOCAL}[{module}]"]
     # Controls always run the full browser set. Individual cases target one behavior.
     if not control and group == 'U':
         test = ('test_scoped_calculation_is_separate_from_node_questions'
@@ -214,7 +219,13 @@ def run(key):
             if (group == 'E' and match.group(1) == ENG
                     and any('ValueError: ' + m in output for m in REJECTIONS)):
                 return finish('detected', match.group(1))
-            if assertion and (not rejection):
+            if (group == 'M' and match.group(1) == tests[0]
+                    and f'ProbeMismatch: {module}:' in output):
+                return finish('detected', match.group(1))
+            if (key == 'C02' and 'unexpected capability before numerical checks' in output
+                    and match.group(1) == ENG):
+                return finish('detected', match.group(1))
+            if assertion and (not rejection) and group != 'M':
                 return finish('detected', match.group(1))
         return finish('error', 'inspect log')
 

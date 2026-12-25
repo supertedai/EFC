@@ -170,11 +170,21 @@ python3 scripts/maintenance/efc_atlas_check_engines.py
 
 The first command compares the declared fields. The second exercises each
 registered bridge using synthetic coordinates and the parameter fixture
-named by the bridge. A repeatable finite result earns only `smoke_only`.
-The two unimplemented engines report `blocked_stub`. The tested rotation
-branch reports `blocked_parameter_blind` and cannot support parameter
-estimation. Only a scoped calculation with passing numerical probes earns
-`implementation_checked`. All these statuses describe software behaviour.
+named by the bridge. Repeatability and finite values are only
+an initial check. The release check rejects a runnable bridge left at
+`smoke_only`. A successful `implementation_checked` result is limited
+to the stated observable, regime, fixture and probes. Only the direct
+EFC-D calculation is a cross-node contract.
+
+Sixteen other engines have local scopes in
+`scripts/atlas_engine_scopes.json`. Each lists its observable, unit,
+domain, limitations and mandatory probes. None creates a new graph edge.
+Fourteen pass in scope. Two remain `blocked_units` despite passing their
+arithmetic tests. The earthquake expression gives a force where a
+moment is expected. The dimensionless mu response changes under the
+tested change of mass units. The two unimplemented engines report
+`blocked_stub`. The tested rotation branch reports
+`blocked_parameter_blind` and cannot support parameter estimation.
 No command changes an evidence record.
 
 A new calculation requires both a reviewed scope in

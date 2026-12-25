@@ -9,9 +9,9 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .atlas_contracts import engine_caution, validate_relations
+    from .atlas_contracts import SCOPE_FILE, engine_caution, engine_view, validate_relations
 else:
-    from atlas_contracts import engine_caution, validate_relations
+    from atlas_contracts import SCOPE_FILE, engine_caution, engine_view, validate_relations
 
 # The ref and path constants keep their names: atlas_navigasjon.py:30,33 and
 # atlas_volum.py:64,66 define the same ones with the same values — the atlas
@@ -189,6 +189,21 @@ def read(repo: str | Path, word_or_node: str, ref: str = STANDARD_REF) -> str:
                          + (" (derived from the naming convention node-id -> "
                             "engine name, not from a declared coupling)"
                             if engine else ""))
+        # Use only scope text from this exact revision. Historical and partial
+        # trees can legitimately predate the local checks.
+        if node["id"].endswith("_engine") and git(
+                repo, "ls-tree", "--name-only", sha, "--", SCOPE_FILE).strip():
+            scope = json_ref(repo, sha, SCOPE_FILE).get(node["id"])
+            if scope is not None:
+                try:
+                    view = engine_view(node, scope)
+                except ValueError as exc:
+                    raise EntryError(str(exc)) from exc
+                lines.extend([
+                    f"  Local check (not run): {view['observable']} [{view['unit']}]",
+                    f"  Regime: {view['regime']}", f"  Check: {view['check']}",
+                    f"  Limits: {view['limits']}", f"  Source: {view['source']}",
+                ])
         if warning := engine_caution(node["id"]):
             lines.append(f"  {warning}")
         for r in atlas.get("relations", []):

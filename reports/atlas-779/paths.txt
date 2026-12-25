@@ -217,3 +217,10 @@ tests/test_victron_engine.py
 tests/test_water_engine.py
 tests/test_workflows_parse.py
 theory/formal/efc-s-model/index.tex
+scripts/atlas_engine_scopes.json
+scripts/maintenance/atlas_probe.py
+scripts/maintenance/atlas_probes_balance.py
+scripts/maintenance/atlas_probes_cosmos.py
+scripts/maintenance/atlas_probes_physical.py
+scripts/maintenance/atlas_probes_release.py
+tests/test_atlas_engine_scopes.py

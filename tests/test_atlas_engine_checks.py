@@ -24,8 +24,8 @@ def test_registry_checks_every_bridge_without_promoting_smoke_or_evidence():
     bridges = report["bridges"]
     assert bridges.keys() == checks.sync.BROER.keys()
     assert Counter(row["status"] for row in bridges.values()) == {
-        "smoke_only": 16, "blocked_stub": 2, "blocked_parameter_blind": 1,
-        "implementation_checked": 1,
+        "blocked_units": 2, "blocked_stub": 2, "blocked_parameter_blind": 1,
+        "implementation_checked": 15,
     }
     for node_id in ("efc.cluster_engine", "efc.lensing_engine"):
         assert bridges[node_id]["status"] == "blocked_stub"
@@ -34,7 +34,11 @@ def test_registry_checks_every_bridge_without_promoting_smoke_or_evidence():
     assert rotation["branch"] == "efc_core"
     assert set(rotation["insensitive"]) == {
         "entropy_scale", "flow_constant", "velocity_scale", "length_scale"}
-    assert bridges["efc.water_phase_engine"]["status"] == "smoke_only"
+    assert bridges["efc.water_phase_engine"]["status"] == "implementation_checked"
+    assert all(b["transfers_evidence"] is False for b in bridges.values())
+    assert {b["module"] for b in bridges.values() if b["status"] == "blocked_units"} == {
+        "jordskjelv", "mu_kz"}
+    assert {b["module"] for b in bridges.values() if b.get("checks")} == set(checks.PROBES)
     result, = report["calculations"]
     assert result["subject"] == "efc.lag_d"
     assert result["object"] == "efc.efc_background_engine"

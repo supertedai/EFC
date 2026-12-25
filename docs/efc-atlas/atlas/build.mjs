@@ -24,6 +24,7 @@ const md = (s) =>
     .replace(/&gt;/g, '>')
     .trim();
 const groupTitle = Object.fromEntries(GROUPS.map((g) => [g.id, g.title]));
+const checkNotice = 'Checks run separately. This description reports no result and adds no evidence.';
 const cnt = { open: 0, res: 0, routed: 0 };
 NODES.forEach((n) => (n.cond || []).map(Q).forEach((c) => (c.r ? cnt.res++ : c.to ? cnt.routed++ : cnt.open++)));
 
@@ -50,7 +51,18 @@ function buildSystemMd() {
     out.push(`### ${g.title}${g.id === 'off' ? ' (designed for, not built)' : ''}`, '');
     for (const n of NODES.filter((n) => n.group === g.id)) {
       out.push(`#### ${n.code} · ${n.name}${n.ghost ? ' _(no group yet)_' : ''}`, '');
-      if (n.engineCaution) out.push(`**Engine limitation.** ${n.engineCaution}`, '');
+      if (n.engineCheck?.blocked) {
+        if (!n.engineCaution) throw new Error(`Missing unit restriction for ${n.name}`);
+        out.push(`> **Unit restriction** · ${n.engineCaution}`, '');
+      } else if (n.engineCaution) {
+        out.push(`**Engine limitation.** ${n.engineCaution}`, '');
+      }
+      if (n.engineCheck) {
+        const scope = n.engineCheck;
+        out.push(`**Software check scope** · ${scope.observable} (${scope.unit})`, '',
+          checkNotice, '', scope.limits, '', scope.regime, '', scope.check, '',
+          `Source \`${scope.source}\``, '');
+      }
       out.push(`**In one line.** ${md(n.one)}`, '');
       out.push(`**What it does.** ${md(n.what)}`, '');
       out.push(`**How it's built.** ${md(n.how)}`, '');
@@ -122,6 +134,7 @@ function buildAtlasHtml() {
   const tpl = readFileSync(join(here, 'template.html'), 'utf8');
   const decisionsHtml = DECISIONS.map((d) => `<li><b>${d.axis}.</b> ${md(d.decision).replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/`(.*?)`/g, '<code>$1</code>').replace(/\[(.*?)\]\((.*?)\)/g, '$1')}</li>`).join('');
   const data = [
+    `const CHECK_NOTICE = ${JSON.stringify(checkNotice)};`,
     `const GROUPS = ${JSON.stringify(GROUPS)};`,
     `const NODES = ${JSON.stringify(NODES).replace(/</g, '\\u003c')};`,
     `const RELATIONS = ${JSON.stringify(RELATIONS).replace(/</g, '\\u003c')};`,

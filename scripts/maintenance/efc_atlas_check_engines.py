@@ -15,7 +15,13 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "scripts/maintenance")]
 
-from atlas_contracts import CALCULATIONS, validate_relations  # noqa: E402
+from atlas_contracts import (  # noqa: E402
+    CALCULATIONS, ENGINE_OUTPUTS, SCOPE_FILE, engine_view, validate_relations,
+)
+from atlas_probes_balance import PROBES as BALANCE  # noqa: E402
+from atlas_probes_cosmos import PROBES as COSMOS, mu_unit_audit  # noqa: E402
+from atlas_probes_physical import PROBES as PHYSICAL  # noqa: E402
+from atlas_probes_release import PROBES as RELEASE  # noqa: E402
 import efc_bro_konvensjon as convention  # noqa: E402
 import efc_bro_synk as sync  # noqa: E402
 
@@ -114,6 +120,44 @@ def _smoke(module, engine, params):
     return {"status": "smoke_only"}
 
 
+PROBES = {**BALANCE, **COSMOS, **PHYSICAL, **RELEASE}
+
+
+def load_scopes():
+    scopes = json.loads((ROOT / SCOPE_FILE).read_text(encoding="utf-8"))
+    targets = {key for key, (path, _, _) in sync.BROER.items()
+               if Path(path).stem not in _STUBS | {"rotation", "efc_background"}}
+    modules = {Path(sync.BROER[key][0]).stem for key in targets}
+    if (scopes.keys() != targets or PROBES.keys() != modules
+            or ENGINE_OUTPUTS.keys() != modules or len(targets) != len(modules)):
+        raise ValueError("Local scopes, engine bridges and numerical probes differ")
+    return scopes
+
+
+def check_local(node, spec, engine, params):
+    """Run the node's reviewed implementation checks without creating an edge."""
+    view = engine_view(node, spec)
+    target = node["id"]
+    path, cls, _ = sync.BROER[target]
+    module = Path(path).stem
+    if (spec["module"] != module or spec["source"] != f"{path}#{cls}.compute"
+            or type(engine).__name__ != cls
+            or type(engine).__module__ != f"efc_inference.engine.{module}"):
+        raise ValueError(f"{target}: mismatched implementation")
+    rows = PROBES[module](engine, params)
+    if (not isinstance(rows, list) or [r["name"] for r in rows] != spec["cases"]
+            or not any(r["kind"] == "numeric" for r in rows)):
+        raise ValueError(f"{target}: incomplete numerical checks")
+    status = "blocked_units" if view["blocked"] else "implementation_checked"
+    result = {"status": status, "scope": view, "checks": rows}
+    if module == "mu_kz":
+        result["unit_audit"] = mu_unit_audit(engine, params)
+    elif module == "jordskjelv":
+        result["unit_audit"] = {"declared": "N m", "derived": "N",
+                                "missing": "slip length", "consistent": False}
+    return result
+
+
 def check_engines(bank):
     """Raise on drift. A returned blocked status keeps that engine unavailable."""
     validate_relations(bank["nodes"], bank["relations"])
@@ -126,6 +170,7 @@ def check_engines(bank):
     if modules != _COORDS.keys() | {"victron"}:
         raise ValueError("Bridge registry and synthetic inputs differ")
 
+    scopes = load_scopes()
     bridges, bound = {}, {}
     for target, (path, cls, fixture) in sorted(sync.BROER.items()):
         module = Path(path).stem
@@ -135,8 +180,16 @@ def check_engines(bank):
         if (live["id"] != target or nodes[target]["stipulasjoner"]["motor"] != module
                 or live["stipulasjoner"]["motor"] != module):
             raise ValueError(f"{target}: engine self-description and atlas disagree")
+        report = _smoke(module, engine, p)
+        if target in scopes:
+            if report["status"] != "smoke_only":
+                raise ValueError(f"{target}: unexpected capability before numerical checks")
+            if (live["measure"]["target"] != nodes[target]["measure"]["target"]
+                    or live["synlighet"] != nodes[target]["synlighet"]):
+                raise ValueError(f"{target}: inconsistent target or visibility")
+            report = check_local(nodes[target], scopes[target], engine, p)
         bridges[target] = {"module": module, "parameters_from": source,
-                           **_smoke(module, engine, p)}
+                           **report, "transfers_evidence": False}
         bound[target] = engine, p
 
     calculations = []
@@ -152,6 +205,8 @@ def check_engines(bank):
                              "observable": scope["observable"], "unit": scope["unit"],
                              "source": scope["source"], "transfers_evidence": False,
                              **results})
+    if any(r["status"] == "smoke_only" for r in bridges.values()):
+        raise ValueError("Missing scientific check for a runnable engine")
     return {"bridges": bridges, "calculations": calculations}
 
 
