@@ -514,6 +514,17 @@ def _norm(s: str) -> str:
     return " ".join(s.lower().replace("-", " ").replace("_", " ").split())
 
 
+def _strenger(verdi) -> list[str]:
+    """Every string value in a nested calculation, keys excluded."""
+    if isinstance(verdi, str):
+        return [verdi]
+    if isinstance(verdi, dict):
+        return [s for v in verdi.values() for s in _strenger(v)]
+    if isinstance(verdi, list):
+        return [s for v in verdi for s in _strenger(v)]
+    return []
+
+
 def _navnerom(repo: Path, ref: str, emne: str) -> list[dict]:
     """Find registered concepts without pretending they are atlas nodes.
 
@@ -624,10 +635,30 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
                if naal == _norm(edge["predicate"]) or
                naal == _norm(edge.get("calculation", {}).get("unresolved", {}).get("hypothesis", ""))
                for endpoint in (edge["subject"], edge["object"])}
+    # The calculation on a declared edge is text about BOTH endpoints: what is
+    # computed, in which regime, and what stays open. Measured 2026-12-25:
+    # `--emne "entropy feedback"` gave 0 hits although `efc.lag_d` carries
+    # «H2 energy-flow and entropy feedback» on its COMPUTED_BY edge — the
+    # exact-match lookup above only answers someone who already knows the
+    # whole string. A WHOLE-WORD hit in the calculation fields finds the
+    # endpoints; a substring does not, so «sol» still does not reach «solver».
+    # Only `calculation` is read, not the edge `note`. The calculation is the
+    # reviewed, contract-checked statement (atlas_contracts); a note is free
+    # commentary, and matching it would turn any aside into a route to both
+    # endpoints.
+    via_kant: dict[str, str] = {}
+    for edge in atlas["relasjoner"]:
+        # Field by field: a joined text would let a phrase match across the
+        # end of one field and the start of the next.
+        if any(ordmonster.search(_norm(t)) for t in _strenger(edge.get("calculation"))):
+            beskrivelse = f"{edge['subject']} {edge['predicate']} {edge['object']}"
+            for endpoint in (edge["subject"], edge["object"]):
+                via_kant.setdefault(endpoint, beskrivelse)
     treff = []
     for n in atlas["noder"]:
         tekst = _norm(json.dumps(n, ensure_ascii=False))
-        if n.get("id") not in related and naal not in tekst:
+        if (n.get("id") not in related and n.get("id") not in via_kant
+                and naal not in tekst):
             continue
         # Three levels, not two. «sol» hit `batteri.lading` as a WORD — because
         # the word exists in a text inside the node — but the node is not about
@@ -644,12 +675,15 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
             # «energi» even though the word only stands in the prose. Without
             # this, `efc.enerflyt_engine` ranked as loose prose.
             trefftype = "domene"
+        elif n.get("id") in via_kant:
+            trefftype = "kant"
         elif ordmonster.search(tekst):
             trefftype = "ord"
         else:
             trefftype = "delstreng"
         treff.append({
             "trefftype": trefftype,
+            **({"via": via_kant[n["id"]]} if trefftype == "kant" else {}),
             "id": n.get("id"),
             "synlighet": n.get("synlighet"),
             "perspektiv": n.get("perspektiv"),
@@ -699,7 +733,10 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
     # more than a loose word in a text. The namespace hit therefore stands
     # between them — not last, which was an inheritance from when it was only
     # a fallback.
-    _rang = {"relasjon": 0, "id": 0, "domene": 1, "navnerom": 2, "ord": 3, "delstreng": 4}
+    # A word in a declared calculation is narrower than the register and than
+    # loose prose: the edge was written about exactly these two nodes.
+    _rang = {"relasjon": 0, "id": 0, "domene": 1, "kant": 2, "navnerom": 3,
+             "ord": 4, "delstreng": 5}
     # Within the same rank: public before internal. The public ones are the
     # core of the published atlas; the internal ones are context.
     treff.sort(key=lambda x: (_rang[x["trefftype"]],
@@ -718,11 +755,15 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
     # or covers a bus domain. If there are no precise hits AND the answer does
     # not fit in the display, the search is broad — no matter how large the
     # atlas grows.
+    # An edge hit is NOT precise. Review 2026-12-25: a calculation block holds
+    # ordinary prose and formula symbols («the», «and», «x», «1»), so counting
+    # it as precise silenced the too-broad warning for every function word.
+    # It ranks above loose prose; it does not vouch for the question.
     presise = [t for t in treff if t["trefftype"] in ("id", "domene", "relasjon")]
     for_bredt = not presise and len(treff) > _VIS_MAKS
     raad = None
     if for_bredt:
-        raad = (f"no precise hits — all {len(treff)} are loose prose. "
+        raad = (f"no precise hits — all {len(treff)} are loose prose or edge text. "
                 f"Use a more precise subject, or see the strongest below")
     return {
         "emne": emne,
@@ -2487,6 +2528,8 @@ if __name__ == "__main__":
                   f"{t['perspektiv'] or '':<10} {' · '.join(merker)}{tt}")
             if t["trefftype"] == "navnerom":
                 print(f"    reason: {t['grunn']}")
+            if t["trefftype"] == "kant":
+                print(f"    via: {t['via']}")
         if not a.alle and s["antall"] > _VIS_MAKS:
             print(f"  ... and {s['antall'] - _VIS_MAKS} more — use --alle for the whole list")
     else:
