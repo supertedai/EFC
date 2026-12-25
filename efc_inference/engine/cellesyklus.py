@@ -37,11 +37,14 @@ class CellCycleEngine(EFCEngine):
             total = g1 + s + g2 + m
             ok = (t >= 0) & (t <= total)
             out[ok] = 4.0
-            if params_dict["g1_checkpoint_passed"]:
-                out[ok & (t < g1)] = 0.0
-                out[ok & (t >= g1) & (t < g1 + s)] = 1.0
-            if params_dict["g2_checkpoint_passed"]:
-                out[ok & (t >= g1 + s) & (t < g1 + s + g2)] = 2.0
+            # A later true flag cannot override a stop earlier in this cycle.
+            if not params_dict["g1_checkpoint_passed"]:
+                return out
+            out[ok & (t < g1)] = 0.0
+            out[ok & (t >= g1) & (t < g1 + s)] = 1.0
+            if not params_dict["g2_checkpoint_passed"]:
+                return out
+            out[ok & (t >= g1 + s) & (t < g1 + s + g2)] = 2.0
             if params_dict["spindle_checkpoint_passed"]:
                 out[ok & (t >= g1 + s + g2)] = 3.0
             return out

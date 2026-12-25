@@ -44,12 +44,16 @@ class EFCLensing(EFCEngine):
         # Rationalize the difference of reciprocal distances before dividing
         # by cut - core. This retains the tail and the close-radius limit.
         gravity = 4.3009e-6  # kpc (km/s)^2 / Msun
-        inner = np.hypot(radius, core)
-        outer = np.hypot(radius, cut)
-        with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
-            radial = (cut / outer) * ((cut + core) / (outer + inner)) / inner
+        if dispersion == 0:
+            return np.zeros_like(radius)
+        with np.errstate(over="ignore", invalid="ignore", divide="ignore", under="ignore"):
+            inner = np.hypot(radius, core)
+            outer = np.hypot(radius, cut)
+            # Divide each sum by the outer length before addition. A
+            # finite pair of lengths may otherwise sum to +inf.
+            radial = (cut / outer) * ((cut / outer + core / outer) / (1 + inner / outer)) / inner
             kappa = radial * dispersion * dispersion / (2 * gravity * critical)
-        if not np.isfinite(kappa).all():
+        if not np.isfinite(kappa).all() or np.any(kappa == 0):
             raise ValueError("Convergence outside numerical range")
         return kappa
 

@@ -28,20 +28,38 @@ def verify_checkout(expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--expect", required=True, help="Reviewed full commit ID")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--emne", help="Find a topic without calculating anything")
+    mode.add_argument("--node", help="Inspect one node and its checked capability")
+    parser.add_argument("--values", nargs="+", help="Coordinates for a declared calculation")
+    parser.add_argument("--input-unit", help="K for temperature or 1 for redshift")
+    parser.add_argument("--preview-water", action="store_true",
+                        help="Exercise the undeclared water candidate in isolation")
     args = parser.parse_args()
+    if (args.preview_water or args.values is not None or args.input_unit is not None) and not args.node:
+        parser.error("a calculation requires --node")
     revision = verify_checkout(args.expect)
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(ROOT / "scripts/maintenance"))
-    import efc_atlas_check_engines as engines
+    sys.path.insert(0, str(ROOT))
+    if args.emne is not None:
+        from scripts import atlas_lesing
+        aliases = {"tilbakekobling": "feedback", "entropitilbakekobling": "entropy feedback"}
+        term = aliases.get(args.emne.strip().casefold(), args.emne)
+        lookup = atlas_lesing.finn(ROOT, term, ref=revision)
+        verify_checkout(revision)
+        print(json.dumps(dict(query=args.emne, search=lookup, execution="not_run",
+                              transfers_evidence=False, revision=revision), ensure_ascii=False))
+        return
+
+    from scripts.maintenance import efc_atlas_check_engines as engines, efc_atlas_routes as routes
 
     bank = engines.convention.les_atlas(ROOT)
     sync = engines.sync.avvik(engines.sync.ATLAS.read_text(encoding="utf-8"))
     if sync:
         raise ValueError(f"Atlas and runtime differ at {sorted(sync)}")
-    report = engines.check_engines(bank)
-    if any(r["transfers_evidence"] is not False
-           for r in (*report["bridges"].values(), *report["calculations"])):
-        raise ValueError("Engine checks must never transfer evidence")
+    report = (routes.inspect_node(bank, args.node, args.values, args.input_unit, preview_water=args.preview_water)
+              if args.node is not None else routes.inventory(bank))
     verify_checkout(revision)
     print(json.dumps({"revision": revision, "nodes": len(bank["nodes"]),
                       "relations": len(bank["relations"]), **report},

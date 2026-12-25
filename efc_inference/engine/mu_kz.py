@@ -230,6 +230,10 @@ class MuKZEngine(EFCEngine):
         coupling = _scalar(1.0 + alpha * phi, "F")
         if coupling <= 0:
             raise ValueError("Expected F > 0")
+        # Preserve the input floats when the rounded product nearly
+        # cancels 1. Keep the same rejection at an unresolved zero.
+        if coupling < 0.5:
+            coupling = float(1 + Fraction(alpha) * Fraction(phi))
         return _scalar(1.0 / coupling, "mu")
 
     def mu_at(self, params: dict, a: float, k: float) -> float:
