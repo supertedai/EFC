@@ -1392,6 +1392,16 @@
       "inDocuments": 1
     },
     {
+      "@id": "efc:assumptions",
+      "@type": "rdf:Property",
+      "label": "assumptions",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 1,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:avbildning",
       "@type": "rdf:Property",
       "label": "avbildning",
@@ -1492,6 +1502,16 @@
       "inDocuments": 1
     },
     {
+      "@id": "efc:calculation",
+      "@type": "rdf:Property",
+      "label": "calculation",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 1,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:category",
       "@type": "rdf:Property",
       "label": "category",
@@ -1505,6 +1525,16 @@
       "@id": "efc:causalStructure",
       "@type": "rdf:Property",
       "label": "causalStructure",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 1,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
+      "@id": "efc:check",
+      "@type": "rdf:Property",
+      "label": "check",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
       "usedAsProperty": 1,
@@ -1718,6 +1748,16 @@
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
       "usedAsProperty": 20,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
+      "@id": "efc:derivative",
+      "@type": "rdf:Property",
+      "label": "derivative",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 1,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -2142,6 +2182,16 @@
       "inDocuments": 1
     },
     {
+      "@id": "efc:hypothesis",
+      "@type": "rdf:Property",
+      "label": "hypothesis",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 1,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:id",
       "@type": "rdf:Property",
       "label": "id",
@@ -2175,6 +2225,16 @@
       "@id": "efc:influences",
       "@type": "rdf:Property",
       "label": "influences",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 1,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
+      "@id": "efc:input",
+      "@type": "rdf:Property",
+      "label": "input",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
       "usedAsProperty": 1,
@@ -2358,6 +2418,16 @@
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
       "usedAsProperty": 127,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
+      "@id": "efc:limits",
+      "@type": "rdf:Property",
+      "label": "limits",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 1,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -2637,7 +2707,7 @@
       "label": "object",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 93,
+      "usedAsProperty": 94,
       "usedAsValue": 0,
       "inDocuments": 2
     },
@@ -2657,7 +2727,7 @@
       "label": "observable",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 6,
+      "usedAsProperty": 7,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -2752,6 +2822,16 @@
       "inDocuments": 1
     },
     {
+      "@id": "efc:output",
+      "@type": "rdf:Property",
+      "label": "output",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 1,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:overlap",
       "@type": "rdf:Property",
       "label": "overlap",
@@ -2787,9 +2867,9 @@
       "label": "parameters",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 2,
+      "usedAsProperty": 3,
       "usedAsValue": 0,
-      "inDocuments": 2
+      "inDocuments": 3
     },
     {
       "@id": "efc:pattern",
@@ -2877,7 +2957,7 @@
       "label": "predicate",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 93,
+      "usedAsProperty": 94,
       "usedAsValue": 0,
       "inDocuments": 2
     },
@@ -2972,6 +3052,16 @@
       "inDocuments": 1
     },
     {
+      "@id": "efc:reason",
+      "@type": "rdf:Property",
+      "label": "reason",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 1,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:ref",
       "@type": "rdf:Property",
       "label": "ref",
@@ -2997,7 +3087,7 @@
       "label": "regime",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 165,
+      "usedAsProperty": 166,
       "usedAsValue": 0,
       "inDocuments": 3
     },
@@ -3252,6 +3342,16 @@
       "inDocuments": 1
     },
     {
+      "@id": "efc:sensitivity",
+      "@type": "rdf:Property",
+      "label": "sensitivity",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 1,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:settlement",
       "@type": "rdf:Property",
       "label": "settlement",
@@ -3297,7 +3397,7 @@
       "label": "source",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 134,
+      "usedAsProperty": 136,
       "usedAsValue": 0,
       "inDocuments": 2
     },
@@ -3307,7 +3407,7 @@
       "label": "status",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 195,
+      "usedAsProperty": 196,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -3357,7 +3457,7 @@
       "label": "subject",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 93,
+      "usedAsProperty": 94,
       "usedAsValue": 0,
       "inDocuments": 2
     },
@@ -3502,6 +3602,16 @@
       "inDocuments": 16
     },
     {
+      "@id": "efc:transfers_evidence",
+      "@type": "rdf:Property",
+      "label": "transfers_evidence",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 1,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:type",
       "@type": "rdf:Property",
       "label": "type",
@@ -3517,14 +3627,24 @@
       "label": "unit",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 16,
+      "usedAsProperty": 18,
       "usedAsValue": 0,
-      "inDocuments": 1
+      "inDocuments": 2
     },
     {
       "@id": "efc:units",
       "@type": "rdf:Property",
       "label": "units",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 1,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
+      "@id": "efc:unresolved",
+      "@type": "rdf:Property",
+      "label": "unresolved",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
       "usedAsProperty": 1,
