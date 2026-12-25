@@ -66,9 +66,9 @@ class EnerFlytEngine(EFCEngine):
     def vurder(self, params: dict) -> dict:
         """Returns the flow assessment for the given parameters.
 
-        A buffer below the threshold with negative drift gives
-        buffer_etter = NaN (not silent clamping — the pattern from
-        OekonomiEngine).
+        A zero initial store with negative drift gives NaN. Otherwise
+        the one-step balance is linear. A negative result describes an
+        unmet deficit. The threshold only classifies the result.
         """
         p = float(params["produksjon"])
         c = float(params["forbruk"])

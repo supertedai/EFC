@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import pathlib
 import re
+import sys
 
 ROT = pathlib.Path(__file__).resolve().parents[2]
 ATLAS_DIR = ROT / "docs" / "efc-atlas" / "atlas"
@@ -281,9 +282,7 @@ GRUPPER = [
 
 #: The three bridge chains as data flow. The hops name the nodes by their CODE — that
 #: is why the code must be unambiguous: «EF» means `efc.enerflyt_engine`, and
-#: only that. (That the renderer in atlas/template.html today looks the hops up in the
-#: `id` namespace and therefore does not draw them is a separate bug with its own
-#: root cause — it does not belong in this table.)
+#: only that. A packet illustrates navigation. No payload records an observation.
 FLOWS = [
     {"id": "hav", "name": "Ocean state",
      "hops": [["HA", "KL", "temperature proxy",
@@ -715,6 +714,7 @@ def _node_rad(node: dict, i: int) -> dict:
         "w": 2, "d": 2, "h": 34,
         "kind": "tall" if node.get("phase") == "motor" else "box",
         "ghost": gr == "ghost",
+        "evidence": ep.get("evidensstatus"),
         "one": (f"{substans} · perspective: {perspektiv}" if substans
                 else f"perspective: {perspektiv}"),
         # `what` is two labelled parts — the instrument AND the proxy chain — not one
@@ -812,6 +812,17 @@ def hoved() -> int:
     atlas = json.load(open(JSONLD, encoding="utf-8"))
     alle = atlas["nodes"]
 
+    # Reject unregistered calculations before projecting public rows or writing files.
+    scripts = str(ROT / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    from atlas_contracts import SCOPE_FILE, engine_caution, engine_view, validate_relations
+    try:
+        validate_relations(alle, atlas.get("relations", []))
+    except ValueError as exc:
+        print(f"ERROR: {exc}")
+        return 1
+
     # Code preflight. It stands BEFORE anything is written, and it FAILS — it
     # does not guess. The order is the point: an atlas built with a
     # code that points at twenty nodes is worse than an atlas that is not
@@ -864,15 +875,21 @@ def hoved() -> int:
     relasjoner = [r for r in atlas.get("relations", [])
                   if r.get("subject") in offentlige_id
                   and r.get("object") in offentlige_id]
+    # Project only public endpoints and the scoped calculation, never free
+    # notes from the full bank. FLOWS are illustrative and stay separate.
+    public_edges = [{k: r[k] for k in ("subject", "predicate", "object", "calculation")
+                     if k in r} for r in relasjoner]
     motorer = sum(1 for n in noder if "_engine" in str(n.get("id", "")))
 
     rader = [_node_rad(n, i) for i, n in enumerate(noder)]
-    # Ghost nodes: those without PLASSERING and with epistemics «ingen»
+    scopes = json.loads((ROT / SCOPE_FILE).read_text(encoding="utf-8"))
+    public = {n["id"]: n for n in noder}
     for r in rader:
-        nid = r["name"]
-        if nid not in PLASSERING:
-            r["group"] = "ghost"
-            r["ghost"] = True
+        if r["name"] in scopes:
+            r["engineCheck"] = engine_view(public[r["name"]], scopes[r["name"]])
+        warning = engine_caution(r["name"])
+        if warning:
+            r["engineCaution"] = warning
 
     # Chapters: 1-8 + the whole system (9)
     kap = {i: [] for i in range(1, 9)}
@@ -919,8 +936,10 @@ def hoved() -> int:
         "story": "<p>Free exploration. Hover, click to pin, go inside.</p>"
                  f"<p>{uten_evidens} nodes carry no evidence yet — that is what "
                  f"<i>epistemic: … / ingen / …</i> in “How it's built” says. "
-                 f"Open questions are not generated: they come from the bank, "
-                 f"and none is registered.</p>",
+                 "The Open questions tab separates node questions from "
+                 "unresolved calculations. Follow links to navigate. "
+                 "Only COMPUTED_BY names a scoped physical calculation. "
+                 "Evidence belongs to each node.</p>",
         "flow": None,
     })
 
@@ -984,6 +1003,8 @@ export const DECISIONS = [
 export const GROUPS = {json.dumps(GRUPPER, indent=2)};
 
 export const NODES = {json.dumps(rader, indent=2)};
+
+export const RELATIONS = {json.dumps(public_edges, indent=2)};
 
 export const FLOWS = {json.dumps(flows, indent=2)};
 

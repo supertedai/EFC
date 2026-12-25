@@ -95,11 +95,18 @@ class KlimaEngine(EFCEngine):
         from «snowball» it returns only when the albedo crosses
         alpha_retur (< alpha_fall — the snowball Earth's reflectance
         stabilizes it, idealized hysteresis width)."""
-        alpha_fall = self._alpha_ved_frysepunkt(params)
-        alpha_retur = params.get("alpha_retur", 0.35)
+        if not 0 <= params["albedo"] <= 1:
+            return False
         if tilstand == "snøball":
-            return bool(params["albedo"] < alpha_retur)
-        return bool(params["albedo"] <= alpha_fall)
+            return bool(params["albedo"] < params.get("alpha_retur", 0.35))
+        return bool(np.isfinite(self._warm_temperature(params)))
+
+    def _warm_temperature(self, params):
+        """Use the same strict temperature boundary for the flag and the output."""
+        if not 0 <= params["albedo"] <= 1:
+            return np.nan
+        t_eq = self.likevektstemperatur(params)
+        return t_eq if t_eq > 273.15 else np.nan
 
     def _alpha_ved_frysepunkt(self, params: dict) -> float:
         """The albedo where T_eq crosses 273.15 K:
@@ -115,14 +122,12 @@ class KlimaEngine(EFCEngine):
     def compute(self, params_dict: dict,
                 coordinates: np.ndarray) -> np.ndarray:
         """Given albedo values, return T_eq (K) of the RADIATIVE
-        equilibrium — NaN where the equilibrium lies below the freezing
-        point (no WARM equilibrium exists there)."""
+        equilibrium. A warm state requires physical albedo and T > 273.15 K."""
         alb = np.asarray(coordinates, dtype=float)
         out = []
         for a in alb:
             p = {**params_dict, "albedo": float(a)}
-            t_eq = self.likevektstemperatur(p)
-            out.append(t_eq if t_eq > 273.15 else np.nan)
+            out.append(self._warm_temperature(p))
         return np.array(out)
 
     # ------------------------------------------------------------------

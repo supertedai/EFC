@@ -68,6 +68,11 @@ import re
 import subprocess
 from pathlib import Path
 
+if __package__:
+    from .atlas_contracts import engine_caution, validate_relations
+else:
+    from atlas_contracts import engine_caution, validate_relations
+
 STANDARD_REF = "origin/main"
 
 # How many hits the CLI shows before it says «... and N more». An answer of
@@ -102,8 +107,8 @@ def les_atlas(repo: str | Path, ref: str = STANDARD_REF, *,
     repo = Path(repo)
     if hent:
         _git(repo, "fetch", "-q", "origin")
-    commit = _git(repo, "rev-parse", ref).strip()
-    raa = _git(repo, "show", f"{ref}:{sti}")
+    commit = _git(repo, "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").strip()
+    raa = _git(repo, "show", f"{commit}:{sti}")
     try:
         data = json.loads(raa)
     except json.JSONDecodeError as e:
@@ -113,6 +118,11 @@ def les_atlas(repo: str | Path, ref: str = STANDARD_REF, *,
         raise AtlasLesingFeil(
             f"{ref}:{sti} in {repo} lacks 'nodes' — "
             f"keys: {sorted(data)[:8] if isinstance(data, dict) else type(data).__name__}")
+    relasjoner = data.get("relations", [])
+    try:
+        validate_relations(data["nodes"], relasjoner)
+    except ValueError as exc:
+        raise AtlasLesingFeil(f"{commit}:{sti} {exc}") from exc
     # Note: the schema is NOT read here. This function reads the atlas, and an
     # atlas also exists without a schema (synthetic repos in tests, partial
     # extractions). The requirements are read where they are used — see
@@ -123,6 +133,7 @@ def les_atlas(repo: str | Path, ref: str = STANDARD_REF, *,
         "commit": commit,
         "sti": sti,
         "noder": data["nodes"],
+        "relasjoner": relasjoner,
         "repo": str(repo),
     }
 
@@ -143,7 +154,7 @@ def skjema_krav(atlas: dict) -> list[str]:
     if atlas.get("skjema_krav"):
         return list(atlas["skjema_krav"])
     if atlas.get("repo") and atlas.get("ref"):
-        return _skjema_krav(Path(atlas["repo"]), atlas["ref"])
+        return _skjema_krav(Path(atlas["repo"]), atlas.get("commit") or atlas["ref"])
     raise AtlasLesingFeil(
         "the atlas has no source for the requirements: neither 'skjema_krav', "
         "'repo' nor 'ref' exists — then the requirements cannot be read")
@@ -574,7 +585,7 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
     naal = _norm(emne)
     if not naal:
         raise AtlasLesingFeil("empty subject after normalisation")
-    dekning = _dekning(Path(repo), ref, hent)
+    dekning = _dekning(Path(repo), atlas["commit"], False)
     spoersmaalsakse = _loes_spoersmaalsakse(atlas, emne)
     if spoersmaalsakse:
         treff = []
@@ -607,10 +618,16 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
     _ORDTEGN = "a-z0-9æøå"
     ordmonster = re.compile(
         rf"(?<![{_ORDTEGN}])" + re.escape(naal) + rf"(?![{_ORDTEGN}])")
+    # Exact relation and open hypothesis lookups must not resolve to a
+    # passing mention in another node's prose.
+    related = {endpoint for edge in atlas["relasjoner"]
+               if naal == _norm(edge["predicate"]) or
+               naal == _norm(edge.get("calculation", {}).get("unresolved", {}).get("hypothesis", ""))
+               for endpoint in (edge["subject"], edge["object"])}
     treff = []
     for n in atlas["noder"]:
         tekst = _norm(json.dumps(n, ensure_ascii=False))
-        if naal not in tekst:
+        if n.get("id") not in related and naal not in tekst:
             continue
         # Three levels, not two. «sol» hit `batteri.lading` as a WORD — because
         # the word exists in a text inside the node — but the node is not about
@@ -618,7 +635,9 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
         # distinction the reader has to guess which hits are real.
         id_tekst = str(n.get("id", "")).lower()
         buss = str(n.get("buss_domene") or "").lower()
-        if ordmonster.search(id_tekst):
+        if n.get("id") in related:
+            trefftype = "relasjon"
+        elif ordmonster.search(id_tekst):
             trefftype = "id"
         elif buss and (naal == buss or naal in buss.split(".")):
             # A node that COVERS the domain `verden.energi` is relevant for
@@ -652,7 +671,7 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
     # from «registered concept: efc:EFC» to «word in obs.bao». The register is
     # the atlas's answer to «do I own this concept?», and that answer must not
     # depend on which nodes happen to cite a file.
-    registrert = _navnerom(Path(repo), ref, emne)
+    registrert = _navnerom(Path(repo), atlas["commit"], emne)
     if registrert:
         treff.extend({
             "trefftype": "navnerom",
@@ -680,7 +699,7 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
     # more than a loose word in a text. The namespace hit therefore stands
     # between them — not last, which was an inheritance from when it was only
     # a fallback.
-    _rang = {"id": 0, "domene": 1, "navnerom": 2, "ord": 3, "delstreng": 4}
+    _rang = {"relasjon": 0, "id": 0, "domene": 1, "navnerom": 2, "ord": 3, "delstreng": 4}
     # Within the same rank: public before internal. The public ones are the
     # core of the published atlas; the internal ones are context.
     treff.sort(key=lambda x: (_rang[x["trefftype"]],
@@ -699,7 +718,7 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
     # or covers a bus domain. If there are no precise hits AND the answer does
     # not fit in the display, the search is broad — no matter how large the
     # atlas grows.
-    presise = [t for t in treff if t["trefftype"] in ("id", "domene")]
+    presise = [t for t in treff if t["trefftype"] in ("id", "domene", "relasjon")]
     for_bredt = not presise and len(treff) > _VIS_MAKS
     raad = None
     if for_bredt:
@@ -1043,7 +1062,58 @@ def _mekanisme(noder: list[dict]) -> dict[str, dict]:
     return {x["id"]: x for x in noder}
 
 
-def _koblinger(n: dict, atlas: dict) -> dict[str, list[str]]:
+def relasjoner(atlas: dict, node_id: str | None = None) -> list[dict]:
+    """Stored edges only, each in its original direction. No inferred support."""
+    edges = atlas.get("relasjoner", [])
+    if node_id is None:
+        return edges
+    if node_id not in _mekanisme(atlas["noder"]):
+        raise KeyError(f"unknown atlas node: {node_id}")
+    return [r for r in edges if node_id in (r["subject"], r["object"])]
+
+
+def _relasjonstekst(edges: list[dict]) -> list[str]:
+    lines = []
+    for r in edges:
+        arrow = "<->" if r["predicate"] == "ANALOGOUS_TO" else "->"
+        lines.append(f"  {r['subject']} [{r['predicate']}] {arrow} {r['object']}")
+        if r.get("note"):
+            lines.append(f"    {r['note']}")
+        if r["predicate"] == "COMPUTED_BY":
+            c = r["calculation"]
+            lines.extend([f"    {c['observable']} [{c['unit']}] via {c['source']}",
+                          f"    {c['regime']}", f"    {c['limits']}",
+                          f"    Implementation check: {c['check']}"])
+            if s := c.get("sensitivity"):
+                lines.append(f"    {s['input']} -> {s['output']}: "
+                             f"{s['derivative']} ({s['unit']}). {s['assumptions']}")
+            if u := c.get("unresolved"):
+                lines.append(f"    {u['hypothesis']} — {', '.join(u['parameters'])} "
+                             f"{u['status']}. {u['reason']}")
+    return lines
+
+
+def evidens(atlas: dict, node_id: str) -> dict:
+    """Report a node's own recorded status and settlement, never a neighbour's.
+
+    A declared proxy or a passed calculation is not an empirical verdict.
+    Keep a negative outcome negative. Invalid runtime results stay unset.
+    """
+    n = _mekanisme(atlas["noder"])[node_id]
+    status = _oppgjoer_status(n)
+    verdict = None
+    if status == "settled":
+        record = n.get("settlement_result") or n["settlement"]
+        verdict = record["outcome"].strip().lower()
+    return {"node": node_id, "source": atlas.get("sti"), "commit": atlas.get("commit"),
+            "evidensstatus": (n.get("epistemikk") or {}).get("evidensstatus"),
+            "settlement_status": status, "outcome": verdict, "inherited": False}
+
+
+GRAPH_LAYERS = ("navigation", "declared", "physics")
+
+
+def _koblinger(n: dict, atlas: dict, *, layer: str = "navigation") -> dict[str, list[str]]:
     """Which nodes hang together with this one, and HOW.
 
     The coupling type is the point: «same domain» is weaker than «is parent».
@@ -1051,6 +1121,26 @@ def _koblinger(n: dict, atlas: dict) -> dict[str, list[str]]:
     noder = atlas.get("noder") or []
     idx = _mekanisme(noder)
     ut: dict[str, list[str]] = {}
+
+    if layer not in GRAPH_LAYERS:
+        raise ValueError("Evidence belongs to a node. Choose navigation, declared or physics.")
+    if layer == "physics":
+        # An in-memory caller may have changed the data after loading it.
+        validate_relations(noder, atlas.get("relasjoner", []))
+
+    # Prefer a declared predicate to a shared attribute on equally short paths.
+    # Incoming directed edges are listed separately by helhet(). Only analogy
+    # is symmetric, and even then the bank contains just one row per pair.
+    for r in atlas.get("relasjoner", []):
+        if layer == "physics" and r["predicate"] != "COMPUTED_BY":
+            continue
+        if r["subject"] == n["id"]:
+            ut.setdefault(r["predicate"], []).append(r["object"])
+        elif r["object"] == n["id"] and r["predicate"] == "ANALOGOUS_TO":
+            ut.setdefault(r["predicate"], []).append(r["subject"])
+
+    if layer != "navigation":
+        return ut
 
     forelder = (n.get("nivaa") or {}).get("forelder")
     if forelder and forelder in idx:
@@ -1091,51 +1181,37 @@ def _koblinger(n: dict, atlas: dict) -> dict[str, list[str]]:
     return ut
 
 
-def naboer(atlas: dict, node_id: str) -> dict[str, list[str]]:
+def naboer(atlas: dict, node_id: str, *, layer: str = "navigation") -> dict[str, list[str]]:
     """1-HOP: what hangs together with this, and how. `KeyError` if unknown."""
     for n in atlas.get("noder") or []:
         if n["id"] == node_id:
-            return _koblinger(n, atlas)
+            return _koblinger(n, atlas, layer=layer)
     raise KeyError(f"the node `{node_id}` does not exist in the atlas")
 
 
-def hop(atlas: dict, node_id: str, d: int = 1) -> list[str]:
-    """All nodes within `d` hops — the start node itself not included."""
-    naboer(atlas, node_id)  # validates that the node exists
-    sett = {node_id}
-    front = {node_id}
-    for _ in range(max(0, d)):
-        ny: set[str] = set()
-        for x in front:
-            try:
-                kob = naboer(atlas, x)
-            except KeyError:
-                continue
-            for ider in kob.values():
-                ny.update(ider)
-        ny -= sett
-        sett |= ny
-        front = ny
-    sett.discard(node_id)
-    return sorted(sett)
+def hop(atlas: dict, node_id: str, d: int = 1, *, layer: str = "navigation") -> list[str]:
+    """All nodes within d hops, excluding the start node."""
+    return sorted(hop_stier(atlas, node_id, d, layer=layer))
 
 
-def hop_stier(atlas: dict, node_id: str,
-              d: int = 2) -> dict[str, tuple[list[str], list[str]]]:
-    """The PATHS, not just the set: WHY they hang together.
-
-    Returns `{node: (the path, the coupling types along the path)}`.
-    """
+def hop_stier(atlas: dict, node_id: str, d: int = 2, *,
+              layer: str = "navigation") -> dict[str, tuple[list[str], list[str]]]:
+    """Shortest paths. A physics path identifies the direct calculation only."""
+    if d < 0:
+        raise ValueError("hop count must be nonnegative")
+    if layer not in GRAPH_LAYERS:
+        raise ValueError("No evidence traversal. Select a graph layer.")
+    if node_id not in _mekanisme(atlas.get("noder", [])):
+        raise KeyError(f"unknown atlas node: {node_id}")
+    if layer == "physics":
+        d = min(d, 1)  # A computation contract is never transitive.
     ut: dict[str, tuple[list[str], list[str]]] = {}
     sett = {node_id}
     front: list[tuple[str, list[str], list[str]]] = [(node_id, [node_id], [])]
     for _ in range(max(0, d)):
         ny: list[tuple[str, list[str], list[str]]] = []
         for x, sti, typer in front:
-            try:
-                kob = naboer(atlas, x)
-            except KeyError:
-                continue
+            kob = naboer(atlas, x, layer=layer)
             for type_, ider in kob.items():
                 for i in ider:
                     if i in sett:
@@ -1202,7 +1278,7 @@ HUSETS_KRAV = ("buss_domene", "ville_falsifisere", "falsifiserbarhet",
 LESERE = ("atlas_lesing", "atlas_inngang", "atlas_navigasjon", "atlas_volum",
           "efc_atlas_generator")
 
-#: Measured 2026-09-19 by MUTATION, not by counting: the field was emptied on
+#: Rechecked 2026-12-25 by MUTATION, not by counting: the field was emptied on
 #: every node that carries it inside a throwaway repo, and each of the five
 #: readers was asked again. The tuple is the readers whose answer CHANGED.
 #:
@@ -1211,9 +1287,9 @@ LESERE = ("atlas_lesing", "atlas_inngang", "atlas_navigasjon", "atlas_volum",
 #: assumed. A field NOT in this table has no measurement behind it at all;
 #: `plasser` reports that instead of guessing, and `umaalte_krav()` names them.
 #:
-#: Measured on 403a9c64 (origin/main), 22 of 22 requirements:
+#: Re-measured with declared engine lookup, 22 of 22 requirements:
 #:
-#:     atlas_lesing 22 · atlas_inngang 7 · atlas_navigasjon 6
+#:     atlas_lesing 22 · atlas_inngang 8 · atlas_navigasjon 6
 #:     efc_atlas_generator 6 · atlas_volum 0
 #:
 #: **No requirement is read by nobody, so this table shrinks nothing.** The
@@ -1239,7 +1315,7 @@ FELT_LESERE: dict[str, tuple[str, ...]] = {
     "fractal": ("atlas_lesing",),
     "coupling": ("atlas_lesing",),
     "perspektiv": ("atlas_lesing", "efc_atlas_generator"),
-    "stipulasjoner": ("atlas_lesing",),
+    "stipulasjoner": ("atlas_lesing", "atlas_inngang"),
     "epistemikk": ("atlas_lesing", "atlas_inngang", "efc_atlas_generator"),
     "maale_paradigme": ("atlas_lesing", "atlas_inngang",
                         "efc_atlas_generator"),
@@ -1628,6 +1704,13 @@ def helhet(atlas: dict, node_id: str) -> dict:
         "maale_paradigme": n.get("maale_paradigme") or {},
         "nivaa": n.get("nivaa") or {},
         "koblinger": {"ut": ut, "inn": inn},
+        "relasjoner": relasjoner(atlas, node_id),
+        "layers": {
+            "navigation": ut,
+            "physics": naboer(atlas, node_id, layer="physics"),
+            "evidence": evidens(atlas, node_id),
+        },
+        "engine_caution": engine_caution(node_id),
         "kryssdomene": kryss,
         "ett_hopp": len(ut_ider),
         "to_hopp": len(hop(atlas, node_id, 2)),
@@ -1649,6 +1732,8 @@ def helhet_tekst(atlas: dict, node_id: str) -> str:
         L.append(f"  validity    : {v[:150]}")
     L.append(f"  domain      : {h['domene'] or '(none)'}")
     L.append(f"  engine      : {h.get('motor') or '(none — not an engine node)'}")
+    if h["engine_caution"]:
+        L.append(f"  {h['engine_caution']}")
     L.append(f"  epicentre   : {h['episenter'] or '(none)'}")
     L.append("")
     L.append("  THE MEASUREMENT")
@@ -1673,6 +1758,14 @@ def helhet_tekst(atlas: dict, node_id: str) -> str:
         if f:
             L.append(f"    - {str(f)[:120]}")
     L.append("")
+    L.append("  DECLARED RELATIONS (no evidence transfer)")
+    L.extend(_relasjonstekst(h["relasjoner"]) or ["    none"])
+    evidence = h["layers"]["evidence"]
+    L.append(f"  NODE EVIDENCE ONLY   {evidence['evidensstatus']} · "
+             f"verdict {evidence['outcome'] or 'none'}")
+    L.append("  PHYSICS   direct calculation only · " +
+             (", ".join(h["layers"]["physics"].get("COMPUTED_BY", [])) or "none"))
+    L.append("  NAVIGATION   includes inferred neighbours")
     L.append(f"  COUPLINGS   1-hop {h['ett_hopp']} · 2-hop {h['to_hopp']} · "
              f"3-hop {h['tre_hopp']}")
     for t, ider in h["koblinger"]["ut"].items():
@@ -1683,7 +1776,7 @@ def helhet_tekst(atlas: dict, node_id: str) -> str:
     if h["kryssdomene"]:
         L.append(f"  CROSS-DOMAIN {', '.join(h['kryssdomene'][:5])}")
     if h.get("falsifiserbarhet"):
-        L.append(f"  FALSIFIER   {h['falsifiserbarhet'][:130]}")
+        L.append(f"  FALSIFIER   {h['falsifiserbarhet']}")
     return "\n".join(L)
 
 
@@ -2087,6 +2180,8 @@ if __name__ == "__main__":
     p.add_argument("--hent", action="store_true", help="fetch origin first")
     p.add_argument("--alle", action="store_true", help="show all hits, not just the strongest")
     p.add_argument("--node", help="rotate around ONE node — show all fields")
+    p.add_argument("--relasjoner", action="store_true",
+                   help="emit declared relations as JSON, optionally incident to --node")
     p.add_argument("--perspektiv", help="rotate: filter on perspektiv (paradigm/consensus/academia)")
     p.add_argument("--fase", help="rotate: filter on phase (instrument/regime_engine/...)")
     p.add_argument("--domene", help="rotate: filter on buss_domene")
@@ -2104,15 +2199,55 @@ if __name__ == "__main__":
     p.add_argument("--bekreft", help="closed loop: did this fragment come IN to the atlas?")
     p.add_argument("--inntak-status", action="store_true",
                    help="closed loop for the WHOLE intake queue")
-    p.add_argument("--hop", help="N hops from a node:  or ")
+    p.add_argument("--hop", help="NODE[:DEPTH], default depth 1")
+    p.add_argument("--layer", "--lag", choices=(*GRAPH_LAYERS, "evidence"),
+                   help="with --node or --hop, emit a single layer as JSON")
     p.add_argument("--fragment", help="rotate around ONE fragment: node + all couplings")
     p.add_argument("--oversikt", action="store_true",
                    help="THE WHOLE atlas at once: what is what, where, how many")
     a = p.parse_args()
 
+    if a.layer:
+        if bool(a.node) == bool(a.hop) or any(
+                value for key, value in vars(a).items()
+                if key not in {"node", "hop", "layer", "repo", "ref", "hent", "kilde"}):
+            p.error("--layer requires exactly one of --node and --hop")
+        if a.layer == "evidence" and a.hop:
+            p.error("Evidence is local. Use --node.")
+        try:
+            atlas = les_atlas(a.repo, ref=a.ref, hent=a.hent)
+            node, _, depth = a.hop.partition(":") if a.hop else (a.node, "", "")
+            payload = {"commit": atlas["commit"], "source": atlas["sti"], "node": node,
+                       "layer": a.layer, "transfers_evidence": False}
+            if a.layer == "evidence":
+                payload["evidence"] = evidens(atlas, node)
+            else:
+                payload["paths"] = hop_stier(atlas, node, int(depth or 1), layer=a.layer)
+                if a.layer == "physics":
+                    payload["calculations"] = [
+                        r for r in relasjoner(atlas, node)
+                        if r["subject"] == node and r["predicate"] == "COMPUTED_BY"
+                        and r["object"] in payload["paths"]]
+                    payload["engine_caution"] = engine_caution(node)
+                    payload["execution"] = "not_run"
+        except (AtlasLesingFeil, KeyError, ValueError) as error:
+            p.error(str(error))
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        sys.exit(0)
+
+    if a.relasjoner:
+        try:
+            atlas = les_atlas(a.repo, ref=a.ref, hent=a.hent)
+            edges = relasjoner(atlas, a.node)
+        except (AtlasLesingFeil, KeyError) as error:
+            p.error(str(error))
+        print(json.dumps({"commit": atlas["commit"], "source": atlas["sti"],
+                          "node": a.node, "relations": edges}, ensure_ascii=False, indent=2))
+        sys.exit(0)
+
     # THE WHOLE — everything about a node
     if a.alt:
-        atlas = les_atlas(a.repo, ref=a.ref)
+        atlas = les_atlas(a.repo, ref=a.ref, hent=a.hent)
         print(helhet_tekst(atlas, a.alt))
         sys.exit(0)
 
@@ -2201,7 +2336,7 @@ if __name__ == "__main__":
 
     # KOBLINGENE — 1-hop, 2-hop, 3-hop
     if a.hop or a.fragment:
-        atlas = les_atlas(a.repo, ref=a.ref)
+        atlas = les_atlas(a.repo, ref=a.ref, hent=a.hent)
         if a.fragment:
             f = fragment(atlas, a.fragment)
             if not f["finnes"]:
@@ -2218,9 +2353,10 @@ if __name__ == "__main__":
             node, _, d = a.hop.partition(":")
             try:
                 stier = hop_stier(atlas, node, int(d) if d else 1)
-            except KeyError as e:
+            except (KeyError, ValueError) as e:
                 print(f"ERROR: {e}")
                 sys.exit(1)
+            print("NAVIGATION (includes inferred links, no evidence transfer)")
             print(f"{len(stier)} nodes within {d or 1} hops from {node}:")
             for nid, (sti, typer) in sorted(stier.items(), key=lambda x: len(x[1][0]))[:22]:
                 print(f"  {' -> '.join(sti)[:52]:54} [{' -> '.join(typer)}]")
@@ -2269,7 +2405,7 @@ if __name__ == "__main__":
 
     # ROTATION — the four angles that did not exist 2026-09-17
     if a.node or a.perspektiv or a.fase or a.domene or a.maaleform or a.proxy:
-        atlas = les_atlas(a.repo, ref=a.ref)
+        atlas = les_atlas(a.repo, ref=a.ref, hent=a.hent)
         if a.node:
             try:
                 treff = roter(atlas, node=a.node)
@@ -2285,6 +2421,8 @@ if __name__ == "__main__":
                         print(f"  {felt}: {json.dumps(v, ensure_ascii=False)[:200]}")
                     else:
                         print(f"  {felt}: {v}")
+                for line in _relasjonstekst(relasjoner(atlas, n["id"])):
+                    print(line)
         elif a.maaleform:
             for form, ider in sorted(maaleformer(atlas).items()):
                 print(f"{form:12} ({len(ider)}): {', '.join(ider[:6])}"

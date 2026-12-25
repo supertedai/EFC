@@ -1012,3 +1012,75 @@ class TestStorrelsenPaaHullet:
         svar = atlas_lesing.finn(repo, "228", ref="HEAD")
         assert svar["kjent_hull"] is None, (
             "the number 228 is not a domain name")
+
+
+class TestDeclaredRelations:
+    """Graph declarations, navigation and engine output have distinct meanings."""
+
+    @pytest.fixture(scope="class")
+    def atlas(self):
+        return atlas_lesing.les_atlas(REPO, "HEAD")
+
+    def test_graph_covers_each_row_with_the_stored_direction(self, atlas):
+        bank = json.loads(_git(REPO, "show", f"{atlas['commit']}:{atlas['sti']}"))
+        assert atlas_lesing.relasjoner(atlas) == bank["relations"]
+        ids = {n["id"] for n in bank["nodes"]}
+        for edge in bank["relations"]:
+            a, p, b = edge["subject"], edge["predicate"], edge["object"]
+            assert a in ids and b in ids
+            assert b in atlas_lesing.naboer(atlas, a)[p]
+            reverse = atlas_lesing.naboer(atlas, b).get(p, [])
+            assert (a in reverse) == (p == "ANALOGOUS_TO")
+            assert edge in atlas_lesing.relasjoner(atlas, b)
+
+    def test_computation_takes_precedence_over_shared_attributes(self, atlas):
+        a, b = "efc.lag_d", "efc.efc_background_engine"
+        assert atlas_lesing.hop_stier(atlas, a, 1)[b] == ([a, b], ["COMPUTED_BY"])
+        h = atlas_lesing.helhet(atlas, b)
+        assert "COMPUTED_BY" in h["koblinger"]["inn"][a]
+        assert "COMPUTED_BY" not in h["koblinger"]["ut"]
+        assert atlas_lesing.helhet(atlas, a)["perspektiv"]["evidensstatus"] == "proxy"
+        assert h["perspektiv"]["evidensstatus"] == "ingen"
+        assert "g, T unspecified" in atlas_lesing.helhet_tekst(atlas, a)
+
+    def test_relation_export_identifies_its_source_and_distinguishes_absence(self, atlas):
+        cmd = [sys.executable, "scripts/atlas_lesing.py", "--ref", "HEAD",
+               "--relasjoner", "--node"]
+        def query(nid):
+            return subprocess.run(cmd + [nid], cwd=REPO, text=True, capture_output=True)
+        result = json.loads(query("efc.lag_d").stdout)
+        assert result["commit"] == atlas["commit"]
+        assert result["relations"] == atlas_lesing.relasjoner(atlas, "efc.lag_d")
+        assert json.loads(query("efc.lag_s_equilibrium").stdout)["relations"] == []
+        assert query("no.such.node").returncode != 0
+
+    def test_entry_uses_declared_module_even_if_id_is_not_an_engine(self):
+        import atlas_inngang
+        for nid, module in [("efc.lag_d", "efc_background"), ("h2o.solid", "water")]:
+            out = atlas_inngang.read(REPO, nid, "HEAD")
+            assert f"ENGINE: {module}.py (declared" in out
+        assert "g, T unspecified" in atlas_inngang.read(REPO, "efc.lag_d", "HEAD")
+
+    def test_moving_ref_cannot_change_the_graph(self, monkeypatch):
+        commit = _git(REPO, "rev-parse", "HEAD").strip()
+        def moving(_repo, *args):
+            if args[0] == "rev-parse":
+                return commit
+            assert args == ("show", f"{commit}:schema/regime_nodes.jsonld")
+            return json.dumps({"nodes": [{"id": "a"}], "relations": [
+                {"subject": "a", "predicate": "COUPLED_TO", "object": "absent"}]})
+        monkeypatch.setattr(atlas_lesing, "_git", moving)
+        with pytest.raises(atlas_lesing.AtlasLesingFeil, match="invalid relation"):
+            atlas_lesing.les_atlas(REPO, "main")
+
+    def test_only_public_pairs_reach_the_generated_views(self, atlas):
+        public = {n["id"] for n in atlas["noder"] if n["synlighet"] == "offentlig"}
+        expected = [r for r in atlas["relasjoner"]
+                    if r["subject"] in public and r["object"] in public]
+        root = REPO / "docs" / "efc-atlas"
+        html = (root / "atlas.html").read_text(encoding="utf-8")
+        rows, _ = json.JSONDecoder().raw_decode(html.split("const RELATIONS = ", 1)[1])
+        assert rows == [{k: v for k, v in r.items() if k != "note"} for r in expected]
+        md = (root / "SYSTEM.md").read_text(encoding="utf-8")
+        for r in expected:
+            assert f"| `{r['subject']}` | `{r['predicate']}` | `{r['object']}` |" in md

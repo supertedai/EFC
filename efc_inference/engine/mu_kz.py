@@ -1,10 +1,9 @@
-"""EFC mu(k,z) module — the action's derived Poisson coupling (L-029).
+"""EFC mu(k,z) module — fixed-unit arithmetic and restricted limits (L-029).
 
 Ports the closed expressions from the action paper
 (docs/papers/efc/EFC_Relativistic_Action_Field_Equations_Perturbation_
-Theory_and_Extraction, eq. 2, 24-31, 47-48) into the engine layer, so
-the growth engine can be compared against the DERIVED mu(k,z) — not just
-the phenomenological ansatz mu(a) = 1 - B*g(a).
+Theory_and_Extraction, eq. 2, 17, 24-31, 47-48) into the engine layer.
+The growth engine does not consume this module's output.
 
 Action (the paper's eq. 1):
     S = ∫ d4x sqrt(-g) [ M_Pl^2/2 F(phi) R
@@ -20,14 +19,19 @@ Quasi-static sub-horizon regime (the paper's eq. 24-31):
     eta        = 1 + 2 (eps_F + eps_lambda + eps_lambda_resp)  (27)
     Sigma      = mu (1 + eta) / 2                              (31)
 
-HONESTY about the background: phi_bar, phi_dot_bar, rho_bar and
-lambda_dot_bar are INPUTS to the module. The module does NOT solve
-the background equations — the action paper itself says that a fully
-self-consistent EFC background does not exist yet (Boltzmann-CMB and
-first principles are missing). The ansatz mu(a) therefore remains the
-reference in the growth engine until the background is solved.
+The background is supplied. Under the dimensionless-phi convention of
+efc_background.py, Eq. 1 requires [K]=[lambda]=[Gamma]=M^2 and
+[dGamma/d(rho)]=M^-2 in natural units. As printed, eps_F has units
+M^-4, eps_lambda and eps_K have M^-3 and R has M^-6. Their k power
+laws alone cannot establish a dimensionless physical mu. Keep compute()
+as a reproduction of the reference arithmetic in fixed code units.
+delta_phi() evaluates Eq. 17 with an explicit density perturbation.
+mu_zero_source() evaluates the source-free limit of Eq. 28 only.
 """
 from __future__ import annotations
+
+import math
+from numbers import Real
 
 import numpy as np
 
@@ -47,8 +51,7 @@ def k_rho(params: dict, rho: float) -> float:
         rho  : mass^4 (energy density)
         Gamma and Gamma' : dimensions fixed by the flow condition
         phi_dot, lambda_dot : background derivatives
-    All eps expressions (24-26, 29) are DIMENSIONLESS in this
-    convention — the tests verify the scaling.
+    The unit restriction on Eqs. 24-29 is described above.
 
     Boundary behaviour (as in the reference code efc_relativistic.py:26-29):
     for rho >= rho_crit +inf is returned — the stiffness diverges at
@@ -133,13 +136,32 @@ def compute_sigma(mu: float, eta: float) -> float:
 # Engine
 # ---------------------------------------------------------------------------
 
-class MuKZEngine(EFCEngine):
-    """Computes mu(k,z) from the action's closed expressions.
+def _scalar(value, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, Real):
+        raise ValueError(f"{name} must be a finite real scalar")
+    try:
+        number = float(value)
+    except OverflowError as exc:
+        raise ValueError(f"{name} exceeds floating-point range") from exc
+    if not math.isfinite(number) or (number == 0 and value != 0):
+        raise ValueError(f"{name} is outside the range of finite floats")
+    return number
 
-    Inputs: the background quantities (phi_bar, phi_dot_bar, rho_bar,
-    lambda_dot_bar) are PARAMETERS — not derived. A self-consistent
-    background does not exist yet (see the action paper's own limitation).
-    """
+
+def _check_mode(params: dict, a: float, k: float) -> tuple[float, float, float]:
+    """The caller must independently establish the quasi-static regime k/a >> H."""
+    rho = _scalar(params.get("rho_bar"), "rho_bar")
+    critical = _scalar(params.get("rho_crit"), "rho_crit")
+    amplitude = _scalar(params.get("gamma0"), "gamma0")
+    if not 0 <= rho < critical:
+        raise ValueError("Expected 0 <= rho_bar < rho_crit")
+    if _scalar(a, "a") <= 0 or _scalar(k, "k") <= 0:
+        raise ValueError("Expected positive a and k")
+    return rho, critical, amplitude
+
+
+class MuKZEngine(EFCEngine):
+    """Evaluate the printed expressions with externally supplied background inputs."""
 
     REQUIRED_PARAMS = [
         "alpha",           # non-minimal coupling F = 1 + alpha*phi
@@ -157,9 +179,65 @@ class MuKZEngine(EFCEngine):
     def name(self) -> str:
         return "mu_kz"
 
+    def validate_params(self, params_dict: dict) -> bool:
+        try:
+            for key in self.REQUIRED_PARAMS:
+                _scalar(params_dict.get(key), key)
+        except ValueError:
+            return False
+        return (params_dict["M_Pl"] > 0 and params_dict["K0"] >= 0
+                and 0 <= params_dict["rho_bar"] < params_dict["rho_crit"])
+
+    def delta_phi(self, params: dict, a: float, k: float, delta_rho: float) -> float:
+        """Eq. 17 for a signed linear density perturbation in the same units as rho.
+
+        Uses the sign printed in Eq. 17. Requires a quasi-static
+        sub-horizon mode. Use k in mass units and
+        gamma0 in mass squared. This gives a field perturbation, not mu.
+        """
+        rho, critical, amplitude = _check_mode(params, a, k)
+        perturbation = _scalar(delta_rho, "delta_rho")
+        # Combine density and wavenumber ratios before multiplying (Eqs. 17, 48).
+        response = (amplitude / float(k) / float(k)) * (perturbation / critical)
+        scale = float(a) / (1.0 + rho / critical)
+        value = response * scale * scale
+        return _scalar(value, "delta_phi")
+
+    def mu_zero_source(self, params: dict, a: float, k: float) -> float:
+        """Exact Eq. 28 limit with Gamma' = 0 and a regular finite background.
+
+        The caller supplies a quasi-static sub-horizon mode. There is no
+        small-amplitude tolerance. Active sources lack a unit closure.
+        """
+        _, _, amplitude = _check_mode(params, a, k)
+        if amplitude != 0:
+            raise ValueError("mu_zero_source requires gamma0 = 0")
+        alpha = _scalar(params.get("alpha"), "alpha")
+        phi = _scalar(params.get("phi_bar"), "phi_bar")
+        coupling = _scalar(1.0 + alpha * phi, "F")
+        if coupling <= 0:
+            raise ValueError("Expected F > 0")
+        return _scalar(1.0 / coupling, "mu")
+
     def mu_at(self, params: dict, a: float, k: float) -> float:
-        """mu(k,z) for one (a, k) point via eq. 24-29, 28."""
+        """Reference arithmetic at one (a, k) point, in fixed code units."""
+        if not self.validate_params(params):
+            return float("nan")
+        try:
+            a, k = _scalar(a, "a"), _scalar(k, "k")
+            if not (a > 0 and k > 0):
+                return float("nan")
+            p = {key: float(params[key]) for key in self.REQUIRED_PARAMS}
+            return self._evaluate(p, a, k)
+        except (ArithmeticError, ValueError):
+            # An out-of-range mode must not invalidate its neighbours.
+            return float("nan")
+
+    @staticmethod
+    def _evaluate(params, a, k):
         F_bar = f_phi(params, params["phi_bar"])
+        if not np.isfinite(F_bar) or F_bar <= 0:
+            return float("nan")
         K_bar = k_rho(params, params["rho_bar"])
         gp = gamma_prime_rho(params, params["rho_bar"])
         eps_F = compute_epsilon_F(params["alpha"], params["phi_bar"],
@@ -168,14 +246,18 @@ class MuKZEngine(EFCEngine):
                                   params["M_Pl"], F_bar, a, k)
         R = compute_stiffness_response(K_bar, gp, params["phi_dot_bar"],
                                        params["M_Pl"], F_bar, a, k)
-        return compute_mu(eps_F, eps_K, F_bar, R)
+        if not np.isfinite([K_bar, gp, eps_F, eps_K, R, F_bar * (1. + R)]).all():
+            return float("nan")
+        return _scalar(compute_mu(eps_F, eps_K, F_bar, R), "mu")
 
     def compute(self, params_dict: dict,
                 coordinates: np.ndarray) -> np.ndarray:
-        """Given (a, k) pairs (N x 2), return mu per point."""
+        """Given (a, k) pairs (N x 2), return the fixed-unit Eq. 28 diagnostic."""
         koord = np.asarray(coordinates, dtype=float)
-        if koord.ndim == 1:
-            koord = koord.reshape(1, -1)
+        if koord.shape == (2,):
+            koord = koord.reshape(1, 2)
+        if koord.ndim != 2 or koord.shape[1] != 2:
+            raise ValueError("Expected a pair (a, k) or an array of pairs")
         ut = np.array([
             self.mu_at(params_dict, float(rad[0]), float(rad[1]))
             for rad in koord
@@ -188,7 +270,7 @@ class MuKZEngine(EFCEngine):
             "synlighet": self.SYNLIGHET,
             "perspektiv": "paradigme",
             "stipulasjoner": {"stipulert_av_oss": True,
-            "terskler": ["rho >= rho_crit -> K diverges — stiffness boundary", "regime condition: k/a >> H — validity boundary", "mu < 1 -> stiffness-dominated — regime condition"],
+            "terskler": ["rho >= rho_crit -> K diverges — stiffness boundary", "regime condition: k/a >> H — validity boundary", "Active mu is a fixed-unit diagnostic only"],
             "motor": "mu_kz"},
             "epistemikk": {
                 "sannhetsstatus": "hypotese",
@@ -199,7 +281,7 @@ class MuKZEngine(EFCEngine):
             },
             "maale_paradigme": {
                 "koordinater": ["rom", "masse", "tid"],
-                "enheter": "engine-specific (SI)",
+                "enheter": "fixed code units for active mu, natural units for Eq. 17",
                 "status": "avledet",
                 "alternativer": ["coordinate-free formulations"]
             },
@@ -212,19 +294,18 @@ class MuKZEngine(EFCEngine):
                 "tidsskala": "motor time",
                 "lengdeskala": "domain"
             },            "regime": {
-                "name": "The action's derived Poisson coupling mu(k,z)",
+                "name": "The action's Poisson coupling mu(k,z) in fixed code units",
                 "validity": (
                     "Quasi-static sub-horizon regime (eq. 24-31), "
                     "condition: k/a >> H — the modes lie deep "
                     "inside the horizon so that time derivatives can "
                     "be neglected. THE BACKGROUND IS INPUT, NOT DERIVED: "
                     "phi_bar, phi_dot_bar, rho_bar and lambda_dot_bar "
-                    "are parameters — a self-consistent EFC background is "
-                    "not solved (the action paper's own limitation). "
-                    "The ansatz mu(a) remains the reference in the growth "
-                    "engine until the background is found. mu < 1 applies "
-                    "ONLY in the stiffness-dominated regime with F > 0, eps "
-                    "terms small against 1 and R > 0 — not universally."
+                    "are parameters. The general expression changes with "
+                    "the mass unit and is restricted to code diagnostics. "
+                    "The separate Eq. 17 perturbation takes delta_rho. "
+                    "For gamma0 = 0 and F > 0, Eq. 28 reduces to 1/F. "
+                    "Growth uses its own source."
                 ),
                 "law_form": (
                     "mu = (1 + eps_F + eps_K) / (F (1 + R)) with "
@@ -244,7 +325,7 @@ class MuKZEngine(EFCEngine):
                 "placement": "one (a, k) point at a time in the quasi-static regime",
                 "compression": "background + (a,k) -> mu",
             },
-            "episenter": "the dominance of stiffness: when R dominates the denominator (with F > 0, eps terms small against 1, R > 0) mu < 1 — the paper's prediction, now computable in the engine layer",
+            "episenter": "stiffness suppresses the fixed-unit response when the denominator dominates",
             "buffer": {
                 "role": "the validity range is the module's buffer: quasi-static sub-horizon — outside it the module declares nothing",
                 "note": "the module declares the background as input instead of pretending it is derived.",
@@ -254,7 +335,7 @@ class MuKZEngine(EFCEngine):
                     "the action (eq. 1) and the quasi-static expressions (eq. 24-31) are correctly derived in the paper",
                     "the background quantities are given from outside — the module does not derive them",
                 ],
-                "source": "EFC Relativistic Action (eq. 2, 24-31, 47-48) — ported from the paper's src/efc_relativistic.py",
+                "source": "EFC Relativistic Action (eq. 2, 17, 24-31, 47-48) — ported from the paper's src/efc_relativistic.py",
             },
             "observer": {
                 "bandwidth": "the module sees only the background inputs and (a,k) — no field dynamics",
@@ -262,7 +343,7 @@ class MuKZEngine(EFCEngine):
                 "er_del_av_systemet": True,
             },
             "emergence": {
-                "loop": "background -> eps terms -> mu -> the growth engine's fσ8 — the coupling L-029 asked for",
+                "loop": "background -> eps terms -> fixed-unit mu, with no injection into growth",
                 "properties": ["mu", "eta", "Sigma"],
             },
             "fractal": {
@@ -271,7 +352,7 @@ class MuKZEngine(EFCEngine):
             },
             "coupling": {
                 "local": "each (a,k) point is computed locally",
-                "global": "the module feeds the growth engine with the derived mu — COUPLED_TO efc.growth_engine",
+                "global": "COUPLED_TO efc.growth_engine is a candidate link. No injection is implemented.",
                 "empathy_note": "the module knows what it does not know: the background.",
             },
         }

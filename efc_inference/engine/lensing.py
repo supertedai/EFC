@@ -1,18 +1,8 @@
-"""
-EFC Lensing Engine — STUB
+"""Circular lensing baseline and separate, unresolved EFC angular contract.
 
-Computes convergence kappa(theta) from EFC parameters.
-
-Physics (to be implemented by Morten):
-    Gravitational lensing convergence in EFC:
-        kappa(theta) = (1/2) * integral[rho_eff(r) * Sigma_cr^{-1}] dl
-    where rho_eff includes the EFC energy flow contribution.
-    The effective mass includes both baryonic and flow-induced components.
-
-Required parameters (tentative):
-    - Sigma_cr: critical surface mass density
-    - alpha_lens: EFC lensing coupling
-    - kappa_EFC: EFC convergence normalization
+The PIEMD operator takes radii and a specified lens model. Deriving an
+angular map from the two EFC parameters still needs a mass profile,
+distance geometry and a law for the field contribution to convergence.
 """
 
 import numpy as np
@@ -20,12 +10,7 @@ from .base_engine import EFCEngine
 
 
 class EFCLensing(EFCEngine):
-    """
-    Compute lensing convergence kappa(theta).
-
-    STATUS: STUB — raises NotImplementedError.
-    Morten: implement compute() with EFC lensing equations.
-    """
+    """Use piemd_kappa for the baseline. compute() stays unavailable."""
 
     REQUIRED_PARAMS = ["alpha_lens", "kappa_EFC"]
 
@@ -33,47 +18,63 @@ class EFCLensing(EFCEngine):
     def name(self) -> str:
         return "lensing"
 
+    @staticmethod
+    def piemd_kappa(radius_kpc, *, sigma0_km_s, core_kpc, cut_kpc, sigma_crit) -> np.ndarray:
+        """Dimensionless circular PIEMD convergence for one supplied lens.
+
+        Source: docs/papers/efc/bullet_cluster_efc/src/asig_2d_piemd.py,
+        piemd_kappa at zero ellipticity. Supply projected radii in kpc,
+        dispersion in km/s and critical surface density in Msun/kpc^2.
+        This is the baseline of the residual test, with no EFC correction.
+        """
+        radius = np.asarray(radius_kpc)
+        if radius.ndim != 1 or not radius.size or radius.dtype.kind not in "uif":
+            raise ValueError("Expected a nonempty real vector of radii")
+        radius = radius.astype(float, copy=False)
+        if not np.isfinite(radius).all() or np.any(radius < 0):
+            raise ValueError("Radii must be finite and nonnegative")
+        scalars = (sigma0_km_s, core_kpc, cut_kpc, sigma_crit)
+        if any(np.ndim(v) or np.asarray(v).dtype.kind not in "uif" for v in scalars):
+            raise ValueError("Expected real scalar lens parameters")
+        dispersion, core, cut, critical = map(float, scalars)
+        if (not np.isfinite([dispersion, core, cut, critical]).all()
+                or dispersion < 0 or not 0 < core < cut or critical <= 0):
+            raise ValueError("Require 0 < core < cut, nonnegative dispersion and positive Sigma_crit")
+
+        # Rationalize the difference of reciprocal distances before dividing
+        # by cut - core. This retains the tail and the close-radius limit.
+        gravity = 4.3009e-6  # kpc (km/s)^2 / Msun
+        inner = np.hypot(radius, core)
+        outer = np.hypot(radius, cut)
+        with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+            radial = (cut / outer) * ((cut + core) / (outer + inner)) / inner
+            kappa = radial * dispersion * dispersion / (2 * gravity * critical)
+        if not np.isfinite(kappa).all():
+            raise ValueError("Convergence outside numerical range")
+        return kappa
+
     def compute(self, params_dict: dict, coordinates: np.ndarray) -> np.ndarray:
-        """
-        Compute kappa(theta) at angular positions.
-
-        Parameters:
-            params_dict:  Must contain alpha_lens, kappa_EFC, ...
-            coordinates:  (N,) array of angular positions (arcmin)
-
-        Returns:
-            (N,) array of convergence kappa
-        """
+        """The EFC angular prediction requires an independently specified closure."""
         raise NotImplementedError(
-            "EFCLensing.compute() is a stub.\n"
-            "Morten: implement the EFC lensing convergence here.\n"
-            "Input: params_dict with alpha_lens, kappa_EFC\n"
-            "Input: coordinates = angular positions in arcmin\n"
-            "Output: kappa(theta) array"
+            "EFCLensing.compute() is a stub. The EFC parameters do not specify "
+            "a projected mass or lens geometry. piemd_kappa is a separate baseline."
         )
 
-    # ------------------------------------------------------------------
-    # regime_node() bridge (step 11): the engine describes itself in the atlas.
-    # Honest about the stub: the physics is not implemented, and the
-    # self-description says so — it describes the contract, not a computation.
-    # ------------------------------------------------------------------
     def regime_node(self, params_dict: dict) -> dict:
         al = params_dict["alpha_lens"]
         kk = params_dict["kappa_EFC"]
         validity = (
-            f"STUB: the convergence kappa(theta) — the physics is NOT "
-            f"implemented (alpha_lens={al}, kappa_EFC={kk}); the engine "
-            "describes the contract, not the computation — no measurement "
-            "is claimed"
+            f"EFC angular prediction stub (alpha_lens={al}, kappa_EFC={kk}). "
+            "piemd_kappa computes a circular baseline for a supplied lens at "
+            "projected radii R >= 0 with 0 < core < cut and Sigma_crit > 0."
         )
-        law_form = ("(contract: kappa(theta) from alpha_lens/kappa_EFC — "
-                    "awaiting implementation)")
+        law_form = "PIEMD baseline kappa(R) = Sigma(R)/Sigma_crit. No EFC angular closure."
         return {
             "id": "efc.lensing_engine",
             "synlighet": self.SYNLIGHET,
             "perspektiv": "paradigme",
             "stipulasjoner": {"stipulert_av_oss": True,
-            "terskler": ["the kappa map — observed, not modelled — stub boundary"],
+            "terskler": ["The EFC angular map is unresolved."],
             "motor": "lensing"},
             "epistemikk": {
                 "sannhetsstatus": "hypotese",
@@ -84,7 +85,7 @@ class EFCLensing(EFCEngine):
             },
             "maale_paradigme": {
                 "koordinater": ["rom", "tid"],
-                "enheter": "engine-specific (SI)",
+                "enheter": "R in kpc, dispersion in km/s, Sigma_crit in Msun/kpc^2, kappa dimensionless",
                 "status": "avledet",
                 "alternativer": ["coordinate-free formulations"]
             },
@@ -96,7 +97,8 @@ class EFCLensing(EFCEngine):
                 "forelder": None,
                 "tidsskala": "—",
                 "lengdeskala": "—"
-            },            "regime": {"name": "The lensing engine — kappa(theta) [stub]",
+            },
+            "regime": {"name": "The lensing engine — kappa(theta) [stub]",
                        "validity": validity, "law_form": law_form},
             "phase": "regime_engine",
             "measure": {
@@ -104,51 +106,38 @@ class EFCLensing(EFCEngine):
                           "angular position",
                 "measurer": "EFCLensing (stub — compute() raises "
                             "NotImplementedError)",
-                "instrument": "the observation side is weak lensing; "
-                              "the engine computes nothing yet",
-                "proxy_chain": ["shear -> kappa (observation)",
-                                "kappa -> EFC parameters (awaiting "
-                                "the physics)"],
-                "placement": "the place of the engine in L2 is reserved, "
-                             "not taken",
-                "compression": "no compression yet — the contract is "
-                               "defined, the value is not",
+                "instrument": "Weak lensing. piemd_kappa evaluates a circular single-lens baseline.",
+                "proxy_chain": ["lens parameters -> Sigma(R)", "Sigma(R)/Sigma_crit -> kappa(R)"],
+                "placement": "No prediction for the CMB lensing potential.",
+                "compression": "Circular symmetry excludes directional structure.",
             },
-            "episenter": "the angular frame: the lensing is the L2 "
-                         "structure's mapping — the contract stands, "
-                         "the physics waits",
+            "episenter": "Projected radius in the lens plane.",
             "buffer": {
-                "role": "the structure's mass buffer bends light — "
-                        "the mechanism is observed, the engine does not "
-                        "model it yet",
-                "note": "the buffer belongs to reality, not to the engine.",
+                "role": "The supplied lens sets the surface density",
+                "note": "No change in the mass distribution is inferred.",
             },
             "ontology": {
                 "assumes": ["weak lensing is a valid imaging instrument", "The EFC deformation can be "
                             "translated into kappa — unverified"],
-                "source": "stub contract; efc_inference/engine/"
-                          "lensing.py",
+                "source": "Conditional baseline in "
+                          "docs/papers/efc/bullet_cluster_efc/src/asig_2d_piemd.py. "
+                          "EFC lensing parameters alone are insufficient.",
             },
             "observer": {
                 "er_del_av_systemet": True,"bandwidth": "none — the engine does not observe "
                                      "yet",
                          "awareness": "instrument_window"},
             "emergence": {
-                "loop": "mass -> curvature -> kappa — the loop is "
-                        "observed, not modelled here",
+                "loop": "The PIEMD baseline specifies the mass profile externally.",
                 "properties": [],
             },
             "fractal": {
-                "pattern": "mapping as regime — the same pattern as "
-                           "the observation chains in the atlas (analogy)",
-                "note": "the stub carries the pattern without the computation.",
+                "pattern": "Observed projection of a spatial distribution.",
+                "note": "No inter-regime inference.",
             },
             "coupling": {
-                "local": "the contract is local per line of sight",
-                "global": "kappa is the L2 mapping — coupled to "
-                          "obs.cmb_lensing (OBSERVED_IN, when the physics "
-                          "exists)",
-                "empathy_note": "the stub knows what it cannot do — and says "
-                                "so.",
+                "local": "Convergence per supplied radius.",
+                "global": "The CMB lensing observation has an OBSERVED_THROUGH link only.",
+                "empathy_note": "The EFC contribution remains unspecified.",
             },
         }

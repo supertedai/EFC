@@ -242,10 +242,10 @@ FORMAT: dict[str, Any] = dict(indent=2, ensure_ascii=False)
 # tests/test_motor_traaden.py.
 MOTOR_MONSTER = re.compile(r"^[a-z0-9][a-z0-9_]*$")
 
-#: Nodes naming an engine that answers a DIFFERENT node than themselves. The
-#: relation is "computed by", not "is": the engine issues its own node, and
-#: these nodes carry that engine. Each value is (the engine's node, the
-#: reason). The test pins the declaration — a new node cannot slip in unseen.
+#: Nodes that share a module with an engine node. Each value gives the
+#: engine node and the reason for this association. Only a reviewed COMPUTED_BY
+#: relation with its own executable check specifies a physical calculation.
+#: Sharing a module never transfers a verdict or licenses a fit.
 #:
 #: t_c015b6ee named the relation and normalised THE FORM; it did not settle
 #: whether each link holds physically. One is flagged uncertain below, and the
@@ -271,7 +271,7 @@ MOTOR_DELT: dict[str, tuple[str, str]] = {
         "phase node under h2o.triple_point; inherits the boundaries"),
     "efc.lag_d": (
         "efc.efc_background_engine",
-        "the dynamics layer (expansion, g+) — the background engine computes it"),
+        "expansion history H(z) only — see the scoped COMPUTED_BY relation"),
     "efc.lag_c0": (
         "efc.klima_engine",
         "UNCERTAIN: the bank named the climate engine when THE FORM was "

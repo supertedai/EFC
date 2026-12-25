@@ -76,6 +76,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "thermodynamic phase \u00b7 perspective: academia",
     "what": "calibrated thermometer + barometer (calibrated against the triple-point cell) \u2014 proxy chain: temperature via thermal expansion (thermometer) -> pressure via a membrane (barometer) ->\u2026",
     "how": "Buffer role: the crystal lattice + latent heat L_f: the ice holds the drink at 0 C until the\u2026 Epistemic: stottet / replikert / institusjonell.",
@@ -117,6 +118,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "thermodynamic phase \u00b7 perspective: academia",
     "what": "calibrated thermometer + barometer \u2014 proxy chain: temperature via thermal expansion -> pressure via a membrane -> phase identified via\u2026",
     "how": "Buffer role: high heat capacity (4.18 kJ/(kg*K)): water holds the temperature during heating\u2026 Epistemic: stottet / replikert / institusjonell.",
@@ -158,6 +160,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "thermodynamic phase \u00b7 perspective: academia",
     "what": "calibrated thermometer + barometer (possibly a hygrometer for vapour) \u2014 proxy chain: temperature via thermal expansion -> pressure via a membrane -> vapor content via dew\u2026",
     "how": "Buffer role: the gas's heat capacity and expansion damp local pressure and temperature\u2026 Epistemic: stottet / replikert / institusjonell.",
@@ -199,6 +202,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "thermodynamic state (not 'phase' \u2014 the boundary is gone) \u00b7 perspective: academia",
     "what": "high-pressure P-T cell \u2014 proxy chain: temperature via thermocouple -> pressure via a high-pressure membrane -> no phase\u2026",
     "how": "Buffer role: no phase boundary to hold \u2014 the buffer capacity is continuous, with no latent\u2026 Epistemic: stottet / replikert / institusjonell.",
@@ -240,6 +244,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "the temperature scale's reference point \u00b7 perspective: academia",
     "what": "calibrated triple-point cell \u2014 the ITS-90 reference \u2014 proxy chain: pressure held constant (611.657 Pa) -> temperature read as the cell wall's thermal\u2026",
     "how": "Buffer role: the point absorbs energy with no temperature rise as long as three phases\u2026 Epistemic: stottet / replikert / institusjonell.",
@@ -281,6 +286,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "electromagnetic radiation \u00b7 perspective: academia",
     "what": "prism/grating spectrometer \u2014 proxy chain: wavelength via grating dispersion -> intensity via detector -> colour as an observer proxy\u2026",
     "how": "Buffer role: the sun is an enormous energy source with an approximately stable spectral\u2026 Epistemic: stottet / replikert / institusjonell.",
@@ -322,6 +328,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "drop shape and refractive index \u00b7 perspective: academia",
     "what": "high-speed camera / refractometer \u2014 proxy chain: droplet shape via surface tension -> refractive index via refraction (n ~ 1.33) -> droplet\u2026",
     "how": "Buffer role: the surface tension holds the droplet spherical \u2014 a geometric buffer that damps\u2026 Epistemic: stottet / replikert / institusjonell.",
@@ -363,6 +370,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "the refractive index n(lambda) \u00b7 perspective: academia",
     "what": "spectrometer + prism \u2014 proxy chain: deflection angle via Snell's law -> n(lambda) via angular measurement -> colour separation\u2026",
     "how": "Buffer role: water's electronic structure gives the dispersion stability \u2014 n(lambda) is a\u2026 Epistemic: stottet / replikert / institusjonell.",
@@ -404,6 +412,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "the bow's angle and colour order \u00b7 perspective: academia",
     "what": "retina or CCD sensor \u2014 proxy chain: colour via wavelength dispersion in the droplet -> arc angle via refraction geometry (~42\u2026",
     "how": "Buffer role: the droplet swarm is a statistical buffer \u2014 the pattern survives individual\u2026 Epistemic: stottet / replikert / institusjonell.",
@@ -445,6 +454,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "the arc as a direction and colour pattern \u00b7 perspective: academia",
     "what": "retina (S, M and L cones) \u2014 proxy chain: photons -> photoreceptors -> S/M/L response -> colour experience -> direction -> arc\u2026",
     "how": "Buffer role: the eye's adaptation (pupil, bleaching of photopigment) buffers against light\u2026 Epistemic: stottet / replikert / institusjonell.",
@@ -486,6 +496,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "phase boundaries P_sat(T), T_m(P), P_sub(T) \u00b7 perspective: paradigm",
     "what": "WaterPhaseEngine (efc_inference/engine/water.py) \u2014 proxy chain: P_sat(T) via Watson L_v(T) -> T_m(P) via dv_melt = 1/rho_vann - 1/rho_is -> P_sub(T) via\u2026",
     "how": "Buffer role: the validity ranges are the engine's buffer: outside them it answers NaN/unknown\u2026 Epistemic: hypotese / proxy / minoritet.",
@@ -510,7 +521,16 @@ export const NODES = [
         "The H2O phase boundaries are the IAPWS standard's institutional consensus; the EFC engine is OUR recomputation of them\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Saturation vapour pressure",
+      "unit": "Pa",
+      "regime": "Liquid-vapour boundary for water from 273.16 K through 373.15 K.",
+      "check": "Pressure anchors, local latent heat, constant-heat integral and calibration bounds.",
+      "limits": "No extrapolation toward the critical point. Other phase boundaries require separate checks.",
+      "source": "efc_inference/engine/water.py#WaterPhaseEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-l0",
@@ -525,6 +545,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "initial conditions and structure seeds \u00b7 perspective: paradigm",
     "what": "none direct \u2014 model-dependent \u2014 proxy chain: inflation predictions -> P(k) imprint in L1 -> no direct observable in L0",
     "how": "Buffer role: the vacuum fluctuations are the seed bank \u2014 a buffer of potential that inflation\u2026 Epistemic: hypotese / proxy / minoritet. S-axis: regime S->0 \u00b7 clarity C(S) at S->0: undifferentiated clarity \u2014 the compression limit (singularity) \u00b7 EBE claim validity = f(S, L, proxy-chain).",
@@ -566,6 +587,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "CMB anisotropies and BAO scale \u00b7 perspective: paradigm",
     "what": "CMB map + galaxy survey \u2014 proxy chain: temperature anisotropies -> P(k) -> BAO scale -> H(z) -> polarisation -> optical depth",
     "how": "Buffer role: releases the photons at z ~ 1100 \u2014 the plasma's photon-electron coupling keeps\u2026 Epistemic: hypotese / proxy / minoritet. S-axis: regime S~0 \u00b7 clarity C(S) at S~0: incipient clarity \u2014 the threshold of differentiation \u00b7 EBE claim validity = f(S, L, proxy-chain).",
@@ -607,6 +629,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "fsigma8, P(k), weak lensing (S8) \u00b7 perspective: paradigm",
     "what": "galaxy survey + weak lensing (KiDS, DES, Euclid) \u2014 proxy chain: galaxy distribution -> P(k) full-shape -> redshift-space distortion -> fsigma8 -> shear ->\u2026",
     "how": "Buffer role: the structure itself is an inertia buffer: galaxies and clusters hold mass\u2026 Epistemic: hypotese / proxy / minoritet. S-axis: regime S>0 \u00b7 clarity C(S) at S>0: differentiated clarity \u2014 the window of reflection, R above R_c~0.37 gives self-modelling \u00b7 EBE claim validity = f(S, L, proxy-chain).",
@@ -648,6 +671,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the far-future state \u00b7 perspective: paradigm",
     "what": "none direct \u2014 predicted limit \u2014 proxy chain: the growth law's asymptote -> the S->1 state -> no measurable proxy today",
     "how": "Buffer role: the saturation IS a buffer: growth is braked against a limit instead of running\u2026 Epistemic: hypotese / proxy / minoritet. S-axis: regime S->1 \u00b7 clarity C(S) at S->1: saturated clarity \u2014 the altularity limit, decreasing energy density \u00b7 EBE claim validity = f(S, L, proxy-chain).",
@@ -689,6 +713,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the BAO scale (r_d ~ 147 Mpc comoving) \u00b7 perspective: consensus",
     "what": "galaxy surveys (DESI, eBOSS, BOSS) \u2014 proxy chain: galaxy correlation function -> BAO peak at ~150 Mpc -> BAO peak -> D_H(z)/r_d, D_M(z)/r_d\u2026",
     "how": "Buffer role: the drag epoch freezes the sound scale into the plasma \u2014 the ruler is frozen in\u2026 Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=galaxy surveys (DESI, eBOSS, BOSS); observabel=the BAO scale (r_d ~ 147 Mpc comoving); teori=BAO \u2014 the standard ruler; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -734,6 +759,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the temperature/polarisation spectrum \u00b7 perspective: consensus",
     "what": "Planck \u2014 proxy chain: temperature spectrum -> P(k) -> peak distance -> theta_* and r_s(z_*) -> polarisation ->\u2026",
     "how": "Buffer role: recombination freezes the photons \u2014 the signal is held until z ~ 1100, when it\u2026 Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=Planck; observabel=the temperature/polarisation spectrum; teori=CMB TT/EE/TE acoustic peaks; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -779,6 +805,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the lensing potential \u00b7 perspective: consensus",
     "what": "Planck, ACT, SPT \u2014 proxy chain: CMB anisotropy distribution -> lensing potential -> lensing potential -> P(k) at z ~ 2",
     "how": "Buffer role: the photons' free journey is the buffer \u2014 they accumulate mass imprints along\u2026 Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=Planck, ACT, SPT; observabel=the lensing potential; teori=CMB Lensing Reconstruction; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -824,6 +851,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the deuterium/hydrogen ratio \u00b7 perspective: consensus",
     "what": "quasar spectroscopy \u2014 proxy chain: D/H in quasar clouds -> baryon density omega_b h^2 -> omega_b h^2 -> cross-check against\u2026",
     "how": "Buffer role: the nuclear reactions freeze D/H at T ~ 80 keV \u2014 a signal that never changes. Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=quasar spectroscopy; observabel=the deuterium/hydrogen ratio; teori=BBN light elements; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -869,6 +897,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the growth rate fsigma8 \u00b7 perspective: consensus",
     "what": "BOSS, eBOSS, DESI \u2014 proxy chain: redshift-space distortion (RSD) -> f sigma8 -> f sigma8(z) -> the form of the growth law",
     "how": "Buffer role: the structure itself is the buffer \u2014 gravitational response holds mass against\u2026 Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=BOSS, eBOSS, DESI; observabel=the growth rate fsigma8; teori=f-sigma-8(z) linear growth; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -914,6 +943,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "S8 = sigma8 sqrt(omega_m/0.3) \u00b7 perspective: consensus",
     "what": "KiDS, DES, HSC, Euclid \u2014 proxy chain: shear (weak lensing) -> S8 -> low S8 vs CMB expectation -> tension",
     "how": "Buffer role: the lens images hold the imprint of mass along the line of sight \u2014 an\u2026 Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=KiDS, DES, HSC, Euclid; observabel=S8 = sigma8 sqrt(omega_m/0.3); teori=S8-tension; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -959,6 +989,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the E_G crossing \u00b7 perspective: consensus",
     "what": "SDSS, KiDS+BOSS \u2014 proxy chain: lens (kappa) x RSD (beta) -> E_G -> E_G -> slip between light and mass",
     "how": "Buffer role: two independent proxies buffer each other \u2014 the crossing is more robust than\u2026 Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=SDSS, KiDS+BOSS; observabel=the E_G crossing; teori=E_G gravitational-slip statistics; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1004,6 +1035,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the ISW signal \u00b7 perspective: consensus",
     "what": "CMB x galaxy map \u2014 proxy chain: CMB map x galaxy distribution -> ISW cross",
     "how": "Buffer role: the photons integrate the potential's time derivative over the passage \u2014 the\u2026 Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=CMB x galaxy map; observabel=the ISW signal; teori=ISW cross-correlation; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1049,6 +1081,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the kSZ signal \u00b7 perspective: consensus",
     "what": "ACT, DES x SPT \u2014 proxy chain: CMB x galaxies -> kSZ -> kSZ -> peculiar velocity field",
     "how": "Buffer role: the electrons in clusters Doppler-scatter photons \u2014 the plasma is the buffer. Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=ACT, DES x SPT; observabel=the kSZ signal; teori=kSZ peculiar velocities; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1094,6 +1127,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "M_500 from several channels \u00b7 perspective: consensus",
     "what": "Chandra, XMM, HST \u2014 proxy chain: X-ray (T_X) -> mass -> weak lensing -> mass -> scaling relations -> mass",
     "how": "Buffer role: the cluster's potential keeps the gas hot and the light bent \u2014 two buffers, one\u2026 Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=Chandra, XMM, HST; observabel=M_500 from several channels; teori=cluster-mass scaling; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1139,6 +1173,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the halo mass density function \u00b7 perspective: consensus",
     "what": "DES, SDSS, eROSITA \u2014 proxy chain: number of clusters per mass -> N(M,z) -> N(M,z) -> sigma8 and growth",
     "how": "Buffer role: the collapse buffers mass in halos \u2014 the count is the buffers' distribution. Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=DES, SDSS, eROSITA; observabel=the halo mass density function; teori=cluster-halo mass density N(M,z); overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1184,6 +1219,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "a_obs vs a_bar \u00b7 perspective: consensus",
     "what": "SPARC \u2014 proxy chain: rotation curves -> a_obs -> baryonic distribution -> a_bar -> deviation -> a_obs/a_bar",
     "how": "Buffer role: the galaxy's potential holds the rotation \u2014 the dynamics are the buffer. Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=SPARC; observabel=a_obs vs a_bar; teori=Radial Acceleration Relation; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1229,6 +1265,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the mass-gas offset \u00b7 perspective: consensus",
     "what": "HST + Chandra \u2014 proxy chain: lensing (mass) vs X-ray (gas) -> offset delta-kappa",
     "how": "Buffer role: the collision separates the components \u2014 the event is the buffer. Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=HST + Chandra; observabel=the mass-gas offset; teori=the Bullet cluster delta-kappa; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1274,6 +1311,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the subhalo population \u00b7 perspective: consensus",
     "what": "HST, simulations \u2014 proxy chain: counted dwarf satellites vs predicted -> shortfall -> dense cores vs cusp -> profile",
     "how": "Buffer role: subhalos are held by the host's potential \u2014 the buffer is tidal stripping. Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=HST, simulations; observabel=the subhalo population; teori=missing satellites / TBTF / core-cusp; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1319,6 +1357,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the galaxy mass function at z>10 \u00b7 perspective: consensus",
     "what": "JWST \u2014 proxy chain: JWST photometry -> mass at z>10 -> mass function -> collapse timescale",
     "how": "Buffer role: early halos are the first buffers \u2014 the first to hold mass. Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=JWST; observabel=the galaxy mass function at z>10; teori=early massive structure (JWST z>10); overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1364,6 +1403,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "c_T from GW170817 \u00b7 perspective: consensus",
     "what": "LIGO/Virgo \u2014 proxy chain: GW and gamma arrival -> c_T/c within 1e-15",
     "how": "Buffer role: the 1.7-second delay over 40 Mpc is the measurement's buffer \u2014 the journey\u2026 Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=LIGO/Virgo; observabel=c_T from GW170817; teori=Gravitational-wave speed c_T; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1409,6 +1449,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the GW background at nHz \u00b7 perspective: consensus",
     "what": "NANOGrav, EPTA \u2014 proxy chain: pulsar timing residuals -> Hellings-Downs correlation -> GW background",
     "how": "Buffer role: the pulsars ARE the buffer \u2014 their rotation holds the phase over years. Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=NANOGrav, EPTA; observabel=the GW background at nHz; teori=PTA gravitational-wave background; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1454,6 +1495,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "H0 from two independent channels \u00b7 perspective: consensus",
     "what": "Planck vs SH0ES \u2014 proxy chain: CMB (LCDM extrapolation) -> H0 ~ 67 -> cepheid/SN ladder -> H0 ~ 73 -> gap -> tension",
     "how": "Buffer role: two independent measurement chains buffer each other \u2014 which is exactly why\u2026 Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=Planck vs SH0ES; observabel=H0 from two independent channels; teori=Hubble-tension H0; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1499,6 +1541,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the w(z) parametrisation \u00b7 perspective: consensus",
     "what": "DES, BAO+CMB \u2014 proxy chain: SN + BAO + CMB -> w0, wa -> w0, wa -> deviation from -1",
     "how": "Buffer role: the stretch of SN light over distance is the buffer \u2014 the expansion history is\u2026 Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=DES, BAO+CMB; observabel=the w(z) parametrisation; teori=w0-wa dynamical dark energy; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1544,6 +1587,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the size of the vacuum energy \u00b7 perspective: consensus",
     "what": "all channels \u2014 proxy chain: all observations -> omega_Lambda ~ 0.7 -> naive theoretical QFT estimate -> ~120 orders of\u2026",
     "how": "Buffer role: the background's acceleration is the buffer \u2014 it holds the expansion up. Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=all channels; observabel=the size of the vacuum energy; teori=cosmological constant / vacuum energy; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
@@ -1589,9 +1633,10 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "v(r) \u2014 rotation velocity as a function of radius \u00b7 perspective: paradigm",
-    "what": "the observation side is galaxy spectra; the engine computes the curve \u2014 proxy chain: spectral lines -> v(r) (observation) -> v(r) -> EFC parameters (inference)",
-    "how": "Buffer role: the matter buffer of the galaxy keeps the curve flat through the coupling field\u2026 Epistemic: hypotese / proxy / minoritet.",
+    "what": "the observation side is galaxy spectra; the engine computes the curve \u2014 proxy chain: spectral lines -> v(r) (observation) -> referenced potential and entropy profile -> v(r)\u2026",
+    "how": "Buffer role: The baryonic potential is supplied. A flat curve is not guaranteed. Epistemic: hypotese / proxy / minoritet.",
     "sAxis": {
       "regime": null,
       "sector": null,
@@ -1613,7 +1658,17 @@ export const NODES = [
         "The rotation curves are the observers' measurement; the explanation \u00abflat curve WITHOUT dark matter\u00bb is OURS \u2014 the\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Conditional EFC-R circular velocity",
+      "unit": "km/s",
+      "regime": "Galaxy scales with a resolved nonzero entropy gradient. Supply kpc radii, signed baryonic potential in (km/s)^2, reference radius, derivative, alpha and entropy profile.",
+      "check": "Differentiate the full effective potential, test both gradient signs and the change of potential zero. Reject negative squared speeds.",
+      "limits": "The reference is an input. The exponential entropy profile is empirical. Only the products alpha*S_c and alpha*S_inf enter. This is separate from the uniform kernel and the SPARC screening test.",
+      "source": "efc_inference/engine/rotation.py#EFCRotation.efc_r_velocity",
+      "blocked": false
+    },
+    "engineCaution": "Restricted: the efc_core branch ignores the four tested parameters. Do not use it for parameter fitting."
   },
   {
     "id": "efc-hubble-engine",
@@ -1628,6 +1683,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "H(z) \u2014 the expansion rate \u00b7 perspective: paradigm",
     "what": "the observation side is BAO/chronometers; the engine computes the rate \u2014 proxy chain: BAO/SNIa -> H(z) (observation) -> H(z) -> EFC parameters (inference)",
     "how": "Buffer role: the background energy is the buffer that holds the expansion \u2014 modelled, not\u2026 Epistemic: hypotese / proxy / minoritet.",
@@ -1652,7 +1708,16 @@ export const NODES = [
         "H(z) is measured by the distance-ladder and CMB collaborations; the deformation E\u00b2(a) with alpha_cosmo is OUR law form\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "H(z)",
+      "unit": "km/s/Mpc",
+      "regime": "Default flat Variant A, z >= 0, H0 > 0 and positive E^2.",
+      "check": "Matter-only law, flat LCDM, H(0) and signed gate response at z=1.",
+      "limits": "The fixed expansion gate differs from the EFC-D field solver.",
+      "source": "efc_inference/engine/hubble.py#EFCHubble.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-growth-engine",
@@ -1667,6 +1732,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "f\u03c38(z) \u2014 growth rate times amplitude \u00b7 perspective: paradigm",
     "what": "the observation side is RSD/ELG/QSO; the engine computes the growth \u2014 proxy chain: RSD measurements -> f\u03c38 (observation) -> f\u03c38 -> EFC parameters (inference)",
     "how": "Buffer role: the structure's matter buffer grows through the coupling field \u2014 modelled, not\u2026 Epistemic: hypotese / proxy / minoritet.",
@@ -1691,7 +1757,16 @@ export const NODES = [
         "The f\u03c38 numbers are carried by the survey collaborations (BOSS/DESI); the growth ODE with the EFC-deformed H is ours\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "f(z) sigma8(z)",
+      "unit": "dimensionless",
+      "regime": "Linear growing mode in default Variant A, 0.001 <= a <= 1 and mu=1.",
+      "check": "Matter-only growth, amplitude scaling and a separate flux integral with the gate active.",
+      "limits": "No modified Poisson channel in this variant. No inference about other variants.",
+      "source": "efc_inference/engine/growth.py#EFCGrowth.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-lensing-engine",
@@ -1706,9 +1781,10 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "kappa(theta) \u2014 convergence as a function of angular position \u00b7 perspective: paradigm",
-    "what": "the observation side is weak lensing; the engine computes nothing yet \u2014 proxy chain: shear -> kappa (observation) -> kappa -> EFC parameters (awaiting the physics)",
-    "how": "Buffer role: the structure's mass buffer bends light \u2014 the mechanism is observed, the engine\u2026 Epistemic: hypotese / proxy / minoritet.",
+    "what": "Weak lensing. piemd_kappa evaluates a circular single-lens baseline. \u2014 proxy chain: lens parameters -> Sigma(R) -> Sigma(R)/Sigma_crit -> kappa(R)",
+    "how": "Buffer role: The supplied lens sets the surface density. Epistemic: hypotese / proxy / minoritet.",
     "sAxis": {
       "regime": null,
       "sector": null,
@@ -1730,7 +1806,17 @@ export const NODES = [
         "Lensing is measured by Planck/ACT/SPT and carried by them; this node is our CONTRACT (a stub) \u2014 it claims no\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Circular PIEMD convergence at projected radius",
+      "unit": "dimensionless",
+      "regime": "One lens, projected radius in kpc, velocity dispersion in km/s, 0 < core < cut, positive critical density in Msun/kpc^2.",
+      "check": "Central convergence, radial profile, dispersion squared and inverse critical surface density.",
+      "limits": "No angular conversion, EFC correction or CMB lensing prediction. A projected lens model is required.",
+      "source": "efc_inference/engine/lensing.py#EFCLensing.piemd_kappa",
+      "blocked": false
+    },
+    "engineCaution": "Lensing compute() is not implemented for EFC."
   },
   {
     "id": "efc-cluster-engine",
@@ -1745,9 +1831,10 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "n(M,z) \u2014 the halo mass function \u00b7 perspective: paradigm",
-    "what": "the observation side is halo counts; the engine computes nothing yet \u2014 proxy chain: halo counts -> n(M,z) (observation) -> n(M,z) -> EFC parameters (awaiting the physics)",
-    "how": "Buffer role: the halos are the structure's densest buffers \u2014 observed, not modelled here yet. Epistemic: hypotese / proxy / minoritet.",
+    "what": "Halo counts. Conditional mass functions require a supplied spectrum. \u2014 proxy chain: sigma and slope -> dn/dlnM with PS or ST -> dn/dlnM -> dn/dM",
+    "how": "Buffer role: The mean density sets the abundance scale. Epistemic: hypotese / proxy / minoritet.",
     "sAxis": {
       "regime": null,
       "sector": null,
@@ -1769,7 +1856,17 @@ export const NODES = [
         "The halo mass function is calibrated in the simulation tradition and carried by it; only OUR contract stands here \u2014 no\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Conditional halo abundance per logarithmic mass interval",
+      "unit": "h^3/Mpc^3",
+      "regime": "One redshift. Supply masses in Msun/h, comoving mean density, sigma and logarithmic slopes at the same masses.",
+      "check": "Press-Schechter and Sheth-Tormen peak heights, density scaling and conversion to dn/dM via dn_dmass.",
+      "limits": "The prescription and spectrum must be supplied. This does not infer either from alpha_cluster or predict EFC collapse.",
+      "source": "efc_inference/engine/cluster.py#EFCCluster.dn_dln_mass",
+      "blocked": false
+    },
+    "engineCaution": "Cluster compute() is not implemented for EFC."
   },
   {
     "id": "homo-fluxus",
@@ -1784,6 +1881,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "R \u2014 the internal reflection coefficient \u00b7 perspective: paradigm",
     "what": "the hf1\u2013hf5 observation requirements (falsifiable claims in the framework) \u2014 proxy chain: coherence proxies \u2192 R (inference) -> R \u2192 flow object/flow subject (threshold)",
     "how": "Buffer role: the body's buffers (thermal, chemical, neural) hold the flow pattern stable\u2026 Epistemic: hypotese / proxy / minoritet. S-axis: regime S~0.5 \u00b7 clarity C(S) at S~0.5: differentiated clarity in the late universe's biological intermediate layer \u2014 the observer sees a narrow\u2026",
@@ -1823,6 +1921,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "deviation from setpoint (\u0394T, \u0394pH, \u0394glucose) \u00b7 perspective: academia",
     "what": "physiological sensors; here the node is a description, not a sensor \u2014 proxy chain: sensor \u2192 deviation -> deviation \u2192 compensatory response",
     "how": "Buffer role: the buffer itself: capacity that damps change \u2014 the broad logic in pure form. Epistemic: stottet / replikert / institusjonell. S-axis: regime S~0.5 \u00b7 clarity C(S) at S~0.5: differentiated clarity in the late universe's biological intermediate layer \u2014 the observer sees a narrow\u2026",
@@ -1862,6 +1961,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "body temperature against setpoint \u00b7 perspective: academia",
     "what": "thermometer + pyrogen markers; here: description \u2014 proxy chain: pyrogens \u2192 setpoint shift -> temperature \u2192 distance to the new setpoint",
     "how": "Buffer role: the buffer switches TARGET, not capacity \u2014 that is the regime shift itself. Epistemic: stottet / replikert / institusjonell. S-axis: regime S~0.5 \u00b7 clarity C(S) at S~0.5: differentiated clarity in the late universe's biological intermediate layer \u2014 the observer sees a narrow\u2026",
@@ -1901,6 +2001,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "the membrane potential V(t) against the threshold \u00b7 perspective: academia",
     "what": "physiological measurement; here description \u2014 proxy chain: ion currents \u2192 V(t) -> V(t) vs V_th \u2192 spike",
     "how": "Buffer role: the membrane is the buffer: the gradient charges and is held until release. Epistemic: stottet / replikert / institusjonell. S-axis: regime S~0.5 \u00b7 clarity C(S) at S~0.5: differentiated clarity in the late universe's biological intermediate layer \u2014 the observer sees a narrow\u2026",
@@ -1940,6 +2041,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "stroke volume, frequency, minute volume \u00b7 perspective: academia",
     "what": "physiological measurement; here description \u2014 proxy chain: ECG \u2192 electrical cycle -> echo \u2192 mechanical cycle",
     "how": "Buffer role: the ventricles are the buffers: they fill and empty rhythmically \u2014 never to\u2026 Epistemic: stottet / replikert / institusjonell. S-axis: regime S~0.5 \u00b7 clarity C(S) at S~0.5: differentiated clarity in the late universe's biological intermediate layer \u2014 the observer sees a narrow\u2026",
@@ -1979,6 +2081,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "expression level per gene (mRNA/protein) \u00b7 perspective: academia",
     "what": "sequencing; here: description of the regulatory logic \u2014 proxy chain: TF binding \u2192 expression -> epigenetic mark \u2192 threshold shift",
     "how": "Buffer role: the genome keeps the regulatory programs stored \u2014 a capacity that damps random\u2026 Epistemic: stottet / replikert / institusjonell. S-axis: regime S~0.5 \u00b7 clarity C(S) at S~0.5: differentiated clarity in the late universe's biological intermediate layer \u2014 the observer sees a narrow\u2026",
@@ -2018,6 +2121,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "phase per cell (G1/S/G2/M) \u00b7 perspective: academia",
     "what": "laboratory measurement; here description \u2014 proxy chain: DNA content \u2192 phase -> CDK/cyclin \u2192 checkpoint status",
     "how": "Buffer role: the checkpoints are the buffers: they hold the cycle until the conditions are\u2026 Epistemic: stottet / replikert / institusjonell. S-axis: regime S~0.5 \u00b7 clarity C(S) at S~0.5: differentiated clarity in the late universe's biological intermediate layer \u2014 the observer sees a narrow\u2026",
@@ -2057,6 +2161,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "ATP/ADP ratio, O\u2082 consumption, substrate flux \u00b7 perspective: academia",
     "what": "laboratory measurement; here description \u2014 proxy chain: O\u2082 consumption \u2192 flux -> ATP/ADP \u2192 regulatory status",
     "how": "Buffer role: The ATP pool and glycogen are the buffers: short- and long-term stores that damp\u2026 Epistemic: stottet / replikert / institusjonell. S-axis: regime S~0.5 \u00b7 clarity C(S) at S~0.5: differentiated clarity in the late universe's biological intermediate layer \u2014 the observer sees a narrow\u2026",
@@ -2096,6 +2201,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "charging time, released energy, GOES class \u00b7 perspective: paradigm",
     "what": "SolarFlareEngine (efc_inference/engine/solar_flare.py) \u2014 proxy chain: B -> magnetic energy (E = B^2/(2 mu_0) * V) -> energy -> GOES class (calibration proxy\u2026",
     "how": "Buffer role: the magnetic field is the buffer: the energy is charged and held until the\u2026 Epistemic: hypotese / proxy / minoritet.",
@@ -2120,7 +2226,16 @@ export const NODES = [
         "The GOES scale and the storm watch are carried by NOAA/SWPC, who would lose from a wrong warning; our buffer model is\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Released magnetic energy at the supplied field strength",
+      "unit": "J",
+      "regime": "Nonnegative field magnitude in T, fixed volume in m^3, full release at threshold.",
+      "check": "Check the magnetic energy scale, quadratic response, volume and charging time.",
+      "limits": "The energy bins are a GOES class proxy. The model does not compute peak X-ray flux.",
+      "source": "efc_inference/engine/solar_flare.py#SolarFlareEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-jordskjelv-engine",
@@ -2135,8 +2250,9 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "recurrence time, seismic moment, moment magnitude \u00b7 perspective: paradigm",
-    "what": "JordskjelvEngine (efc_inference/engine/jordskjelv.py) \u2014 proxy chain: charge rate -> recurrence time -> stress drop -> slip -> M0 -> Mw (Kanamori)",
+    "what": "JordskjelvEngine (efc_inference/engine/jordskjelv.py) \u2014 proxy chain: charge rate -> recurrence time -> rigidity + rupture area + supplied mean slip -> M0 -> Mw\u2026",
     "how": "Buffer role: the fault is the buffer: the stress charges and is held until the threshold is\u2026 Epistemic: hypotese / proxy / minoritet.",
     "sAxis": {
       "regime": null,
@@ -2159,7 +2275,17 @@ export const NODES = [
         "Seismology carries the physics (Reid, Burridge-Knopoff) and has learned not to promise timing; our threshold model is\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Released seismic moment",
+      "unit": "N m",
+      "regime": "Nonnegative stress in Pa. Positive rigidity, rupture area, threshold, loading rate and supplied mean slip in metres.",
+      "check": "Threshold, recurrence, magnitude and linear scaling in area, rigidity and supplied slip.",
+      "limits": "Stress drop over rigidity is strain. No slip length is inferred. Without slip_m, only recurrence is available. No event forecast.",
+      "source": "efc_inference/engine/jordskjelv.py#JordskjelvEngine.compute",
+      "blocked": false
+    },
+    "engineCaution": "A seismic moment requires independent slip in metres. Stress drop over rigidity is strain."
   },
   {
     "id": "homo-immunologi",
@@ -2174,6 +2300,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "activation status, antibody titre, memory population \u00b7 perspective: academia",
     "what": "laboratory measurement; here description \u2014 proxy chain: danger signals + antigen concentration -> activation -> titre -> memory",
     "how": "Buffer role: memory is the buffer: it lowers the threshold and makes the next response faster. Epistemic: stottet / replikert / institusjonell. S-axis: regime S~0.5 \u00b7 clarity C(S) at S~0.5: differentiated clarity in the late universe's biological intermediate layer \u2014 the observer sees a narrow\u2026",
@@ -2213,6 +2340,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "sleep stage (awake/NREM/REM), homeostatic pressure \u00b7 perspective: academia",
     "what": "clinical measurement; here: description \u2014 proxy chain: EEG synchrony -> stage -> wake duration -> homeostatic pressure",
     "how": "Buffer role: the need for sleep is the buffer: it accumulates while awake and is drained in\u2026 Epistemic: stottet / replikert / institusjonell. S-axis: regime S~0.5 \u00b7 clarity C(S) at S~0.5: differentiated clarity in the late universe's biological intermediate layer \u2014 the observer sees a narrow\u2026",
@@ -2252,6 +2380,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "state variables (nutrients, coverage, species composition) \u00b7 perspective: academia",
     "what": "ecological monitoring; here description \u2014 proxy chain: nutrients -> state -> coverage -> regime",
     "how": "Buffer role: the ecosystem's buffer capacity (resilience) damps disturbances \u2014 until the\u2026 Epistemic: stottet / replikert / institusjonell. S-axis: regime S~0.5 \u00b7 clarity C(S) at S~0.5: differentiated clarity in the late universe's biological intermediate layer \u2014 the observer sees a narrow\u2026",
@@ -2291,6 +2420,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "replikert",
     "one": "rate of change in phenotype/species (morphological and molecular\u2026 \u00b7 perspective: academia",
     "what": "palaeontological/genomic measurement; here: description \u2014 proxy chain: fossil record -> morphological rate -> molecular distance -> time since split",
     "how": "Buffer role: stasis is holding: selection and developmental constraints hold the phenotype\u2026 Epistemic: stottet / replikert / institusjonell. S-axis: regime S~0.5 \u00b7 clarity C(S) at S~0.5: differentiated clarity in the late universe's biological intermediate layer \u2014 the observer sees a narrow\u2026",
@@ -2330,6 +2460,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "mu(k,z) \u2014 the effective Poisson coupling \u00b7 perspective: paradigm",
     "what": "MuKZEngine (efc_inference/engine/mu_kz.py) \u2014 proxy chain: background inputs -> eps_F, eps_K, R -> eps_F, eps_K, R -> mu (eq. 28)",
     "how": "Buffer role: the validity range is the module's buffer: quasi-static sub-horizon \u2014 outside it\u2026 Epistemic: hypotese / proxy / minoritet.",
@@ -2354,7 +2485,17 @@ export const NODES = [
         "The equations come from our own action paper; the module is OUR port of them, and because the background is INPUT rather\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "mu(k,z) from (a,k)",
+      "unit": "fixed code units",
+      "regime": "Quasi-static k/a >> H, k > 0, F > 0 and 0 <= rho < rho_crit.",
+      "check": "Check the fixed-unit arithmetic, signed Eq. 17 delta_phi under a unit change and mu_zero_source = 1/F at gamma0 = 0.",
+      "limits": "The active mu expression changes under a unit conversion. Only delta_phi for supplied density perturbations and the exact zero-source mu limit pass the tested unit checks. The caller must check k/a >> H.",
+      "source": "efc_inference/engine/mu_kz.py#MuKZEngine.compute",
+      "blocked": true
+    },
+    "engineCaution": "Blocked for physical interpretation across units. The nominally dimensionless response changes under a unit rescaling."
   },
   {
     "id": "efc-romvaer-engine",
@@ -2369,6 +2510,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "expected Kp, storm level, discharge trajectory \u00b7 perspective: paradigm",
     "what": "RomvaerEngine (efc_inference/engine/romvaer.py) \u2014 proxy chain: Bz, v -> charging current (correlation proxy) -> Kp -> G level (the NOAA scale)",
     "how": "Buffer role: the magnetosphere is the buffer: it holds the charge from the solar wind until\u2026 Epistemic: hypotese / proxy / minoritet.",
@@ -2393,7 +2535,16 @@ export const NODES = [
         "The Kp scale and the storm classification are carried by NOAA/SWPC; the linear charging form is our idealization, and\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Expected Kp from solar wind",
+      "unit": "dimensionless Kp index",
+      "regime": "Finite Bz in nT, finite nonnegative speed in km/s, linear proxy capped at 9.",
+      "check": "Check field direction, equal driving, normalization, saturation and discharge ticks.",
+      "limits": "The fitted correlation and storm bins do not establish a causal flare-to-storm link.",
+      "source": "efc_inference/engine/romvaer.py#RomvaerEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-oekonomi-engine",
@@ -2408,6 +2559,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "financial regime (hedge/speculative/ponzi), leverage drift \u00b7 perspective: paradigm",
     "what": "OekonomiEngine (efc_inference/engine/oekonomi.py) \u2014 proxy chain: leverage ratio -> regime (two thresholds) -> stable years -> leverage drift (the Minsky\u2026",
     "how": "Buffer role: the stable years are the buffer: trust builds up and the debt accumulates\u2026 Epistemic: hypotese / proxy / minoritet.",
@@ -2432,7 +2584,16 @@ export const NODES = [
         "The Minsky tradition (one of several in economics) carries the regime-shift picture; the coupling to buffer and energy\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Leverage regime code",
+      "unit": "dimensionless (0/1/2)",
+      "regime": "Nonnegative leverage, ordered thresholds and annual rates.",
+      "check": "Exact class boundaries, shifted thresholds and linear annual drift.",
+      "limits": "The thresholds and confidence term are prescribed. No empirical crisis probability.",
+      "source": "efc_inference/engine/oekonomi.py#OekonomiEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-orbital-engine",
@@ -2447,6 +2608,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "period, velocity, specific energy, Hill sphere \u00b7 perspective: paradigm",
     "what": "OrbitalEngine (efc_inference/engine/orbital.py) \u2014 proxy chain: a, e -> T (Kepler) -> a, r -> v (vis-viva) -> eps = -GM/(2a) -> holding/release",
     "how": "Buffer role: the Hill sphere is the orbit's APPROXIMATE stability buffer: inside it the\u2026 Epistemic: hypotese / proxy / minoritet.",
@@ -2471,7 +2633,16 @@ export const NODES = [
         "Kepler, vis-viva and the Hill sphere are textbook consensus carried by celestial mechanics; reading \u00abbound = holding\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Specific orbital energy",
+      "unit": "J/kg",
+      "regime": "Ideal two-body motion with a signed semimajor axis in metres.",
+      "check": "Circular energy, axis and mass scaling, unbound sign and zero-axis rejection.",
+      "limits": "No perturbations. Energy alone cannot validate eccentricity or establish resonance.",
+      "source": "efc_inference/engine/orbital.py#OrbitalEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-klima-engine",
@@ -2486,6 +2657,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "equilibrium temperature, time constant, regime switch \u00b7 perspective: paradigm",
     "what": "KlimaEngine (efc_inference/engine/klima.py) \u2014 proxy chain: solar constant + albedo -> incoming radiation -> eps sigma T^4 -> outgoing radiation -> C\u2026",
     "how": "Buffer role: the ocean's heat capacity is the buffer: it damps and delays all disturbances\u2026 Epistemic: hypotese / proxy / minoritet.",
@@ -2510,7 +2682,16 @@ export const NODES = [
         "The Budyko-Sellers tradition and the climate field carry the energy balance; our 0D model is IDEALIZED and says itself\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Warm radiative equilibrium temperature",
+      "unit": "K",
+      "regime": "Zero-dimensional energy balance with fixed emissivity, above 273.15 K.",
+      "check": "Power balance, solar scaling, thermal inertia independence and freezing cutoff.",
+      "limits": "No circulation or spatial dynamics. No inference of an EFC clarity coupling.",
+      "source": "efc_inference/engine/klima.py#KlimaEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-samfunn-engine",
@@ -2525,6 +2706,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "R0, outbreak status, the epidemic trajectory \u00b7 perspective: paradigm",
     "what": "SamfunnEngine (efc_inference/engine/samfunn.py) \u2014 proxy chain: beta, gamma -> R0 -> R0 -> outbreak status (threshold 1) -> the SIR trajectory -> the\u2026",
     "how": "Buffer role: the reservoir of susceptibles is the buffer: the outbreak drains it, and when it\u2026 Epistemic: hypotese / proxy / minoritet.",
@@ -2549,7 +2731,16 @@ export const NODES = [
         "Kermack-McKendrick and infectious-disease epidemiology carry the R0 picture; our homogeneous SIR is a FORM model\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Rate ratio R0",
+      "unit": "dimensionless",
+      "regime": "Homogeneous fraction model, rates per day with positive denominator. Uniform time steps.",
+      "check": "Common time rescaling, threshold equality, zero-transfer limit and balance of fractions.",
+      "limits": "Synthetic fractions only. No population inference or forecast.",
+      "source": "efc_inference/engine/samfunn.py#SamfunnEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-tidevann-engine",
@@ -2564,6 +2755,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "tidal acceleration, tidal height, Roche limit, phase-lock status \u00b7 perspective: paradigm",
     "what": "TidevannEngine (efc_inference/engine/tidevann.py) \u2014 proxy chain: m_obj, r -> a_t (differential gravity) -> a_t -> h (open-ocean proxy) -> periods ->\u2026",
     "how": "Buffer role: the sea is the buffer: it is raised and lowered in the periodic cycle without\u2026 Epistemic: hypotese / proxy / minoritet.",
@@ -2588,7 +2780,16 @@ export const NODES = [
         "The equilibrium tide and the Roche limit are textbook matter carried by oceanography; the charge/discharge reading of\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Tidal acceleration",
+      "unit": "m/s^2",
+      "regime": "Leading-order radial gravity gradient at positive separation much larger than radius.",
+      "check": "Numerical derivative of point-mass gravity, distance and mass scaling.",
+      "limits": "No basin response, coastal height or dissipation history.",
+      "source": "efc_inference/engine/tidevann.py#TidevannEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-transient-engine",
@@ -2603,6 +2804,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "hold time, released energy, the lightcurve's form \u00b7 perspective: paradigm",
     "what": "TransientEngine (efc_inference/engine/transient.py) \u2014 proxy chain: core mass -> binding energy (E = G*M^2/R) -> binding energy -> released energy at the\u2026",
     "how": "Buffer role: the core is the buffer: the mass is built up and held up until the stability\u2026 Epistemic: hypotese / proxy / minoritet.",
@@ -2627,7 +2829,16 @@ export const NODES = [
         "The transient stream (ALeRCE/ZTF) is carried by the observatory community; the collapse branch and the threshold model\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Released binding energy at the supplied core mass",
+      "unit": "J",
+      "regime": "Nonnegative core mass in kg, fixed positive radius in m, imposed mass threshold.",
+      "check": "Check the energy scale, mass and radius response, hold time and lightcurve shape.",
+      "limits": "The binding energy is an idealized budget. The unit-peak lightcurve has an imposed knee and gives no radiated fraction or event forecast.",
+      "source": "efc_inference/engine/transient.py#TransientEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-enerflyt-engine",
@@ -2642,6 +2853,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "the buffer S and the drift dS/dt = P - C - L \u00b7 perspective: paradigm",
     "what": "statistics agencies and grid operators \u2014 proxy chain: registered production -> consumption -> buffer estimate \u2014 all are accounting proxies, not\u2026",
     "how": "Buffer role: S is society's energy buffer \u2014 the holding that absorbs the imbalance between\u2026 Epistemic: hypotese / proxy / minoritet.",
@@ -2666,7 +2878,16 @@ export const NODES = [
         "Conservation in the energy accounts is physics, carried by the statistics; the coupling to society's buffers is OUR\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Storage drift P - C - L",
+      "unit": "energy per unit time",
+      "regime": "One idealized buffer, a common flow unit and a unit time step.",
+      "check": "Energy balance, sign, scale, threshold and empty-store response.",
+      "limits": "S is an energy buffer. A negative step result is a deficit. No entropy or crisis forecast.",
+      "source": "efc_inference/engine/enerflyt.py#EnerFlytEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-grid-higgs",
@@ -2681,6 +2902,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "ingen",
     "one": "The Grid-Higgs framework: entropic and structural theory of gravity\u2026 \u00b7 perspective: paradigm",
     "what": "none direct \u2014 theoretical work \u2014 proxy chain: DOI -> paper -> derivation \u2014 literature chain",
     "how": "Buffer role: the work is the buffer that holds the bridge hypothesis until it is tested. Epistemic: hypotese / ingen / minoritet.",
@@ -2722,6 +2944,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "ingen",
     "one": "The thermodynamic bridge between general relativity and quantum field\u2026 \u00b7 perspective: paradigm",
     "what": "none direct \u2014 theoretical work \u2014 proxy chain: DOI -> paper -> derivation \u2014 literature chain",
     "how": "Buffer role: the work is the buffer that holds the bridge hypothesis until it is tested. Epistemic: hypotese / ingen / minoritet.",
@@ -2763,6 +2986,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "ingen",
     "one": "The double-slit as a grid-resolution phenomenon: ontological\u2026 \u00b7 perspective: paradigm",
     "what": "none direct \u2014 theoretical work \u2014 proxy chain: DOI -> paper -> derivation \u2014 literature chain",
     "how": "Buffer role: the work is the buffer that holds the bridge hypothesis until it is tested. Epistemic: hypotese / ingen / minoritet.",
@@ -2804,6 +3028,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "ingen",
     "one": "From grid microphysics to the radial acceleration relation \u2014 minimal\u2026 \u00b7 perspective: paradigm",
     "what": "none direct \u2014 theoretical work \u2014 proxy chain: DOI -> paper -> derivation \u2014 literature chain",
     "how": "Buffer role: the work is the buffer that holds the bridge hypothesis until it is tested. Epistemic: hypotese / ingen / minoritet.",
@@ -2843,6 +3068,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "ingen",
     "one": "Gamma(rho) and Deff(rho) \u00b7 perspective: paradigm",
     "what": "no direct one \u2014 microphysical derivation, model-dependent \u2014 proxy chain: density -> grid-mode occupancy -> entropy production \u2014 a pure theory chain",
     "how": "Buffer role: the grid modes are the buffer \u2014 the entropy of occupied modes charges with the\u2026 Epistemic: hypotese / ingen / minoritet.",
@@ -2867,7 +3093,16 @@ export const NODES = [
         "Two of our own DOIs (31942821/31942800) are the only carrier; scenario B+ is the framework's hypothesis and L-031 stands\u2026"
       ]
     ],
-    "cond": []
+    "cond": [],
+    "engineCheck": {
+      "observable": "Gamma(rho) in scenario B+",
+      "unit": "same as Gamma0",
+      "regime": "Nonnegative density and positive rho_crit in matching units.",
+      "check": "Square-root activation, half-saturation, scenario A contrast and density rescaling.",
+      "limits": "The amplitude is supplied. The response alone gives no time or length scale.",
+      "source": "efc_inference/engine/grid_mikro.py#GridMikroEngine.compute",
+      "blocked": false
+    }
   },
   {
     "id": "efc-sort-hull",
@@ -2882,6 +3117,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "ingen",
     "one": "black holes as an entropic boundary in the Grid-Higgs frame \u00b7 perspective: paradigm",
     "what": "none direct \u2014 theoretical \u2014 proxy chain: DOI -> work -> derivation",
     "how": "Buffer role: BH as entropic buffer in the grid theory. Epistemic: hypotese / ingen / minoritet.",
@@ -2923,6 +3159,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "replikert",
     "one": "the periodic table's structure (118 elements) \u00b7 perspective: academia",
     "what": "spectroscopy and chemical analysis \u2014 proxy chain: atomic number -> periodicity \u2014 consensus mapping",
     "how": "Buffer role: the periodic table is the buffer that keeps the chemistry ordered. Epistemic: stottet / replikert / institusjonell.",
@@ -2964,6 +3201,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "sea temperature \u00b7 perspective: consensus",
     "what": "buoy stations (tides & currents) \u2014 proxy chain: station -> temperature -> ocean energy",
     "how": "Buffer role: the ocean as heat buffer in the climate. Epistemic: stottet / direkte / institusjonell.",
@@ -3003,6 +3241,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "species counts (the plant kingdom) \u00b7 perspective: consensus",
     "what": "taxonomic search \u2014 proxy chain: search -> count -> footprint",
     "how": "Buffer role: the biosphere as energy-flow buffer. Epistemic: stottet / proxy / institusjonell.",
@@ -3042,6 +3281,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "volcano state \u00b7 perspective: consensus",
     "what": "status list (alertLevel) \u2014 proxy chain: alertLevel -> activity -> regime status",
     "how": "Buffer role: volcanoes as the thermal buffer of the Earth. Epistemic: stottet / direkte / institusjonell.",
@@ -3081,6 +3321,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "temperature, wind, pressure, cloud cover and humidity \u00b7 perspective: consensus",
     "what": "one place in one validity window; both expected and outcome in the same message \u2014 proxy chain: forecast -> expected -> METAR measurement -> outcome -> deviation = outcome minus\u2026",
     "how": "Buffer role: the atmosphere as buffer between prediction and reality. Epistemic: stottet / direkte / institusjonell.",
@@ -3120,6 +3361,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "impact probability and Palermo cumulative per object \u00b7 perspective: consensus",
     "what": "The Sentry list itself; the reconciliation reads the whole list as the answer key \u2014 proxy chain: track -> hit probability (prediction) -> list -> revised/excluded (settlement)",
     "how": "Buffer role: The Sentry list is the buffer that keeps the risk picture stable between\u2026 Epistemic: stottet / proxy / institusjonell.",
@@ -3159,6 +3401,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "ingen",
     "one": "H(z) and the background fields phi, phi_dot, rho_m, lambda_dot \u00b7 perspective: paradigm",
     "what": "EFCBackgroundSolver (efc_inference/engine/efc_background.py) \u2014 proxy chain: parameters (alpha, k0, omega_crit, gamma0, V0) -> ODE system -> ODE system -> state (a, E\u2026",
     "how": "Buffer role: lambda is the buffer: the response field that keeps the flow accounting when phi\u2026 Epistemic: hypotese / ingen / minoritet.",
@@ -3198,6 +3441,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the structure that the energy-flow field holds up \u00b7 perspective: paradigm",
     "what": "none directly \u2014 the structure is derived from the field, not measured as structure \u2014 proxy chain: energy-flow field -> density gradient -> potential -> structure -> structure -> rotation\u2026",
     "how": "Buffer role: the halo itself is the buffer: it holds the form while the field varies beneath. Epistemic: hypotese / proxy / minoritet. S-axis: regime S>0 \u00b7 sector S \u00b7 clarity C(S) at S>0: structural clarity \u2014 the form reads the energy flow at equilibrium \u00b7 EBE claim validity = f(S, L, proxy-chain).",
@@ -3237,6 +3481,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the rotation curve V(R) of a galaxy, given its baryons \u00b7 perspective: paradigm",
     "what": "reports/sparc-rar/pool_nfw.py (efc_v), with k and g_dagger fitted by\u2026 \u2014 proxy chain: baryons -> g_bar = V_bar^2 / R -> g_bar -> mu = (1 + g_dagger/g_bar)^k -> V = V_bar\u2026",
     "how": "Buffer role: the two shared parameters k and g_dagger: fitted once on training galaxies and\u2026 Epistemic: hypotese / proxy / minoritet. S-axis: sector S \u00b7 clarity C(S) is not estimated by this form \u2014 it carries no S \u00b7 EBE claim validity = f(S, L, proxy-chain).",
@@ -3276,6 +3521,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "ingen",
     "one": "whether rho(1 - S) is spatially constant in a structure \u00b7 perspective: paradigm",
     "what": "none \u2014 analytic constraint; no engine evaluates it over profiles \u2014 proxy chain: rho(r) and S(r) -> E_f(r) = rho (1 - S) -> grad E_f",
     "how": "Buffer role: E0: the constant the structure holds, set per structure. Epistemic: hypotese / ingen / ingen. S-axis: sector S \u00b7 clarity C(S) inside one static structure; the constraint does not fix the value of S, and the sign of the radial profile is open\u2026 \u00b7 EBE claim validity = f(S, L, proxy-chain).",
@@ -3315,6 +3561,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the energy-flow field J_mu and its divergence \u00b7 perspective: paradigm",
     "what": "the action (master-spec, eq. 1) \u2014 proxy chain: action -> field equation -> J_mu -> expansion history -> J_mu -> Sigma (source term)",
     "how": "Buffer role: F(phi) and K(rho) damp deviations from LCDM depending on the field value. Epistemic: hypotese / proxy / minoritet. S-axis: regime S>0 \u00b7 sector D \u00b7 clarity C(S) at S>0: dynamic clarity \u2014 time, space and velocity emerge from energy flow under S \u00b7 EBE claim validity = f(S, L, proxy-chain).",
@@ -3354,6 +3601,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": true,
+    "evidence": "proxy",
     "one": "the entropy field S and its boundaries \u00b7 perspective: paradigm",
     "what": "none directly \u2014 S is a field, not a measurement \u2014 proxy chain: S -> Omega-hat (differentiation) and kappa-hat (integration) -> Omega x kappa -> C\u2026",
     "how": "Buffer role: entropy itself: it absorbs energy without the structure changing, until the\u2026 Epistemic: hypotese / proxy / minoritet. S-axis: regime S->1 \u00b7 sector C \u00b7 clarity C(S) at S->1: saturated clarity locally \u2014 propofol-EEG (Omega, kappa) measures clarity variation at small scale \u00b7 EBE claim validity = f(S, L, proxy-chain).",
@@ -3383,7 +3631,8 @@ export const NODES = [
       "Consciousness Bridge (DOI 10.6084/m9.figshare.31969983) gives C ~ 0 below a critical Omega-hat, and C ~ 0 for a galaxy cluster. Under the 2026-12-21 position, is C the degree of resonance (what the ego reads) rather than consciousness itself?",
       "Proposal in docs/drafts/EFC_C_Ontological_Clarification_Ef_is_Consciousness_DRAFT_2026-12-21.md, not decided: is 'conscious' in those papers the local manifestation (resonance degree, clarity, self-reflection) and not the field?",
       "stipulasjoner.motor is 'klima' and alene_status calls EFC-C0 'the capacity step', against the 2026-09-18 correction (consciousness, not capacity). Which engine, if any, belongs to the node?"
-    ]
+    ],
+    "engineCaution": "UNCERTAIN: the climate model has no verified clarity-layer coupling."
   },
   {
     "id": "kosmos-gammaglimt",
@@ -3398,6 +3647,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "alerts on transients in real time, from ground and space \u00b7 perspective: consensus",
     "what": "Fermi, Swift and ground-based telescopes \u2014 proxy chain: photons in -> detector threshold -> alert out",
     "how": "Buffer role: GCN \u2014 Gamma-ray Coordinates Network is the buffer: it holds the state between\u2026 Epistemic: stottet / direkte / institusjonell.",
@@ -3437,6 +3687,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "archival observations \u2014 instrument-borne raw data from space\u2026 \u00b7 perspective: consensus",
     "what": "the space telescopes whose observations are archived; the subject carries the observation\u2026 \u2014 proxy chain: photons in -> calibrated and archived observation -> share per domain",
     "how": "Buffer role: MAST/CAOM is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -3476,6 +3727,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "orbit positions computed from the DE441 ephemeris \u00b7 perspective: consensus",
     "what": "the DE441 ephemeris; no instrument read it off \u2014 proxy chain: observations (historical) -> DE441 fit -> position",
     "how": "Buffer role: JPL Horizons is the buffer: it holds the state between updates. Epistemic: stottet / proxy / institusjonell.",
@@ -3515,6 +3767,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "alerts on transients in real time, from ground and space \u00b7 perspective: consensus",
     "what": "Fermi, Swift and ground-based telescopes \u2014 proxy chain: photons in -> detector threshold -> alert out",
     "how": "Buffer role: GCN \u2014 Gamma-ray Coordinates Network is the buffer: it holds the state between\u2026 Epistemic: stottet / direkte / institusjonell.",
@@ -3554,6 +3807,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "proxy",
     "one": "orbit positions computed from the DE441 ephemeris \u00b7 perspective: consensus",
     "what": "the DE441 ephemeris; no instrument read it off \u2014 proxy chain: observations (historical) -> DE441 fit -> position",
     "how": "Buffer role: JPL Horizons is the buffer: it holds the state between updates. Epistemic: stottet / proxy / institusjonell.",
@@ -3593,6 +3847,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "alerts on transients in real time, from ground and space \u00b7 perspective: consensus",
     "what": "Fermi, Swift and ground-based telescopes \u2014 proxy chain: photons in -> detector threshold -> alert out",
     "how": "Buffer role: GCN \u2014 Gamma-ray Coordinates Network is the buffer: it holds the state between\u2026 Epistemic: stottet / direkte / institusjonell.",
@@ -3632,6 +3887,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "launch data \u2014 planned, flown and settled launches \u00b7 perspective: consensus",
     "what": "the operators' own announcements, collected into one catalogue \u2014 proxy chain: announced manifest -> launch event -> share per domain",
     "how": "Buffer role: Launch Library is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -3671,6 +3927,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "alerts on transients in real time, from ground and space \u00b7 perspective: consensus",
     "what": "Fermi, Swift and ground-based telescopes \u2014 proxy chain: photons in -> detector threshold -> alert out",
     "how": "Buffer role: GCN \u2014 Gamma-ray Coordinates Network is the buffer: it holds the state between\u2026 Epistemic: stottet / direkte / institusjonell.",
@@ -3710,6 +3967,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "labour market and social statistics for Europe \u00b7 perspective: consensus",
     "what": "national statistical agencies, harmonised \u2014 proxy chain: national statistics -> harmonisation -> indicator",
     "how": "Buffer role: Eurostat is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -3749,6 +4007,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -3788,6 +4047,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -3827,6 +4087,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -3866,6 +4127,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -3905,6 +4167,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -3944,6 +4207,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -3983,6 +4247,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -4022,6 +4287,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -4061,6 +4327,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -4100,6 +4367,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -4139,6 +4407,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -4178,6 +4447,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -4217,6 +4487,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -4256,6 +4527,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "global news streams coded to topic, actor and place \u00b7 perspective: consensus",
     "what": "the GKG pipeline; coded documents per topic \u2014 proxy chain: raw news text -> GKG codes (theme, actor, place) -> share per domain",
     "how": "Buffer role: GDELT GKG is the buffer: it holds the state between updates. Epistemic: stottet / direkte / institusjonell.",
@@ -4295,6 +4567,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "astronomical observations and catalogued sources \u00b7 perspective: consensus",
     "what": "MAST CAOM observation catalog \u2014 proxy chain: instrument metadata -> CAOM observation -> catalogued astronomical source",
     "how": "Buffer role: the observation catalog holds metadata between extractions. Epistemic: stottet / direkte / institusjonell.",
@@ -4334,6 +4607,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "climate-related coverage coded in global news documents \u00b7 perspective: consensus",
     "what": "GDELT GKG coding of document, topic, actor and place \u2014 proxy chain: news document -> GKG codes -> climate-related observation",
     "how": "Buffer role: the GDELT corpus holds the coding between messages. Epistemic: stottet / direkte / institusjonell.",
@@ -4373,6 +4647,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "climate and development indicators per country and year \u00b7 perspective: consensus",
     "what": "the World Bank indicators' reported and harmonised datasets \u2014 proxy chain: national reporting -> harmonisation -> indicator value -> state message",
     "how": "Buffer role: harmonised indicator series hold the state between annual updates. Epistemic: stottet / direkte / institusjonell.",
@@ -4412,6 +4687,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "microbial taxa and functional profiles across sampled environments \u00b7 perspective: consensus",
     "what": "MGnify microbiome profiles \u2014 proxy chain: sample -> sequence processing -> taxonomic and functional profile -> state message",
     "how": "Buffer role: the MGnify source holds the measurement contract between messages. Epistemic: stottet / direkte / institusjonell.",
@@ -4451,6 +4727,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "environment-related coverage encoded in global news documents \u00b7 perspective: consensus",
     "what": "GDELT GKG coding of documents, themes, actors and places \u2014 proxy chain: news document -> GKG codes -> environmental observation",
     "how": "Buffer role: the GDELT source holds the measurement contract between messages. Epistemic: stottet / direkte / institusjonell.",
@@ -4490,6 +4767,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "economic indicators by country and year \u00b7 perspective: consensus",
     "what": "World Bank reported and harmonized indicator datasets \u2014 proxy chain: national reporting -> harmonization -> indicator value -> state message",
     "how": "Buffer role: the World Bank source holds the measurement contract between messages. Epistemic: stottet / direkte / institusjonell.",
@@ -4529,6 +4807,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "macroeconomic projections and scenario indicators \u00b7 perspective: consensus",
     "what": "IMF DataMapper projections and macroeconomic scenarios \u2014 proxy chain: institutional projection -> DataMapper series -> forecast reading",
     "how": "Buffer role: the IMF DataMapper source holds the measurement contract between messages. Epistemic: stottet / direkte / institusjonell.",
@@ -4568,6 +4847,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "economic coverage encoded in global news documents \u00b7 perspective: consensus",
     "what": "GDELT GKG coding of documents, themes, actors and places \u2014 proxy chain: news document -> GKG codes -> economic observation",
     "how": "Buffer role: the GDELT source holds the measurement contract between messages. Epistemic: stottet / direkte / institusjonell.",
@@ -4607,6 +4887,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "Kp state and storm level \u00b7 perspective: consensus",
     "what": "SWPC Kp measurement \u2014 proxy chain: tilstand.swpc-kp -> instrument reading -> atlas observation",
     "how": "Buffer role: the stream holds the source's measurement. Epistemic: stottet / direkte / institusjonell.",
@@ -4646,6 +4927,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "GOES X-ray flux and flare class \u00b7 perspective: consensus",
     "what": "GOES X-ray instrument \u2014 proxy chain: tilstand.swpc-goes-xray -> instrument reading -> atlas observation",
     "how": "Buffer role: the stream holds the source's measurement. Epistemic: stottet / direkte / institusjonell.",
@@ -4685,6 +4967,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "optical transient events \u00b7 perspective: consensus",
     "what": "ALeRCE alert stream \u2014 proxy chain: hendelse.alerce -> instrument reading -> atlas observation",
     "how": "Buffer role: the stream holds the source's measurement. Epistemic: stottet / direkte / institusjonell.",
@@ -4724,6 +5007,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "DESI BAO observations (DR2, published) \u2014 static intake \u00b7 perspective: consensus",
     "what": "the DESI spectrograph; the MAST/CAOM catalogue as a static source \u2014 proxy chain: observasjon.desi-bao -> published DR2 catalogue -> obs.bao (static intake, no live stream)",
     "how": "Buffer role: the observation catalog holds metadata between extractions. Epistemic: stottet / direkte / institusjonell.",
@@ -4765,6 +5049,7 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
+    "evidence": "direkte",
     "one": "glacier/glaciology observations when the stream exists \u00b7 perspective: consensus",
     "what": "waits for a connector \u2014 proxy chain: observasjon.isbre -> (waits for stream)",
     "how": "Buffer role: the observation catalog holds metadata between extractions. Epistemic: stottet / direkte / institusjonell.",
@@ -4792,6 +5077,435 @@ export const NODES = [
     "cond": [
       "verden.klima_isbre: the stream does not exist \u2014 waits for a connector"
     ]
+  }
+];
+
+export const RELATIONS = [
+  {
+    "subject": "h2o.solid",
+    "predicate": "TRANSITIONS_TO",
+    "object": "h2o.liquid"
+  },
+  {
+    "subject": "h2o.liquid",
+    "predicate": "TRANSITIONS_TO",
+    "object": "h2o.gas"
+  },
+  {
+    "subject": "h2o.solid",
+    "predicate": "TRANSITIONS_TO",
+    "object": "h2o.gas"
+  },
+  {
+    "subject": "h2o.triple_point",
+    "predicate": "COUPLED_TO",
+    "object": "h2o.solid"
+  },
+  {
+    "subject": "h2o.triple_point",
+    "predicate": "COUPLED_TO",
+    "object": "h2o.liquid"
+  },
+  {
+    "subject": "h2o.triple_point",
+    "predicate": "COUPLED_TO",
+    "object": "h2o.gas"
+  },
+  {
+    "subject": "h2o.droplet",
+    "predicate": "INSTANCE_OF",
+    "object": "h2o.liquid"
+  },
+  {
+    "subject": "lys.sol",
+    "predicate": "COUPLED_TO",
+    "object": "h2o.droplet"
+  },
+  {
+    "subject": "regnbue",
+    "predicate": "EMERGES_FROM",
+    "object": "h2o.droplet"
+  },
+  {
+    "subject": "regnbue",
+    "predicate": "EMERGES_FROM",
+    "object": "lys.sol"
+  },
+  {
+    "subject": "regnbue",
+    "predicate": "COUPLED_TO",
+    "object": "optikk.dispersjon"
+  },
+  {
+    "subject": "regnbue",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "regnbue.observator"
+  },
+  {
+    "subject": "efc.water_phase_engine",
+    "predicate": "CARRIES",
+    "object": "h2o.solid"
+  },
+  {
+    "subject": "efc.water_phase_engine",
+    "predicate": "CARRIES",
+    "object": "h2o.liquid"
+  },
+  {
+    "subject": "efc.water_phase_engine",
+    "predicate": "CARRIES",
+    "object": "h2o.gas"
+  },
+  {
+    "subject": "efc.l0",
+    "predicate": "TRANSITIONS_TO",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "efc.l1",
+    "predicate": "TRANSITIONS_TO",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "efc.l2",
+    "predicate": "TRANSITIONS_TO",
+    "object": "efc.l3"
+  },
+  {
+    "subject": "obs.bao",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "obs.bao",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.cmb_tt",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "obs.cmb_lensing",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.bbn",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "obs.fsigma8",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.s8",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.eg",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.isw",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "obs.isw",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.ksz",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.cluster_mass",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.cluster_hmf",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.rar",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.bullet",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.satellites",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.jwst_ems",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.gw_ct",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.pta_gwb",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.h0_tension",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "obs.h0_tension",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.w0wa",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l3"
+  },
+  {
+    "subject": "obs.cc",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l3"
+  },
+  {
+    "subject": "efc.rotation_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "efc.hubble_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "efc.hubble_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.bao",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "efc.hubble_engine"
+  },
+  {
+    "subject": "efc.growth_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.fsigma8",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "efc.growth_engine"
+  },
+  {
+    "subject": "obs.s8",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "efc.growth_engine"
+  },
+  {
+    "subject": "obs.cmb_lensing",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "efc.lensing_engine"
+  },
+  {
+    "subject": "obs.cluster_hmf",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "efc.cluster_engine"
+  },
+  {
+    "subject": "obs.cluster_mass",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "efc.cluster_engine"
+  },
+  {
+    "subject": "homo.aksjonspotensial",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.hjerte_syklus"
+  },
+  {
+    "subject": "homo.genregulering",
+    "predicate": "CARRIES",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "homo.cellesyklus",
+    "predicate": "CARRIES",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "homo.metabolisme",
+    "predicate": "CARRIES",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "homo.cellesyklus",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.hjerte_syklus"
+  },
+  {
+    "subject": "efc.solar_flare_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.aksjonspotensial"
+  },
+  {
+    "subject": "efc.jordskjelv_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.aksjonspotensial"
+  },
+  {
+    "subject": "efc.solar_flare_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "efc.jordskjelv_engine"
+  },
+  {
+    "subject": "homo.immunologi",
+    "predicate": "CARRIES",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "homo.sovn_vaaken",
+    "predicate": "CARRIES",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "homo.okologi",
+    "predicate": "COUPLED_TO",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "homo.fluxus",
+    "predicate": "EMERGES_FROM",
+    "object": "homo.evolusjon"
+  },
+  {
+    "subject": "homo.sovn_vaaken",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.feber_regime"
+  },
+  {
+    "subject": "homo.evolusjon",
+    "predicate": "ANALOGOUS_TO",
+    "object": "efc.jordskjelv_engine"
+  },
+  {
+    "subject": "efc.mu_kz_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.growth_engine"
+  },
+  {
+    "subject": "efc.transient_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.aksjonspotensial"
+  },
+  {
+    "subject": "efc.transient_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "efc.solar_flare_engine"
+  },
+  {
+    "subject": "efc.transient_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "efc.jordskjelv_engine"
+  },
+  {
+    "subject": "efc.enerflyt_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.samfunn_engine"
+  },
+  {
+    "subject": "efc.grid_mikro_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.mu_kz_engine"
+  },
+  {
+    "subject": "efc.klima_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.okologi"
+  },
+  {
+    "subject": "efc.klima_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.homeostase_buffer"
+  },
+  {
+    "subject": "efc.efc_background_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.hubble_engine"
+  },
+  {
+    "subject": "efc.tidevann_engine",
+    "predicate": "COUPLED_TO",
+    "object": "kosmos.maane"
+  },
+  {
+    "subject": "efc.orbital_engine",
+    "predicate": "COUPLED_TO",
+    "object": "kosmos.planetsystem"
+  },
+  {
+    "subject": "efc.klima_engine",
+    "predicate": "COUPLED_TO",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "efc.klima_engine",
+    "predicate": "COUPLED_TO",
+    "object": "verden.hav"
+  },
+  {
+    "subject": "kosmos.kosmologi_desi_bao",
+    "predicate": "INSTANCE_OF",
+    "object": "obs.bao"
+  },
+  {
+    "subject": "efc.lag_d",
+    "predicate": "COMPUTED_BY",
+    "object": "efc.efc_background_engine",
+    "calculation": {
+      "observable": "H(z) = H0 E(z)",
+      "unit": "km/s/Mpc",
+      "regime": "Flat FRW dust, constant potential, radiation neglected. Use low redshift, 0 <= rho_m/rho_crit < 1, F > 0 and E > 0.",
+      "source": "efc_inference/engine/efc_background.py#EFCBackgroundEngine.compute",
+      "check": "With flat closure and alpha, gamma0 and both initial field velocities zero, E(z)^2 must equal Omega_m (1+z)^3 + 1 - Omega_m.",
+      "limits": "The solver returns the expansion history. It has no independent entropy state S or current J_mu. This check only tests the implementation.",
+      "transfers_evidence": false,
+      "sensitivity": {
+        "input": "x = rho_m/rho_crit",
+        "output": "Gamma/H0^2",
+        "derivative": "gamma0/(1+x)^2",
+        "unit": "dimensionless",
+        "assumptions": "At fixed gamma0. The sign is that of gamma0. This local derivative does not give the gain of the full loop.",
+        "source": "efc_inference/engine/efc_background.py#gamma_prime_of_rho"
+      },
+      "unresolved": {
+        "hypothesis": "H2 energy-flow and entropy feedback",
+        "status": "unspecified",
+        "parameters": [
+          "g",
+          "T"
+        ],
+        "reason": "The equations do not specify a separate entropy response. The gain, time ratio, uncertainty and discriminating test remain open."
+      }
+    }
   }
 ];
 
@@ -5036,8 +5750,8 @@ export const CH = [
     "id": "all",
     "title": "The whole atlas",
     "reveal": [],
-    "lede": "Everything at once \u2014 117 nodes, 54 of them without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other), 79 relations.",
-    "story": "<p>Free exploration. Hover, click to pin, go inside.</p><p>8 nodes carry no evidence yet \u2014 that is what <i>epistemic: \u2026 / ingen / \u2026</i> in \u201cHow it's built\u201d says. Open questions are not generated: they come from the bank, and none is registered.</p>",
+    "lede": "Everything at once \u2014 117 nodes, 54 of them without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other), 80 relations.",
+    "story": "<p>Free exploration. Hover, click to pin, go inside.</p><p>8 nodes carry no evidence yet \u2014 that is what <i>epistemic: \u2026 / ingen / \u2026</i> in \u201cHow it's built\u201d says. The Open questions tab separates node questions from unresolved calculations. Follow links to navigate. Only COMPUTED_BY names a scoped physical calculation. Evidence belongs to each node.</p>",
     "flow": null
   }
 ];

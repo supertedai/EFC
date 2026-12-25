@@ -118,3 +118,83 @@ node ids contain `_engine`, while 33 raw values appear in
 `stipulasjoner.motor` (32 non-empty — 50 nodes carry an empty string).
 Earlier text said "19 engines" and meant the first measure while reading as
 the second. State which one you mean, and whether empty values are counted.
+
+## Declared relations and engine scope
+
+Run these in the EFC checkout. Each result uses one resolved Git commit.
+
+```sh
+python3 scripts/atlas_lesing.py --ref HEAD --relasjoner
+python3 scripts/atlas_lesing.py --ref HEAD --relasjoner --node efc.lag_d
+python3 scripts/atlas_lesing.py --ref HEAD --alt efc.lag_d
+python3 scripts/atlas_inngang.py efc.lag_d --ref HEAD
+```
+
+The JSON export keeps incoming and outgoing rows in their stored direction.
+An existing node with no rows returns an empty list. Unknown nodes fail.
+The complete repository export includes internal nodes. The published atlas
+only shows relations with two public endpoints.
+
+## Navigation, calculation and evidence
+
+Choose what a downstream reader may use. Every JSON response names the
+Git commit and sets `transfers_evidence` to false.
+
+```sh
+python3 scripts/atlas_lesing.py --ref HEAD --layer navigation --hop efc.lag_d:2
+python3 scripts/atlas_lesing.py --ref HEAD --layer declared --hop efc.lag_d:2
+python3 scripts/atlas_lesing.py --ref HEAD --layer physics --node efc.lag_d
+python3 scripts/atlas_lesing.py --ref HEAD --layer evidence --node efc.lag_d
+```
+
+| Selection | What the result means |
+|---|---|
+| navigation | Find candidates. Shared domains, parents and similar attributes can shorten the path. This is the default for the original hop command. |
+| declared | Follow stored edges only. Only ANALOGOUS_TO permits traversal in both directions. |
+| physics | Read the direct, outgoing COMPUTED_BY contract. No transitive inference. The reader does not execute code from the selected Git reference. |
+| evidence | Read the selected node's own evidence status and any local settlement. An evidence query cannot traverse edges. A pending outcome stays pending. |
+
+For example, the short route from EFC-D to the Hubble engine is a domain
+match. The declared path goes through the background engine. Only the
+background engine has a scoped calculation for EFC-D. It outputs H(z) in
+kilometres per second per megaparsec. Its internal integrator uses E(z)
+equal to H(z) divided by H0. The derivative of the source term leaves the
+feedback gain g and time ratio T open.
+
+## Checking a trusted checkout
+
+```sh
+python3 scripts/maintenance/efc_bro_synk.py --sjekk
+python3 scripts/maintenance/efc_atlas_check_engines.py
+```
+
+The first command compares the declared fields. The second exercises each
+registered bridge using synthetic coordinates and the parameter fixture
+named by the bridge. Repeatability and finite values are only
+an initial check. The release check rejects a runnable bridge left at
+`smoke_only`. A successful `implementation_checked` result is limited
+to the stated observable, regime, fixture and probes. Only the direct
+EFC-D calculation is a cross-node contract.
+
+Nineteen engines have local scopes in `scripts/atlas_engine_scopes.json`.
+Each lists its observable, unit, domain, limitations and mandatory probes.
+These local scopes add no graph edges. With EFC-D, sixteen default
+interfaces pass in scope. Seismic moment now requires independent mean
+slip in metres. A missing slip leaves the recurrence estimate available.
+
+A bridge's top-level `status` applies to its default `compute` contract.
+Where this remains blocked, `checked_methods` lists the separate operations
+tested with supplied inputs. The general mu response remains `blocked_units`.
+The uniform rotation kernel is `blocked_parameter_blind`. Lensing and cluster
+are `blocked_stub` for predictions from EFC parameters alone. Their circular
+lens and mass-function calculations can be invoked explicitly. The
+revision runner documented in PR 779 returns the exact commit
+and both kinds of result. No command changes an evidence record.
+
+A new calculation requires both a reviewed scope in
+`scripts/atlas_contracts.py` and an independent numerical probe in
+`scripts/maintenance/efc_atlas_check_engines.py`. The release check requires
+exact agreement among declared pairs, reviewed contracts, registered
+modules and probes. A second edge assigning expansion to the water engine
+fails even if both the class and file exist. The scope includes prose
+restrictions, so wording changes must be reviewed alongside the contract.

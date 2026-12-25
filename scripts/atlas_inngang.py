@@ -8,6 +8,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+if __package__:
+    from .atlas_contracts import SCOPE_FILE, engine_caution, engine_view, validate_relations
+else:
+    from atlas_contracts import SCOPE_FILE, engine_caution, engine_view, validate_relations
+
 # The ref and path constants keep their names: atlas_navigasjon.py:30,33 and
 # atlas_volum.py:64,66 define the same ones with the same values — the atlas
 # tools read as one family, and a rename is one decision for all the modules,
@@ -116,6 +121,10 @@ def read(repo: str | Path, word_or_node: str, ref: str = STANDARD_REF) -> str:
     # same answer can come from two different states once the ref moves.
     sha = git(repo, "rev-parse", ref).strip()
     atlas = json_ref(repo, sha, NODE_STI)
+    try:
+        validate_relations(atlas.get("nodes"), atlas.get("relations", []))
+    except ValueError as exc:
+        raise EntryError(f"{sha}:{NODE_STI} {exc}") from exc
     node = next((n for n in atlas.get("nodes", [])
                  if n.get("id") == word_or_node), None)
     nats = json_ref(repo, sha, NATS_STI).get("domener", {})
@@ -163,14 +172,56 @@ def read(repo: str | Path, word_or_node: str, ref: str = STANDARD_REF) -> str:
                   f"  validity: {regime.get('validity', regime.get('name', 'not declared'))}",
                   f"  epistemics: truth={ep.get('sannhetsstatus', 'not declared')}; evidence={ep.get('evidensstatus', 'not declared')}",
                   f"  S-axis status: {s_status}"]
-        engine = node_engine(node["id"], engines)
+        st = node.get("stipulasjoner") or {}
+        declared = st.get("motor")
         if engine_error:
             lines.append(f"ENGINE: not read — {engine_error}")
+        elif declared:
+            if declared in engines:
+                lines.append(f"ENGINE: {declared}.py (declared in stipulasjoner.motor)")
+            else:
+                lines.append(f"ENGINE: declared module {declared!r} not found at {sha[:8]}")
+        elif st.get("motor_status"):
+            lines.append(f"ENGINE: {st['motor_status']}")
         else:
+            engine = node_engine(node["id"], engines)
             lines.append(f"ENGINE: {engine or 'no engine file'}"
                          + (" (derived from the naming convention node-id -> "
                             "engine name, not from a declared coupling)"
                             if engine else ""))
+        # Use only scope text from this exact revision. Historical and partial
+        # trees can legitimately predate the local checks.
+        if node["id"].endswith("_engine") and git(
+                repo, "ls-tree", "--name-only", sha, "--", SCOPE_FILE).strip():
+            scope = json_ref(repo, sha, SCOPE_FILE).get(node["id"])
+            if scope is not None:
+                try:
+                    view = engine_view(node, scope)
+                except ValueError as exc:
+                    # The current reader must not certify an earlier catalogue
+                    # using today's rules, or display a stale unit as usable.
+                    if sha == git(repo, "rev-parse", "HEAD").strip():
+                        raise EntryError(str(exc)) from exc
+                    lines.append("  Local check unavailable: scope at this revision is unreviewed.")
+                else:
+                    lines.extend([
+                        f"  Local check (not run): {view['observable']} [{view['unit']}]",
+                        f"  Regime: {view['regime']}", f"  Check: {view['check']}",
+                        f"  Limits: {view['limits']}", f"  Source: {view['source']}",
+                    ])
+        if warning := engine_caution(node["id"]):
+            lines.append(f"  {warning}")
+        for r in atlas.get("relations", []):
+            if r["subject"] == node["id"] and r["predicate"] == "COMPUTED_BY":
+                c = r["calculation"]
+                lines.append(f"  COMPUTED_BY {r['object']} — {c['observable']} [{c['unit']}]")
+                lines.append(f"  Scope: {c['limits']}")
+                lines.append(f"  Regime: {c['regime']}")
+                lines.append("  Declared calculation only. No evidence transfer.")
+                if declared not in engines:
+                    lines.append("  BLOCKED: registered implementation unavailable.")
+                if u := c.get("unresolved"):
+                    lines.append(f"  {u['hypothesis']} — {', '.join(u['parameters'])} {u['status']}")
         domain = node.get("buss_domene")
         if domain and domain in nats:
             topics = nats[domain].get("emner", {})

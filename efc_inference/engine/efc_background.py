@@ -205,6 +205,9 @@ def _V0_fra_lukning(params: dict, nonminimal_sign: float,
     if p["V0"] is not None:
         return float(p["V0"])
     x0 = p["Omega_m"] / p["omega_crit"]
+    if x0 >= 1.0:
+        # No flat closure exists on the wall. solve() reports invalid_state.
+        return np.nan
     F0 = 1.0 + p["alpha"] * p["phi0"]
     kin = p["k0"] * p["phi_dot0"] ** 2 / (6.0 * (1.0 - x0))
     if lambda_stress == "full_eq6":
@@ -309,6 +312,12 @@ class EFCBackgroundSolver:
         self._V0 = _V0_fra_lukning(self.params, self.nonminimal_sign,
                                    self.lambda_stress)
 
+    @property
+    def z_wall(self) -> float:
+        """Dust conservation gives the open upper bound on redshift."""
+        p = self.params
+        return (p["omega_crit"] / p["Omega_m"]) ** (1.0 / 3.0) - 1.0
+
     # -- T^(lambda): energy density and pressure (eq. 6 vs eq. 12) ---------
 
     def _lambda_term(self, E, lam, u, w, G):
@@ -402,12 +411,16 @@ class EFCBackgroundSolver:
         Stops honestly at rho_m = rho_crit (K diverges): the points after
         the crossing are NaN and ``status`` says why.
         """
-        if z_max <= 0:
-            raise ValueError("z_max must be > 0")
-        p = self.params
+        if not np.isfinite(z_max) or z_max <= 0:
+            raise ValueError("z_max must be finite and > 0")
         n_points = max(int(n_points), 2)
         z_grid = np.linspace(0.0, float(z_max), n_points)
+        return self._solve_grid(z_grid, rtol, atol)
 
+    def _solve_grid(self, z_grid, rtol=1e-10, atol=1e-12):
+        """Integrate once and evaluate the dense solution on an ordered grid from 0."""
+        p = self.params
+        z_max = float(z_grid[-1])
         honesty = {
             "status": "first_self_consistent_background",
             "boltzmann_cmb": "open — no Boltzmann/CMB implementation",
@@ -451,12 +464,19 @@ class EFCBackgroundSolver:
         E0 = self._E_from_constraint(p["Omega_m"], p["phi0"],
                                      p["phi_dot0"], p["lam_dot0"],
                                      p["lam0"])
-        if not np.isfinite(E0) or x0 >= 1.0 or F0 <= 0.0:
+        if not np.isfinite(E0) or E0 <= 0 or x0 >= 1.0 or F0 <= 0.0:
             return self._empty_grid(z_grid, honesty, status="invalid_state",
                                     z_rho_crit=None)
 
         y0 = np.array([1.0, E0, p["Omega_m"], p["phi0"], p["phi_dot0"],
                        p["lam0"], p["lam_dot0"]])
+        if z_max == 0.0:
+            out = self._empty_grid(z_grid, honesty, status="ok", z_rho_crit=None)
+            for field, value in zip((out.a, out.E, out.rho_m, out.phi, out.phi_dot,
+                                     out.lam, out.lam_dot), y0):
+                field[:] = value
+            out.diagnostics = self._diagnostics(out)
+            return out
 
         def _rho_crit_event(z, y):
             return p["omega_crit"] - y[2]
@@ -480,8 +500,11 @@ class EFCBackgroundSolver:
         if not res.success and status == "ok":
             status = f"integration_failed: {res.message}"
 
-        valid = z_grid <= (z_rho_crit if z_rho_crit is not None
-                           else float(z_max) + 1e-12)
+        # Dust conservation gives the open boundary independently of the
+        # integrator's event tolerance. Never extrapolate a failed integration.
+        valid = (z_grid < self.z_wall) & (z_grid <= res.t[-1])
+        if z_rho_crit is not None:
+            valid &= z_grid < z_rho_crit
         out = self._empty_grid(z_grid, honesty, status=status,
                                z_rho_crit=z_rho_crit)
         if np.any(valid):
@@ -595,18 +618,35 @@ class EFCBackgroundEngine(EFCEngine):
 
     def compute(self, params_dict: dict, coordinates: np.ndarray) -> np.ndarray:
         """H(z) = H0 * E(z) in km/s/Mpc when H0 is given in km/s/Mpc."""
-        if not self.validate_params(params_dict):
+        if not self.validate_params(params_dict) or params_dict["H0"] <= 0:
             return np.full_like(np.asarray(coordinates, dtype=float), np.nan)
         z = np.asarray(coordinates, dtype=float)
         solver = EFCBackgroundSolver(
             params_dict, nonminimal_sign=params_dict.get(
                 "nonminimal_sign", NONMINIMAL_SIGN_DEFAULT))
-        sol = solver.solve(z_max=float(np.max(z)), n_points=2001)
-        ok = np.isfinite(sol.E)
-        if not np.any(ok):
-            return np.full_like(z, np.nan)
-        E = np.interp(z, sol.z[ok], sol.E[ok], left=np.nan, right=np.nan)
-        E = np.where(z <= np.nanmax(sol.z[ok]) + 1e-12, E, np.nan)
+        # A second interpolation on a fixed grid dropped valid points just
+        # below rho_crit when an out-of-domain point was added to the batch.
+        # Keep the caller's order, duplicates and shape, including z=0 alone.
+        E = np.full_like(z, np.nan)
+        valid = np.isfinite(z) & (z >= 0) & (z < solver.z_wall)
+        if np.any(valid):
+            grid = np.union1d([0.0], z[valid])
+            sol = solver._solve_grid(grid)
+            # A field may leave its domain before the density wall. If the
+            # solver raised, no dense output is available. Recover only the
+            # longest independently solvable prefix of the requested grid.
+            values = sol.E.copy()
+            if sol.status.startswith("integration_failed") and not np.isfinite(values).any():
+                lo, hi = 0, len(grid)
+                while hi - lo > 1:
+                    mid = (lo + hi) // 2
+                    trial = solver._solve_grid(grid[:mid])
+                    if trial.status == "ok" and np.isfinite(trial.E).all():
+                        values[:mid] = trial.E
+                        lo = mid
+                    else:
+                        hi = mid
+            E[valid] = values[np.searchsorted(grid, z[valid])]
         return params_dict["H0"] * E
 
     # ------------------------------------------------------------------

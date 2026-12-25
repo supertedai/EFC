@@ -1,0 +1,142 @@
+# Atlas review and mutation replay
+
+Run from the root of a clean checkout of this PR. Use the Python dependencies
+in the schema workflow, Git, Node.js and Playwright with Chromium installed.
+The browser runs offline. Set CHROMIUM_PATH to use a local Chromium binary.
+Use new output directories outside the checkout for every replay.
+
+```sh
+python3 scripts/maintenance/efc_atlas_check_engines.py
+ATLAS_BROWSER_REQUIRED=1 python3 -m pytest -q -ra $(cat reports/atlas-779/tests.txt)
+python3 reports/atlas-779/replay.py . /tmp/atlas-replay
+python3 reports/atlas-779/replay.py . /tmp/atlas-focused D05 E03 L07 P01 M01 M82
+```
+
+The first command checks all registered bridges at this revision. A smoke
+result only checks output shape, finiteness and repeatability. The H(z)
+contract also checks the physical observable, flat limit with the
+couplings off, source derivative, active initial slope and density wall.
+A blocked status reports a known limitation. No result updates evidence.
+
+## Running an isolated revision
+
+For an independent worker, create a disposable checkout outside the production
+tree with a trusted Python environment. Use the reviewed 40-character commit
+ID from the assignment as EXPECTED. Do not derive it from the fetched branch.
+Use a separate output directory. Do not run unreviewed code with credentials.
+
+```sh
+set -eu
+: "${EXPECTED:?Set the reviewed full commit ID}"
+work=$(mktemp -d)
+git init -q "$work/src"
+git -C "$work/src" fetch --no-tags --depth=1 https://github.com/supertedai/EFC.git refs/pull/779/head
+test "$(git -C "$work/src" rev-parse FETCH_HEAD)" = "$EXPECTED"
+git -C "$work/src" checkout -q --detach "$EXPECTED"
+cd "$work/src"
+export PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+python3 -B reports/atlas-779/check_revision.py --expect "$EXPECTED" > "$work/checks.json"
+```
+
+A worker with an existing trusted checkout at the reviewed SHA can run the last
+command directly. The runner checks the full ID, clean tree and bridge fields.
+It uses synthetic examples without external data, writes only to stdout and
+never fetches code itself. A zero exit means the checks ran successfully.
+Read each `bridges` entry's `status` for the default interface. A restricted
+entry can also supply `checked_methods`. A partial calculation never unlocks
+a different method. For the wider suite use the commands at the top or replay
+with `python3 reports/atlas-779/replay.py . "$work/replay"`.
+
+## Local engine checks
+
+The nineteen local scopes in `scripts/atlas_engine_scopes.json`
+require 168 named checks. They describe each engine's own output.
+Only an independently reviewed COMPUTED_BY pair can authorize a calculation
+for a different node. The public view omits internal nodes.
+
+| Module | Examples of checks and limits |
+| --- | --- |
+| enerflyt | Balance, scaling and deficit at an empty buffer |
+| grid_mikro | Two activation laws, density scaling and saturation |
+| growth | Matter-only growth and an independent flux integral |
+| hubble | H(0), redshift bounds, matter limit and response sign |
+| jordskjelv | Require mean slip in metres for M0 = rigidity × area × slip. Stress sets the trigger. |
+| cluster | Conditional PS and ST abundance per logarithmic and linear mass interval |
+| lensing | Circular PIEMD convergence for a supplied lens in the projected plane |
+| rotation | EFC-R derivative, potential zero, sign and amplitude degeneracy. The uniform core remains parameter blind. |
+| klima | Power balance, albedo domain and the strict freezing cutoff |
+| mu_kz | Signed density perturbation, exact zero-source limit and density boundary. Active mu fails the mass-unit test. |
+| oekonomi | Threshold equality and drift over a year |
+| orbital | Circular energy, mass scaling and the unbound branch |
+| romvaer | Field direction, saturation, invalid inputs and discharge |
+| samfunn | Balance of fractions, time scaling and zero transfer |
+| solar_flare | Field squared, volume and charging time |
+| tidevann | Independent gravity derivative and distance scaling |
+| transient | Radius and mass dependence, duration and light curve |
+| victron | Synthetic voltage plateau, rate units and persistence |
+| water | Pressure anchors, latent heat and calibration limits |
+
+A change to a local scope needs review of the source, observable, unit,
+regime, limits and case list. Update its digest in `scripts/atlas_contracts.py`
+only after reviewing these fields and the independent probe. Run the checker
+and regenerate the atlas. A digest detects drift. It cannot establish the
+physical correctness of a model.
+
+## What can be calculated
+
+- **Earthquake.** The original release formula used strain in place of slip.
+  Supply `slip_m` independently as required by the
+  [moment definition](https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity).
+  The fixture value is synthetic. No geometry or event forecast follows from it.
+- **Rotation.** [EFC-R](../../theory/formal/efc-r-model/minimal_spec.tex)
+  gives the full derivative of the modified potential. Call `efc_r_velocity`
+  with a signed baryonic potential, its radial derivative, a declared zero,
+  entropy endpoints and scale. The potential zero matters for a nonzero gradient.
+  Only the products of alpha with the two endpoints enter. A speed curve cannot
+  identify all three amplitudes. No sign choice for the legacy integral, fit
+  to galaxies or revision to the screening-law result is made here.
+- **Lensing.** [PIEMD](../../docs/papers/efc/bullet_cluster_efc/src/asig_2d_piemd.py)
+  supplies the circular limit of `piemd_kappa`. A lens profile at projected
+  radii does not define an EFC map at angles. The critical surface density
+  and the lens geometry are external.
+- **Clusters.** [HMF step 5](../../docs/papers/efc/jwst_hmf_prereg_v4/src/jwst_hmf_prereg_v4.py)
+  supplies Press-Schechter and Sheth-Tormen. `dn_dln_mass` and `dn_dmass`
+  require an explicit prescription, comoving mean density, sigma and its
+  slope at supplied masses and a common redshift. Neither derives a spectrum
+  or a collapse threshold from alpha_cluster.
+- **Poisson coupling.** [Action](../../docs/papers/efc/EFC_Relativistic_Action_Field_Equations_Perturbation_Theory_and_Extraction/index.json)
+  equations 17 and 48 give `delta_phi` for a supplied perturbation.
+  `mu_zero_source` requires gamma0 exactly zero and F positive. The caller must
+  establish the quasi-static regime. For a dimensionless field in natural units
+  with mass scale doubled, the general Eq. 28 changes from 0.57576 to 0.50952
+  in the test. It remains a fixed-unit diagnostic. No connection to growth
+  is inferred from a shared node.
+
+## Replaying the checks
+
+The second command selects the broader regression suite. The replay uses a
+smaller test selection for each fault group. Each case gets a temporary Git
+repository made from the same snapshot of the files in paths.txt. The
+runner reads local bytes, so start from a clean tree. It never writes to the
+source checkout. WORKERS defaults to 4. The outputs are inputs.tsv (Git blob
+IDs), mutants.csv and per-case logs.
+
+The 61 original cases cover the reader, entry point, schema, declarations,
+background computation, generator and browser. Ten further cases target
+layer separation and engine status. P01 restores an import of plotting
+software that used to change the first rotation curve on a cold start.
+D05 assigns the expansion calculation to the water engine. E03 suppresses
+active coupling. L07 drops the evidence record's revision.
+
+M01 through M82 change the sixteen engine implementations one fault
+at a time. Each must trigger a named ProbeMismatch for the selected
+module. Groups B, Q and V add 41 faults in the five reviewed engines.
+These require a failing assertion in the selected module tests.
+The complete replay has 195 selected faults and 14 clean control groups.
+
+The runner executes each group first without a fault. A detected case requires an assertion
+failure or a named contract rejection. Missing test selectors, changed
+mutation anchors, timeouts and unexpected errors require inspection.
+A nonzero exit means a control failed, a case survived or an error occurred.
+These are selected faults. A clean run makes no claim about all possible
+mutations or the empirical validity of a model.

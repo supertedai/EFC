@@ -497,3 +497,67 @@ def test_mu_kz_inngangene_utenfor_domenet_er_nan():
     sol = EFCBackgroundSolver(params).solve(z_max=1.0, n_points=101)
     innganger = sol.mu_kz_inputs(z=1.0)
     assert all(np.isnan(v) for v in innganger.values())
+
+
+def test_engine_z0_and_nonstandard_initial_expansion():
+    engine = EFCBackgroundEngine()
+    params = bro_kanoniske()
+    np.testing.assert_allclose(engine.compute(params, [0.0]), [params["H0"]])
+    # At an explicit V0, the initial constraint need not give E(0) = 1.
+    y = engine.compute({**params, "V0": 0.2}, [0.0])
+    np.testing.assert_allclose(y, [params["H0"] * np.sqrt(0.5)])
+    assert np.isnan(engine.compute({**params, "H0": -1.0}, [0.0])).all()
+    assert engine.compute(params, []).shape == (0,)
+
+
+def test_engine_dense_output_at_the_open_density_boundary():
+    params = {**bro_kanoniske(), "omega_crit": 1.0}
+    engine = EFCBackgroundEngine()
+    z = 0.4937  # last point in the old sampling gap, just before the wall
+    wall = (1.0 / params["Omega_m"]) ** (1.0 / 3.0) - 1.0
+    x = np.array([[2.0, z, np.nan, 0.0], [z, -0.1, wall, np.inf]])
+    y = engine.compute(params, x)
+    assert y.shape == x.shape
+    np.testing.assert_array_equal(np.isfinite(y), [[False, True, False, True],
+                                                    [True, False, False, False]])
+    assert y[0, 1] == y[1, 0] == engine.compute(params, [z])[0]
+    assert y[0, 1] == pytest.approx(91.28046485, rel=1e-8)
+    sol = EFCBackgroundSolver(params).solve(z_max=wall, n_points=2)
+    assert np.isnan(sol.E[-1])
+
+
+def test_exactly_critical_initial_density_has_no_solution():
+    params = {**bro_kanoniske(), "omega_crit": 0.3, "Omega_m": 0.3}
+    sol = EFCBackgroundSolver(params).solve()
+    assert sol.status == "invalid_state"
+    assert np.isnan(sol.E).all()
+    assert np.isnan(EFCBackgroundEngine().compute(params, [0.0, 0.1])).all()
+
+
+@pytest.mark.parametrize("H0", [67.0, 71.0])
+@pytest.mark.parametrize("sign", [-1.0, 1.0])
+@pytest.mark.parametrize("gamma0", [-0.05, 0.0, 0.05])
+def test_engine_initial_slope_with_active_coupling(H0, sign, gamma0):
+    """Direct initial-condition check, independent of the solver's derivative code.
+
+    At flat closure and zero initial fields and velocities, E0 = F0 = 1
+    and V0 = 1 - Omega_m. Evaluate eq. 7 at z=0, then dE/dz = -dE/dtau.
+    """
+    p = {**EFC, "alpha": 0.04, "omega_crit": 3.0, "gamma0": gamma0,
+         "H0": H0, "nonminimal_sign": sign}
+    x0 = p["Omega_m"] / p["omega_crit"]
+    expected = (3 * p["Omega_m"] - sign * p["alpha"] * gamma0 * x0 / (1 + x0)) / 2
+    h = 1.0e-4
+    y = EFCBackgroundEngine().compute(p, np.array([0., h, 2*h])) / H0
+    slope = (-3 * y[0] + 4 * y[1] - y[2]) / (2 * h)
+    assert slope == pytest.approx(expected, abs=1e-8)
+
+
+def test_later_field_failure_does_not_erase_earlier_valid_points():
+    p = dict(H0=70., gamma0=10., alpha=1., k0=1., Omega_m=.3, omega_crit=1.)
+    engine = EFCBackgroundEngine()
+    early = engine.compute(p, [0., .1])
+    assert np.isfinite(early).all()
+    batch = engine.compute(p, [.25, .1, 0., .1])
+    assert np.isnan(batch[0])
+    np.testing.assert_allclose(batch[1:], early[[1, 0, 1]], rtol=1e-9)
