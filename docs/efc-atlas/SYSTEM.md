@@ -29,7 +29,7 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 6. **Society — energy flow** — Chapter 6 of 9 — a few structures at a time. _(adds efc-oekonomi-engine, efc-samfunn-engine, efc-enerflyt-engine, verden-arbeid, verden-demografi, verden-finans, verden-geopolitikk, verden-handel, verden-helse, verden-infrastruktur, verden-kommunikasjon, verden-lov, verden-militaer, verden-politikk, verden-sikkerhet, verden-teknologi, verden-transport, verden-utdanning, verden-klima-gdelt, verden-klima-worldbank, verden-miljo-mikrobiom, verden-miljo-gdelt, verden-oekonomi-worldbank, verden-oekonomi-imf, verden-oekonomi-gdelt, verden-klima-isbre)_
 7. **Epistemics** — Chapter 7 of 9 — a few structures at a time.
 8. **No group yet** — Chapter 8 of 9 — a few structures at a time. _(adds h2o-solid, h2o-liquid, h2o-gas, h2o-supercritical, h2o-triple-point, lys-sol, h2o-droplet, optikk-dispersjon, regnbue, regnbue-observator, efc-l1, efc-l2, efc-l3, obs-bao, obs-cmb-tt, obs-cmb-lensing, obs-bbn, obs-fsigma8, obs-s8, obs-eg, obs-isw, obs-ksz, obs-cluster-mass, obs-cluster-hmf, obs-rar, obs-bullet, obs-satellites, obs-jwst-ems, obs-gw-ct, obs-pta-gwb, obs-h0-tension, obs-w0wa, obs-cc, homo-fluxus, homo-homeostase-buffer, homo-feber-regime, homo-aksjonspotensial, homo-hjerte-syklus, homo-genregulering, homo-cellesyklus, homo-metabolisme, efc-solar-flare-engine, efc-jordskjelv-engine, homo-immunologi, homo-sovn-vaaken, homo-okologi, homo-evolusjon, kosmos-asteroider, efc-efc-background-engine, efc-lag-s, efc-lag-s-rotation, efc-lag-s-equilibrium, efc-lag-d, efc-lag-c0)_
-9. **The whole atlas** — Everything at once — 117 nodes, 54 of them without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other), 79 relations.
+9. **The whole atlas** — Everything at once — 117 nodes, 54 of them without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other), 80 relations.
 
 ## Structures
 
@@ -1777,6 +1777,111 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 - **Q-C02** Consciousness Bridge (DOI 10.6084/m9.figshare.31969983) gives C ~ 0 below a critical Omega-hat, and C ~ 0 for a galaxy cluster. Under the 2026-12-21 position, is C the degree of resonance (what the ego reads) rather than consciousness itself?
 - **Q-C03** Proposal in docs/drafts/EFC_C_Ontological_Clarification_Ef_is_Consciousness_DRAFT_2026-12-21.md, not decided: is 'conscious' in those papers the local manifestation (resonance degree, clarity, self-reflection) and not the field?
 - **Q-C04** stipulasjoner.motor is 'klima' and alene_status calls EFC-C0 'the capacity step', against the 2026-09-18 correction (consciousness, not capacity). Which engine, if any, belongs to the node?
+
+## Declared relations
+
+Each row preserves the stored direction. ANALOGOUS_TO is symmetric. These links carry no evidence between nodes.
+
+| Subject | Relation | Object |
+|---|---|---|
+| `h2o.solid` | `TRANSITIONS_TO` | `h2o.liquid` |
+| `h2o.liquid` | `TRANSITIONS_TO` | `h2o.gas` |
+| `h2o.solid` | `TRANSITIONS_TO` | `h2o.gas` |
+| `h2o.triple_point` | `COUPLED_TO` | `h2o.solid` |
+| `h2o.triple_point` | `COUPLED_TO` | `h2o.liquid` |
+| `h2o.triple_point` | `COUPLED_TO` | `h2o.gas` |
+| `h2o.droplet` | `INSTANCE_OF` | `h2o.liquid` |
+| `lys.sol` | `COUPLED_TO` | `h2o.droplet` |
+| `regnbue` | `EMERGES_FROM` | `h2o.droplet` |
+| `regnbue` | `EMERGES_FROM` | `lys.sol` |
+| `regnbue` | `COUPLED_TO` | `optikk.dispersjon` |
+| `regnbue` | `OBSERVED_THROUGH` | `regnbue.observator` |
+| `efc.water_phase_engine` | `CARRIES` | `h2o.solid` |
+| `efc.water_phase_engine` | `CARRIES` | `h2o.liquid` |
+| `efc.water_phase_engine` | `CARRIES` | `h2o.gas` |
+| `efc.l0` | `TRANSITIONS_TO` | `efc.l1` |
+| `efc.l1` | `TRANSITIONS_TO` | `efc.l2` |
+| `efc.l2` | `TRANSITIONS_TO` | `efc.l3` |
+| `obs.bao` | `OBSERVED_IN` | `efc.l1` |
+| `obs.bao` | `OBSERVED_IN` | `efc.l2` |
+| `obs.cmb_tt` | `OBSERVED_IN` | `efc.l1` |
+| `obs.cmb_lensing` | `OBSERVED_IN` | `efc.l2` |
+| `obs.bbn` | `OBSERVED_IN` | `efc.l1` |
+| `obs.fsigma8` | `OBSERVED_IN` | `efc.l2` |
+| `obs.s8` | `OBSERVED_IN` | `efc.l2` |
+| `obs.eg` | `OBSERVED_IN` | `efc.l2` |
+| `obs.isw` | `OBSERVED_IN` | `efc.l1` |
+| `obs.isw` | `OBSERVED_IN` | `efc.l2` |
+| `obs.ksz` | `OBSERVED_IN` | `efc.l2` |
+| `obs.cluster_mass` | `OBSERVED_IN` | `efc.l2` |
+| `obs.cluster_hmf` | `OBSERVED_IN` | `efc.l2` |
+| `obs.rar` | `OBSERVED_IN` | `efc.l2` |
+| `obs.bullet` | `OBSERVED_IN` | `efc.l2` |
+| `obs.satellites` | `OBSERVED_IN` | `efc.l2` |
+| `obs.jwst_ems` | `OBSERVED_IN` | `efc.l2` |
+| `obs.gw_ct` | `OBSERVED_IN` | `efc.l2` |
+| `obs.pta_gwb` | `OBSERVED_IN` | `efc.l2` |
+| `obs.h0_tension` | `OBSERVED_IN` | `efc.l1` |
+| `obs.h0_tension` | `OBSERVED_IN` | `efc.l2` |
+| `obs.w0wa` | `OBSERVED_IN` | `efc.l3` |
+| `obs.cc` | `OBSERVED_IN` | `efc.l3` |
+| `efc.rotation_engine` | `COUPLED_TO` | `efc.l2` |
+| `efc.hubble_engine` | `COUPLED_TO` | `efc.l1` |
+| `efc.hubble_engine` | `COUPLED_TO` | `efc.l2` |
+| `obs.bao` | `OBSERVED_THROUGH` | `efc.hubble_engine` |
+| `efc.growth_engine` | `COUPLED_TO` | `efc.l2` |
+| `obs.fsigma8` | `OBSERVED_THROUGH` | `efc.growth_engine` |
+| `obs.s8` | `OBSERVED_THROUGH` | `efc.growth_engine` |
+| `obs.cmb_lensing` | `OBSERVED_THROUGH` | `efc.lensing_engine` |
+| `obs.cluster_hmf` | `OBSERVED_THROUGH` | `efc.cluster_engine` |
+| `obs.cluster_mass` | `OBSERVED_THROUGH` | `efc.cluster_engine` |
+| `homo.aksjonspotensial` | `ANALOGOUS_TO` | `homo.hjerte_syklus` |
+| `homo.genregulering` | `CARRIES` | `homo.fluxus` |
+| `homo.cellesyklus` | `CARRIES` | `homo.fluxus` |
+| `homo.metabolisme` | `CARRIES` | `homo.fluxus` |
+| `homo.cellesyklus` | `ANALOGOUS_TO` | `homo.hjerte_syklus` |
+| `efc.solar_flare_engine` | `ANALOGOUS_TO` | `homo.aksjonspotensial` |
+| `efc.jordskjelv_engine` | `ANALOGOUS_TO` | `homo.aksjonspotensial` |
+| `efc.solar_flare_engine` | `ANALOGOUS_TO` | `efc.jordskjelv_engine` |
+| `homo.immunologi` | `CARRIES` | `homo.fluxus` |
+| `homo.sovn_vaaken` | `CARRIES` | `homo.fluxus` |
+| `homo.okologi` | `COUPLED_TO` | `homo.fluxus` |
+| `homo.fluxus` | `EMERGES_FROM` | `homo.evolusjon` |
+| `homo.sovn_vaaken` | `ANALOGOUS_TO` | `homo.feber_regime` |
+| `homo.evolusjon` | `ANALOGOUS_TO` | `efc.jordskjelv_engine` |
+| `efc.mu_kz_engine` | `COUPLED_TO` | `efc.growth_engine` |
+| `efc.transient_engine` | `ANALOGOUS_TO` | `homo.aksjonspotensial` |
+| `efc.transient_engine` | `ANALOGOUS_TO` | `efc.solar_flare_engine` |
+| `efc.transient_engine` | `ANALOGOUS_TO` | `efc.jordskjelv_engine` |
+| `efc.enerflyt_engine` | `COUPLED_TO` | `efc.samfunn_engine` |
+| `efc.grid_mikro_engine` | `COUPLED_TO` | `efc.mu_kz_engine` |
+| `efc.klima_engine` | `ANALOGOUS_TO` | `homo.okologi` |
+| `efc.klima_engine` | `ANALOGOUS_TO` | `homo.homeostase_buffer` |
+| `efc.efc_background_engine` | `COUPLED_TO` | `efc.hubble_engine` |
+| `efc.tidevann_engine` | `COUPLED_TO` | `kosmos.maane` |
+| `efc.orbital_engine` | `COUPLED_TO` | `kosmos.planetsystem` |
+| `efc.klima_engine` | `COUPLED_TO` | `homo.fluxus` |
+| `efc.klima_engine` | `COUPLED_TO` | `verden.hav` |
+| `kosmos.kosmologi_desi_bao` | `INSTANCE_OF` | `obs.bao` |
+| `efc.lag_d` | `COMPUTED_BY` | `efc.efc_background_engine` |
+
+### efc.lag_d → efc.efc_background_engine
+
+**H(z) = H0 E(z)** (km/s/Mpc)
+
+Flat FRW dust, constant potential, radiation neglected. Use low redshift, 0 <= rho_m/rho_crit < 1, F > 0 and E > 0.
+
+The solver returns the expansion history. It has no independent entropy state S or current J_mu. This check only tests the implementation.
+
+Source `efc_inference/engine/efc_background.py#EFCBackgroundEngine.compute`
+
+With flat closure and alpha, gamma0 and both initial field velocities zero, E(z)^2 must equal Omega_m (1+z)^3 + 1 - Omega_m.
+
+Local derivative of `Gamma/H0^2` with respect to `x = rho_m/rho_crit` is `gamma0/(1+x)^2` (dimensionless). At fixed gamma0. The sign is that of gamma0. This local derivative does not give the gain of the full loop.
+
+Source `efc_inference/engine/efc_background.py#gamma_prime_of_rho`
+
+**H2 energy-flow and entropy feedback** — g, T remain unspecified. The equations do not specify a separate entropy response. The gain, time ratio, uncertainty and discriminating test remain open.
 
 ## Flows (representative packets)
 

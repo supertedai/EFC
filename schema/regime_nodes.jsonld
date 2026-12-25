@@ -14535,6 +14535,37 @@
       "predicate": "INSTANCE_OF",
       "object": "obs.bao",
       "note": "DESI-BAO-observasjonen er en instans av BAO-standarden — koblet 2026-09-19; dataen bæres statisk av obs.bao, live-strømmen mangler."
+    },
+    {
+      "subject": "efc.lag_d",
+      "predicate": "COMPUTED_BY",
+      "object": "efc.efc_background_engine",
+      "calculation": {
+        "observable": "H(z) = H0 E(z)",
+        "unit": "km/s/Mpc",
+        "regime": "Flat FRW dust, constant potential, radiation neglected. Use low redshift, 0 <= rho_m/rho_crit < 1, F > 0 and E > 0.",
+        "source": "efc_inference/engine/efc_background.py#EFCBackgroundEngine.compute",
+        "check": "With flat closure and alpha, gamma0 and both initial field velocities zero, E(z)^2 must equal Omega_m (1+z)^3 + 1 - Omega_m.",
+        "limits": "The solver returns the expansion history. It has no independent entropy state S or current J_mu. This check only tests the implementation.",
+        "transfers_evidence": false,
+        "sensitivity": {
+          "input": "x = rho_m/rho_crit",
+          "output": "Gamma/H0^2",
+          "derivative": "gamma0/(1+x)^2",
+          "unit": "dimensionless",
+          "assumptions": "At fixed gamma0. The sign is that of gamma0. This local derivative does not give the gain of the full loop.",
+          "source": "efc_inference/engine/efc_background.py#gamma_prime_of_rho"
+        },
+        "unresolved": {
+          "hypothesis": "H2 energy-flow and entropy feedback",
+          "status": "unspecified",
+          "parameters": [
+            "g",
+            "T"
+          ],
+          "reason": "The equations do not specify a separate entropy response. The gain, time ratio, uncertainty and discriminating test remain open."
+        }
+      }
     }
   ]
 }

@@ -163,14 +163,30 @@ def read(repo: str | Path, word_or_node: str, ref: str = STANDARD_REF) -> str:
                   f"  validity: {regime.get('validity', regime.get('name', 'not declared'))}",
                   f"  epistemics: truth={ep.get('sannhetsstatus', 'not declared')}; evidence={ep.get('evidensstatus', 'not declared')}",
                   f"  S-axis status: {s_status}"]
-        engine = node_engine(node["id"], engines)
+        st = node.get("stipulasjoner") or {}
+        declared = st.get("motor")
         if engine_error:
             lines.append(f"ENGINE: not read — {engine_error}")
+        elif declared:
+            if declared in engines:
+                lines.append(f"ENGINE: {declared}.py (declared in stipulasjoner.motor)")
+            else:
+                lines.append(f"ENGINE: declared module {declared!r} not found at {sha[:8]}")
+        elif st.get("motor_status"):
+            lines.append(f"ENGINE: {st['motor_status']}")
         else:
+            engine = node_engine(node["id"], engines)
             lines.append(f"ENGINE: {engine or 'no engine file'}"
                          + (" (derived from the naming convention node-id -> "
                             "engine name, not from a declared coupling)"
                             if engine else ""))
+        for r in atlas.get("relations", []):
+            if r["subject"] == node["id"] and r["predicate"] == "COMPUTED_BY":
+                c = r["calculation"]
+                lines.append(f"  COMPUTED_BY {r['object']} — {c['observable']} [{c['unit']}]")
+                lines.append(f"  Scope: {c['limits']}")
+                if u := c.get("unresolved"):
+                    lines.append(f"  {u['hypothesis']} — {', '.join(u['parameters'])} {u['status']}")
         domain = node.get("buss_domene")
         if domain and domain in nats:
             topics = nats[domain].get("emner", {})

@@ -4795,6 +4795,435 @@ export const NODES = [
   }
 ];
 
+export const RELATIONS = [
+  {
+    "subject": "h2o.solid",
+    "predicate": "TRANSITIONS_TO",
+    "object": "h2o.liquid"
+  },
+  {
+    "subject": "h2o.liquid",
+    "predicate": "TRANSITIONS_TO",
+    "object": "h2o.gas"
+  },
+  {
+    "subject": "h2o.solid",
+    "predicate": "TRANSITIONS_TO",
+    "object": "h2o.gas"
+  },
+  {
+    "subject": "h2o.triple_point",
+    "predicate": "COUPLED_TO",
+    "object": "h2o.solid"
+  },
+  {
+    "subject": "h2o.triple_point",
+    "predicate": "COUPLED_TO",
+    "object": "h2o.liquid"
+  },
+  {
+    "subject": "h2o.triple_point",
+    "predicate": "COUPLED_TO",
+    "object": "h2o.gas"
+  },
+  {
+    "subject": "h2o.droplet",
+    "predicate": "INSTANCE_OF",
+    "object": "h2o.liquid"
+  },
+  {
+    "subject": "lys.sol",
+    "predicate": "COUPLED_TO",
+    "object": "h2o.droplet"
+  },
+  {
+    "subject": "regnbue",
+    "predicate": "EMERGES_FROM",
+    "object": "h2o.droplet"
+  },
+  {
+    "subject": "regnbue",
+    "predicate": "EMERGES_FROM",
+    "object": "lys.sol"
+  },
+  {
+    "subject": "regnbue",
+    "predicate": "COUPLED_TO",
+    "object": "optikk.dispersjon"
+  },
+  {
+    "subject": "regnbue",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "regnbue.observator"
+  },
+  {
+    "subject": "efc.water_phase_engine",
+    "predicate": "CARRIES",
+    "object": "h2o.solid"
+  },
+  {
+    "subject": "efc.water_phase_engine",
+    "predicate": "CARRIES",
+    "object": "h2o.liquid"
+  },
+  {
+    "subject": "efc.water_phase_engine",
+    "predicate": "CARRIES",
+    "object": "h2o.gas"
+  },
+  {
+    "subject": "efc.l0",
+    "predicate": "TRANSITIONS_TO",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "efc.l1",
+    "predicate": "TRANSITIONS_TO",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "efc.l2",
+    "predicate": "TRANSITIONS_TO",
+    "object": "efc.l3"
+  },
+  {
+    "subject": "obs.bao",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "obs.bao",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.cmb_tt",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "obs.cmb_lensing",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.bbn",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "obs.fsigma8",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.s8",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.eg",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.isw",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "obs.isw",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.ksz",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.cluster_mass",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.cluster_hmf",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.rar",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.bullet",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.satellites",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.jwst_ems",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.gw_ct",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.pta_gwb",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.h0_tension",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "obs.h0_tension",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.w0wa",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l3"
+  },
+  {
+    "subject": "obs.cc",
+    "predicate": "OBSERVED_IN",
+    "object": "efc.l3"
+  },
+  {
+    "subject": "efc.rotation_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "efc.hubble_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.l1"
+  },
+  {
+    "subject": "efc.hubble_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.bao",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "efc.hubble_engine"
+  },
+  {
+    "subject": "efc.growth_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.l2"
+  },
+  {
+    "subject": "obs.fsigma8",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "efc.growth_engine"
+  },
+  {
+    "subject": "obs.s8",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "efc.growth_engine"
+  },
+  {
+    "subject": "obs.cmb_lensing",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "efc.lensing_engine"
+  },
+  {
+    "subject": "obs.cluster_hmf",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "efc.cluster_engine"
+  },
+  {
+    "subject": "obs.cluster_mass",
+    "predicate": "OBSERVED_THROUGH",
+    "object": "efc.cluster_engine"
+  },
+  {
+    "subject": "homo.aksjonspotensial",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.hjerte_syklus"
+  },
+  {
+    "subject": "homo.genregulering",
+    "predicate": "CARRIES",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "homo.cellesyklus",
+    "predicate": "CARRIES",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "homo.metabolisme",
+    "predicate": "CARRIES",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "homo.cellesyklus",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.hjerte_syklus"
+  },
+  {
+    "subject": "efc.solar_flare_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.aksjonspotensial"
+  },
+  {
+    "subject": "efc.jordskjelv_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.aksjonspotensial"
+  },
+  {
+    "subject": "efc.solar_flare_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "efc.jordskjelv_engine"
+  },
+  {
+    "subject": "homo.immunologi",
+    "predicate": "CARRIES",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "homo.sovn_vaaken",
+    "predicate": "CARRIES",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "homo.okologi",
+    "predicate": "COUPLED_TO",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "homo.fluxus",
+    "predicate": "EMERGES_FROM",
+    "object": "homo.evolusjon"
+  },
+  {
+    "subject": "homo.sovn_vaaken",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.feber_regime"
+  },
+  {
+    "subject": "homo.evolusjon",
+    "predicate": "ANALOGOUS_TO",
+    "object": "efc.jordskjelv_engine"
+  },
+  {
+    "subject": "efc.mu_kz_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.growth_engine"
+  },
+  {
+    "subject": "efc.transient_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.aksjonspotensial"
+  },
+  {
+    "subject": "efc.transient_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "efc.solar_flare_engine"
+  },
+  {
+    "subject": "efc.transient_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "efc.jordskjelv_engine"
+  },
+  {
+    "subject": "efc.enerflyt_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.samfunn_engine"
+  },
+  {
+    "subject": "efc.grid_mikro_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.mu_kz_engine"
+  },
+  {
+    "subject": "efc.klima_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.okologi"
+  },
+  {
+    "subject": "efc.klima_engine",
+    "predicate": "ANALOGOUS_TO",
+    "object": "homo.homeostase_buffer"
+  },
+  {
+    "subject": "efc.efc_background_engine",
+    "predicate": "COUPLED_TO",
+    "object": "efc.hubble_engine"
+  },
+  {
+    "subject": "efc.tidevann_engine",
+    "predicate": "COUPLED_TO",
+    "object": "kosmos.maane"
+  },
+  {
+    "subject": "efc.orbital_engine",
+    "predicate": "COUPLED_TO",
+    "object": "kosmos.planetsystem"
+  },
+  {
+    "subject": "efc.klima_engine",
+    "predicate": "COUPLED_TO",
+    "object": "homo.fluxus"
+  },
+  {
+    "subject": "efc.klima_engine",
+    "predicate": "COUPLED_TO",
+    "object": "verden.hav"
+  },
+  {
+    "subject": "kosmos.kosmologi_desi_bao",
+    "predicate": "INSTANCE_OF",
+    "object": "obs.bao"
+  },
+  {
+    "subject": "efc.lag_d",
+    "predicate": "COMPUTED_BY",
+    "object": "efc.efc_background_engine",
+    "calculation": {
+      "observable": "H(z) = H0 E(z)",
+      "unit": "km/s/Mpc",
+      "regime": "Flat FRW dust, constant potential, radiation neglected. Use low redshift, 0 <= rho_m/rho_crit < 1, F > 0 and E > 0.",
+      "source": "efc_inference/engine/efc_background.py#EFCBackgroundEngine.compute",
+      "check": "With flat closure and alpha, gamma0 and both initial field velocities zero, E(z)^2 must equal Omega_m (1+z)^3 + 1 - Omega_m.",
+      "limits": "The solver returns the expansion history. It has no independent entropy state S or current J_mu. This check only tests the implementation.",
+      "transfers_evidence": false,
+      "sensitivity": {
+        "input": "x = rho_m/rho_crit",
+        "output": "Gamma/H0^2",
+        "derivative": "gamma0/(1+x)^2",
+        "unit": "dimensionless",
+        "assumptions": "At fixed gamma0. The sign is that of gamma0. This local derivative does not give the gain of the full loop.",
+        "source": "efc_inference/engine/efc_background.py#gamma_prime_of_rho"
+      },
+      "unresolved": {
+        "hypothesis": "H2 energy-flow and entropy feedback",
+        "status": "unspecified",
+        "parameters": [
+          "g",
+          "T"
+        ],
+        "reason": "The equations do not specify a separate entropy response. The gain, time ratio, uncertainty and discriminating test remain open."
+      }
+    }
+  }
+];
+
 export const FLOWS = [
   {
     "id": "hav",
@@ -5036,7 +5465,7 @@ export const CH = [
     "id": "all",
     "title": "The whole atlas",
     "reveal": [],
-    "lede": "Everything at once \u2014 117 nodes, 54 of them without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other), 79 relations.",
+    "lede": "Everything at once \u2014 117 nodes, 54 of them without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other), 80 relations.",
     "story": "<p>Free exploration. Hover, click to pin, go inside.</p><p>8 nodes carry no evidence yet \u2014 that is what <i>epistemic: \u2026 / ingen / \u2026</i> in \u201cHow it's built\u201d says. Open questions are not generated: they come from the bank, and none is registered.</p>",
     "flow": null
   }

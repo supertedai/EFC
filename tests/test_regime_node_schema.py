@@ -795,3 +795,83 @@ def test_kjedeledd_is_owned_by_the_atlas():
     import efc_bro_konvensjon as K
     assert "/measure/kjedeledd" in K.ATLAS_EIDE
     assert "/measure/kjedeledd" not in K.MOTOR_EIDE
+
+
+def _expansion_edge():
+    edge, = (r for r in _instance()["relations"]
+             if r["subject"] == "efc.lag_d" and r["predicate"] == "COMPUTED_BY")
+    return edge
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("mutation", [
+    "missing_scope", "blank_regime", "support", "wrong_type", "invent_gain",
+    "invent_rate", "unlabelled_derivative", "drop_unit",
+])
+def test_scoped_calculation_rejects_overclaims(mutation):
+    edge = _expansion_edge()
+    c = edge["calculation"]
+    if mutation == "missing_scope":
+        del edge["calculation"]
+    elif mutation == "blank_regime":
+        c["regime"] = "  "
+    elif mutation == "support":
+        c["transfers_evidence"] = True
+    elif mutation == "wrong_type":
+        edge["predicate"] = "COUPLED_TO"
+    elif mutation == "invent_gain":
+        c["unresolved"]["g"] = 6
+    elif mutation == "invent_rate":
+        c["unresolved"]["T"] = 1
+    elif mutation == "unlabelled_derivative":
+        del c["sensitivity"]["input"]
+    elif mutation == "drop_unit":
+        del c["unit"]
+    schema = _schema()
+    validator = jsonschema.Draft202012Validator(schema)
+    check = validator.evolve(schema=schema["properties"]["relations"]["items"])
+    assert check.is_valid(_expansion_edge())
+    assert not check.is_valid(edge)
+
+
+def test_calculations_resolve_to_the_registered_bridge():
+    import efc_bro_konvensjon as convention
+    import efc_bro_synk as sync
+    atlas = _instance()
+    nodes = {n["id"]: n for n in atlas["nodes"]}
+    for r in atlas["relations"]:
+        if r["predicate"] != "COMPUTED_BY":
+            continue
+        subject, engine = r["subject"], r["object"]
+        assert engine == convention.MOTOR_DELT[subject][0]
+        module, cls, _ = sync.BROER[engine]
+        assert r["calculation"]["source"] == f"{module}#{cls}.compute"
+        for endpoint in (subject, engine):
+            assert nodes[endpoint]["stipulasjoner"]["motor"] == Path(module).stem
+
+
+def test_expansion_scope_and_local_response_against_engine():
+    import numpy as np
+    from efc_inference.engine import efc_background as bg
+
+    edge = _expansion_edge()
+    assert edge["object"] == "efc.efc_background_engine"
+    c = edge["calculation"]
+    assert c["observable"] == "H(z) = H0 E(z)" and c["unit"] == "km/s/Mpc"
+    assert c["transfers_evidence"] is False
+    assert c["unresolved"]["status"] == "unspecified"
+    assert c["unresolved"]["parameters"] == ["g", "T"]
+    s = c["sensitivity"]
+    assert s["source"] == "efc_inference/engine/efc_background.py#gamma_prime_of_rho"
+    assert (s["input"], s["output"], s["derivative"]) == (
+        "x = rho_m/rho_crit", "Gamma/H0^2", "gamma0/(1+x)^2")
+    for g0 in (-0.05, 0.0, 0.05):
+        x, h = 0.25, 1e-5
+        diff = (bg.gamma_of_rho(g0, x+h) - bg.gamma_of_rho(g0, x-h)) / (2*h)
+        assert diff == pytest.approx(bg.gamma_prime_of_rho(g0, x))
+        assert diff == pytest.approx(g0 / (1+x)**2)
+    # Check a separate observable in a known limit. No observational data.
+    params = dict(H0=70., alpha=0., k0=1., omega_crit=1000., gamma0=0., Omega_m=0.3)
+    z = np.array([0., 0.5, 1., 2.])
+    hz = bg.EFCBackgroundEngine().compute(params, z)
+    np.testing.assert_allclose(hz, 70*np.sqrt(0.3*(1+z)**3 + 0.7), rtol=1e-7)

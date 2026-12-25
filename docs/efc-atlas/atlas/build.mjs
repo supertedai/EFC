@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { META, DECISIONS, GROUPS, NODES, FLOWS, CH, HOW_HTML } from './data.mjs';
+import { META, DECISIONS, GROUPS, NODES, RELATIONS, FLOWS, CH, HOW_HTML } from './data.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = META.outDir ? join(here, META.outDir) : join(here, '..');
@@ -69,6 +69,21 @@ function buildSystemMd() {
       }
     }
   }
+  out.push('## Declared relations', '',
+    'Each row preserves the stored direction. ANALOGOUS_TO is symmetric. These links carry no evidence between nodes.', '',
+    '| Subject | Relation | Object |', '|---|---|---|');
+  for (const r of RELATIONS) {
+    out.push(`| \`${r.subject}\` | \`${r.predicate}\` | \`${r.object}\` |`);
+  }
+  out.push('');
+  for (const {subject, object, calculation: c} of RELATIONS) {
+    if (!c) continue;
+    out.push(`### ${subject} → ${object}`, '', `**${c.observable}** (${c.unit})`, '',
+      c.regime, '', c.limits, '', `Source \`${c.source}\``, '', c.check, '');
+    const s = c.sensitivity, u = c.unresolved;
+    if (s) out.push(`Local derivative of \`${s.output}\` with respect to \`${s.input}\` is \`${s.derivative}\` (${s.unit}). ${s.assumptions}`, '', `Source \`${s.source}\``, '');
+    if (u) out.push(`**${u.hypothesis}** — ${u.parameters.join(', ')} remain ${u.status}. ${u.reason}`, '');
+  }
   out.push('## Flows (representative packets)', '', 'Payload shapes are what the design implies, not measured traffic.', '');
   for (const f of FLOWS) {
     out.push(`### ${f.name}`, '', '| # | From → To | Packet | Representative payload |', '|---|---|---|---|');
@@ -99,12 +114,13 @@ function buildAtlasHtml() {
   const data = [
     `const GROUPS = ${JSON.stringify(GROUPS)};`,
     `const NODES = ${JSON.stringify(NODES)};`,
+    `const RELATIONS = ${JSON.stringify(RELATIONS).replace(/</g, '\\u003c')};`,
     `const FLOWS = ${JSON.stringify(FLOWS)};`,
     `const CH = ${JSON.stringify(CH)};`,
     `const HOW_HTML = ${JSON.stringify(HOW_HTML)};`,
     `const DECISIONS_HTML = ${JSON.stringify(decisionsHtml)};`,
   ].join('\n');
-  return tpl.replace('__TITLE__', META.title + ' Atlas').replace('/*__DATA__*/', data + `\nconst STATS = ${JSON.stringify(META.stats||[])};\nconst TITLE = ${JSON.stringify(META.title||'System')};`);
+  return tpl.replace('__TITLE__', META.title + ' Atlas').replace('/*__DATA__*/', () => data + `\nconst STATS = ${JSON.stringify(META.stats||[])};\nconst TITLE = ${JSON.stringify(META.title||'System')};`);
 }
 
 writeFileSync(join(outDir, 'SYSTEM.md'), buildSystemMd());

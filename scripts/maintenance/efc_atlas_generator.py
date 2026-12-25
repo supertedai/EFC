@@ -864,6 +864,10 @@ def hoved() -> int:
     relasjoner = [r for r in atlas.get("relations", [])
                   if r.get("subject") in offentlige_id
                   and r.get("object") in offentlige_id]
+    # Project only public endpoints and the scoped calculation, never free
+    # notes from the full bank. FLOWS are illustrative and stay separate.
+    public_edges = [{k: r[k] for k in ("subject", "predicate", "object", "calculation")
+                     if k in r} for r in relasjoner]
     motorer = sum(1 for n in noder if "_engine" in str(n.get("id", "")))
 
     rader = [_node_rad(n, i) for i, n in enumerate(noder)]
@@ -984,6 +988,8 @@ export const DECISIONS = [
 export const GROUPS = {json.dumps(GRUPPER, indent=2)};
 
 export const NODES = {json.dumps(rader, indent=2)};
+
+export const RELATIONS = {json.dumps(public_edges, indent=2)};
 
 export const FLOWS = {json.dumps(flows, indent=2)};
 

@@ -271,7 +271,7 @@ MOTOR_DELT: dict[str, tuple[str, str]] = {
         "phase node under h2o.triple_point; inherits the boundaries"),
     "efc.lag_d": (
         "efc.efc_background_engine",
-        "the dynamics layer (expansion, g+) — the background engine computes it"),
+        "expansion history H(z) only — see the scoped COMPUTED_BY relation"),
     "efc.lag_c0": (
         "efc.klima_engine",
         "UNCERTAIN: the bank named the climate engine when THE FORM was "

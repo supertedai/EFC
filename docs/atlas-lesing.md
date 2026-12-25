@@ -118,3 +118,26 @@ node ids contain `_engine`, while 33 raw values appear in
 `stipulasjoner.motor` (32 non-empty — 50 nodes carry an empty string).
 Earlier text said "19 engines" and meant the first measure while reading as
 the second. State which one you mean, and whether empty values are counted.
+
+## Declared relations and engine scope
+
+Run these in the EFC checkout. Each result uses one resolved Git commit.
+
+```sh
+python3 scripts/atlas_lesing.py --ref HEAD --relasjoner
+python3 scripts/atlas_lesing.py --ref HEAD --relasjoner --node efc.lag_d
+python3 scripts/atlas_lesing.py --ref HEAD --alt efc.lag_d
+python3 scripts/atlas_inngang.py efc.lag_d --ref HEAD
+```
+
+The JSON export keeps incoming and outgoing rows in their stored direction.
+An existing node with no rows returns an empty list. Unknown nodes fail.
+The complete repository export includes internal nodes. The published atlas
+only shows relations with two public endpoints.
+
+Use the export for the declared graph. Hops also follow shared attributes
+and parent links for navigation. Only ANALOGOUS_TO is symmetric.
+COMPUTED_BY points from a claim to an engine for the specified observable.
+It carries no empirical support. A local derivative in a solver cannot by
+itself identify a feedback gain or a response time. The calculation lists
+the parameters that remain open and a check on the implementation.

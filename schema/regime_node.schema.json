@@ -68,7 +68,10 @@
     "relations": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/RegimeRelation"
+        "oneOf": [
+          {"$ref": "#/$defs/RegimeRelation"},
+          {"$ref": "#/$defs/CalculationRelation"}
+        ]
       }
     }
   },
@@ -1168,6 +1171,142 @@
         },
         "fullstendig": {
           "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CalculationRelation": {
+      "type": "object",
+      "required": [
+        "subject",
+        "predicate",
+        "object",
+        "calculation"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "predicate": {
+          "const": "COMPUTED_BY",
+          "description": "A claim points to the engine calculating a scoped observable. No causal inference, execution or empirical support follows from this link."
+        },
+        "object": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "calculation": {
+          "type": "object",
+          "required": [
+            "observable",
+            "unit",
+            "regime",
+            "source",
+            "check",
+            "limits",
+            "transfers_evidence"
+          ],
+          "properties": {
+            "observable": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "unit": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "regime": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^efc_inference/engine/[a-z0-9_]+\\.py#[a-zA-Z0-9_]+\\.compute$"
+            },
+            "check": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "limits": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "transfers_evidence": {
+              "const": false
+            },
+            "sensitivity": {
+              "type": "object",
+              "required": [
+                "input",
+                "output",
+                "derivative",
+                "unit",
+                "assumptions",
+                "source"
+              ],
+              "properties": {
+                "input": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "output": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "derivative": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "unit": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "assumptions": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "source": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "additionalProperties": false
+            },
+            "unresolved": {
+              "type": "object",
+              "required": [
+                "hypothesis",
+                "status",
+                "parameters",
+                "reason"
+              ],
+              "properties": {
+                "hypothesis": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "status": {
+                  "const": "unspecified"
+                },
+                "parameters": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
