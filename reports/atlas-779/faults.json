@@ -1,0 +1,434 @@
+{
+  "R01": [
+    "Drop declared relations",
+    "scripts/atlas_lesing.py",
+    "\"relasjoner\": relasjoner,",
+    "\"relasjoner\": [],"
+  ],
+  "R02": [
+    "Read graph from moving ref",
+    "scripts/atlas_lesing.py",
+    "f\"{commit}:{sti}\")",
+    "f\"{ref}:{sti}\")"
+  ],
+  "R03": [
+    "Remove object validation",
+    "scripts/atlas_contracts.py",
+    " or b not in ids",
+    ""
+  ],
+  "R04": [
+    "Remove subject validation",
+    "scripts/atlas_contracts.py",
+    "a not in ids or ",
+    ""
+  ],
+  "R05": [
+    "Omit incoming relations",
+    "scripts/atlas_lesing.py",
+    "if node_id in (r[\"subject\"], r[\"object\"])",
+    "if node_id == r[\"subject\"]"
+  ],
+  "R06": [
+    "Silently accept unknown node",
+    "scripts/atlas_lesing.py",
+    "if node_id not in _mekanisme(atlas[\"noder\"]):\n        raise KeyError(f\"unknown atlas node: {node_id}\")",
+    "if node_id not in _mekanisme(atlas[\"noder\"]):\n        return []"
+  ],
+  "R07": [
+    "All edges become symmetric",
+    "scripts/atlas_lesing.py",
+    " and r[\"predicate\"] == \"ANALOGOUS_TO\":",
+    ":"
+  ],
+  "R08": [
+    "Disable reverse analogy",
+    "scripts/atlas_lesing.py",
+    " and r[\"predicate\"] == \"ANALOGOUS_TO\":",
+    " and False:"
+  ],
+  "R09": [
+    "Display analogy as one-way",
+    "scripts/atlas_lesing.py",
+    "arrow = \"<->\"",
+    "arrow = \"->\""
+  ],
+  "R10": [
+    "Display the directed arrow backwards",
+    "scripts/atlas_lesing.py",
+    "== \"ANALOGOUS_TO\" else \"->\"",
+    "== \"ANALOGOUS_TO\" else \"<-\""
+  ],
+  "R11": [
+    "CLI omits commit",
+    "scripts/atlas_lesing.py",
+    "print(json.dumps({\"commit\": atlas[\"commit\"], \"source\": atlas[\"sti\"],",
+    "print(json.dumps({\"commit\": \"\", \"source\": atlas[\"sti\"],"
+  ],
+  "R12": [
+    "Present relations as evidence",
+    "scripts/atlas_lesing.py",
+    "DECLARED RELATIONS (no evidence transfer)",
+    "DECLARED RELATIONS (evidence transferred)"
+  ],
+  "R13": [
+    "Drop scope in detail view",
+    "scripts/atlas_lesing.py",
+    "f\"    {c['limits']}\"",
+    "\"\""
+  ],
+  "R14": [
+    "Override node evidence status",
+    "scripts/atlas_lesing.py",
+    "\"evidensstatus\": epi.get(\"evidensstatus\"),",
+    "\"evidensstatus\": \"proxy\","
+  ],
+  "I01": [
+    "Ignore declared module",
+    "scripts/atlas_inngang.py",
+    "declared = st.get(\"motor\")",
+    "declared = None"
+  ],
+  "I02": [
+    "Use wrong engine for EFC-D",
+    "scripts/atlas_inngang.py",
+    "declared = st.get(\"motor\")",
+    "declared = \"hubble\" if node[\"id\"] == \"efc.lag_d\" else st.get(\"motor\")"
+  ],
+  "I03": [
+    "Hide missing engine explanation",
+    "scripts/atlas_inngang.py",
+    "elif st.get(\"motor_status\"):",
+    "elif False:"
+  ],
+  "I04": [
+    "Remove calculation scope from entry",
+    "scripts/atlas_inngang.py",
+    "lines.append(f\"  Scope: {c['limits']}\")",
+    "pass"
+  ],
+  "I05": [
+    "Ignore unresolved parameters in entry",
+    "scripts/atlas_inngang.py",
+    "if u := c.get(\"unresolved\"):",
+    "if False:"
+  ],
+  "I06": [
+    "Report fabricated output unit",
+    "scripts/atlas_inngang.py",
+    "[{c['unit']}]",
+    "[s^-1]"
+  ],
+  "I07": [
+    "Always claim declared module exists",
+    "scripts/atlas_inngang.py",
+    "if declared in engines:",
+    "if True:"
+  ],
+  "S01": [
+    "Accept evidence transfer",
+    "schema/regime_node.schema.json",
+    null,
+    null
+  ],
+  "S02": [
+    "Allow missing unit",
+    "schema/regime_node.schema.json",
+    null,
+    null
+  ],
+  "S03": [
+    "Allow blank regime",
+    "schema/regime_node.schema.json",
+    null,
+    null
+  ],
+  "S04": [
+    "Permit an extra unresolved parameter",
+    "schema/regime_node.schema.json",
+    null,
+    null
+  ],
+  "S05": [
+    "No source path check",
+    "schema/regime_node.schema.json",
+    null,
+    null
+  ],
+  "S06": [
+    "Accept numeric status",
+    "schema/regime_node.schema.json",
+    null,
+    null
+  ],
+  "S07": [
+    "Allow an empty sensitivity input",
+    "schema/regime_node.schema.json",
+    null,
+    null
+  ],
+  "S08": [
+    "Allow repeated open parameters",
+    "schema/regime_node.schema.json",
+    null,
+    null
+  ],
+  "D01": [
+    "Replace H(z) by E(z)",
+    "schema/regime_nodes.jsonld",
+    null,
+    null
+  ],
+  "D02": [
+    "Change H(z) unit",
+    "schema/regime_nodes.jsonld",
+    null,
+    null
+  ],
+  "D03": [
+    "Remove limitation on independent S",
+    "schema/regime_nodes.jsonld",
+    null,
+    null
+  ],
+  "D04": [
+    "Declare opposite validity domain",
+    "schema/regime_nodes.jsonld",
+    null,
+    null
+  ],
+  "D05": [
+    "Assign H(z) to water as well",
+    "schema/regime_nodes.jsonld",
+    null,
+    null
+  ],
+  "D06": [
+    "Duplicate a directed edge",
+    "schema/regime_nodes.jsonld",
+    null,
+    null
+  ],
+  "D07": [
+    "Transfer evidence flag",
+    "schema/regime_nodes.jsonld",
+    null,
+    null
+  ],
+  "D08": [
+    "Reverse a water transition",
+    "schema/regime_nodes.jsonld",
+    null,
+    null
+  ],
+  "D09": [
+    "Point at wrong code",
+    "schema/regime_nodes.jsonld",
+    null,
+    null
+  ],
+  "D10": [
+    "Fabricated gain hidden in reason",
+    "schema/regime_nodes.jsonld",
+    null,
+    null
+  ],
+  "D11": [
+    "Change derivative sign",
+    "schema/regime_nodes.jsonld",
+    null,
+    null
+  ],
+  "D12": [
+    "Remove the g,T block",
+    "schema/regime_nodes.jsonld",
+    null,
+    null
+  ],
+  "E01": [
+    "Negate Gamma derivative",
+    "efc_inference/engine/efc_background.py",
+    "return gamma0 / (1.0 + x) ** 2",
+    "return -gamma0 / (1.0 + x) ** 2"
+  ],
+  "E02": [
+    "Compute E instead of H",
+    "efc_inference/engine/efc_background.py",
+    "return params_dict[\"H0\"] * E",
+    "return E"
+  ],
+  "E03": [
+    "Ignore nonzero gamma0",
+    "efc_inference/engine/efc_background.py",
+    "            params_dict, nonminimal_sign=params_dict.get(",
+    "            dict(params_dict, gamma0=0.), nonminimal_sign=params_dict.get("
+  ],
+  "E04": [
+    "Hardcode H0=70",
+    "efc_inference/engine/efc_background.py",
+    "return params_dict[\"H0\"] * E",
+    "return 70.0 * E"
+  ],
+  "E05": [
+    "Ignore nonzero alpha",
+    "efc_inference/engine/efc_background.py",
+    "            params_dict, nonminimal_sign=params_dict.get(",
+    "            dict(params_dict, alpha=0.), nonminimal_sign=params_dict.get("
+  ],
+  "E06": [
+    "Replace H by zero beyond domain",
+    "efc_inference/engine/efc_background.py",
+    "return params_dict[\"H0\"] * E",
+    "return params_dict[\"H0\"] * np.nan_to_num(E)"
+  ],
+  "E07": [
+    "Shift Gamma by constant",
+    "efc_inference/engine/efc_background.py",
+    "return gamma0 * x / (1.0 + x)",
+    "return gamma0 * x / (1.0 + x) + gamma0"
+  ],
+  "G01": [
+    "Include internal endpoints",
+    "scripts/maintenance/efc_atlas_generator.py",
+    "and r.get(\"object\") in offentlige_id]",
+    "and True]"
+  ],
+  "G02": [
+    "Expose private notes field",
+    "scripts/maintenance/efc_atlas_generator.py",
+    "\"predicate\", \"object\", \"calculation\")",
+    "\"predicate\", \"object\", \"calculation\", \"note\")"
+  ],
+  "G03": [
+    "Drop calculation data from public edges",
+    "scripts/maintenance/efc_atlas_generator.py",
+    "\"predicate\", \"object\", \"calculation\")",
+    "\"predicate\", \"object\")"
+  ],
+  "G04": [
+    "Remove directional table in Markdown",
+    "docs/efc-atlas/atlas/build.mjs",
+    "for (const r of RELATIONS) {",
+    "for (const r of []) {"
+  ],
+  "G05": [
+    "Omit scope from Markdown",
+    "docs/efc-atlas/atlas/build.mjs",
+    "c.regime, '', c.limits, '',",
+    "c.regime, '', '', '',"
+  ],
+  "U01": [
+    "Reverse directional arrows in sidebar",
+    "docs/efc-atlas/atlas/template.html",
+    "forward ? '→' : '←'",
+    "forward ? '←' : '→'"
+  ],
+  "U02": [
+    "Make analogies look directional",
+    "docs/efc-atlas/atlas/template.html",
+    "'ANALOGOUS_TO' ? '↔'",
+    "'ANALOGOUS_TO' ? '→'"
+  ],
+  "U03": [
+    "Hide incoming links",
+    "docs/efc-atlas/atlas/template.html",
+    "r.subject===n.name || r.object===n.name",
+    "r.subject===n.name"
+  ],
+  "U04": [
+    "Jump button selects self",
+    "docs/efc-atlas/atlas/template.html",
+    "      select(other.id);",
+    "      select(n.id);"
+  ],
+  "U05": [
+    "Hide H2 limitations in panel",
+    "docs/efc-atlas/atlas/template.html",
+    "const s=c.sensitivity, u=c.unresolved;",
+    "const s=c.sensitivity, u=null;"
+  ],
+  "U06": [
+    "Display evidence transfer as permitted",
+    "docs/efc-atlas/atlas/template.html",
+    "Links carry no evidence between nodes.",
+    "Links carry evidence between nodes."
+  ],
+  "U07": [
+    "Omit all relation panels",
+    "docs/efc-atlas/atlas/template.html",
+    "if(pinned) body.appendChild(relationPanel(n));",
+    "if(false) body.appendChild(relationPanel(n));"
+  ],
+  "U08": [
+    "Omit implementation source",
+    "docs/efc-atlas/atlas/template.html",
+    "<code>${esc(c.source)}</code>",
+    "<code>unknown</code>"
+  ],
+  "L01": [
+    "Leak shared attributes into declared paths",
+    "scripts/atlas_lesing.py",
+    "if layer != \"navigation\":\n        return ut",
+    "if layer == \"physics\":\n        return ut"
+  ],
+  "L02": [
+    "Let other declared relations count as physics",
+    "scripts/atlas_lesing.py",
+    "if layer == \"physics\" and r[\"predicate\"] != \"COMPUTED_BY\":",
+    "if False:"
+  ],
+  "L03": [
+    "Suppress negative verdicts",
+    "scripts/atlas_lesing.py",
+    "verdict = record[\"outcome\"].strip().lower()",
+    "verdict = \"confirmed\""
+  ],
+  "L04": [
+    "Give the engine the evidence status of the claim",
+    "scripts/atlas_lesing.py",
+    "\"evidensstatus\": (n.get(\"epistemikk\") or {}).get(\"evidensstatus\"),",
+    "\"evidensstatus\": \"proxy\" if node_id == \"efc.efc_background_engine\" else (n.get(\"epistemikk\") or {}).get(\"evidensstatus\"),"
+  ],
+  "L05": [
+    "Claim that a physics lookup executed the solver",
+    "scripts/atlas_lesing.py",
+    "payload[\"execution\"] = \"not_run\"",
+    "payload[\"execution\"] = \"completed\""
+  ],
+  "L06": [
+    "Expose related edges in the evidence-only export",
+    "scripts/atlas_lesing.py",
+    "payload[\"evidence\"] = evidens(atlas, node)",
+    "payload[\"evidence\"] = evidens(atlas, node)\n                payload[\"paths\"] = hop_stier(atlas, node, 1)"
+  ],
+  "L07": [
+    "Strip the commit from the evidence record",
+    "scripts/atlas_lesing.py",
+    "\"commit\": atlas.get(\"commit\"),\n            \"evidensstatus\":",
+    "\"commit\": \"\",\n            \"evidensstatus\":"
+  ],
+  "C01": [
+    "Present a blocked rotation branch as checked",
+    "scripts/maintenance/efc_atlas_check_engines.py",
+    "\"status\": \"blocked_parameter_blind\", \"branch\": engine.last_branch,",
+    "\"status\": \"implementation_checked\", \"branch\": engine.last_branch,"
+  ],
+  "C02": [
+    "Promote a raw finite result into physical verification",
+    "scripts/maintenance/efc_atlas_check_engines.py",
+    "return {\"status\": \"smoke_only\"}",
+    "return {\"status\": \"implementation_checked\"}"
+  ],
+  "C03": [
+    "Make a numerical check transfer empirical evidence",
+    "scripts/maintenance/efc_atlas_check_engines.py",
+    "\"transfers_evidence\": False,",
+    "\"transfers_evidence\": True,"
+  ],
+  "P01": [
+    "Restore the eager plot dependency on a cold rotation call",
+    "src/efc/validation/efc_validation.py",
+    "import numpy as np",
+    "import numpy as np\nimport matplotlib.pyplot as plt"
+  ]
+}
