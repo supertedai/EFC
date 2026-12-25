@@ -624,7 +624,8 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
             return any(matches(item) for item in value.values())
         if isinstance(value, list):
             return any(matches(item) for item in value)
-        return isinstance(value, str) and naal in _norm(value)
+        # Only whole words or phrases merit a top-ranked relation hit (sol != solver).
+        return isinstance(value, str) and ordmonster.search(_norm(value)) is not None
 
     related = {endpoint for edge in atlas["relasjoner"]
                if naal == _norm(edge["predicate"]) or (
