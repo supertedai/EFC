@@ -618,11 +618,17 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
     _ORDTEGN = "a-z0-9æøå"
     ordmonster = re.compile(
         rf"(?<![{_ORDTEGN}])" + re.escape(naal) + rf"(?![{_ORDTEGN}])")
-    # Exact relation and open hypothesis lookups must not resolve to a
-    # passing mention in another node's prose.
+    # Search individual values, not schema keys or text across field boundaries.
+    def matches(value):
+        if isinstance(value, dict):
+            return any(matches(item) for item in value.values())
+        if isinstance(value, list):
+            return any(matches(item) for item in value)
+        return isinstance(value, str) and naal in _norm(value)
+
     related = {endpoint for edge in atlas["relasjoner"]
-               if naal == _norm(edge["predicate"]) or
-               naal == _norm(edge.get("calculation", {}).get("unresolved", {}).get("hypothesis", ""))
+               if naal == _norm(edge["predicate"]) or (
+                   edge["predicate"] == "COMPUTED_BY" and matches(edge["calculation"]))
                for endpoint in (edge["subject"], edge["object"])}
     treff = []
     for n in atlas["noder"]:

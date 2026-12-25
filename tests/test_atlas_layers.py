@@ -75,6 +75,15 @@ def test_local_negative_result_does_not_flow(atlas):
     assert reader.evidens(sample, CLAIM)["outcome"] is None
 
 
+@pytest.mark.parametrize("topic", [
+    "entropy feedback", "ENTROPY-feedback", "H0 E(z)",
+    "independent entropy state", "gain of the full loop",
+])
+def test_calculation_topics_find_both_endpoints(topic):
+    hits = reader.finn(ROOT, topic, "HEAD")["treff"]
+    assert {h["id"] for h in hits if h["trefftype"] == "relasjon"} == {CLAIM, MOTOR}
+
+
 def test_cannot_bind_expansion_to_water_or_import_evidence(atlas):
     nodes, edges = atlas["noder"], atlas["relasjoner"]
     contract.validate_relations(nodes, edges)
