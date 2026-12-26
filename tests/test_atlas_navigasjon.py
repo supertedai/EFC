@@ -392,10 +392,10 @@ class TestFalsifiserbarhetsSkillet:
         e = d["epistemisk"]
         assert "kan_felles" in e, "the distinction is missing"
         n, t_ = e["kan_felles"]
-        # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
+        # 2026-12-26: + efc.kleiber_engine (t_ac8a553f); 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
         assert t_ == 34, f"the denominator must be the 34 EFC nodes, got {t_}"
         assert n == 29, (
-            f"can be falsified: {n} of {t_} — expected 19 (9 pending, "
+            f"can be falsified: {n} of {t_} — expected 29 (5 pending, "
             f"48 measuring)")
 
     def test_instrumentene_telles_for_seg(self):

@@ -1208,7 +1208,7 @@
       "id": "efc.kleiber_engine",
       "regime": {
         "name": "Metabolic scaling computation",
-        "validity": "body mass inside the window the caller declares (the fixture declares [0.001, 10000] kg and claims no dataset coverage); scaling exponent inside the empirical window [0.71, 0.78]; NaN outside either",
+        "validity": "body mass inside the window the caller declares (the fixture declares [0.001, 10000] kg and claims no dataset coverage); scaling exponent inside the window the caller declares (the fixture declares [0.71, 0.78], our reading of the quarter-power literature rather than an endpoint quoted from it); NaN outside either",
         "law_form": "B(M) = B0 * M**b — power law evaluated directly, no table lookup and no mass inference"
       },
       "phase": "computation_engine",
@@ -1233,7 +1233,7 @@
           "the normalization and exponent passed in belong to the taxon group being asked about",
           "basal rate is the quantity measured, not field or active metabolic rate"
         ],
-        "source": "Model: West, Brown & Enquist 1997 (doi:10.1126/science.276.5309.122). Measurement across taxa: Savage et al. 2004 (doi:10.1111/j.0269-8463.2004.00856.x). Normalization: Kleiber's 70 kcal/day/kg^(3/4) converted to SI. Both DOIs resolved against Crossref 2026-12-26.",
+        "source": "Model: West, Brown & Enquist 1997 (doi:10.1126/science.276.5309.122). Measurement across taxa: Savage et al. 2004 (doi:10.1111/j.0269-8463.2004.00856.x). Normalization: Kleiber's 70 kcal/day/kg^(3/4) converted to SI. Both DOIs resolved against Crossref 2026-12-26 — what is verified is their identity. The exponent window [0.71, 0.78] is NOT quoted from either paper: no page or table was read for those endpoints, so the pair is OUR reading, declared per call like the mass window.",
         "proveniens": {
           "kilder": [
             {
@@ -1282,16 +1282,16 @@
       "stipulasjoner": {
         "stipulert_av_oss": true,
         "terskler": [
-          "0.71 and 0.78 — the empirical exponent window; outside it the engine refuses every sample",
+          "0.71 and 0.78 — the exponent window the fixture declares; outside it the engine refuses every sample",
           "the mass window is declared per call, not fixed here"
         ],
         "motor": "kleiber"
       },
       "epistemikk": {
-        "sannhetsstatus": "stottet",
-        "evidensstatus": "replikert",
-        "konsensusstatus": "institusjonell",
-        "sosial_mekanisme": "Allometric scaling is canonized in biology and has been measured across taxa for ninety years. The EFC reading of it is OURS and is not carried by the field — an error in this engine hits only us.",
+        "sannhetsstatus": "hypotese",
+        "evidensstatus": "proxy",
+        "konsensusstatus": "minoritet",
+        "sosial_mekanisme": "Allometric scaling is canonized in biology and has been measured across taxa for ninety years. The EFC reading of it is OURS and is not carried by the field — an error in this engine hits only us, and nobody in biology gains from re-checking it.",
         "konsensus_er_ikke_sannhet": true
       },
       "maale_paradigme": {

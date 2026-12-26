@@ -10,13 +10,22 @@ caller declares. It does not look up a table, infer a mass, or convert units.
 WHAT IS SOURCED AND WHAT IS NOT. This distinction is the point of the module,
 so it is written out rather than implied:
 
-  * The exponent value 3/4 and the empirical window [0.71, 0.78] come from the
-    allometric-scaling literature. Model: West, Brown & Enquist 1997,
-    doi:10.1126/science.276.5309.122 ("A General Model for the Origin of
-    Allometric Scaling Laws in Biology"). Measurement across taxa: Savage et
-    al. 2004, doi:10.1111/j.0269-8463.2004.00856.x ("The predominance of
-    quarter-power scaling in biology"). Both DOIs were resolved against
-    Crossref on 2026-12-26 before being written here.
+  * The exponent VALUE 3/4 comes from the allometric-scaling literature.
+    Model: West, Brown & Enquist 1997, doi:10.1126/science.276.5309.122 ("A
+    General Model for the Origin of Allometric Scaling Laws in Biology").
+    Measurement across taxa: Savage et al. 2004,
+    doi:10.1111/j.0269-8463.2004.00856.x ("The predominance of quarter-power
+    scaling in biology"). Both DOIs were resolved against Crossref on
+    2026-12-26 before being written here: what is verified is their IDENTITY,
+    that each points at the paper named.
+  * THE WINDOW [0.71, 0.78] IS NOT QUOTED FROM EITHER PAPER. No page or table
+    was read for those two endpoints; the pair is inherited from the line in
+    supertedai/biology whose own DOI this module shows is wrong (below), and
+    it is therefore OUR reading of the quarter-power literature, not a figure
+    taken from it. Review caught the first draft calling it «the empirical
+    window», which claimed more than was measured. Treat it as a caller
+    parameter on the same footing as the mass window: tighten or replace it,
+    and record the page if you have one.
   * The normalization is Kleiber's 70 kcal per day per kg^(3/4), converted to
     SI: 70 * 4184 / 86400 = 3.3898 W per kg^(3/4). The arithmetic is shown so
     the number can be re-derived rather than trusted.
@@ -33,9 +42,12 @@ paper (White et al. 2003), not to metabolic scaling. Measured against Crossref
 
 THE EXPONENT GATE. If the declared exponent falls outside
 [exponent_min, exponent_max], every sample is NaN — not just the ones out of
-mass range. That is F2 of the Metabolism framework made operational: an exponent
-the measurement does not support is not a parameter the engine will compute
-under. Refusing is the whole answer; a number would be worse than none.
+mass range. That is F2 of the Metabolism framework made operational: the engine
+will not compute under an exponent the declared window excludes. The window
+itself is the caller's (above), so the gate enforces a DECLARATION, not a
+measurement — it cannot stop a caller who declares a window wide enough to
+admit any exponent. Refusing is the whole answer; a number would be worse than
+none.
 """
 from __future__ import annotations
 
@@ -157,8 +169,10 @@ class KleiberEngine(EFCEngine):
                 "validity": (
                     f"body mass inside the window the caller declares (the fixture "
                     f"declares [{lo:g}, {hi:g}] kg and claims no dataset coverage); "
-                    f"scaling exponent inside the empirical window [{b_lo:g}, {b_hi:g}]; "
-                    "NaN outside either"
+                    f"scaling exponent inside the window the caller declares "
+                    f"(the fixture declares [{b_lo:g}, {b_hi:g}], our reading of "
+                    "the quarter-power literature rather than an endpoint quoted "
+                    "from it); NaN outside either"
                 ),
                 "law_form": (
                     "B(M) = B0 * M**b — power law evaluated directly, no table "
@@ -232,21 +246,30 @@ class KleiberEngine(EFCEngine):
             "stipulasjoner": {
                 "stipulert_av_oss": True,
                 "terskler": [
-                    f"{b_lo:g} and {b_hi:g} — the empirical exponent window; "
-                    "outside it the engine refuses every sample",
+                    f"{b_lo:g} and {b_hi:g} — the exponent window the fixture "
+                    "declares; outside it the engine refuses every sample",
                     "the mass window is declared per call, not fixed here",
                 ],
                 "motor": "kleiber",
             },
             "epistemikk": {
-                "sannhetsstatus": "stottet",
-                "evidensstatus": "replikert",
-                "konsensusstatus": "institusjonell",
+                # These fields grade OUR reading, not the field's standing.
+                # Allometric scaling is canonized biology; this engine is our
+                # recomputation of it, and the twelve sibling computation
+                # engines — the water-phase engine included, which recomputes a
+                # stronger standard (IAPWS-95) — all stand here. Review found
+                # the first draft graded itself stottet/replikert/institusjonell
+                # while its own social mechanism said the EFC reading is not
+                # carried by the field. The prose was right.
+                "sannhetsstatus": "hypotese",
+                "evidensstatus": "proxy",
+                "konsensusstatus": "minoritet",
                 "sosial_mekanisme": (
                     "Allometric scaling is canonized in biology and has been "
                     "measured across taxa for ninety years. The EFC reading of "
                     "it is OURS and is not carried by the field — an error in "
-                    "this engine hits only us."
+                    "this engine hits only us, and nobody in biology gains from "
+                    "re-checking it."
                 ),
                 "konsensus_er_ikke_sannhet": True,
             },

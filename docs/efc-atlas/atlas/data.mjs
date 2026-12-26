@@ -545,10 +545,10 @@ export const NODES = [
     "h": 34,
     "kind": "box",
     "ghost": false,
-    "evidence": "replikert",
+    "evidence": "proxy",
     "one": "basal metabolic rate B(M) \u00b7 perspective: paradigm",
     "what": "KleiberEngine (efc_inference/engine/kleiber.py) \u2014 proxy chain: B(M) = B0 * M**b -> B(M)/M via the same refusal, divided by the same mass",
-    "how": "Buffer role: the two declared windows are the buffer: outside the mass window a sample is\u2026 Epistemic: stottet / replikert / institusjonell.",
+    "how": "Buffer role: the two declared windows are the buffer: outside the mass window a sample is\u2026 Epistemic: hypotese / proxy / minoritet.",
     "sAxis": {
       "regime": null,
       "sector": null,
@@ -563,7 +563,7 @@ export const NODES = [
       ],
       [
         "Epistemics",
-        "stottet / replikert / institusjonell"
+        "hypotese / proxy / minoritet"
       ],
       [
         "Social mechanism",
@@ -574,9 +574,9 @@ export const NODES = [
     "engineCheck": {
       "observable": "Basal metabolic rate B(M)",
       "unit": "W",
-      "regime": "One body mass at a time, in kilograms. The mass window and the empirical exponent window are both supplied by the caller; the fixture declares [0.001, 10000] kg and [0.71, 0.78].",
+      "regime": "One body mass at a time, in kilograms. Both windows are supplied by the caller; the fixture declares [0.001, 10000] kg and [0.71, 0.78]. Neither endpoint pair is quoted from a published table.",
       "check": "Power law recomputed through exp/log, unit anchor at 1 kg, scaling invariance, normalization scaling, sublinearity, refusal outside the mass window, preservation of valid samples beside refused ones, and refusal of the whole sample outside the exponent window.",
-      "limits": "The normalization and exponent must be supplied. This does not infer a taxon, a temperature or an activity state, does not distinguish basal from field metabolic rate, and claims no dataset coverage for any mass window. It establishes no EFC link: the exponent's origin is not tested here.",
+      "limits": "The normalization and exponent must be supplied. This does not infer a taxon, a temperature or an activity state, does not distinguish basal from field metabolic rate, and claims no dataset coverage for any mass window. The exponent gate enforces the DECLARED window, not a measured one, so a caller who declares a wide window gets a number for any exponent inside it. It establishes no EFC link: the exponent's origin is not tested here.",
       "source": "efc_inference/engine/kleiber.py#KleiberEngine.compute",
       "blocked": false
     }

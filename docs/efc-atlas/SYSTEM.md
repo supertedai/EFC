@@ -741,9 +741,9 @@ Source `efc_inference/engine/water.py#WaterPhaseEngine.compute`
 
 Checks run separately. This description reports no result and adds no evidence.
 
-The normalization and exponent must be supplied. This does not infer a taxon, a temperature or an activity state, does not distinguish basal from field metabolic rate, and claims no dataset coverage for any mass window. It establishes no EFC link: the exponent's origin is not tested here.
+The normalization and exponent must be supplied. This does not infer a taxon, a temperature or an activity state, does not distinguish basal from field metabolic rate, and claims no dataset coverage for any mass window. The exponent gate enforces the DECLARED window, not a measured one, so a caller who declares a wide window gets a number for any exponent inside it. It establishes no EFC link: the exponent's origin is not tested here.
 
-One body mass at a time, in kilograms. The mass window and the empirical exponent window are both supplied by the caller; the fixture declares [0.001, 10000] kg and [0.71, 0.78].
+One body mass at a time, in kilograms. Both windows are supplied by the caller; the fixture declares [0.001, 10000] kg and [0.71, 0.78]. Neither endpoint pair is quoted from a published table.
 
 Power law recomputed through exp/log, unit anchor at 1 kg, scaling invariance, normalization scaling, sublinearity, refusal outside the mass window, preservation of valid samples beside refused ones, and refusal of the whole sample outside the exponent window.
 
@@ -753,12 +753,12 @@ Source `efc_inference/engine/kleiber.py#KleiberEngine.compute`
 
 **What it does.** KleiberEngine (efc_inference/engine/kleiber.py) — proxy chain: B(M) = B0 * M**b -> B(M)/M via the same refusal, divided by the same mass
 
-**How it's built.** Buffer role: the two declared windows are the buffer: outside the mass window a sample is… Epistemic: stottet / replikert / institusjonell.
+**How it's built.** Buffer role: the two declared windows are the buffer: outside the mass window a sample is… Epistemic: hypotese / proxy / minoritet.
 
 **Steps in execution.**
 
 1. **Perspective** — paradigm
-2. **Epistemics** — stottet / replikert / institusjonell
+2. **Epistemics** — hypotese / proxy / minoritet
 3. **Social mechanism** — Allometric scaling is canonized in biology and has been measured across taxa for ninety years. The EFC reading of it is…
 
 #### PS · kjemi.periodesystemet

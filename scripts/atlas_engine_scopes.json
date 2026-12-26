@@ -132,9 +132,9 @@
     "source": "efc_inference/engine/kleiber.py#KleiberEngine.compute",
     "observable": "Basal metabolic rate B(M)",
     "unit": "W",
-    "regime": "One body mass at a time, in kilograms. The mass window and the empirical exponent window are both supplied by the caller; the fixture declares [0.001, 10000] kg and [0.71, 0.78].",
+    "regime": "One body mass at a time, in kilograms. Both windows are supplied by the caller; the fixture declares [0.001, 10000] kg and [0.71, 0.78]. Neither endpoint pair is quoted from a published table.",
     "check": "Power law recomputed through exp/log, unit anchor at 1 kg, scaling invariance, normalization scaling, sublinearity, refusal outside the mass window, preservation of valid samples beside refused ones, and refusal of the whole sample outside the exponent window.",
-    "limits": "The normalization and exponent must be supplied. This does not infer a taxon, a temperature or an activity state, does not distinguish basal from field metabolic rate, and claims no dataset coverage for any mass window. It establishes no EFC link: the exponent's origin is not tested here.",
+    "limits": "The normalization and exponent must be supplied. This does not infer a taxon, a temperature or an activity state, does not distinguish basal from field metabolic rate, and claims no dataset coverage for any mass window. The exponent gate enforces the DECLARED window, not a measured one, so a caller who declares a wide window gets a number for any exponent inside it. It establishes no EFC link: the exponent's origin is not tested here.",
     "atlas_target": "basal metabolic rate B(M)",
     "transfers_evidence": false,
     "cases": [
