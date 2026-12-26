@@ -20,6 +20,7 @@ from atlas_contracts import (  # noqa: E402
     scope_method, validate_relations,
 )
 from atlas_probes_balance import PROBES as BALANCE  # noqa: E402
+from atlas_probes_biology import PROBES as BIOLOGY  # noqa: E402
 from atlas_probes_conditional import PROBES as CONDITIONAL  # noqa: E402
 from atlas_probes_cosmos import PROBES as COSMOS, mu_unit_audit  # noqa: E402
 from atlas_probes_physical import PROBES as PHYSICAL  # noqa: E402
@@ -37,6 +38,7 @@ _COORDS = {
     "growth": [0., .5, 1., 2.],
     "hubble": [0., .5, 1., 2.],
     "jordskjelv": [1e6, 4e6, 6e6],
+    "kleiber": [1e-3, 1., 70., 4000.],
     "klima": [.15, .25, .3],
     "lensing": [.5, 1., 3.],
     "mu_kz": [[.7, .1], [.9, .2]],
@@ -147,7 +149,7 @@ def _smoke(module, engine, params):
     return {"status": "smoke_only"}
 
 
-PROBES = {**BALANCE, **COSMOS, **PHYSICAL, **RELEASE, **CONDITIONAL}
+PROBES = {**BALANCE, **BIOLOGY, **COSMOS, **PHYSICAL, **RELEASE, **CONDITIONAL}
 
 
 def load_scopes():

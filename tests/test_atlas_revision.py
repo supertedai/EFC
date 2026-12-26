@@ -69,7 +69,7 @@ BANK = routes.engines.convention.les_atlas(ROOT)
 def test_every_module_has_one_disposition_and_no_evidence_is_transferred():
     data = routes.inventory(BANK)
     assert Counter(x["kind"] for x in data["routes"].values()) == {
-        "engine": 20, "synthetic_only": 12, "calculation": 1,
+        "engine": 21, "synthetic_only": 12, "calculation": 1,
         "association_only": 8, "no_calculation": 86,
     }
     assert len(data["routes"]) == len(BANK["nodes"])

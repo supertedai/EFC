@@ -54,8 +54,8 @@ def test_units_are_a_separate_gate():
 
 
 def test_scope_is_local_and_entry_is_versioned():
-    assert len(BY_MODULE) == len(SCOPES) == 19
-    assert sum(NODES[n]["synlighet"] == "offentlig" for n in SCOPES) == 18
+    assert len(BY_MODULE) == len(SCOPES) == 20
+    assert sum(NODES[n]["synlighet"] == "offentlig" for n in SCOPES) == 19
     assert not {edge["object"] for edge in BANK["relations"]
                 if edge["predicate"] == "COMPUTED_BY"} & SCOPES.keys()
     for target, spec in SCOPES.items():

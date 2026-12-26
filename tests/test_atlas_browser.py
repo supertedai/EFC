@@ -29,7 +29,7 @@ def public_scopes():
 
 def test_software_scopes_and_visibility_in_public_files():
     scopes = public_scopes()
-    assert len(scopes) == 18
+    assert len(scopes) == 19
     private = {n["id"] for n in BANK["nodes"]} - PUBLIC.keys()
     assert "efc.victron_cccv_engine" in private
     for filename in ("atlas.html", "atlas/data.mjs", "SYSTEM.md"):

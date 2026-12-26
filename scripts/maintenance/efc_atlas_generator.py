@@ -100,6 +100,7 @@ KODER = {
     "efc.lensing_engine": "LN", "efc.cluster_engine": "CL",
     "efc.transient_engine": "TR", "efc.romvaer_engine": "RV",
     "efc.orbital_engine": "OR", "efc.tidevann_engine": "TI",
+    "efc.kleiber_engine": "KB",
     "efc.klima_engine": "KL", "efc.solar_flare_engine": "SF",
     "efc.jordskjelv_engine": "JS",
     # Bridges — the gap domains
@@ -264,6 +265,7 @@ PLASSERING = {
     "verden.vaer": ("broer", 4),
     "kjemi.periodesystemet": ("struktur", 5),
     "efc.water_phase_engine": ("struktur", 5),
+    "efc.kleiber_engine": ("struktur", 5),
     "efc.victron_cccv_engine": ("struktur", 5),
     "efc.enerflyt_engine": ("samfunn", 6), "efc.oekonomi_engine": ("samfunn", 6),
     "efc.samfunn_engine": ("samfunn", 6),

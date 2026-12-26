@@ -136,7 +136,7 @@ def test_skjemaet_kjenner_falsifiseringsavgjorelsen():
 def test_falsifiseringsbetingelsen_er_dekket_ikke_bare_mulig():
     """Counts nodes that CARRY a decision — not nodes that CAN carry one.
 
-    126 of 126 (was 113 before the 13 new nodes came). The field must be
+    128 of 128 (113 on 2026-09-18, then 15 added). The field must be
     present, also when the answer is no: a node without an answer does not
     answer, and an answer that does not exist cannot be read.
     """
@@ -147,5 +147,5 @@ def test_falsifiseringsbetingelsen_er_dekket_ikke_bare_mulig():
                     .get("ikke_falsifiserbar_grunn"))]
     assert not uten, (
         f"{len(uten)} of {len(noder)} node(s) have not taken a position: {uten[:8]}")
-    assert len(noder) - len(uten) == 127, (  # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
-        f"coverage must be 127 of 127 (the atlas grew from 113 on 2026-09-19; all 13 new nodes answered), is {len(noder) - len(uten)}")
+    assert len(noder) - len(uten) == 128, (  # 2026-12-26: + efc.kleiber_engine (t_ac8a553f); 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
+        f"coverage must be 128 of 128 (113 on 2026-09-18, then 15 added; every one answered), is {len(noder) - len(uten)}")

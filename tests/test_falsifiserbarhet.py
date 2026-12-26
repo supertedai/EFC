@@ -151,14 +151,14 @@ class TestFalsifiserbarhet:
         avventer = sum(1 for n in off
                        if (n.get("falsifiserbarhet") or {}).get("status")
                        in ("stub", "terskel_ikke_fastsatt"))
-        assert len(off) == 117, f"the public set changed: {len(off)}"  # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
-        assert kan == 28, (
-            f"can be felled: {kan} — expected 28 (27 before the EFC-S split; + efc.lag_s_rotation). 19 was wrong: 2 stubs and 6 "
+        assert len(off) == 118, f"the public set changed: {len(off)}"  # 2026-12-26: + efc.kleiber_engine (t_ac8a553f); 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
+        assert kan == 29, (
+            f"can be felled: {kan} — expected 29 (28 before efc.kleiber_engine). The old 19 undercounted: 2 stubs and 6 "
             f"framework nodes without a fixed threshold could not be felled")
         assert avventer == 5, (
             f"waiting: {avventer} — expected 5 (2 stubs + 3 without a fixed "
             f"threshold). Five nodes got a criterion written and are thus FIXED; "
             f"the two categories are disjoint.")
-        assert kan + avventer == 33, (
-            f"{kan} + {avventer} = {kan + avventer}, but there are 28 EFC nodes "
+        assert kan + avventer == 34, (
+            f"{kan} + {avventer} = {kan + avventer}, but there are 34 EFC nodes "
             f"among the public ones")

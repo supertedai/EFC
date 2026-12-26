@@ -1205,6 +1205,119 @@
       "ville_falsifisere": "A measured phase boundary for H2O that deviates from the IAPWS-95 value outside the uncertainty IAPWS-95 itself states for the point. (The reference is the standard, not a number here — the number is the standard's.)"
     },
     {
+      "id": "efc.kleiber_engine",
+      "regime": {
+        "name": "Metabolic scaling computation",
+        "validity": "body mass inside the window the caller declares (the fixture declares [0.001, 10000] kg and claims no dataset coverage); scaling exponent inside the window the caller declares (the fixture declares [0.71, 0.78], our reading of the quarter-power literature rather than an endpoint quoted from it); NaN outside either",
+        "law_form": "B(M) = B0 * M**b — power law evaluated directly, no table lookup and no mass inference"
+      },
+      "phase": "computation_engine",
+      "measure": {
+        "target": "basal metabolic rate B(M)",
+        "measurer": "direct evaluation of the power law",
+        "instrument": "KleiberEngine (efc_inference/engine/kleiber.py)",
+        "proxy_chain": [
+          "B(M) = B0 * M**b",
+          "B(M)/M via the same refusal, divided by the same mass"
+        ],
+        "placement": "mass axis — the engine computes one body mass at a time",
+        "compression": "one rate per mass, plus the declared windows that bound it"
+      },
+      "episenter": "The body-mass axis — the engine reads mass alone, and declares the window outside which it will not answer",
+      "buffer": {
+        "role": "the two declared windows are the buffer: outside the mass window a sample is NaN, and outside the exponent window EVERY sample is NaN rather than a number computed under an unsupported exponent",
+        "note": "the refusal is the answer — the engine damps its own overreach instead of extrapolating."
+      },
+      "ontology": {
+        "assumes": [
+          "the normalization and exponent passed in belong to the taxon group being asked about",
+          "basal rate is the quantity measured, not field or active metabolic rate"
+        ],
+        "source": "Model: West, Brown & Enquist 1997 (doi:10.1126/science.276.5309.122). Measurement across taxa: Savage et al. 2004 (doi:10.1111/j.0269-8463.2004.00856.x). Normalization: Kleiber's 70 kcal/day/kg^(3/4) converted to SI. Both DOIs resolved against Crossref 2026-12-26 — what is verified is their identity. The exponent window [0.71, 0.78] is NOT quoted from either paper: no page or table was read for those endpoints, so the pair is OUR reading, declared per call like the mass window.",
+        "proveniens": {
+          "kilder": [
+            {
+              "type": "doi",
+              "ref": "10.1126/science.276.5309.122",
+              "hentet": "2026-12-26"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1111/j.0269-8463.2004.00856.x",
+              "hentet": "2026-12-26"
+            },
+            {
+              "type": "intern",
+              "ref": "schema/regime_nodes.jsonld#efc.kleiber_engine",
+              "hentet": "2026-12-26"
+            }
+          ],
+          "begrensning": "DOI establishes identity and persistence, not truth. supertedai/biology cites doi:10.1038/nature01457 for this exponent window; that DOI resolves to a prion-antibody paper and is deliberately not used here.",
+          "fullstendig": false
+        }
+      },
+      "observer": {
+        "bandwidth": "the engine sees one number — body mass in kg. No temperature, no taxon, no activity state.",
+        "awareness": "instrument_window",
+        "er_del_av_systemet": true
+      },
+      "emergence": {
+        "loop": "mass -> distribution network -> metabolic rate -> growth -> mass",
+        "properties": [
+          "B(M) in W",
+          "B(M)/M in W/kg",
+          "the declared exponent window"
+        ]
+      },
+      "fractal": {
+        "pattern": "one power law at every body mass — the quarter-power exponent is the claim that the same branching pattern repeats across scales",
+        "note": "the engine is an instance of the pattern; it does not derive it."
+      },
+      "coupling": {
+        "local": "each mass is evaluated on its own, with no coupling between samples",
+        "global": "NOT measured here. Whether metabolic scaling follows from an EFC flow regime is a hypothesis this engine neither tests nor carries.",
+        "empathy_note": "the engine issues no COMPUTED_BY edge: it computes an established biological law, and the link to EFC is a separate, human decision."
+      },
+      "perspektiv": "paradigme",
+      "stipulasjoner": {
+        "stipulert_av_oss": true,
+        "terskler": [
+          "0.71 and 0.78 — the exponent window the fixture declares; outside it the engine refuses every sample",
+          "the mass window is declared per call, not fixed here"
+        ],
+        "motor": "kleiber"
+      },
+      "epistemikk": {
+        "sannhetsstatus": "hypotese",
+        "evidensstatus": "proxy",
+        "konsensusstatus": "minoritet",
+        "sosial_mekanisme": "Allometric scaling is canonized in biology and has been measured across taxa for ninety years. The EFC reading of it is OURS and is not carried by the field — an error in this engine hits only us, and nobody in biology gains from re-checking it.",
+        "konsensus_er_ikke_sannhet": true
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "masse",
+          "energi",
+          "tid"
+        ],
+        "enheter": "kg, W (J/s)",
+        "status": "avledet",
+        "alternativer": [
+          "field or active metabolic rate instead of basal",
+          "cell-count rather than mass normalization"
+        ]
+      },
+      "nivaa": {
+        "indeks": 0,
+        "forelder": null,
+        "tidsskala": "day (basal turnover)",
+        "lengdeskala": "organism"
+      },
+      "buss_domene": "verden.helse",
+      "synlighet": "offentlig",
+      "ville_falsifisere": "A basal metabolic rate measured for a taxon inside the declared mass window that deviates from B0*M**b beyond the uncertainty the cited measurement itself states for that mass range. The reference is the published measurement, not a number invented here — and that uncertainty is as unread here as the exponent endpoints: falsifying this means going to the paper for it."
+    },
+    {
       "id": "efc.l0",
       "regime": {
         "name": "L0 — pre-inflation",

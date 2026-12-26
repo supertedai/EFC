@@ -6,7 +6,7 @@ _Node questions · **25 open · 0 routed · 0 resolved**. Unresolved calculation
 
 ## One paragraph
 
-Energy-Flow Cosmology: an entropic, structural atlas of the universe — from grid microphysics to society's energy flow. 117 nodes, 19 engine nodes. The NATS bus: 37 domains, measured 2026-11-17 by unknown (scripts/atlas_volum.py) — read by measurement code, and no schedule runs that measurement (0 of 22 workflow files). 54 of the 117 without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other).
+Energy-Flow Cosmology: an entropic, structural atlas of the universe — from grid microphysics to society's energy flow. 118 nodes, 20 engine nodes. The NATS bus: 37 domains, measured 2026-11-17 by unknown (scripts/atlas_volum.py) — read by measurement code, and no schedule runs that measurement (0 of 22 workflow files). 54 of the 118 without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other).
 
 ## Decisions locked
 
@@ -25,11 +25,11 @@ Energy-Flow Cosmology: an entropic, structural atlas of the universe — from gr
 2. **The grid — your published works** — Chapter 2 of 9 — a few structures at a time. _(adds efc-grid-higgs, efc-gr-qft-bro, efc-double-slit, efc-grid-mikrofysikk, efc-grid-mikro-engine, efc-sort-hull)_
 3. **Cosmos — engines on the bus** — Chapter 3 of 9 — a few structures at a time. _(adds efc-rotation-engine, efc-hubble-engine, efc-growth-engine, efc-lensing-engine, efc-cluster-engine, efc-mu-kz-engine, efc-romvaer-engine, efc-orbital-engine, efc-klima-engine, efc-tidevann-engine, efc-transient-engine, kosmos-gammaglimt, kosmos-interstellart, kosmos-maane, kosmos-noeytrinoer, kosmos-planetsystem, kosmos-roentgentransienter, kosmos-romfart, kosmos-uklassifisert, kosmos-galakser-mast, kosmos-romvaer-swpc, kosmos-sol-goes, kosmos-transienter-alerce, kosmos-kosmologi-desi-bao)_
 4. **Bridges — gap domains** — Chapter 4 of 9 — a few structures at a time. _(adds verden-hav, verden-biosfaere, kosmos-jord-vulkan, verden-vaer)_
-5. **Structures — H2O and chemistry** — Chapter 5 of 9 — a few structures at a time. _(adds efc-water-phase-engine, kjemi-periodesystemet)_
+5. **Structures — H2O and chemistry** — Chapter 5 of 9 — a few structures at a time. _(adds efc-water-phase-engine, efc-kleiber-engine, kjemi-periodesystemet)_
 6. **Society — energy flow** — Chapter 6 of 9 — a few structures at a time. _(adds efc-oekonomi-engine, efc-samfunn-engine, efc-enerflyt-engine, verden-arbeid, verden-demografi, verden-finans, verden-geopolitikk, verden-handel, verden-helse, verden-infrastruktur, verden-kommunikasjon, verden-lov, verden-militaer, verden-politikk, verden-sikkerhet, verden-teknologi, verden-transport, verden-utdanning, verden-klima-gdelt, verden-klima-worldbank, verden-miljo-mikrobiom, verden-miljo-gdelt, verden-oekonomi-worldbank, verden-oekonomi-imf, verden-oekonomi-gdelt, verden-klima-isbre)_
 7. **Epistemics** — Chapter 7 of 9 — a few structures at a time.
 8. **No group yet** — Chapter 8 of 9 — a few structures at a time. _(adds h2o-solid, h2o-liquid, h2o-gas, h2o-supercritical, h2o-triple-point, lys-sol, h2o-droplet, optikk-dispersjon, regnbue, regnbue-observator, efc-l1, efc-l2, efc-l3, obs-bao, obs-cmb-tt, obs-cmb-lensing, obs-bbn, obs-fsigma8, obs-s8, obs-eg, obs-isw, obs-ksz, obs-cluster-mass, obs-cluster-hmf, obs-rar, obs-bullet, obs-satellites, obs-jwst-ems, obs-gw-ct, obs-pta-gwb, obs-h0-tension, obs-w0wa, obs-cc, homo-fluxus, homo-homeostase-buffer, homo-feber-regime, homo-aksjonspotensial, homo-hjerte-syklus, homo-genregulering, homo-cellesyklus, homo-metabolisme, efc-solar-flare-engine, efc-jordskjelv-engine, homo-immunologi, homo-sovn-vaaken, homo-okologi, homo-evolusjon, kosmos-asteroider, efc-efc-background-engine, efc-lag-s, efc-lag-s-rotation, efc-lag-s-equilibrium, efc-lag-d, efc-lag-c0)_
-9. **The whole atlas** — Everything at once — 117 nodes, 54 of them without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other), 80 relations.
+9. **The whole atlas** — Everything at once — 118 nodes, 54 of them without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other), 80 relations.
 
 ## Structures
 
@@ -734,6 +734,32 @@ Source `efc_inference/engine/water.py#WaterPhaseEngine.compute`
 1. **Perspective** — paradigm
 2. **Epistemics** — hypotese / proxy / minoritet
 3. **Social mechanism** — The H2O phase boundaries are the IAPWS standard's institutional consensus; the EFC engine is OUR recomputation of them…
+
+#### KB · efc.kleiber_engine
+
+**Software check scope** · Basal metabolic rate B(M) (W)
+
+Checks run separately. This description reports no result and adds no evidence.
+
+The normalization and exponent must be supplied. This does not infer a taxon, a temperature or an activity state, does not distinguish basal from field metabolic rate, and claims no dataset coverage for any mass window. The exponent gate enforces the DECLARED window, not a measured one, so a caller who declares a wide window gets a number for any exponent inside it. It establishes no EFC link: the exponent's origin is not tested here.
+
+One body mass at a time, in kilograms. Both windows are supplied by the caller; the fixture declares [0.001, 10000] kg and [0.71, 0.78]. Neither endpoint pair is quoted from a published table.
+
+Power law recomputed through exp/log, unit anchor at 1 kg, scaling invariance, normalization scaling, sublinearity, refusal outside the mass window, preservation of valid samples beside refused ones, and refusal of the whole sample outside the exponent window.
+
+Source `efc_inference/engine/kleiber.py#KleiberEngine.compute`
+
+**In one line.** basal metabolic rate B(M) · perspective: paradigm
+
+**What it does.** KleiberEngine (efc_inference/engine/kleiber.py) — proxy chain: B(M) = B0 * M**b -> B(M)/M via the same refusal, divided by the same mass
+
+**How it's built.** Buffer role: the two declared windows are the buffer: outside the mass window a sample is… Epistemic: hypotese / proxy / minoritet.
+
+**Steps in execution.**
+
+1. **Perspective** — paradigm
+2. **Epistemics** — hypotese / proxy / minoritet
+3. **Social mechanism** — Allometric scaling is canonized in biology and has been measured across taxa for ninety years. The EFC reading of it is…
 
 #### PS · kjemi.periodesystemet
 
@@ -2173,7 +2199,7 @@ Node questions by ID. ✓ resolved · → routed · otherwise open.
 
 **The bus is read by code, not consumed in drift.** `scripts/atlas_volum.py --maal` reads the JetStream streams' `state.subjects` through the house's own `verden_domener` (MCP) and writes `schema/nats_domener.snapshot.json` with its own provenance: 37 domains, measured 2026-11-17T10:39:34Z by unknown (scripts/atlas_volum.py). No schedule runs that measurement: 0 of 22 workflow files in `.github/workflows` reference it, so the snapshot ages by itself. Until a door holding the bus key measures again, the only alarm is `tests/test_atlas_dekning.py::test_snapshottet_har_ikke_gaatt_ut_paa_dato` at 90 days — a stale measurement that still answers, which is the failure mode the atlas exists to name.
 
-**Bus routes in the node bank.** 23 of the published nodes name a bus route; the other 94 say nothing. A named route is a connection the bank has taken a position on, not traffic the atlas has seen.
+**Bus routes in the node bank.** 23 of the published nodes name a bus route; the other 95 say nothing. A named route is a connection the bank has taken a position on, not traffic the atlas has seen.
 
 ## What the platform gives vs what we own
 

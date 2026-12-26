@@ -72,6 +72,7 @@ efc_inference/engine/homeostase_buffer.py
 efc_inference/engine/hubble.py
 efc_inference/engine/immunologi.py
 efc_inference/engine/jordskjelv.py
+efc_inference/engine/kleiber.py
 efc_inference/engine/klima.py
 efc_inference/engine/lensing.py
 efc_inference/engine/metabolisme.py
@@ -201,6 +202,7 @@ tests/test_engine_manifest_bridge.py
 tests/test_grid_mikro_engine.py
 tests/test_holding_release_motorer.py
 tests/test_homo_fluxus_atlas.py
+tests/test_kleiber_engine.py
 tests/test_klima_engine.py
 tests/test_motor_traaden.py
 tests/test_mu_kz_module.py
@@ -220,6 +222,7 @@ theory/formal/efc-s-model/index.tex
 scripts/atlas_engine_scopes.json
 scripts/maintenance/atlas_probe.py
 scripts/maintenance/atlas_probes_balance.py
+scripts/maintenance/atlas_probes_biology.py
 scripts/maintenance/atlas_probes_cosmos.py
 scripts/maintenance/atlas_probes_physical.py
 scripts/maintenance/atlas_probes_release.py

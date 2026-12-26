@@ -127,9 +127,9 @@ def test_hver_node_har_tatt_stilling_til_falsifiserbarhet(nodes: list[dict]) -> 
     kan = [n["id"] for n in nodes if n.get("ville_falsifisere")]
     skylder = [n["id"] for n in nodes if n.get("falsifiserbarhet")]
     maa = [n["id"] for n in nodes if _grunn(n)]
-    assert len(nodes) == 127, f"the atlas changed size: {len(nodes)}"  # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
-    assert len(kan) == 32, (  # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
-        f"falsifiable: {len(kan)} — expected 32 (28 public + 4 "
+    assert len(nodes) == 128, f"the atlas changed size: {len(nodes)}"  # 2026-12-26: + efc.kleiber_engine (t_ac8a553f); 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
+    assert len(kan) == 33, (  # 2026-12-26: + efc.kleiber_engine (t_ac8a553f); 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
+        f"falsifiable: {len(kan)} — expected 33 (29 public + 4 "
         f"internal). If the number fell, a node lost its falsifier")
     assert len(skylder) == 5, (  # 2026-12-22: + efc.lag_s_equilibrium (t_5e121999)
         f"with a falsifiability status: {len(skylder)} — expected 5")

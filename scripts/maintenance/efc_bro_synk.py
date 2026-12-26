@@ -74,6 +74,9 @@ BROER = {
     "efc.jordskjelv_engine": (
         "efc_inference/engine/jordskjelv.py", "JordskjelvEngine",
         "tests/test_holding_release_motorer.py"),
+    "efc.kleiber_engine": (
+        "efc_inference/engine/kleiber.py", "KleiberEngine",
+        "tests/test_kleiber_engine.py"),
     "efc.klima_engine": (
         "efc_inference/engine/klima.py", "KlimaEngine",
         "tests/test_klima_engine.py"),
