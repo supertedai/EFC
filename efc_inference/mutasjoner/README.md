@@ -25,3 +25,12 @@ trusted.
 | Declaration | Measures | Tests | Mutations |
 |---|---|---|---|
 | `kleiber.json` | `efc_inference/engine/kleiber.py` | `tests/test_kleiber_engine.py` | 15 |
+| `atlas_proveniens.json` | the provenance gate in `tests/test_atlas_proveniens.py` | same file | 4 |
+
+A declaration may measure a gate rather than a module, as `atlas_proveniens.json`
+does. Mutating a test against itself is meaningless — a test that tests nothing
+passes — so the check it guards is extracted as a pure function and fed a
+known-bad register, the way `test_mutasjonsregister._sammenlign` is. The kill
+counts from any one day belong in that day's commit message, not here: a number
+in a standing document rots, and this house has paid for that before. Run the
+declaration if you want the figure.

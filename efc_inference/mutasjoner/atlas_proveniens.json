@@ -1,0 +1,31 @@
+{
+  "tester": [
+    "tests/test_atlas_proveniens.py"
+  ],
+  "mutasjoner": [
+    {
+      "navn": "the form check stops looking at doi-typed refs",
+      "fil": "tests/test_atlas_proveniens.py",
+      "fra": "            if k[\"type\"] == \"doi\" and not DOI.match(k[\"ref\"])]",
+      "til": "            if False and k[\"type\"] == \"doi\" and not DOI.match(k[\"ref\"])]"
+    },
+    {
+      "navn": "the form check inverts and flags the correct form",
+      "fil": "tests/test_atlas_proveniens.py",
+      "fra": "            if k[\"type\"] == \"doi\" and not DOI.match(k[\"ref\"])]",
+      "til": "            if k[\"type\"] == \"doi\" and DOI.match(k[\"ref\"])]"
+    },
+    {
+      "navn": "the form check ignores the type and flags url refs too",
+      "fil": "tests/test_atlas_proveniens.py",
+      "fra": "            if k[\"type\"] == \"doi\" and not DOI.match(k[\"ref\"])]",
+      "til": "            if not DOI.match(k[\"ref\"])]"
+    },
+    {
+      "navn": "the pattern itself admits a prefix, so doi:10.x is counted as a DOI",
+      "fil": "tests/test_atlas_proveniens.py",
+      "fra": "DOI = re.compile(r\"^10\\.\\d{4,9}/\\S+$\")",
+      "til": "DOI = re.compile(r\".*?10\\.\\d{4,9}/\\S+$\")"
+    }
+  ]
+}
