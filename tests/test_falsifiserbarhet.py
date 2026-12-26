@@ -153,7 +153,7 @@ class TestFalsifiserbarhet:
                        in ("stub", "terskel_ikke_fastsatt"))
         assert len(off) == 118, f"the public set changed: {len(off)}"  # 2026-12-26: + efc.kleiber_engine (t_ac8a553f); 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
         assert kan == 29, (
-            f"can be felled: {kan} — expected 29 (28 before efc.kleiber_engine). 19 was wrong: 2 stubs and 6 "
+            f"can be felled: {kan} — expected 29 (28 before efc.kleiber_engine). The old 19 undercounted: 2 stubs and 6 "
             f"framework nodes without a fixed threshold could not be felled")
         assert avventer == 5, (
             f"waiting: {avventer} — expected 5 (2 stubs + 3 without a fixed "
