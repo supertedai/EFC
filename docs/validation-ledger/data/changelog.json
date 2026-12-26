@@ -5,6 +5,15 @@
   "period_days": 7,
   "changes": [
     {
+      "date": "2026-12-26",
+      "sha": "d938f5d5f06b",
+      "summary": "fix(ledger): index.md row 16 shows the scalp EEG test as FAIL, matching ledger.json",
+      "categories": {
+        "ledger_data": 1
+      },
+      "id": "d938f5d5f06b"
+    },
+    {
       "date": "2026-12-25",
       "sha": "838902264550",
       "summary": "Check conditional rotation, lensing and halo abundance and correct the seismic moment units",
@@ -612,7 +621,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "8389022645505df4fc0bdeeb43d5e7ebda9f3498",
+    "last_processed_sha": "d938f5d5f06b129e612f6f5555bf9afa068e39c9",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
