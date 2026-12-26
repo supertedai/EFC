@@ -72,7 +72,11 @@ def gamma_rho(params: dict, rho: float) -> float:
 def gamma_prime_rho(params: dict, rho: float) -> float:
     """Eq. 48: Gamma'(rho) = gamma0 / (rho_crit (1 + rho/rho_crit)^2)."""
     x = rho / params["rho_crit"]
-    return params["gamma0"] / (params["rho_crit"] * (1.0 + x) ** 2)
+    denominator = params["rho_crit"] * (1.0 + x) ** 2
+    if np.ndim(denominator) == 0 and math.isinf(denominator) and 0 <= x < 1.0:
+        # A finite, nonzero derivative can otherwise appear source-free.
+        return (params["gamma0"] / params["rho_crit"]) / (1.0 + x) ** 2
+    return params["gamma0"] / denominator
 
 
 def f_phi(params: dict, phi: float) -> float:

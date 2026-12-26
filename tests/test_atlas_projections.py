@@ -81,3 +81,9 @@ def test_no_implicit_closure_even_if_extra_fields_present():
     with pytest.raises(NotImplementedError):
         EFCCluster().compute(dict(HMF, Omega_m=.3, sigma8=.8, alpha_cluster=.2),
                              np.asarray(HMF["mass"]))
+
+
+def test_zero_dispersion_does_not_waive_positive_surface_density():
+    # The zero-dispersion shortcut must run after checking the lens geometry.
+    with pytest.raises(ValueError, match="positive Sigma_crit"):
+        EFCLensing.piemd_kappa([0.], **(LENS | {"sigma0_km_s": 0., "sigma_crit": -2.}))

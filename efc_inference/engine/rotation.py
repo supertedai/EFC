@@ -142,10 +142,17 @@ class EFCRotation(EFCEngine):
             slope = delta * np.exp(-x) / r_S
             if not np.isfinite(slope).all() or np.any(slope == 0):
                 raise ValueError("EFC-R requires a resolved nonzero entropy gradient")
-            speed2 = r * (grad * (1 + alpha * entropy) + alpha * phi * slope)
+            speed2 = r * (gradient := grad * (1 + alpha * entropy) + alpha * phi * slope)
+        # A tiny product may round to either sign of zero. Check the
+        # derivative before taking roots of the two factors separately.
+        if np.any((speed2 == 0) & (gradient < 0)):
+            raise ValueError("No real circular velocity for a negative effective gradient")
         if not np.isfinite(speed2).all() or np.any(speed2 < 0):
             raise ValueError("No finite real circular velocity for the supplied profiles")
-        return np.sqrt(speed2)
+        small = speed2 < np.finfo(float).tiny
+        speed = np.sqrt(speed2)
+        speed[small] = np.sqrt(r[small]) * np.sqrt(gradient[small])
+        return speed
 
     # ------------------------------------------------------------------
     # regime_node() bridge (step 11): the engine describes itself in the atlas
