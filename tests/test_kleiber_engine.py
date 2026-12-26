@@ -252,9 +252,12 @@ def test_name_and_visibility_are_declared(engine: KleiberEngine) -> None:
 
 def test_regime_node_declares_the_window_and_no_edge(engine: KleiberEngine) -> None:
     node = engine.regime_node(PARAMS)
-    assert node["id"] == "biology.kleiber"
-    assert node["phase"] == "regime_engine"
+    assert node["id"] == "efc.kleiber_engine"
+    assert node["phase"] == "computation_engine"
     assert "0.71" in node["regime"]["validity"] and "0.78" in node["regime"]["validity"]
-    assert str(PARAMS["mass_max_kg"]) in node["regime"]["validity"]
+    assert f"[{PARAMS['mass_min_kg']:g}, {PARAMS['mass_max_kg']:g}] kg" in node["regime"]["validity"]
     # The engine describes itself; it never asserts a COMPUTED_BY relation.
-    assert "COMPUTED_BY" not in str(node)
+    # The word appears only in the empathy note, which says it issues none —
+    # so bind the structure, not the prose: a node carries no relation keys.
+    assert not {"relations", "predicate", "subject", "object"} & set(node)
+    assert "issues no COMPUTED_BY edge" in node["coupling"]["empathy_note"]

@@ -43,7 +43,7 @@ import atlas_navigasjon  # noqa: E402
 # Measured against origin/main 606b3127, 2026-09-17. These are not targets —
 # they are a FLOOR. If they sink, something has become invisible to the
 # navigation.
-BASELINE_MOTORER_TOTALT = 32
+BASELINE_MOTORER_TOTALT = 33
 BASELINE_MOTORER_NAADD = 17
 BASELINE_EMNER_NAADD = 34
 BASELINE_DOMENER_NAADD = 12
@@ -393,8 +393,8 @@ class TestFalsifiserbarhetsSkillet:
         assert "kan_felles" in e, "the distinction is missing"
         n, t_ = e["kan_felles"]
         # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
-        assert t_ == 33, f"the denominator must be the 33 EFC nodes, got {t_}"
-        assert n == 28, (
+        assert t_ == 34, f"the denominator must be the 34 EFC nodes, got {t_}"
+        assert n == 29, (
             f"can be falsified: {n} of {t_} — expected 19 (9 pending, "
             f"48 measuring)")
 

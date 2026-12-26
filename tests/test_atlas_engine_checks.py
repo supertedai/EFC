@@ -30,7 +30,7 @@ def test_registry_checks_every_bridge_without_promoting_smoke_or_evidence():
     assert bridges.keys() == checks.sync.BROER.keys()
     assert Counter(row["status"] for row in bridges.values()) == {
         "blocked_units": 1, "blocked_stub": 2, "blocked_parameter_blind": 1,
-        "implementation_checked": 16,
+        "implementation_checked": 17,
     }
     for node_id in ("efc.cluster_engine", "efc.lensing_engine"):
         assert bridges[node_id]["status"] == "blocked_stub"

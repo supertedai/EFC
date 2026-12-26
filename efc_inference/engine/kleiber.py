@@ -151,7 +151,7 @@ class KleiberEngine(EFCEngine):
             "id": "efc.kleiber_engine",
             "synlighet": self.SYNLIGHET,
             "phase": "computation_engine",
-            "perspektiv": "akademia",
+            "perspektiv": "paradigme",
             "regime": {
                 "name": "Metabolic scaling computation",
                 "validity": (

@@ -147,5 +147,5 @@ def test_falsifiseringsbetingelsen_er_dekket_ikke_bare_mulig():
                     .get("ikke_falsifiserbar_grunn"))]
     assert not uten, (
         f"{len(uten)} of {len(noder)} node(s) have not taken a position: {uten[:8]}")
-    assert len(noder) - len(uten) == 127, (  # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
-        f"coverage must be 127 of 127 (the atlas grew from 113 on 2026-09-19; all 13 new nodes answered), is {len(noder) - len(uten)}")
+    assert len(noder) - len(uten) == 128, (  # 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
+        f"coverage must be 128 of 128 (the atlas grew from 113 on 2026-09-19; all 13 new nodes answered), is {len(noder) - len(uten)}")

@@ -1,6 +1,6 @@
 # Atlas index
 
-> 117 published nodes · 54 without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other) · 8 without evidence · 25 open questions
+> 118 published nodes · 54 without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other) · 8 without evidence · 25 open questions
 
 Each row is generated from the same bank as the atlas.
 
@@ -85,6 +85,8 @@ Each row is generated from the same bank as the atlas.
 ## Structures
 - **WA · efc.water_phase_engine** — phase boundaries P_sat(T), T_m(P), P_sub(T)
   perspective=paradigm · engine=water · bus=not specified · S-axis=not measured · questions=0 · group=yes
+- **KB · efc.kleiber_engine** — basal metabolic rate B(M)
+  perspective=paradigm · engine=kleiber · bus=not specified · S-axis=not measured · questions=0 · group=yes
 - **PS · kjemi.periodesystemet** — the periodic table's structure (118 elements)
   perspective=academia · engine=not specified · bus=no bus route — the subject does not… · S-axis=not measured · questions=1 · group=yes
 

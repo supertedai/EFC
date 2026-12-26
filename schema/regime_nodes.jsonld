@@ -1237,12 +1237,12 @@
         "proveniens": {
           "kilder": [
             {
-              "type": "ekstern",
+              "type": "doi",
               "ref": "doi:10.1126/science.276.5309.122",
               "hentet": "2026-12-26"
             },
             {
-              "type": "ekstern",
+              "type": "doi",
               "ref": "doi:10.1111/j.0269-8463.2004.00856.x",
               "hentet": "2026-12-26"
             },
@@ -1278,7 +1278,7 @@
         "global": "NOT measured here. Whether metabolic scaling follows from an EFC flow regime is a hypothesis this engine neither tests nor carries.",
         "empathy_note": "the engine issues no COMPUTED_BY edge: it computes an established biological law, and the link to EFC is a separate, human decision."
       },
-      "perspektiv": "akademia",
+      "perspektiv": "paradigme",
       "stipulasjoner": {
         "stipulert_av_oss": true,
         "terskler": [
