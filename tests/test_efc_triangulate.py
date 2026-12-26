@@ -7,6 +7,7 @@ conflated axes, and cosmetic source lists.
 from __future__ import annotations
 
 import importlib.util
+import pytest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -115,3 +116,61 @@ def test_validate_sources_rejects_cosmetic_lists():
     problems = mod.validate_sources([good, derived, dup, noprov])
     assert len(problems) == 3  # derived, duplicate, missing-provenance
     assert mod.validate_sources([good]) == []
+
+
+def test_written_record_reproduces_its_own_classification(tmp_path, monkeypatch):
+    """A persisted record must classify the same as it did before it was written.
+
+    Measured 2026-12-12: write_record stored only external_id and supports, so a
+    claim classified replicated/independent/2 degraded to unsupported/unknown/0
+    on read-back. Every correctly classified claim lost its provenance at the
+    moment it was persisted, which makes the stored record un-auditable.
+    """
+    mod = _load()
+    monkeypatch.setattr(mod, "RECORD_DIR", tmp_path)
+    a = _src(external_id="10.1093/mnras/stx721", data=("sdss_boss",),
+             authors=("alam",), org="BOSS", at="2026-12-12T00:00:00Z")
+    b = _src(external_id="10.1093/mnras/staa3234", data=("sdss_eboss",),
+             authors=("hou",), org="eBOSS", at="2026-12-12T00:00:00Z")
+    claim = _claim([a, b])
+
+    before = mod.classify(claim)
+    path = mod.write_record(claim, before)
+    claim_back, stored = mod.read_record(path)
+    after = mod.classify(claim_back)
+
+    for key in ("support_status", "independence_status", "n_independent", "action"):
+        assert after[key] == before[key], f"{key}: {before[key]} -> {after[key]}"
+    assert stored["sources"][0]["authors"] == ["alam"]
+    assert stored["sources"][0]["retrieved_at"] == "2026-12-12T00:00:00Z"
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "P2.json does not reproduce its own classification: stored "
+        "replicated/correlated/2, classify() emits unsupported/unknown/0 because "
+        "the sources carry no retrieved_at or lineage. Recorded 2026-12-12; "
+        "remove this marker when the record is regenerated or given provenance."
+    ),
+)
+def test_p2_record_matches_what_the_classifier_would_emit():
+    """A committed triangulation record must equal classify() on its own sources.
+
+    Not a claim about P2's physics: a record the classifier would not emit cannot
+    be read as a measurement, whichever way the science falls.
+    """
+    mod = _load()
+    record_dir = ROOT / "data" / "triangulation"
+    mismatched = []
+    for path in sorted(record_dir.glob("*.json")):
+        claim, stored = mod.read_record(path)
+        fresh = mod.classify(claim)
+        drifted = {
+            k: (stored.get(k), fresh[k])
+            for k in ("support_status", "independence_status", "n_independent")
+            if stored.get(k) != fresh[k]
+        }
+        if drifted:
+            mismatched.append((path.name, drifted))
+    assert not mismatched, f"records that do not reproduce their classification: {mismatched}"
