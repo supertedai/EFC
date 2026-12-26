@@ -6,6 +6,42 @@
   "changes": [
     {
       "date": "2026-12-26",
+      "sha": "af7228e69244",
+      "summary": "fix(atlas): register the metabolic-scaling node in every pinned register",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "af7228e69244"
+    },
+    {
+      "date": "2026-12-26",
+      "sha": "1716e1cafb26",
+      "summary": "fix(atlas): the node stops claiming more than was measured (review round 1)",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "1716e1cafb26"
+    },
+    {
+      "date": "2026-12-26",
+      "sha": "80e5e052c783",
+      "summary": "fix(engine): strike the retracted claim from the source too (review round 2)",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "80e5e052c783"
+    },
+    {
+      "date": "2026-12-26",
+      "sha": "5cf0c3fb0c6b",
+      "summary": "fix(atlas): the two sources were invisible to the house's own DOI counter",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "5cf0c3fb0c6b"
+    },
+    {
+      "date": "2026-12-26",
       "sha": "d938f5d5f06b",
       "summary": "fix(ledger): index.md row 16 shows the scalp EEG test as FAIL, matching ledger.json",
       "categories": {
@@ -621,7 +657,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "d938f5d5f06b129e612f6f5555bf9afa068e39c9",
+    "last_processed_sha": "5cf0c3fb0c6bd4f520f99c416ab2a99954d93fb9",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
