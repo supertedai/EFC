@@ -173,3 +173,78 @@ def test_bad_output_cannot_pass_as_valid_scalar(monkeypatch, bad):
     monkeypatch.setattr(MuKZEngine, "mu_zero_source", for_one_mode)
     with pytest.raises(ValueError, match="output"):
         api.calculate(request_for("mu_zero_source", dict(FIELD, k=12.)))
+
+
+def test_diagnostics_distinguish_missing_closures_from_operational_checks():
+    proc = subprocess.run([sys.executable, "-B", api.__file__, "--diagnose"],
+                          text=True, capture_output=True, timeout=45)
+    assert proc.returncode == 0, proc.stderr
+    rows = json.loads(proc.stdout)
+    assert set(rows) == {op.node for op in api.OPERATORS.values()}
+    for node, row in rows.items():
+        assert row["default_status"].startswith("blocked_")
+        assert row["source"].endswith(".compute")
+        assert row["missing"] and row["transfers_evidence"] is False
+        assert set(row["checked_methods"]) == {
+            m for m, op in api.OPERATORS.items() if op.node == node}
+    rotation = rows["efc.rotation_engine"]["synthetic_example"]
+    assert rotation["branch"] == "efc_core"
+    assert rotation["multiplier"] == 2
+    assert set(rotation["unchanged_when_varied_individually"]) == {
+        "entropy_scale", "flow_constant", "velocity_scale", "length_scale"}
+    lens = rows["efc.lensing_engine"]["synthetic_example"]
+    assert lens["kappa"] == pytest.approx([.30370039567405377, .15185019783702688])
+    halo = rows["efc.cluster_engine"]["synthetic_example"]
+    assert halo["dn_dln_mass"] == pytest.approx({"PS": .0483941449038, "ST": .0320225849594})
+    mu = rows["efc.mu_kz_engine"]["synthetic_example"]
+    active, control = mu["active_equation_28"], mu["poisson_definition_control"]
+    assert active["mass_rescaling"] == control["mass_rescaling"] == 2
+    assert active["original"] == pytest.approx(19/33)
+    assert active["converted"] == pytest.approx(.5095168374816984)
+    assert active["invariant"] is False
+    assert control["uses_supplied_potential"] is True
+    assert control["original"] == control["converted"] == 1.
+
+
+@pytest.fixture(scope="module")
+def bridge_results():
+    return api.checks.check_engines(api.checks.convention.les_atlas(api.checks.ROOT))["bridges"]
+
+
+@pytest.mark.parametrize("node,change", [
+    ("efc.water_phase_engine", {"status": "blocked_stub"}),
+    ("efc.rotation_engine", {"status": "implementation_checked"}),
+    ("efc.rotation_engine", {"status": "blocked_units"}),
+    ("efc.rotation_engine", {"checked_methods": ["compute"]}),
+    ("efc.rotation_engine", {"transfers_evidence": True}),
+])
+def test_diagnostics_fail_on_changed_blocked_contract(monkeypatch, bridge_results, node, change):
+    reports = deepcopy(bridge_results)
+    reports[node].update(change)
+    monkeypatch.setattr(api.checks, "check_engines", lambda bank: {"bridges": reports})
+    with pytest.raises(ValueError, match="Review"):
+        api.diagnose()
+
+
+def test_recoverable_faint_lens_tail_preserves_amplitude():
+    # At this radius the radial factor is 3e-324, below one float step.
+    # The central sample must retain the usual PIEMD normalization.
+    lens = dict(LENS, radius_kpc=[0., 1.e108], core_kpc=1., cut_kpc=2., sigma0_km_s=1.e60)
+    norm = 1.e120 / (2 * 4.3009e-6 * 2.e9)
+    result = api.calculate(request_for("piemd_kappa", lens))
+    assert result["value"] == pytest.approx([norm, norm * 3e-300 * 1e-24], abs=0, rel=1.e-12)
+
+
+def test_tiny_squared_speed_preserves_sign_and_resolved_speed():
+    tiny = dict(ROT, r_kpc=[1e-300], phi_n=[0.], dphi_n_dr=[1e-300],
+                potential_reference=1e-300, alpha=0.)
+    result = api.calculate(request_for("efc_r_velocity", tiny))
+    assert result["value"] == pytest.approx([1e-300], abs=0, rel=1e-14)
+    with pytest.raises(ValueError, match="negative"):
+        api.calculate(request_for("efc_r_velocity", dict(tiny, dphi_n_dr=[-1e-300])))
+
+
+def test_active_fixed_unit_derivative_does_not_silently_become_source_free():
+    from efc_inference.engine.mu_kz import gamma_prime_rho
+
+    assert gamma_prime_rho(dict(gamma0=1.e308, rho_crit=1.e308), 5.e307) == pytest.approx(4/9)

@@ -655,6 +655,7 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
             for endpoint in (edge["subject"], edge["object"]):
                 via_kant.setdefault(endpoint, beskrivelse)
     treff = []
+    navnerang = {}
     for n in atlas["noder"]:
         tekst = _norm(json.dumps(n, ensure_ascii=False))
         if (n.get("id") not in related and n.get("id") not in via_kant
@@ -664,7 +665,9 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
         # the word exists in a text inside the node — but the node is not about
         # sol. And «sol» hit `h2o.solid` as a substring of «solid». Without the
         # distinction the reader has to guess which hits are real.
-        id_tekst = str(n.get("id", "")).lower()
+        # Use the same separator rules as the query. A multi-word ID
+        # fragment such as "triple point" outranks a mention on an edge.
+        id_tekst = _norm(str(n.get("id", "")))
         buss = str(n.get("buss_domene") or "").lower()
         if n.get("id") in related:
             trefftype = "relasjon"
@@ -679,6 +682,14 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
             trefftype = "kant"
         elif ordmonster.search(tekst):
             trefftype = "ord"
+            # Within word hits only, prefer what a regime calls itself
+            # over a mention elsewhere in prose. Preserve the warning:
+            # words in a name do not establish a precise ID or relation.
+            regime = n.get("regime")
+            name = regime.get("name") if isinstance(regime, dict) else None
+            title = _norm(name) if isinstance(name, str) else ""
+            if ordmonster.search(title):
+                navnerang[n["id"]] = 0 if title == naal else 1
         else:
             trefftype = "delstreng"
         treff.append({
@@ -737,10 +748,10 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
     # loose prose: the edge was written about exactly these two nodes.
     _rang = {"relasjon": 0, "id": 0, "domene": 1, "kant": 2, "navnerom": 3,
              "ord": 4, "delstreng": 5}
-    # Within the same rank: public before internal. The public ones are the
-    # core of the published atlas; the internal ones are context.
+    # Public before internal within each rank, then word-hit specificity.
     treff.sort(key=lambda x: (_rang[x["trefftype"]],
                               x["synlighet"] != "offentlig",
+                              navnerang.get(x["id"], 2),
                               x["id"] or ""))
     # «Too broad» rests on whether the search has ANYTHING PRECISE — not on a
     # count.
