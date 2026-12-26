@@ -1,7 +1,9 @@
 """Tests for the metabolic-scaling engine (first biology engine with a DOI source).
 
-The references here are the power law's own algebra and the two cited papers'
-exponent window — never the engine's own output. Each test states what it binds:
+The references here are the power law's own algebra and the cited exponent
+VALUE 3/4 — never the engine's own output, and never the window [0.71, 0.78],
+which is our reading and not a figure quoted from either paper (engine header).
+Each test states what it binds:
 
   K1: the observable is the power law, and the normalization is Kleiber's
       70 kcal/day/kg^(3/4) converted to SI by arithmetic shown in the engine.
