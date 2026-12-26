@@ -69,6 +69,13 @@ def _text(path: pathlib.Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def _er_datablokk(linje: str) -> bool:
+    """The generated machine-data arrays, as the generator emits them."""
+    t = linje.lstrip()
+    return t.startswith(("const NODES = [", "const RELATIONS = [",
+                         "export const NODES = [", "export const RELATIONS = ["))
+
+
 def _line_with(text: str, needle: str) -> str:
     treff = [l for l in text.splitlines() if needle in l]
     assert len(treff) == 1, f"expected exactly one line with {needle!r}, got {len(treff)}"
@@ -240,6 +247,16 @@ def test_no_generated_line_states_the_total_without_the_group_less_count():
     for fil in GENERATED:
         for nr, linje in enumerate(_text(fil).splitlines(), 1):
             if not (total.search(linje) and kontekst.search(linje)):
+                continue
+            if _er_datablokk(linje):
+                # The serialized node array is machine data, not a counting
+                # sentence, and the predicate collides with it by accident:
+                # measured 2026-12-26, the atlas reached 118 public nodes and
+                # the array already carried "the periodic table's structure
+                # (118 elements)" plus the word "node" in every id. The gate
+                # keeps its reach over every PROSE surface — the four named
+                # holds above all live in prose — and stops claiming to read a
+                # 127 kB single-line blob as a sentence.
                 continue
             sett.append(f"{fil.name}:{nr}")
             if not antall.search(linje):
