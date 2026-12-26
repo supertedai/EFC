@@ -127,6 +127,31 @@
       "double_loading_rate"
     ]
   },
+  "efc.kleiber_engine": {
+    "module": "kleiber",
+    "source": "efc_inference/engine/kleiber.py#KleiberEngine.compute",
+    "observable": "Basal metabolic rate B(M)",
+    "unit": "W",
+    "regime": "One body mass at a time, in kilograms. The mass window and the empirical exponent window are both supplied by the caller; the fixture declares [0.001, 10000] kg and [0.71, 0.78].",
+    "check": "Power law recomputed through exp/log, unit anchor at 1 kg, scaling invariance, normalization scaling, sublinearity, refusal outside the mass window, preservation of valid samples beside refused ones, and refusal of the whole sample outside the exponent window.",
+    "limits": "The normalization and exponent must be supplied. This does not infer a taxon, a temperature or an activity state, does not distinguish basal from field metabolic rate, and claims no dataset coverage for any mass window. It establishes no EFC link: the exponent's origin is not tested here.",
+    "atlas_target": "basal metabolic rate B(M)",
+    "transfers_evidence": false,
+    "cases": [
+      "one_rate_per_mass",
+      "power_law",
+      "unit_anchor_one_kilogram",
+      "scaling_invariance",
+      "normalization_scaling",
+      "sublinear_in_mass",
+      "mass_window_refused",
+      "mixed_domain",
+      "valid_samples_preserved",
+      "exponent_below_window",
+      "exponent_above_window",
+      "mass_specific_rate"
+    ]
+  },
   "efc.klima_engine": {
     "module": "klima",
     "source": "efc_inference/engine/klima.py#KlimaEngine.compute",
