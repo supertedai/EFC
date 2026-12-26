@@ -218,3 +218,53 @@ def test_subnormal_st_peak_height_preserves_the_leading_term():
     actual = EFCCluster.dn_dln_mass([1.], rho_m=1., sigma=[sigma],
                                      dlnsigma_dlnm=[-1.], prescription="ST")
     assert actual[0] == pytest.approx(reference, rel=2e-12, abs=0.)
+
+
+def test_cluster_rank_equal_mass_and_ties():
+    from atlas_probe import cluster_rank
+    # Independent oracle: repeat rows to give both groups six observations.
+    from scipy.stats import spearmanr
+    rows = [("a", 1, 5), ("a", 1, 1), ("b", 2, 4), ("b", 3, 1), ("b", 4, 3)]
+    repeated = rows[:2] * 3 + rows[2:] * 2
+    oracle = spearmanr([x for _, x, _ in repeated], [y for _, _, y in repeated])[0]
+    assert oracle == pytest.approx(-104 / math.sqrt(496 * 520))
+    for sample in (rows, rows[::-1], rows + rows[:2], repeated):
+        result = cluster_rank(sample, expected_rows=len(sample), expected_clusters=2)
+        assert result == {
+            "observable": "equal_cluster_total_spearman", "unit": "1",
+            "value": pytest.approx(oracle, abs=1e-14), "rows": len(sample),
+            "clusters": 2, "method_doi": "10.1002/sim.10326",
+            "transfers_evidence": False, "eligible_for_training": False,
+        }
+
+
+def test_cluster_rank_orientation_and_zero():
+    from atlas_probe import cluster_rank
+    for y, target in [([1, 2, 3, 4], 1), ([4, 3, 2, 1], -1), ([2, 4, 1, 3], 0)]:
+        rows = [(str(i // 2), i, v) for i, v in enumerate(y)]
+        result = cluster_rank(rows, expected_rows=4, expected_clusters=2)
+        assert result["value"] == target
+
+
+@pytest.mark.parametrize("row", [
+    ("", 1, 2), (" g", 1, 2), ("g ", 1, 2), (None, 1, 2), (1, 1, 2),
+    ("a", True, 2), ("a", 1, True), ("a", "1", 2), ("a", 1, None),
+    ("a", float("inf"), 2), ("a", 1, float("nan")), ("a", 1),
+    ("a", 1, 2, 3), None, ("a", 0, 2), ("a", 1, 0), ("b", 1, 2)])
+def test_cluster_rank_rejects_invalid_measurements(row):
+    from atlas_probe import cluster_rank
+    with pytest.raises(ValueError):
+        cluster_rank([row, ("b", 0, 0)], expected_rows=2, expected_clusters=2)
+
+
+@pytest.mark.parametrize("n,k", [(2., 2), (2, 2.), (3, 2), (2, 1), (2, 3), (True, 2)])
+def test_cluster_rank_rejects_bad_contract(n, k):
+    from atlas_probe import cluster_rank
+    with pytest.raises(ValueError):
+        cluster_rank([("a", 1, 2), ("b", 0, 0)], expected_rows=n, expected_clusters=k)
+
+
+def test_cluster_rank_requires_more_than_one_cluster():
+    from atlas_probe import cluster_rank
+    with pytest.raises(ValueError):
+        cluster_rank([("a", 1, 2), ("a", 0, 0)], expected_rows=2, expected_clusters=1)
