@@ -251,12 +251,20 @@ def test_no_generated_line_states_the_total_without_the_group_less_count():
             if _er_datablokk(linje):
                 # The serialized node array is machine data, not a counting
                 # sentence, and the predicate collides with it by accident:
-                # measured 2026-12-26, the atlas reached 118 public nodes and
+                # measured 2026-12-26, the atlas reached 118 public nodes while
                 # the array already carried "the periodic table's structure
-                # (118 elements)" plus the word "node" in every id. The gate
-                # keeps its reach over every PROSE surface — the four named
-                # holds above all live in prose — and stops claiming to read a
-                # 127 kB single-line blob as a sentence.
+                # (118 elements)" plus the word "node" in every id.
+                #
+                # DECLARED BLIND SPOT, not a cleared one. The exemption is by
+                # LINE, so it covers the whole blob permanently — including the
+                # node description text a reader sees — and not only this one
+                # collision, which disappears the moment the atlas leaves 118
+                # nodes. It is drawn this way because the alternative is a
+                # predicate that pattern-matches the colliding phrase, which
+                # would be narrower today and wrong at the next coincidence.
+                # The five named holds above are unaffected: three live in
+                # prose, and the two in data.mjs sit on pretty-printed lines
+                # that carry no node array.
                 continue
             sett.append(f"{fil.name}:{nr}")
             if not antall.search(linje):

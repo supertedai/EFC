@@ -10,7 +10,9 @@ exponent window — never the engine's own output. Each test states what it bind
   K3: the declared mass window is a refusal, not a clamp: NaN outside, and the
       samples inside keep the value they had.
   K4: the exponent gate refuses the WHOLE sample when the declared exponent
-      falls outside the empirical window — F2 of the Metabolism framework.
+      falls outside the DECLARED window — F2 of the Metabolism framework made
+      operational. The window is the caller's, so this binds a declaration,
+      not a measurement.
   K5: invalid parameters and coordinate shapes are rejected deterministically,
       without raising.
   K6: mass_specific_rate is B/M with the same refusal, not a second model.
@@ -33,15 +35,17 @@ from efc_inference.engine.kleiber import (  # noqa: E402
     KleiberEngine,
 )
 
-# Canonical parameters. The exponent and its window are sourced
-# (doi:10.1126/science.276.5309.122, doi:10.1111/j.0269-8463.2004.00856.x);
-# the mass window is declared here by the caller and claims no dataset coverage.
+# Canonical parameters. The exponent VALUE 3/4 is sourced
+# (doi:10.1126/science.276.5309.122, doi:10.1111/j.0269-8463.2004.00856.x — what
+# is verified is their identity). Its WINDOW is not: no page or table was read
+# for 0.71 and 0.78, so that pair is our reading, exactly like the mass window,
+# and neither claims dataset coverage. See the engine header.
 PARAMS = {
     "normalization_w_per_kg_exp": KLEIBER_NORMALIZATION_W,  # W per kg**b
     "scaling_exponent": QUARTER_POWER_EXPONENT,             # 3/4
     "mass_min_kg": 1e-3,                                    # kg — declared
     "mass_max_kg": 1e4,                                     # kg — declared
-    "exponent_min": 0.71,                                   # empirical window
+    "exponent_min": 0.71,                                   # declared window
     "exponent_max": 0.78,
 }
 

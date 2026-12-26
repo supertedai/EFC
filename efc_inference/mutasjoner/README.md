@@ -1,0 +1,27 @@
+# Mutation declarations for the engines
+
+Each file declares the mutations a module's tests must kill. The runner is the
+house tool in the Hetzner repo; it copies the tree and mutates the COPY, never
+the source:
+
+    python3 <hetzner>/hermes-opus/mutasjonstest.py efc_inference/mutasjoner/<name>.json
+
+Run it from this repo's root — the tool resolves each `fil` against the tree it
+copies, so a declaration here measures this repo even though the tool lives in
+another one.
+
+The keys are the tool's own schema and are in Norwegian (`tester`,
+`mutasjoner`, `navn`, `fil`, `fra`, `til`). They cannot be translated without
+breaking the runner, which is why the declarations live HERE and not under
+`tests/`: `efc_spraakvakt` guards `tests/`, `scripts/`, `public/` and the
+`docs/` surfaces, and this path is outside it. That is a placement choice, not
+an exemption — no guard was loosened.
+
+`?? IKKE FUNNET` is an exit code, not a line of output: a `fra` string that is
+absent, or present more often than declared, stops the whole run. A declaration
+lives next to what it measures so the kill count can be re-measured instead of
+trusted.
+
+| Declaration | Measures | Tests | Mutations |
+|---|---|---|---|
+| `kleiber.json` | `efc_inference/engine/kleiber.py` | `tests/test_kleiber_engine.py` | 15 |

@@ -160,5 +160,5 @@ class TestFalsifiserbarhet:
             f"threshold). Five nodes got a criterion written and are thus FIXED; "
             f"the two categories are disjoint.")
         assert kan + avventer == 34, (
-            f"{kan} + {avventer} = {kan + avventer}, but there are 28 EFC nodes "
+            f"{kan} + {avventer} = {kan + avventer}, but there are 34 EFC nodes "
             f"among the public ones")

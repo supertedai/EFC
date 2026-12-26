@@ -71,8 +71,8 @@ class KleiberEngine(EFCEngine):
         "scaling_exponent",            # dimensionless
         "mass_min_kg",                 # kg — declared lower bound, inclusive
         "mass_max_kg",                 # kg — declared upper bound, inclusive
-        "exponent_min",                # dimensionless — empirical window, inclusive
-        "exponent_max",                # dimensionless — empirical window, inclusive
+        "exponent_min",                # dimensionless — declared window, inclusive
+        "exponent_max",                # dimensionless — declared window, inclusive
     ]
     SYNLIGHET = "offentlig"
 
@@ -94,11 +94,14 @@ class KleiberEngine(EFCEngine):
             return False
 
     def exponent_supported(self, params_dict: dict) -> bool:
-        """True when the declared exponent lies inside the empirical window.
+        """True when the declared exponent lies inside the declared window.
 
-        Separate from validate_params on purpose: a parameter set can be
-        structurally sound and still carry an exponent no measurement supports.
-        The caller can ask which of the two it is.
+        The window is the CALLER's (see the module header), so this answers
+        whether the exponent is inside what was declared — not whether any
+        measurement supports it. Separate from validate_params on purpose: a
+        parameter set can be structurally sound and still carry an exponent
+        the declared window excludes, and the caller can ask which of the two
+        it is.
         """
         if not self.validate_params(params_dict):
             return False
@@ -123,7 +126,7 @@ class KleiberEngine(EFCEngine):
 
         Refuses (NaN) for: a mass outside [mass_min_kg, mass_max_kg], a
         non-finite mass, an invalid parameter set, and — for every sample at
-        once — an exponent outside the declared empirical window.
+        once — an exponent outside the declared window.
         """
         x = np.asarray(coordinates, dtype=float)
         out = np.full(x.shape, np.nan)

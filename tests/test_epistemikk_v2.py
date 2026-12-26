@@ -148,4 +148,4 @@ def test_falsifiseringsbetingelsen_er_dekket_ikke_bare_mulig():
     assert not uten, (
         f"{len(uten)} of {len(noder)} node(s) have not taken a position: {uten[:8]}")
     assert len(noder) - len(uten) == 128, (  # 2026-12-26: + efc.kleiber_engine (t_ac8a553f); 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
-        f"coverage must be 128 of 128 (the atlas grew from 113 on 2026-09-19; all 13 new nodes answered), is {len(noder) - len(uten)}")
+        f"coverage must be 128 of 128 (113 on 2026-09-19, then 15 added; every one answered), is {len(noder) - len(uten)}")
