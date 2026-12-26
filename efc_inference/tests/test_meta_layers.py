@@ -65,6 +65,19 @@ class TestEpistemicLevels:
         assert "x" in s
         assert s["x"]["level"] == "L2"
         assert s["x"]["multiplier"] == 1.5
+        assert s["x"]["namespace"] == "prior.confidence"
+
+    def test_scale_is_not_the_ebe_l_axis(self):
+        """The prior-confidence scale runs opposite to the EBE L-layers.
+
+        EBE: L0 has the highest confidence_factor. Here: L0 gets the widest
+        prior. If someone "aligns" one with the other, this fails.
+        """
+        from efc_inference.meta.epistemic_levels import CANONICAL_LAYERS
+        ebe = [CANONICAL_LAYERS[f"L{i}"]["confidence_factor"] for i in range(4)]
+        widths = [LEVEL_MULTIPLIERS[EpistemicLevel(i)] for i in range(4)]
+        assert ebe == sorted(ebe, reverse=True)
+        assert widths == sorted(widths, reverse=True)
 
 
 class TestEBEBoundary:
