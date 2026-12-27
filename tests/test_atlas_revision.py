@@ -287,12 +287,20 @@ def test_review_accounts_for_all_engines_without_implied_execution():
     assert rows["efc.water_phase_engine"]["sources"] == []
     assert rows["efc.efc_background_engine"]["sources"] == ["efc.lag_d"]
     # The tally above counts; it cannot say WHICH engine holds which decision,
-    # and nothing bound an axis label or a reason sentence at all (measured
-    # 2026-12-27: ["body mass [g]"] and an inverted reason both survived).
-    # These three bind the kleiber row itself. What the last one proves is
-    # narrow and worth stating: it detects an EDIT to a sentence that is the
-    # owner's scientific judgement, condensed from the node's own
-    # coupling.global. It does NOT prove the sentence true.
+    # and nothing in _AXES or _DECISIONS bound an axis label or a reason
+    # sentence at all (measured 2026-12-27: ["body mass [g]"] and an inverted
+    # reason both survived). One layer down the repo DOES pin prose:
+    # atlas_contracts.REVIEWED_SCOPES hashes this engine's scope spec,
+    # limitations included, and these three lines are that same custody
+    # pattern applied to the review row.
+    # Of the three, two measure: the axis label and the reason. The decision
+    # assert kills nothing on its own — a flipped decision dies at the tally
+    # above, and a genuine `declared` registration raises inside review()
+    # first — it documents intent and guards a key rename.
+    # What the reason assert proves is narrow and worth stating: it detects
+    # an EDIT to a sentence that is the owner's scientific judgement,
+    # condensed from the node's own coupling.global. It does NOT prove the
+    # sentence true.
     kleiber = rows["efc.kleiber_engine"]
     assert kleiber["decision"] == "local_only" and kleiber["sources"] == []
     assert kleiber["fixture"]["axes"] == ["body mass [kg]"]
