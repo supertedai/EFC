@@ -29,6 +29,9 @@ _DECISIONS = {
     "lensing": "One circular projected lens lacks the geometry and field model for CMB convergence.",
     "cluster": "A supplied spectrum and mass prescription cannot establish an EFC collapse law.",
     "mu_kz": "The active response changes under mass rescaling. No route to growth.",
+    # Condensed from the node's own coupling.global and empathy_note in
+    # schema/regime_nodes.jsonld#efc.kleiber_engine — not a new claim.
+    "kleiber": "A supplied normalization and exponent for an established allometric law cannot establish an EFC flow regime.",
 }
 
 # Coordinates of the registered smoke cases, not a general input API.
@@ -41,6 +44,7 @@ _AXES = {
     "enerflyt": ["production [flow unit]", "consumption [flow unit]"],
     "oekonomi": ["leverage [1]"], "samfunn": ["beta [1/day]", "gamma [1/day]"],
     "victron": ["synthetic time [sample steps]"],
+    "kleiber": ["body mass [kg]"],
 }
 
 
