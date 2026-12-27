@@ -1120,6 +1120,82 @@
           "T_m(P) via dv_melt = 1/rho_vann - 1/rho_is",
           "P_sub(T) via constant L_s"
         ],
+        "kjedeledd": [
+          {
+            "fra": "IAPWS R6-95/R14-08 material constants supplied to the engine",
+            "til": [
+              "latent heats, densities, critical constants and the triple point as engine parameters"
+            ],
+            "operator": "W0: adopt the material parameters the three boundary computations read",
+            "struktur": [
+              "canonical parameter set from the bridge fixture (tests/test_engine_manifest_bridge.py#PARAMS)",
+              "the triple point enters as the calibration anchor, not as a fitted value"
+            ],
+            "status": "antatt",
+            "kilde": "efc.water_phase_engine"
+          },
+          {
+            "fra": "Material parameters and a temperature in [273.16, 373.15] K",
+            "til": [
+              "saturation vapour pressure P_sat(T) in Pa"
+            ],
+            "operator": "W1: integrate Clausius-Clapeyron with the Watson latent heat to the vapour boundary",
+            "struktur": [
+              "Watson correlation L_v(T) with n = 0.33, evaluated inside the method",
+              "numerical integration from the triple-point anchor, no table lookup",
+              "outside the declared window every sample is NaN rather than an extrapolation"
+            ],
+            "status": "drevet",
+            "kilde": "efc.water_phase_engine",
+            "motor": "efc_inference/engine/water.py:WaterPhaseEngine",
+            "metode": "saturation_pressure"
+          },
+          {
+            "fra": "Material parameters and a pressure in [0, 208.566] MPa",
+            "til": [
+              "melting temperature T_m(P) in K for ice Ih"
+            ],
+            "operator": "W2: invert Clausius-Clapeyron along the melting boundary",
+            "struktur": [
+              "dv_melt = 1/rho_water - 1/rho_ice — the negative slope of the ice Ih boundary",
+              "ice Ih only; the high-pressure ice phases are outside the declared window"
+            ],
+            "status": "drevet",
+            "kilde": "efc.water_phase_engine",
+            "motor": "efc_inference/engine/water.py:WaterPhaseEngine",
+            "metode": "melting_temperature"
+          },
+          {
+            "fra": "Material parameters and a temperature in [50.0 K, triple point]",
+            "til": [
+              "sublimation pressure P_sub(T) in Pa"
+            ],
+            "operator": "W3: integrate Clausius-Clapeyron with a constant latent heat of sublimation",
+            "struktur": [
+              "L_s held constant across the window — a coarser treatment than W1's Watson term",
+              "the same triple-point anchor closes the three curves at one point"
+            ],
+            "status": "drevet",
+            "kilde": "efc.water_phase_engine",
+            "motor": "efc_inference/engine/water.py:WaterPhaseEngine",
+            "metode": "sublimation_pressure"
+          },
+          {
+            "fra": "The three computed boundaries and one (T, P) point",
+            "til": [
+              "phase label: solid, liquid, gas, supercritical, coexistence or unknown"
+            ],
+            "operator": "W4: place the point against the computed boundaries and name the phase",
+            "struktur": [
+              "the label is read off the curves W1-W3 compute, not from a phase table",
+              "outside the computable region the label is unknown, never a guess"
+            ],
+            "status": "drevet",
+            "kilde": "efc.water_phase_engine",
+            "motor": "efc_inference/engine/water.py:WaterPhaseEngine",
+            "metode": "classify"
+          }
+        ],
         "placement": "P-T space — the engine computes one (T,P) point at a time",
         "compression": "boundary curves + phase classification (solid/liquid/gas/supercritical + coexistence/unknown)"
       },
