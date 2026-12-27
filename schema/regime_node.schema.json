@@ -159,7 +159,7 @@
             },
             "kjedeledd": {
               "type": "array",
-              "description": "ADR-134 step 1 (Hetzner repo): the proxy chain as TYPED steps, beside the free-text proxy_chain, which stays as it is. Each step says what is derived from what, by which operator, under which extra structure, and how far it is carried. A step with no structure chosen (empty 'struktur') is not one step but a family of them: the T1 review (2026-12-06) showed that the differentiation P -> (E_f, S) is not fixed until a metric or volume form is chosen. Owned by the atlas: a curated claim about the node, never derived from engine parameters. The schema claims no physics; the steps are Morten's.",
+              "description": "ADR-134 step 1 (Hetzner repo): the proxy chain as TYPED steps, beside the free-text proxy_chain, which stays as it is. Each step says what is derived from what, by which operator, under which extra structure, and how far it is carried. A step with no structure chosen (empty 'struktur') is not one step but a family of them: the T1 review (2026-12-06) showed that the differentiation P -> (E_f, S) is not fixed until a metric or volume form is chosen. Owned by the atlas: a curated claim about the node, never derived from engine parameters. A step may NAME an engine (status 'drevet' with 'motor' and 'metode'), which a gate then checks; naming is not deriving, and the step itself is still written by hand. The schema claims no physics; the steps are Morten's.",
               "items": {
                 "type": "object",
                 "additionalProperties": false,
@@ -203,15 +203,36 @@
                     "type": "string",
                     "enum": [
                       "antatt",
+                      "drevet",
                       "foreslått"
                     ],
-                    "description": "antatt: assumed, no engine computes it. foreslått: a candidate from a pool job awaiting Morten's choice. The ADR's two further values, drevet (an engine computes it) and målt (measured against data), are REJECTED until someone decides who owns such a step: the atlas owns this list, and a hand-written 'drevet' would claim an engine binding nothing checks."
+                    "description": "antatt: assumed, no engine computes it. drevet: an engine computes it — the step MUST then carry 'motor' and 'metode', and tests/test_kjedeledd_drevet.py imports the engine and looks the method up, so the binding is checked rather than asserted. That was the open question the earlier wording named ('a hand-written drevet would claim an engine binding nothing checks'); Morten decided 2026-12-27 ('A, med port') that the atlas keeps ownership and a gate carries the binding. foreslått: a candidate from a pool job awaiting Morten's choice. The ADR's fourth value, målt (measured against data), is STILL REJECTED: a gate can show that a method exists and that the atlas registered the same engine, but nothing here reads data or compares a number to one, so 'målt' would be the same unchecked claim one level further out."
                   },
                   "kilde": {
                     "type": "string",
                     "minLength": 1,
                     "description": "The node id the step is taken from or anchored in."
+                  },
+                  "motor": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_./-]+\\.py:[A-Za-z_][A-Za-z0-9_]*$",
+                    "description": "Only with status 'drevet': the engine class as '<module path>.py:<ClassName>', e.g. 'efc_inference/engine/rotation.py:EFCRotation'. Spelled out rather than derived from stipulasjoner.motor, which is a short label ('rotation') and not an address. When the node is registered in efc_bro_synk.BROER, the gate requires this to be the SAME module and class the bridge registered."
+                  },
+                  "metode": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                    "description": "Only with status 'drevet': the callable on that class which carries 'fra' to 'til', e.g. 'efc_r_velocity'. The gate asserts it exists and is callable. It does NOT assert that the method computes what the step says — that stays Morten's claim."
                   }
+                },
+                "dependentRequired": {
+                  "motor": [
+                    "metode",
+                    "status"
+                  ],
+                  "metode": [
+                    "motor",
+                    "status"
+                  ]
                 }
               }
             },

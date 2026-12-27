@@ -714,7 +714,7 @@ def test_kjedeledd_with_no_structure_chosen_is_valid():
 
 @requires_jsonschema
 @pytest.mark.parametrize("status", ["antatt", "foreslått"])
-def test_kjedeledd_accepts_every_declared_status(status: str):
+def test_kjedeledd_accepts_the_two_statuses_that_need_no_binding(status: str):
     jsonschema.Draft202012Validator(_schema()).validate(
         _bank_with_kjedeledd([{**KJEDELEDD, "status": status}]))
 
@@ -754,14 +754,45 @@ def test_kjedeledd_rejects_step_with_no_target():  # noqa: D103
 
 
 @requires_jsonschema
-@pytest.mark.parametrize("status", ["drevet", _MAALT])
-def test_kjedeledd_rejects_engine_bound_status_until_ownership_is_decided(
-        status: str):
-    """`drevet` and the measured status claim an engine or a measurement behind the step. The
-    atlas owns the list, so nothing would check that claim: rejected until the
-    ownership of such steps is decided (ADR-134, deviation in step 1)."""
+def test_kjedeledd_still_rejects_the_measured_status():
+    """The measured status claims a comparison against data behind the step.
+
+    `drevet` left this list on 2026-12-27: Morten chose to open it under a
+    gate, so the atlas keeps ownership and `tests/test_kjedeledd_drevet.py`
+    carries the binding -- it imports the engine, looks the method up, and cross-checks the
+    engine against `efc_bro_synk.BROER`. The measured status has no such gate:
+    nothing here reads data or compares a number to one, so it would be the same
+    unchecked claim one level further out (ADR-134, deviation in step 1).
+    """
     assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
-        _bank_with_kjedeledd([{**KJEDELEDD, "status": status}])))
+        _bank_with_kjedeledd([{**KJEDELEDD, "status": _MAALT}])))
+
+
+@requires_jsonschema
+def test_kjedeledd_accepts_drevet_with_a_binding():
+    """The positive half, so the enum change is pinned and not just unblocked."""
+    assert not list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{
+            **KJEDELEDD, "status": "drevet",
+            "motor": "efc_inference/engine/rotation.py:EFCRotation",
+            "metode": "efc_r_velocity"}])))
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("uten", ["motor", "metode"])
+def test_kjedeledd_rejects_half_a_binding(uten: str):
+    """`motor` and `metode` come as a pair; one alone is an address with no
+    callable or a callable with no address. That `drevet` is required alongside
+    them, and that a `drevet` step carries them at all, is the gate's half --
+    a closed `if` here would have had to repeat every field of the step, and a
+    field added tomorrow and forgotten there would stop the condition matching
+    in silence."""
+    ledd = {**KJEDELEDD, "status": "drevet",
+            "motor": "efc_inference/engine/rotation.py:EFCRotation",
+            "metode": "efc_r_velocity"}
+    del ledd[uten]
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([ledd])))
 
 
 @requires_jsonschema
