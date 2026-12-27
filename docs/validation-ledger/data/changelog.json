@@ -5,6 +5,33 @@
   "period_days": 7,
   "changes": [
     {
+      "date": "2026-12-27",
+      "sha": "0e824e9edfbb",
+      "summary": "Document Hubble tension measurement chains",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "0e824e9edfbb"
+    },
+    {
+      "date": "2026-12-27",
+      "sha": "e3c5769515d0",
+      "summary": "Regenerate DOI coverage registers after obs.h0_tension node change",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "e3c5769515d0"
+    },
+    {
+      "date": "2026-12-27",
+      "sha": "4587510ed938",
+      "summary": "Refine H0 atlas provenance and branch checks",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "4587510ed938"
+    },
+    {
       "date": "2026-12-26",
       "sha": "af7228e69244",
       "summary": "fix(atlas): register the metabolic-scaling node in every pinned register",
@@ -657,7 +684,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "5cf0c3fb0c6bd4f520f99c416ab2a99954d93fb9",
+    "last_processed_sha": "4587510ed9386b9016c9aa400bc27691e7d7eac5",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
