@@ -271,7 +271,8 @@ def test_review_accounts_for_all_engines_without_implied_execution():
     rows = atlas_review.review(data)
     assert rows.keys() == data["bridges"].keys()
     assert Counter(row["decision"] for row in rows.values()) == {
-        "declared": 1, "local_only": 15, "restricted_only": 4}
+        # 2026-12-27: local_only 15 -> 16 with efc.kleiber_engine (t_ce27b5f4).
+        "declared": 1, "local_only": 16, "restricted_only": 4}
     for target, row in rows.items():
         assert row["transfers_evidence"] is False and row["reason"]
         if row["decision"] == "restricted_only":
