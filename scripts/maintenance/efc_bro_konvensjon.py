@@ -115,9 +115,11 @@ ATLAS_EIDE: tuple[str, ...] = (
     # ADR-134 step 1 (Hetzner repo): the typed chain steps. A curated claim
     # about the node (which step is assumed, under which structure), not
     # something an engine derives from its parameters, so the atlas owns the
-    # whole list. No engine emits it today. When an engine first DRIVES a
-    # step (status "drevet"), who owns that step is a new decision, not a
-    # silent change of this row.
+    # whole list. No engine emits it today. A step may now NAME an engine
+    # (status "drevet", 2026-12-27): who owns such a step was the new decision,
+    # and it was taken the way this row assumed -- the atlas keeps ownership and
+    # tests/test_kjedeledd_drevet.py checks the binding, so the row stands. An
+    # engine EMITTING the list would still be a different change.
     "/measure/kjedeledd",
 )
 
