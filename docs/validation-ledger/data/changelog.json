@@ -6,6 +6,24 @@
   "changes": [
     {
       "date": "2026-12-27",
+      "sha": "0315b6d93144",
+      "summary": "chore(doi): regenerate the coverage register after the atlas edit",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "0315b6d93144"
+    },
+    {
+      "date": "2026-12-27",
+      "sha": "28f1df6af728",
+      "summary": "fix(atlas): W4 claimed two things the code does not do",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "28f1df6af728"
+    },
+    {
+      "date": "2026-12-27",
       "sha": "0e824e9edfbb",
       "summary": "Document Hubble tension measurement chains",
       "categories": {
@@ -684,7 +702,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "4587510ed9386b9016c9aa400bc27691e7d7eac5",
+    "last_processed_sha": "28f1df6af7287ed473154b9b3018783ee1710d76",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
