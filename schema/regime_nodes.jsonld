@@ -1187,10 +1187,10 @@
             ],
             "operator": "W4: place the point against the computed boundaries and name the phase",
             "struktur": [
-              "the sub-critical interior is read off the curves W1-W3 compute",
-              "outside it the label comes from supplied reference points, not from a curve: t_critical and p_critical above the critical temperature, and t_vap_ref and p_vap_ref at and above the boiling point",
+              "the interior t_sublim_min <= T < t_vap_ref with 0 <= P <= p_ice_ih_max is read off the curves W1-W3 compute",
+              "outside that interior the label comes from supplied reference points, not from a curve: t_critical and p_critical at and above the critical temperature, t_vap_ref and p_vap_ref at and above the boiling point",
               "the boiling-point branch exists BECAUSE the computed curve is 1.7 % low — water.py says so in its own comment, so the reference point is used there",
-              "MEASURED DEFECT, card t_16f9962c: below the sublimation window (t < 50 K) both curves are NaN, every comparison against NaN is false, and the label falls through to solid or liquid by pressure instead of unknown — classify(30 K, 1e9 Pa) returns liquid. The buffer the node promises does not hold in this corner, and this step does not claim it does."
+              "MEASURED DEFECT, card t_16f9962c: a NaN from EITHER curve is swallowed, because every comparison against NaN is false, and the label falls through to the side the else branch picks instead of unknown. melting_temperature returns NaN whenever P > p_ice_ih_max, at ANY temperature in the window, and the label becomes liquid: classify(300 K, 3e8 Pa) and classify(200 K, 3e8 Pa) both return liquid where the phase is ice VI/VII. sublimation_pressure additionally returns NaN below 50 K, and the label becomes solid at every ordinary pressure. Either NaN alone is sufficient; both are NaN only above p_ice_ih_max below 50 K. The engine-owned buffer.role promises NaN/unknown outside the windows and does not hold in either case; this step does not claim it does."
             ],
             "status": "drevet",
             "kilde": "efc.water_phase_engine",
