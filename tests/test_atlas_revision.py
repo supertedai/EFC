@@ -286,6 +286,18 @@ def test_review_accounts_for_all_engines_without_implied_execution():
         assert np.isfinite(fixture["values"]).all()
     assert rows["efc.water_phase_engine"]["sources"] == []
     assert rows["efc.efc_background_engine"]["sources"] == ["efc.lag_d"]
+    # The tally above counts; it cannot say WHICH engine holds which decision,
+    # and nothing bound an axis label or a reason sentence at all (measured
+    # 2026-12-27: ["body mass [g]"] and an inverted reason both survived).
+    # These three bind the kleiber row itself. What the last one proves is
+    # narrow and worth stating: it detects an EDIT to a sentence that is the
+    # owner's scientific judgement, condensed from the node's own
+    # coupling.global. It does NOT prove the sentence true.
+    kleiber = rows["efc.kleiber_engine"]
+    assert kleiber["decision"] == "local_only" and kleiber["sources"] == []
+    assert kleiber["fixture"]["axes"] == ["body mass [kg]"]
+    assert kleiber["reason"] == ("A supplied normalization and exponent for an established "
+                                 "allometric law cannot establish an EFC flow regime.")
     data["routes"]["efc.klima_engine"]["calculated_for"] = ["efc.lag_c0"]
     with pytest.raises(ValueError):
         atlas_review.review(data)
