@@ -2042,6 +2042,16 @@
       "inDocuments": 1
     },
     {
+      "@id": "efc:fra",
+      "@type": "rdf:Property",
+      "label": "fra",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 9,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:fractal",
       "@type": "rdf:Property",
       "label": "fractal",
@@ -2177,7 +2187,7 @@
       "label": "hentet",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 202,
+      "usedAsProperty": 215,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -2297,7 +2307,7 @@
       "label": "kilde",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 88,
+      "usedAsProperty": 97,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -2308,6 +2318,16 @@
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
       "usedAsProperty": 128,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
+      "@id": "efc:kjedeledd",
+      "@type": "rdf:Property",
+      "label": "kjedeledd",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 1,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -2782,6 +2802,16 @@
       "inDocuments": 1
     },
     {
+      "@id": "efc:operator",
+      "@type": "rdf:Property",
+      "label": "operator",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 9,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:ordrett",
       "@type": "rdf:Property",
       "label": "ordrett",
@@ -3067,7 +3097,7 @@
       "label": "ref",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 202,
+      "usedAsProperty": 215,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -3407,7 +3437,7 @@
       "label": "status",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 197,
+      "usedAsProperty": 206,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -3448,6 +3478,16 @@
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
       "usedAsProperty": 2,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
+      "@id": "efc:struktur",
+      "@type": "rdf:Property",
+      "label": "struktur",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 9,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -3572,6 +3612,16 @@
       "inDocuments": 2
     },
     {
+      "@id": "efc:til",
+      "@type": "rdf:Property",
+      "label": "til",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 9,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:tolerance_rule",
       "@type": "rdf:Property",
       "label": "tolerance_rule",
@@ -3617,7 +3667,7 @@
       "label": "type",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 210,
+      "usedAsProperty": 223,
       "usedAsValue": 0,
       "inDocuments": 3
     },

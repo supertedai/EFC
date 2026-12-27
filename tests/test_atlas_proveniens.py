@@ -93,6 +93,6 @@ def test_alle_atlasnoder_har_proveniens_og_doi_telles(capsys):
     # gains a DOI": only a node gaining its FIRST or losing its LAST countable
     # doi-typed ref. A sixth DOI on a node that already has one moves nothing,
     # and node add/remove is already pinned by len(noder) above.
-    assert doi_noder == 25, (
-        f"DOI-linked nodes: {doi_noder} — expected 25 (24 + efc.kleiber_engine, "
-        f"the atlas's first with an external paper DOI, t_ac8a553f)")
+    assert doi_noder == 26, (
+        f"DOI-linked nodes: {doi_noder} — expected 26 (25 + obs.h0_tension, "
+        f"whose SH0ES and Planck sources count as one node)")
