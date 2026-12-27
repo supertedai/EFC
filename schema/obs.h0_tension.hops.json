@@ -1,6 +1,6 @@
 {
   "node": "obs.h0_tension",
-  "scope": "Documentation of two existing observational inferences, not a reconstruction, an EFC model, an explanation of the gap, or a prediction. A1–A5 describe the SH0ES distance ladder; B1–B4 describe the Planck CMB inference. The hop IDs prefix the operators in measure.kjedeledd. The atlas anchors are node IDs, not substitutes for the paper DOIs.",
+  "scope": "Documentation of two existing observational inferences, not a reconstruction, an EFC model, an explanation of the gap, or a prediction. A1–A5 describe the SH0ES distance ladder; B1–B4 describe the Planck CMB inference. The hop IDs prefix the operators in measure.kjedeledd. The atlas anchors are node IDs, not substitutes for the paper DOIs. Under a common FLRW background these are different estimators of the same H(0); this conditional comparison is not an EFC-native derivation. SH0ES reports approximately 5σ tension with Planck in Riess et al. (2022), DOI 10.3847/2041-8213/ac5c5b, conclusion.",
   "status_convention": "SOURCE-STATED covers only the cited claims checked against primary article text. ASSUMED marks the atlas reading of what is held, buffered or lost; no such entry is a measured information loss or an error budget. The hop boundaries and dependencies are an atlas decomposition, not a claim that the source pipelines execute nine discrete operations in this order.",
   "regimes": {
     "placement": {
@@ -9,8 +9,11 @@
       "distance ladder": "efc.l2",
       "observer": "efc.l2"
     },
-    "context_only": ["efc.l0", "efc.l3"],
-    "note": "These are atlas phase-chain placements, not paper claims or assignments on the background/linear/nonlinear/galactic layer axis. L1 labels CMB emission, not the entire Planck inference; the L2 lensing contribution is read from the same observational setting as the observer. L0 and L3 do not supply a hop or an assignment for either estimate."
+    "context_only": [
+      "efc.l0",
+      "efc.l3"
+    ],
+    "note": "These are atlas phase-chain placements, not paper claims or assignments on the background/linear/nonlinear/galactic layer axis. L1 labels CMB emission, not the entire Planck inference; the L2 lensing contribution is read from the same observational setting as the observer. L0 and L3 do not supply a hop or an assignment for either estimate. L2 also includes late-time geometry."
   },
   "theory_objects": {
     "H0_background": "unassigned",
@@ -22,7 +25,11 @@
     "A1": {
       "atlas_anchor": "obs.h0_tension",
       "depends_on": [],
-      "input_branches": ["Gaia EDR3", "NGC 4258 masers", "LMC detached eclipsing binaries"],
+      "input_branches": [
+        "Gaia EDR3",
+        "NGC 4258 masers",
+        "LMC detached eclipsing binaries"
+      ],
       "dependency_note": "Three parallel geometrical anchors, not successive rungs. The Gaia release and its parallax-bias study belong to the same anchor.",
       "responsibility": "Gaia Collaboration and DPAC release the astrometry; Lindegren et al. characterize its parallax bias; Reid et al. model the NGC 4258 maser distance; Pietrzyński et al. establish the LMC distance from eclipsing binaries.",
       "measurement_paradigm": "Geometric calibration: trigonometric parallax (angle), maser dynamics (angles and line-of-sight velocities and accelerations), and eclipsing-binary geometry with a surface-brightness–colour calibration (photometry and spectroscopy). Distances or distance moduli set the scale.",
@@ -65,13 +72,26 @@
         "holding": "Each distance anchor retains a separately traceable absolute scale.",
         "buffer": "Separate anchor solutions and their uncertainties allow the scale to be compared across geometries.",
         "loss": "An anchor distance or parallax summary does not recover the time series, geometry-fit residuals or full astrometric solution."
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "rom",
+          "tid"
+        ],
+        "enheter": "mas, pc, Mpc, mag",
+        "status": "avledet",
+        "alternativer": [
+          "separate anchor fits"
+        ]
       }
     },
     "A2": {
       "atlas_anchor": "obs.h0_tension",
-      "depends_on": ["A1"],
+      "depends_on": [
+        "A1"
+      ],
       "responsibility": "Riess et al. and SH0ES obtain Cepheid photometry and fit the Cepheid distance calibration.",
-      "measurement_paradigm": "Stellar standardization: HST/WFC3 magnitudes and variability periods, with a period–luminosity relation and photometric, dust and metallicity terms.",
+      "measurement_paradigm": "Stellar standardization: HST/WFC3 magnitudes and variability periods, with a period–luminosity relation and photometric, dust and metallicity terms. Cepheid colour enters extinction and the near-infrared Wesenheit formulation.",
       "sources": [
         {
           "doi": "10.3847/2041-8213/abdbaf",
@@ -95,11 +115,25 @@
         "holding": "The calibrated relation carries the anchor scale into SN-host distances.",
         "buffer": "Matched photometry and fitted nuisance terms keep part of the cross-host calibration information available to the ladder.",
         "loss": "The fitted relation and host moduli alone cannot recover star-by-star photometry or crowding residuals."
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "tid",
+          "rom",
+          "fraksjon"
+        ],
+        "enheter": "days, mag, dex",
+        "status": "proxy",
+        "alternativer": [
+          "fit distinct period slopes"
+        ]
       }
     },
     "A3": {
       "atlas_anchor": "obs.h0_tension",
-      "depends_on": ["A2"],
+      "depends_on": [
+        "A2"
+      ],
       "dependency_note": "The host calibration uses A2 and the Pantheon+ photometry. A4 supplies the complementary redshift input for the Hubble-flow fit; these are not independent SN samples.",
       "responsibility": "Scolnic et al. assemble the Pantheon+ light curves; Brout et al. describe the companion cosmological analysis; SH0ES calibrates the standardized SN Ia luminosity using Cepheid host distances.",
       "measurement_paradigm": "SN Ia standardization and cross-survey calibration: light curves to standardized magnitudes, with a covariance linking calibrators and Hubble-flow SNe.",
@@ -134,6 +168,18 @@
         "holding": "Standardized magnitudes carry the luminosity scale to the Hubble-flow SN sample.",
         "buffer": "The covariance retains common calibration and systematic dependencies between SNe.",
         "loss": "Standardized magnitudes and their covariance do not preserve full light curves, cadence or per-instrument histories."
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "tid",
+          "energi",
+          "fraksjon"
+        ],
+        "enheter": "days, mag, mag²",
+        "status": "proxy",
+        "alternativer": [
+          "vary dust and intrinsic-scatter models"
+        ]
       }
     },
     "A4": {
@@ -173,13 +219,28 @@
         "holding": "Corrected redshifts carry the estimated Hubble-flow coordinate for the matched SNe.",
         "buffer": "Catalogued redshifts and alternate velocity corrections allow the impact of the adopted correction to be checked.",
         "loss": "A corrected redshift alone does not preserve the spectrum or identify the true peculiar motion of an individual host."
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "fraksjon",
+          "hastighet",
+          "rom"
+        ],
+        "enheter": "dimensionless redshift, km/s, sky direction in degrees",
+        "status": "avledet",
+        "alternativer": [
+          "compare flow models or omit correction in a sensitivity test"
+        ]
       }
     },
     "A5": {
       "atlas_anchor": "obs.h0_tension",
-      "depends_on": ["A3", "A4"],
+      "depends_on": [
+        "A3",
+        "A4"
+      ],
       "responsibility": "SH0ES reports the baseline local H0 and the stated uncertainty including systematics.",
-      "measurement_paradigm": "Calibrated low-redshift magnitude–redshift fit: match the SN absolute magnitude and the Hubble-flow intercept under the adopted sample, covariance and low-z distance–redshift relation.",
+      "measurement_paradigm": "Calibrated low-redshift magnitude–redshift fit: match the SN absolute magnitude and the Hubble-flow intercept under the adopted sample, covariance and low-z distance–redshift relation. The joint ladder fit relates the Hubble intercept a_B and absolute magnitude M_B; see SH0ES Eqs. 4–5 and Table 7 for the error budget.",
       "sources": [
         {
           "doi": "10.3847/2041-8213/ac5c5b",
@@ -195,13 +256,25 @@
         "holding": "The reported scalar and error carry the fitted absolute expansion scale under this pipeline.",
         "buffer": "The quoted error includes an allowance from analysis variants; it does not bound every possible systematic.",
         "loss": "The scalar and error hide per-anchor and per-SN contributions and cannot recover their correlations."
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "hastighet",
+          "rom",
+          "tid"
+        ],
+        "enheter": "km/s/Mpc",
+        "status": "avledet",
+        "alternativer": [
+          "fit q0 with additional high-redshift SNe"
+        ]
       }
     },
     "B1": {
       "atlas_anchor": "obs.cmb_tt",
       "depends_on": [],
       "responsibility": "The Planck component-separation team processes the frequency maps and releases CMB and foreground maps.",
-      "measurement_paradigm": "Multifrequency microwave temperature and linear polarization maps with Galactic and other foreground separation.",
+      "measurement_paradigm": "Multifrequency microwave temperature and linear polarization maps with Galactic and other foreground separation. The LFI and HFI frequency channels and sky masks are part of the analysis; component maps are not the sole route into the high-multipole likelihood.",
       "sources": [
         {
           "doi": "10.1051/0004-6361/201833881",
@@ -217,12 +290,29 @@
         "holding": "The temperature and polarization patterns retain information about the observed CMB sky.",
         "buffer": "Frequency redundancy and foreground products keep some contamination distinguishable from the CMB.",
         "loss": "Maps are not the raw time-ordered observations; component separation does not retain every mixed-signal detail in a CMB-only map."
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "temperatur",
+          "tid",
+          "rom"
+        ],
+        "enheter": "GHz, µK_CMB and sky direction in degrees",
+        "status": "avledet",
+        "alternativer": [
+          "vary frequency masks or component-separation method"
+        ]
       }
     },
     "B2": {
       "atlas_anchor": "obs.cmb_lensing",
-      "depends_on": ["B1"],
-      "input_branches": ["TT,TE,EE+lowE", "CMB lensing reconstruction"],
+      "depends_on": [
+        "B1"
+      ],
+      "input_branches": [
+        "TT,TE,EE+lowE",
+        "CMB lensing reconstruction"
+      ],
       "dependency_note": "The spectra and reconstruction are parallel likelihood inputs from the Planck data, not independent surveys. B1 locates the common map stage; the IV component-separated maps are not the sole input to the spectra likelihood. Lensing reconstruction is not the lensing smoothing already present in TT, TE and EE.",
       "responsibility": "The Planck power-spectrum and lensing teams supply the two likelihood inputs; the parameter team combines them.",
       "measurement_paradigm": "Angular power-spectrum statistics (TT, TE and EE, including low-multipole polarization) and reconstructed CMB lensing-potential power, with masks, covariance and likelihood-specific nuisance terms.",
@@ -249,13 +339,27 @@
         "holding": "The spectra and lensing reconstruction preserve different statistical summaries of the sky.",
         "buffer": "Likelihood covariances and nuisance terms carry selected uncertainties forward.",
         "loss": "The power-spectrum summaries do not recover sky phases or the full map-level information."
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "temperatur",
+          "rom",
+          "fraksjon"
+        ],
+        "enheter": "dimensionless multipole, µK², dimensionless lensing potential",
+        "status": "avledet",
+        "alternativer": [
+          "change multipole cuts or omit lensing reconstruction"
+        ]
       }
     },
     "B3": {
       "atlas_anchor": "obs.h0_tension",
-      "depends_on": ["B2"],
+      "depends_on": [
+        "B2"
+      ],
       "responsibility": "The Planck cosmological-parameters team fits the base-ΛCDM posterior conditional on the specified likelihood and priors.",
-      "measurement_paradigm": "Model-conditioned inference: compare predicted CMB spectra and lensing against the selected likelihoods and sample six base parameters of spatially flat ΛCDM with nuisance parameters.",
+      "measurement_paradigm": "Model-conditioned inference: compare predicted CMB spectra and lensing against the selected likelihoods and sample six base parameters of spatially flat ΛCDM with nuisance parameters. Planck VI Table 5 also reports model extensions and their constraints.",
       "sources": [
         {
           "doi": "10.1051/0004-6361/201833910",
@@ -271,11 +375,26 @@
         "holding": "The joint posterior carries the correlations allowed by the likelihood and model.",
         "buffer": "Sampling the joint space keeps degeneracies visible within the chosen parameter family.",
         "loss": "The posterior alone cannot reconstruct the input maps, or constrain model directions excluded by construction."
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "rom",
+          "tid",
+          "fraksjon",
+          "hastighet"
+        ],
+        "enheter": "rad, Mpc, km/s/Mpc",
+        "status": "avledet",
+        "alternativer": [
+          "compare model extensions with matched data"
+        ]
       }
     },
     "B4": {
       "atlas_anchor": "obs.h0_tension",
-      "depends_on": ["B3"],
+      "depends_on": [
+        "B3"
+      ],
       "responsibility": "The Planck cosmological-parameters team reports the marginalized derived H0 from the baseline posterior, not a separate fit to late-time expansion data.",
       "measurement_paradigm": "Derived present-day expansion parameter in flat base ΛCDM, summarized as a marginalized mean and 68% interval; no BAO is included in this quoted combination.",
       "sources": [
@@ -293,6 +412,18 @@
         "holding": "The marginalized estimate carries the model-conditioned expansion scale to the comparison.",
         "buffer": "The stated interval conveys uncertainty within that likelihood and model, not across alternative backgrounds.",
         "loss": "The one-number summary and interval do not recover the joint posterior or show its dependence on alternate models."
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "hastighet",
+          "rom",
+          "tid"
+        ],
+        "enheter": "km/s/Mpc",
+        "status": "avledet",
+        "alternativer": [
+          "report conditional intervals and posterior samples by model"
+        ]
       }
     }
   },
@@ -311,5 +442,15 @@
       "doi": "10.1051/0004-6361/201833910",
       "conditioning": "Planck TT,TE,EE+lowE+lensing under flat base ΛCDM"
     }
+  },
+  "open_hypotheses": {
+    "status": "ASSUMED",
+    "A4_A5": "Residual biases in the velocity corrections or ladder fit are open possibilities, not established causes. SH0ES tests analysis variants in §6.12 and other sections.",
+    "B3": "Model choice can affect the inference; Planck reports model extensions in Table 5. Whether a change explains the discrepancy is open."
+  },
+  "analogy": {
+    "status": "ASSUMED",
+    "avbildning": "The mapping from H0 and rainbow observations is signal → instrument/proxy → reported summary; this is a structural analogy only.",
+    "bryter_der": "A rainbow is an optical atmospheric phenomenon, not a cosmological parameter inference; their instruments, dynamics and statistical models differ. No identity or explanatory relation is asserted."
   }
 }

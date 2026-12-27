@@ -4185,7 +4185,7 @@
       "id": "obs.h0_tension",
       "regime": {
         "name": "Hubble-tension H0",
-        "validity": "Comparison of the SH0ES baseline distance ladder and the Planck TT,TE,EE+lowE+lensing inference conditional on flat base ΛCDM. Atlas phase-chain placement: L1 CMB emission; L2 observer, CMB lensing and distance ladder; L0 and L3 context only. H0_background, H0_ratio and H0_structure are distinct and unassigned to these branches.",
+        "validity": "Comparison of the SH0ES baseline distance ladder and the Planck TT,TE,EE+lowE+lensing inference conditional on flat base ΛCDM. Atlas phase-chain placement: L1 CMB emission; L2 observer, late-time geometry, CMB lensing and distance ladder; L0 and L3 context only. H0_background, H0_ratio and H0_structure are distinct and unassigned to these branches.",
         "law_form": "the observation's law form: the signal is the regime's imprint, not the regime itself"
       },
       "phase": "observation",
@@ -4224,7 +4224,7 @@
             "operator": "A2: calibrate Cepheids and transfer the distance scale to SN Ia hosts",
             "struktur": [
               "matched HST/WFC3 photometry",
-              "period–luminosity relation with metallicity and extinction treatment"
+              "period–luminosity relation with colour, metallicity and extinction treatment"
             ],
             "status": "antatt",
             "kilde": "obs.h0_tension"
@@ -4263,7 +4263,7 @@
             ],
             "operator": "A5: fit the calibrated low-redshift magnitude–redshift relation and report H0",
             "struktur": [
-              "SH0ES baseline Cepheid–SN Ia sample and covariance",
+              "SH0ES joint ladder fit of a_B and M_B, baseline sample and covariance (Eqs. 4–5, Table 7)",
               "adopted low-redshift distance–redshift relation and systematic uncertainty"
             ],
             "status": "antatt",
@@ -4277,7 +4277,7 @@
             ],
             "operator": "B1: process frequency maps and separate diffuse components",
             "struktur": [
-              "Planck 2018 frequency maps",
+              "Planck 2018 LFI/HFI frequency maps and sky masks",
               "multifrequency foreground separation"
             ],
             "status": "antatt",
@@ -4305,7 +4305,7 @@
             "operator": "B3: fit the joint Planck likelihood under flat base ΛCDM",
             "struktur": [
               "spatially flat six-parameter ΛCDM and base-parameter priors",
-              "CMB and lensing predictions and nuisance parameters"
+              "CMB and lensing predictions and nuisance parameters; model extensions in Planck VI Table 5"
             ],
             "status": "antatt",
             "kilde": "obs.h0_tension"
@@ -4429,7 +4429,7 @@
         ]
       },
       "fractal": {
-        "pattern": "the same observation pattern as the H2O, rainbow and battery nodes: signal -> proxy -> measure — the observation is a window, not reality",
+        "pattern": "structural analogy to H2O, rainbow and battery observations: signal -> proxy -> measure; mapping and limits are specified in schema/obs.h0_tension.hops.json",
         "note": "every regime has its observations; every observation has its window."
       },
       "coupling": {
@@ -4451,7 +4451,7 @@
         "sannhetsstatus": "modellrelativ",
         "evidensstatus": "proxy",
         "konsensusstatus": "institusjonell",
-        "sosial_mekanisme": "A1: Gaia/DPAC publishes astrometry; maser and eclipsing-binary teams provide separate geometric anchors. A2: SH0ES calibrates Cepheids and host distances. A3: Pantheon+ supplies SN standardization and covariance; SH0ES calibrates absolute magnitude. A4: Carr and Peterson study redshifts and flows; SH0ES tests flow corrections. A5: SH0ES fits the ladder and reports systematic variants. B1: Planck map teams calibrate frequency maps and separate components. B2: Planck likelihood and lensing teams produce complementary inputs. B3: Planck parameter analysts choose a baseline and report extensions. B4: Planck reports the result conditional on model and data combination. The disagreement remains open; see the hop register for sources and interpretive buffers.",
+        "sosial_mekanisme": "A1: Gaia/DPAC publishes astrometry; maser and eclipsing-binary teams provide separate geometric anchors. A2: SH0ES calibrates Cepheids and host distances. A3: Pantheon+ supplies SN standardization and covariance; SH0ES calibrates absolute magnitude. A4: Carr and Peterson study redshifts and flows; SH0ES tests flow corrections. A5: SH0ES fits the ladder and reports systematic variants. B1: Planck map teams calibrate frequency maps and separate components. B2: Planck likelihood and lensing teams produce complementary inputs. B3: Planck parameter analysts choose a baseline and report extensions. B4: Planck reports the result conditional on model and data combination. SH0ES reports approximately 5σ disagreement with Planck (Riess et al. 2022, DOI 10.3847/2041-8213/ac5c5b). Under common FLRW these are different estimators of the same H(0). Residual A4/A5 bias and B3 model choice are open hypotheses; SH0ES tests variants and Planck reports model dependence. The cause remains open; see the hop register for sources and interpretive buffers.",
         "konsensus_er_ikke_sannhet": true
       },
       "maale_paradigme": {

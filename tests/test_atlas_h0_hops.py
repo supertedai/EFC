@@ -43,6 +43,24 @@ def _register():
     return register
 
 
+def _validate_paradigm(value):
+    import jsonschema
+    spec = _read("regime_node.schema.json")["$defs"]["RegimeNode"]["properties"]["maale_paradigme"]
+    jsonschema.validate(value, spec)
+    assert value["koordinater"] and value["enheter"].strip()
+    assert value["alternativer"] and all(x.strip() for x in value["alternativer"])
+
+
+def test_paradigm_rejects_missing_and_invalid_coordinate():
+    import pytest
+    import jsonschema
+    with pytest.raises(jsonschema.ValidationError):
+        _validate_paradigm(None)
+    example = {"koordinater": ["not-a-coordinate"], "enheter": "m", "status": "proxy", "alternativer": ["other"]}
+    with pytest.raises(jsonschema.ValidationError):
+        _validate_paradigm(example)
+
+
 def test_h0_has_nine_typed_steps_with_graph_anchors_and_unchanged_proxy():
     nodes = _nodes()
     node = nodes[NODE]
@@ -81,7 +99,7 @@ def test_h0_hops_bind_checked_claims_to_pure_dois_not_atlas_interpretation():
             assert source["status"] == "SOURCE-STATED"
             assert all(source[field].strip() for field in ("locator", "claim", "primary_text", "role"))
         assert row["responsibility"].strip()
-        assert row["measurement_paradigm"].strip()
+        _validate_paradigm(row.get("maale_paradigme"))
         assert row["atlas_interpretation"]["status"] == "ASSUMED"
         assert all(row["atlas_interpretation"][key].strip() for key in ("holding", "buffer", "loss"))
 
