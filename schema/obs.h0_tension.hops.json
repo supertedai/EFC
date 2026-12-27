@@ -1,0 +1,315 @@
+{
+  "node": "obs.h0_tension",
+  "scope": "Documentation of two existing observational inferences, not a reconstruction, an EFC model, an explanation of the gap, or a prediction. A1–A5 describe the SH0ES distance ladder; B1–B4 describe the Planck CMB inference. The hop IDs prefix the operators in measure.kjedeledd. The atlas anchors are node IDs, not substitutes for the paper DOIs.",
+  "status_convention": "SOURCE-STATED covers only the cited claims checked against primary article text. ASSUMED marks the atlas reading of what is held, buffered or lost; no such entry is a measured information loss or an error budget. The hop boundaries and dependencies are an atlas decomposition, not a claim that the source pipelines execute nine discrete operations in this order.",
+  "regimes": {
+    "placement": {
+      "CMB emission": "efc.l1",
+      "CMB lensing": "efc.l2",
+      "distance ladder": "efc.l2",
+      "observer": "efc.l2"
+    },
+    "context_only": ["efc.l0", "efc.l3"],
+    "note": "These are atlas phase-chain placements, not paper claims or assignments on the background/linear/nonlinear/galactic layer axis. L1 labels CMB emission, not the entire Planck inference; the L2 lensing contribution is read from the same observational setting as the observer. L0 and L3 do not supply a hop or an assignment for either estimate."
+  },
+  "theory_objects": {
+    "H0_background": "unassigned",
+    "H0_ratio": "unassigned",
+    "H0_structure": "unassigned"
+  },
+  "theory_scope": "These are distinct existing atlas labels, not aliases for A5 or B4. This register supplies no identification or numerical comparison involving them.",
+  "hops": {
+    "A1": {
+      "atlas_anchor": "obs.h0_tension",
+      "depends_on": [],
+      "input_branches": ["Gaia EDR3", "NGC 4258 masers", "LMC detached eclipsing binaries"],
+      "dependency_note": "Three parallel geometrical anchors, not successive rungs. The Gaia release and its parallax-bias study belong to the same anchor.",
+      "responsibility": "Gaia Collaboration and DPAC release the astrometry; Lindegren et al. characterize its parallax bias; Reid et al. model the NGC 4258 maser distance; Pietrzyński et al. establish the LMC distance from eclipsing binaries.",
+      "measurement_paradigm": "Geometric calibration: trigonometric parallax (angle), maser dynamics (angles and line-of-sight velocities and accelerations), and eclipsing-binary geometry with a surface-brightness–colour calibration (photometry and spectroscopy). Distances or distance moduli set the scale.",
+      "sources": [
+        {
+          "doi": "10.1051/0004-6361/202039657",
+          "role": "Gaia EDR3 astrometric release",
+          "status": "SOURCE-STATED",
+          "locator": "Gaia Collaboration, article A1, abstract, Results",
+          "primary_text": "For 1.5 billion of those sources, parallaxes, proper motions",
+          "claim": "The release provides parallaxes for about 1.5 billion sources."
+        },
+        {
+          "doi": "10.1051/0004-6361/202039653",
+          "role": "Gaia EDR3 parallax-bias characterization",
+          "status": "SOURCE-STATED",
+          "locator": "Lindegren et al., article A4, abstract, Results",
+          "primary_text": "magnitude, colour, and ecliptic latitude of the source",
+          "claim": "Parallax bias depends on at least magnitude, colour and ecliptic latitude; the paper does not give a definitive correction recipe."
+        },
+        {
+          "doi": "10.3847/2041-8213/ab552d",
+          "role": "NGC 4258 maser distance",
+          "status": "SOURCE-STATED",
+          "locator": "Reid et al., abstract",
+          "primary_text": "positions, velocities, and accelerations can be modeled to give a geometric estimate",
+          "claim": "VLBI water-maser observations are modelled to estimate the angular-diameter distance of NGC 4258."
+        },
+        {
+          "doi": "10.1038/s41586-019-0999-4",
+          "role": "LMC eclipsing-binary distance",
+          "status": "SOURCE-STATED",
+          "locator": "Pietrzyński et al., abstract (author copy arXiv:1903.08096)",
+          "primary_text": "based on 20 eclipsing binary systems",
+          "claim": "The surface-brightness–colour calibration supplies a geometric distance to the LMC using 20 eclipsing binaries."
+        }
+      ],
+      "atlas_interpretation": {
+        "status": "ASSUMED",
+        "holding": "Each distance anchor retains a separately traceable absolute scale.",
+        "buffer": "Separate anchor solutions and their uncertainties allow the scale to be compared across geometries.",
+        "loss": "An anchor distance or parallax summary does not recover the time series, geometry-fit residuals or full astrometric solution."
+      }
+    },
+    "A2": {
+      "atlas_anchor": "obs.h0_tension",
+      "depends_on": ["A1"],
+      "responsibility": "Riess et al. and SH0ES obtain Cepheid photometry and fit the Cepheid distance calibration.",
+      "measurement_paradigm": "Stellar standardization: HST/WFC3 magnitudes and variability periods, with a period–luminosity relation and photometric, dust and metallicity terms.",
+      "sources": [
+        {
+          "doi": "10.3847/2041-8213/abdbaf",
+          "role": "Milky Way Cepheid calibration",
+          "status": "SOURCE-STATED",
+          "locator": "Riess et al. (2021), abstract",
+          "primary_text": "75 Milky Way Cepheids with Hubble Space Telescope",
+          "claim": "The study fits the Cepheid period–luminosity relation using Gaia EDR3 parallaxes and HST photometry of Milky Way Cepheids."
+        },
+        {
+          "doi": "10.3847/2041-8213/ac5c5b",
+          "role": "Shared Cepheid calibration for the three geometrical anchors and the SN hosts",
+          "status": "SOURCE-STATED",
+          "locator": "Riess et al. (2022), abstract",
+          "primary_text": "All Cepheids in these anchors and SN Ia hosts were measured with the same instrument",
+          "claim": "SH0ES uses Gaia EDR3, NGC 4258 masers and LMC detached eclipsing binaries to calibrate Cepheids and matches WFC3 photometry between anchors and SN Ia hosts."
+        }
+      ],
+      "atlas_interpretation": {
+        "status": "ASSUMED",
+        "holding": "The calibrated relation carries the anchor scale into SN-host distances.",
+        "buffer": "Matched photometry and fitted nuisance terms keep part of the cross-host calibration information available to the ladder.",
+        "loss": "The fitted relation and host moduli alone cannot recover star-by-star photometry or crowding residuals."
+      }
+    },
+    "A3": {
+      "atlas_anchor": "obs.h0_tension",
+      "depends_on": ["A2"],
+      "dependency_note": "The host calibration uses A2 and the Pantheon+ photometry. A4 supplies the complementary redshift input for the Hubble-flow fit; these are not independent SN samples.",
+      "responsibility": "Scolnic et al. assemble the Pantheon+ light curves; Brout et al. describe the companion cosmological analysis; SH0ES calibrates the standardized SN Ia luminosity using Cepheid host distances.",
+      "measurement_paradigm": "SN Ia standardization and cross-survey calibration: light curves to standardized magnitudes, with a covariance linking calibrators and Hubble-flow SNe.",
+      "sources": [
+        {
+          "doi": "10.3847/1538-4357/ac8b7a",
+          "role": "Pantheon+ light-curve release",
+          "status": "SOURCE-STATED",
+          "locator": "Scolnic et al., abstract",
+          "primary_text": "1701 light curves of 1550 unique, spectroscopically confirmed Type Ia supernovae",
+          "claim": "Pantheon+ releases a multi-survey light-curve sample, including very low-redshift SNe for a joint covariance treatment."
+        },
+        {
+          "doi": "10.3847/1538-4357/ac8e04",
+          "role": "Pantheon+ companion analysis, not the SH0ES baseline result",
+          "status": "SOURCE-STATED",
+          "locator": "Brout et al., abstract",
+          "primary_text": "multiple cross-calibrated photometric systems",
+          "claim": "The companion analysis uses cross-calibrated SN photometry and systematic uncertainties, and considers the SH0ES Cepheid host distances and covariance."
+        },
+        {
+          "doi": "10.3847/2041-8213/ac5c5b",
+          "role": "SH0ES host-to-Hubble-flow calibration",
+          "status": "SOURCE-STATED",
+          "locator": "Riess et al. (2022), abstract",
+          "primary_text": "calibrate the magnitude–redshift relation from the revised Pantheon+ compilation",
+          "claim": "SH0ES uses SNe Ia in Cepheid hosts to calibrate the Pantheon+ magnitude–redshift relation and accounts for SN covariance."
+        }
+      ],
+      "atlas_interpretation": {
+        "status": "ASSUMED",
+        "holding": "Standardized magnitudes carry the luminosity scale to the Hubble-flow SN sample.",
+        "buffer": "The covariance retains common calibration and systematic dependencies between SNe.",
+        "loss": "Standardized magnitudes and their covariance do not preserve full light curves, cadence or per-instrument histories."
+      }
+    },
+    "A4": {
+      "atlas_anchor": "obs.h0_tension",
+      "depends_on": [],
+      "dependency_note": "Parallel to A3 in this decomposition: starts from Pantheon+ SN and host redshift records, selects matching objects, and supplies flow-corrected redshifts to A5; it does not depend on the A3 absolute luminosity fit.",
+      "responsibility": "Carr et al. produce the Pantheon+ redshift catalogue; Peterson et al. evaluate group and flow corrections; SH0ES adopts a baseline and tests variants.",
+      "measurement_paradigm": "Spectroscopic redshift, CMB-frame conversion and local peculiar-velocity modelling; the corrected redshift is a proxy for the expansion component, not a direct velocity measurement.",
+      "sources": [
+        {
+          "doi": "10.1017/pasa.2022.41",
+          "role": "Revised Pantheon+ redshift catalogue and correction recipe",
+          "status": "SOURCE-STATED",
+          "locator": "Carr et al., abstract",
+          "primary_text": "convert heliocentric redshifts into the Cosmic Microwave Background (CMB) frame",
+          "claim": "The catalogue revises heliocentric redshifts, their errors, CMB-frame conversion and peculiar-velocity modelling."
+        },
+        {
+          "doi": "10.3847/1538-4357/ac4698",
+          "role": "Nearby SN peculiar-velocity correction evaluation",
+          "status": "SOURCE-STATED",
+          "locator": "Peterson et al., abstract",
+          "primary_text": "large-scale, coherent-flow (CF) motions and small-scale motions",
+          "claim": "The study evaluates coherent-flow and host-group corrections using low-redshift Pantheon+ SN distance residuals."
+        },
+        {
+          "doi": "10.3847/2041-8213/ac5c5b",
+          "role": "SH0ES adoption of baseline group and flow corrections",
+          "status": "SOURCE-STATED",
+          "locator": "Riess et al. (2022), §6.12, Peculiar Velocities",
+          "primary_text": "baseline included both the group-redshift replacement and the 2M++ corrections",
+          "claim": "The SH0ES baseline uses group-redshift replacement and the 2M++ corrections reported by Peterson et al."
+        }
+      ],
+      "atlas_interpretation": {
+        "status": "ASSUMED",
+        "holding": "Corrected redshifts carry the estimated Hubble-flow coordinate for the matched SNe.",
+        "buffer": "Catalogued redshifts and alternate velocity corrections allow the impact of the adopted correction to be checked.",
+        "loss": "A corrected redshift alone does not preserve the spectrum or identify the true peculiar motion of an individual host."
+      }
+    },
+    "A5": {
+      "atlas_anchor": "obs.h0_tension",
+      "depends_on": ["A3", "A4"],
+      "responsibility": "SH0ES reports the baseline local H0 and the stated uncertainty including systematics.",
+      "measurement_paradigm": "Calibrated low-redshift magnitude–redshift fit: match the SN absolute magnitude and the Hubble-flow intercept under the adopted sample, covariance and low-z distance–redshift relation.",
+      "sources": [
+        {
+          "doi": "10.3847/2041-8213/ac5c5b",
+          "role": "SH0ES baseline numerical readout, not an EFC prediction",
+          "status": "SOURCE-STATED",
+          "locator": "Riess et al. (2022), Eq. (10) (author copy arXiv:2112.04510)",
+          "primary_text": "H0 = 73.04 ± 1.04 km s−1 Mpc−1 (baseline with systematics)",
+          "claim": "The baseline Cepheid–SN Ia ladder yields 73.04 ± 1.04 km/s/Mpc including systematics."
+        }
+      ],
+      "atlas_interpretation": {
+        "status": "ASSUMED",
+        "holding": "The reported scalar and error carry the fitted absolute expansion scale under this pipeline.",
+        "buffer": "The quoted error includes an allowance from analysis variants; it does not bound every possible systematic.",
+        "loss": "The scalar and error hide per-anchor and per-SN contributions and cannot recover their correlations."
+      }
+    },
+    "B1": {
+      "atlas_anchor": "obs.cmb_tt",
+      "depends_on": [],
+      "responsibility": "The Planck component-separation team processes the frequency maps and releases CMB and foreground maps.",
+      "measurement_paradigm": "Multifrequency microwave temperature and linear polarization maps with Galactic and other foreground separation.",
+      "sources": [
+        {
+          "doi": "10.1051/0004-6361/201833881",
+          "role": "Planck 2018 diffuse component separation, not the parameter likelihood",
+          "status": "SOURCE-STATED",
+          "locator": "Planck 2018 IV, abstract",
+          "primary_text": "full-sky maps of the cosmic microwave background (CMB) and polarized synchrotron and thermal dust emission",
+          "claim": "Planck produces CMB and foreground maps from its frequency maps using multiple separation methods."
+        }
+      ],
+      "atlas_interpretation": {
+        "status": "ASSUMED",
+        "holding": "The temperature and polarization patterns retain information about the observed CMB sky.",
+        "buffer": "Frequency redundancy and foreground products keep some contamination distinguishable from the CMB.",
+        "loss": "Maps are not the raw time-ordered observations; component separation does not retain every mixed-signal detail in a CMB-only map."
+      }
+    },
+    "B2": {
+      "atlas_anchor": "obs.cmb_lensing",
+      "depends_on": ["B1"],
+      "input_branches": ["TT,TE,EE+lowE", "CMB lensing reconstruction"],
+      "dependency_note": "The spectra and reconstruction are parallel likelihood inputs from the Planck data, not independent surveys. B1 locates the common map stage; the IV component-separated maps are not the sole input to the spectra likelihood. Lensing reconstruction is not the lensing smoothing already present in TT, TE and EE.",
+      "responsibility": "The Planck power-spectrum and lensing teams supply the two likelihood inputs; the parameter team combines them.",
+      "measurement_paradigm": "Angular power-spectrum statistics (TT, TE and EE, including low-multipole polarization) and reconstructed CMB lensing-potential power, with masks, covariance and likelihood-specific nuisance terms.",
+      "sources": [
+        {
+          "doi": "10.1051/0004-6361/201936386",
+          "role": "Planck legacy spectra likelihood",
+          "status": "SOURCE-STATED",
+          "locator": "Planck 2018 V, abstract",
+          "primary_text": "a hybrid method using different approximations at low",
+          "claim": "Planck uses different low- and high-multipole likelihood approximations, combining low-multipole EE information with temperature and high-multipole spectra."
+        },
+        {
+          "doi": "10.1051/0004-6361/201833886",
+          "role": "Planck lensing reconstruction likelihood",
+          "status": "SOURCE-STATED",
+          "locator": "Planck 2018 VIII, abstract",
+          "primary_text": "construct a minimum-variance estimator likelihood over lensing multipoles",
+          "claim": "Planck reconstructs the CMB lensing potential from temperature and polarization data and constructs a lensing-power likelihood."
+        }
+      ],
+      "atlas_interpretation": {
+        "status": "ASSUMED",
+        "holding": "The spectra and lensing reconstruction preserve different statistical summaries of the sky.",
+        "buffer": "Likelihood covariances and nuisance terms carry selected uncertainties forward.",
+        "loss": "The power-spectrum summaries do not recover sky phases or the full map-level information."
+      }
+    },
+    "B3": {
+      "atlas_anchor": "obs.h0_tension",
+      "depends_on": ["B2"],
+      "responsibility": "The Planck cosmological-parameters team fits the base-ΛCDM posterior conditional on the specified likelihood and priors.",
+      "measurement_paradigm": "Model-conditioned inference: compare predicted CMB spectra and lensing against the selected likelihoods and sample six base parameters of spatially flat ΛCDM with nuisance parameters.",
+      "sources": [
+        {
+          "doi": "10.1051/0004-6361/201833910",
+          "role": "Planck baseline model and parameter sampling",
+          "status": "SOURCE-STATED",
+          "locator": "Planck 2018 VI, abstract and Table 2 caption (author copy arXiv:1807.06209)",
+          "primary_text": "The top group of six rows are the base parameters, which are sampled in the MCMC analysis with flat priors.",
+          "claim": "The baseline uses flat six-parameter ΛCDM and the Planck TT,TE,EE+lowE+lensing likelihood; the six base parameters are sampled and H0 is listed as derived."
+        }
+      ],
+      "atlas_interpretation": {
+        "status": "ASSUMED",
+        "holding": "The joint posterior carries the correlations allowed by the likelihood and model.",
+        "buffer": "Sampling the joint space keeps degeneracies visible within the chosen parameter family.",
+        "loss": "The posterior alone cannot reconstruct the input maps, or constrain model directions excluded by construction."
+      }
+    },
+    "B4": {
+      "atlas_anchor": "obs.h0_tension",
+      "depends_on": ["B3"],
+      "responsibility": "The Planck cosmological-parameters team reports the marginalized derived H0 from the baseline posterior, not a separate fit to late-time expansion data.",
+      "measurement_paradigm": "Derived present-day expansion parameter in flat base ΛCDM, summarized as a marginalized mean and 68% interval; no BAO is included in this quoted combination.",
+      "sources": [
+        {
+          "doi": "10.1051/0004-6361/201833910",
+          "role": "Planck baseline numerical readout, not a direct late-time measurement or EFC prediction",
+          "status": "SOURCE-STATED",
+          "locator": "Planck 2018 VI, Tables 1–2 and Eq. (14) (author copy arXiv:1807.06209)",
+          "primary_text": "67.36 ± 0.54",
+          "claim": "Planck TT,TE,EE+lowE+lensing under flat base ΛCDM yields H0 = 67.36 ± 0.54 km/s/Mpc (68%)."
+        }
+      ],
+      "atlas_interpretation": {
+        "status": "ASSUMED",
+        "holding": "The marginalized estimate carries the model-conditioned expansion scale to the comparison.",
+        "buffer": "The stated interval conveys uncertainty within that likelihood and model, not across alternative backgrounds.",
+        "loss": "The one-number summary and interval do not recover the joint posterior or show its dependence on alternate models."
+      }
+    }
+  },
+  "readouts": {
+    "A5": {
+      "value": 73.04,
+      "uncertainty": 1.04,
+      "unit": "km/s/Mpc",
+      "doi": "10.3847/2041-8213/ac5c5b",
+      "conditioning": "SH0ES baseline Cepheid–SN Ia ladder (including systematics)"
+    },
+    "B4": {
+      "value": 67.36,
+      "uncertainty": 0.54,
+      "unit": "km/s/Mpc",
+      "doi": "10.1051/0004-6361/201833910",
+      "conditioning": "Planck TT,TE,EE+lowE+lensing under flat base ΛCDM"
+    }
+  }
+}

@@ -1667,13 +1667,13 @@ Source `efc_inference/engine/enerflyt.py#EnerFlytEngine.compute`
 
 **What it does.** Planck vs SH0ES — proxy chain: CMB (LCDM extrapolation) -> H0 ~ 67 -> cepheid/SN ladder -> H0 ~ 73 -> gap -> tension
 
-**How it's built.** Buffer role: two independent measurement chains buffer each other — which is exactly why… Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=Planck vs SH0ES; observabel=H0 from two independent channels; teori=Hubble-tension H0; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.
+**How it's built.** Buffer role: Atlas interpretation: ladder calibration and CMB likelihoods retain different… Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=Planck vs SH0ES; observabel=H0 from two independent channels; teori=Hubble-tension H0; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.
 
 **Steps in execution.**
 
 1. **Perspective** — consensus
 2. **Epistemics** — modellrelativ / proxy / institusjonell
-3. **Social mechanism** — The Hubble tension is CURRENTLY contested — distance scale vs CMB, two career paths; every new measurement shifts the…
+3. **Social mechanism** — A1: Gaia/DPAC publishes astrometry; maser and eclipsing-binary teams provide separate geometric anchors. A2: SH0ES…
 
 #### W0 · obs.w0wa _(no group yet)_
 

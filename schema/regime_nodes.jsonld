@@ -4185,7 +4185,7 @@
       "id": "obs.h0_tension",
       "regime": {
         "name": "Hubble-tension H0",
-        "validity": "The H0 tension is the signature of the L1-L2 bridge: the early regime's prediction meets a local measurement — a gap with dataset-/analysis-dependent significance (latest analyses ~5 sigma). The atlas distinguishes three H0 channels: H0_background (EFC recovers GR), H0_ratio and H0_structure (EFC predicts) — different status classes, not one prediction",
+        "validity": "Comparison of the SH0ES baseline distance ladder and the Planck TT,TE,EE+lowE+lensing inference conditional on flat base ΛCDM. Atlas phase-chain placement: L1 CMB emission; L2 observer, CMB lensing and distance ladder; L0 and L3 context only. H0_background, H0_ratio and H0_structure are distinct and unassigned to these branches.",
         "law_form": "the observation's law form: the signal is the regime's imprint, not the regime itself"
       },
       "phase": "observation",
@@ -4198,35 +4198,221 @@
           "cepheid/SN ladder -> H0 ~ 73",
           "gap -> tension"
         ],
-        "placement": "the observer stands at L2 and reads the signal from its instrument — the observation is ALWAYS a reading, never the thing itself",
-        "compression": "raw data -> one summarising measure"
+        "kjedeledd": [
+          {
+            "fra": "Gaia EDR3 parallaxes, NGC 4258 water masers and LMC detached eclipsing binaries",
+            "til": [
+              "Milky Way parallax scale",
+              "NGC 4258 geometric distance",
+              "LMC geometric distance"
+            ],
+            "operator": "A1: establish three parallel geometric anchors",
+            "struktur": [
+              "Gaia EDR3 parallax zero point",
+              "VLBI maser disk model",
+              "eclipsing-binary geometry and surface-brightness–colour relation"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          },
+          {
+            "fra": "Geometric anchors and Cepheid period and photometry samples",
+            "til": [
+              "Calibrated Cepheid period–luminosity scale",
+              "SN Ia host distance moduli"
+            ],
+            "operator": "A2: calibrate Cepheids and transfer the distance scale to SN Ia hosts",
+            "struktur": [
+              "matched HST/WFC3 photometry",
+              "period–luminosity relation with metallicity and extinction treatment"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          },
+          {
+            "fra": "Cepheid host distance moduli and Pantheon+ SN Ia light curves",
+            "til": [
+              "Calibrated standardized SN Ia absolute magnitude",
+              "Standardized Hubble-flow SN Ia magnitudes with covariance"
+            ],
+            "operator": "A3: standardize SN Ia photometry and calibrate luminosity using the Cepheid hosts",
+            "struktur": [
+              "Pantheon+ cross-survey calibration and light-curve standardization",
+              "matched Cepheid hosts and SN covariance"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          },
+          {
+            "fra": "Pantheon+ SN and host redshift records",
+            "til": [
+              "Flow-corrected redshifts for the matched Hubble-flow SNe"
+            ],
+            "operator": "A4: revise redshifts, convert reference frame and correct peculiar velocities",
+            "struktur": [
+              "heliocentric-to-CMB frame conversion",
+              "host-group redshifts and 2M++ flow corrections in the SH0ES baseline"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          },
+          {
+            "fra": "Calibrated SN Ia absolute magnitude, standardized Hubble-flow magnitudes and corrected redshifts",
+            "til": [
+              "SH0ES baseline H0 = 73.04 ± 1.04 km/s/Mpc including systematics"
+            ],
+            "operator": "A5: fit the calibrated low-redshift magnitude–redshift relation and report H0",
+            "struktur": [
+              "SH0ES baseline Cepheid–SN Ia sample and covariance",
+              "adopted low-redshift distance–redshift relation and systematic uncertainty"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          },
+          {
+            "fra": "Planck multifrequency temperature and polarization observations",
+            "til": [
+              "CMB temperature and polarization maps",
+              "Foreground maps"
+            ],
+            "operator": "B1: process frequency maps and separate diffuse components",
+            "struktur": [
+              "Planck 2018 frequency maps",
+              "multifrequency foreground separation"
+            ],
+            "status": "antatt",
+            "kilde": "obs.cmb_tt"
+          },
+          {
+            "fra": "Planck temperature and polarization map products",
+            "til": [
+              "TT,TE,EE+lowE power-spectrum likelihood",
+              "CMB lensing reconstruction likelihood"
+            ],
+            "operator": "B2: construct complementary spectra and lensing likelihood inputs",
+            "struktur": [
+              "low- and high-multipole likelihoods and foreground and instrument nuisance treatment",
+              "reconstructed lensing-potential power spectrum"
+            ],
+            "status": "antatt",
+            "kilde": "obs.cmb_lensing"
+          },
+          {
+            "fra": "Planck TT,TE,EE+lowE and CMB lensing reconstruction likelihoods",
+            "til": [
+              "Joint posterior for the base ΛCDM parameters"
+            ],
+            "operator": "B3: fit the joint Planck likelihood under flat base ΛCDM",
+            "struktur": [
+              "spatially flat six-parameter ΛCDM and base-parameter priors",
+              "CMB and lensing predictions and nuisance parameters"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          },
+          {
+            "fra": "Joint posterior for flat base ΛCDM from Planck TT,TE,EE+lowE+lensing",
+            "til": [
+              "Planck baseline H0 = 67.36 ± 0.54 km/s/Mpc (68%)"
+            ],
+            "operator": "B4: read out the marginalized derived present-day H0",
+            "struktur": [
+              "Planck 2018 baseline Plik combination with lowE and lensing, without BAO",
+              "flat base ΛCDM and the 68% interval convention"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          }
+        ],
+        "placement": "The observer is in L2. The Planck branch uses CMB emission placed in L1 and lensing placed in L2; the SH0ES distance ladder is placed in L2. These are atlas placements, not data-model identifications.",
+        "compression": "Geometric anchors, stellar and SN Ia data yield a calibrated ladder estimate; CMB spectra and lensing yield a model-conditioned posterior estimate. Each branch is then summarized as H0 and an uncertainty."
       },
-      "episenter": "The H0 tension is the signature of the L1-L2 bridge: the early regime's prediction meets a local measurement — a gap with dataset-/analysis-dependent significance (latest analyses ~5 sigma). The atlas distinguishes three H0 channels: H0_background (EFC recovers GR), H0_ratio and H0_structure (EFC predicts) — different status classes, not one prediction",
+      "episenter": "The atlas compares a locally calibrated distance-ladder estimate with a model-conditioned inference from the CMB. The gap belongs to the comparison; this node does not assign a mechanism or any EFC H0 object to either estimate.",
       "buffer": {
-        "role": "two independent measurement chains buffer each other — which is exactly why neither can be pushed aside",
-        "note": "every observation has a buffer that holds the signal until it is read."
+        "role": "Atlas interpretation: ladder calibration and CMB likelihoods retain different information.",
+        "note": "The companion hop register distinguishes interpretive holding, buffer and loss from source-stated claims."
       },
       "ontology": {
         "assumes": [
           "the signal carries the regime's state",
           "the instrument and the theory have overlapping validity range (RCMP)"
         ],
-        "source": "docs/validation-ledger/data/atlas.json (phenomena); instrument: Planck vs SH0ES. The atlas's L axis gives L0-L1 (layer axis: L0 background, L1 linear, L2 non-linear, L3 local/galactic) — a DIFFERENT axis from the regime nodes' phase chain efc.l0-l3; both declared.; H0 values: framework_atlas.jsonld:75-76 (Planck 67.36, SH0ES 73.04 km/s/Mpc)",
+        "source": "Atlas context: docs/validation-ledger/data/atlas.json (phenomena) and schema/framework_atlas.jsonld (layer-axis comparison, distinct from the phase-chain placements here). Hop-to-DOI links, source claims and atlas interpretations: schema/obs.h0_tension.hops.json.",
         "proveniens": {
           "kilder": [
             {
-              "type": "intern",
-              "ref": "schema/regime_nodes.jsonld#obs.h0_tension",
-              "hentet": "2026-09-18"
+              "type": "doi",
+              "ref": "10.1051/0004-6361/202039657",
+              "hentet": "2026-12-27"
             },
             {
-              "type": "intern",
-              "ref": "docs/validation-ledger/data/atlas.json",
-              "hentet": "2026-09-18"
+              "type": "doi",
+              "ref": "10.1051/0004-6361/202039653",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.3847/2041-8213/ab552d",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1038/s41586-019-0999-4",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.3847/2041-8213/abdbaf",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.3847/2041-8213/ac5c5b",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.3847/1538-4357/ac8b7a",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.3847/1538-4357/ac8e04",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1017/pasa.2022.41",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.3847/1538-4357/ac4698",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1051/0004-6361/201833881",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1051/0004-6361/201936386",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1051/0004-6361/201833886",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1051/0004-6361/201833910",
+              "hentet": "2026-12-27"
             }
           ],
           "begrensning": "DOI establishes identity and persistence, not truth — and even this is not the ultimate",
-          "fullstendig": false
+          "fullstendig": true
         }
       },
       "observer": {
@@ -4236,7 +4422,7 @@
         "c_s_posisjon": "C(S) point from: S>0; differentiated clarity; L2 reading in the observer's narrow window."
       },
       "emergence": {
-        "loop": "L1 extrapolation -> H0_low; ladder -> H0_high; gap -> tension",
+        "loop": "Planck CMB spectra and lensing -> flat-ΛCDM posterior H0; SH0ES calibration and Hubble flow -> ladder H0; compare the two conditional estimates",
         "properties": [
           "H0",
           "H0 gap (dataset-/analysis-dependent)"
@@ -4247,8 +4433,8 @@
         "note": "every regime has its observations; every observation has its window."
       },
       "coupling": {
-        "local": "the measurement is local, in Planck vs SH0ES's field",
-        "global": "the observation carries the whole regime's information to the observer in L2",
+        "local": "SH0ES ties geometric anchors to Cepheids and Hubble-flow supernovae; Planck records microwave temperature and polarization and reconstructs lensing.",
+        "global": "The L2 observer compares a local distance-ladder estimate with an estimate inferred from CMB emission and lensing under a specified background model.",
         "empathy_note": "a local reading, a global meaning — that is the essence of observation."
       },
       "perspektiv": "konsensus",
@@ -4265,7 +4451,7 @@
         "sannhetsstatus": "modellrelativ",
         "evidensstatus": "proxy",
         "konsensusstatus": "institusjonell",
-        "sosial_mekanisme": "The Hubble tension is CURRENTLY contested — distance scale vs CMB, two career paths; every new measurement shifts the narrative, and both sides have institutional backing",
+        "sosial_mekanisme": "A1: Gaia/DPAC publishes astrometry; maser and eclipsing-binary teams provide separate geometric anchors. A2: SH0ES calibrates Cepheids and host distances. A3: Pantheon+ supplies SN standardization and covariance; SH0ES calibrates absolute magnitude. A4: Carr and Peterson study redshifts and flows; SH0ES tests flow corrections. A5: SH0ES fits the ladder and reports systematic variants. B1: Planck map teams calibrate frequency maps and separate components. B2: Planck likelihood and lensing teams produce complementary inputs. B3: Planck parameter analysts choose a baseline and report extensions. B4: Planck reports the result conditional on model and data combination. The disagreement remains open; see the hop register for sources and interpretive buffers.",
         "konsensus_er_ikke_sannhet": true
       },
       "maale_paradigme": {

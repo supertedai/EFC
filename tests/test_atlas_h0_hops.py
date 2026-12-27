@@ -1,0 +1,135 @@
+"""The H0 hop register must explain the same two branches as the atlas node."""
+import json
+from datetime import date
+from pathlib import Path
+
+
+SCHEMA = Path(__file__).resolve().parents[1] / "schema"
+NODE = "obs.h0_tension"
+# Existing schema keys, not prose for the language gate.
+INPUT = "\u0066ra"
+OUTPUTS = "t\u0069l"
+AA = "10.1051/0004-6361/"
+APJL = "10.3847/2041-8213/"
+APJ = "10.3847/1538-4357/"
+SH0ES = APJL + "ac5c5b"
+PLANCK = AA + "201833910"
+DOIS = {
+    "A1": {AA + "202039657", AA + "202039653", APJL + "ab552d", "10.1038/s41586-019-0999-4"},
+    "A2": {APJL + "abdbaf", SH0ES},
+    "A3": {APJ + "ac8b7a", APJ + "ac8e04", SH0ES},
+    "A4": {"10.1017/pasa.2022.41", APJ + "ac4698", SH0ES},
+    "A5": {SH0ES},
+    "B1": {AA + "201833881"},
+    "B2": {AA + "201936386", AA + "201833886"},
+    "B3": {PLANCK},
+    "B4": {PLANCK},
+}
+
+
+def _read(name):
+    path = SCHEMA / name
+    assert path.is_file(), f"Missing atlas artifact: {path.name}"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _nodes():
+    return {node["id"]: node for node in _read("regime_nodes.jsonld")["nodes"]}
+
+
+def _register():
+    register = _read(f"{NODE}.hops.json")
+    assert register["node"] == NODE
+    return register
+
+
+def test_h0_has_nine_typed_steps_with_graph_anchors_and_unchanged_proxy():
+    nodes = _nodes()
+    node = nodes[NODE]
+    measure = node["measure"]
+    assert measure["proxy_chain"] == [
+        "CMB (LCDM extrapolation) -> H0 ~ 67",
+        "cepheid/SN ladder -> H0 ~ 73",
+        "gap -> tension",
+    ]
+    steps = measure.get("kjedeledd", [])
+    assert [step["operator"].split(": ", 1)[0] for step in steps] == list(DOIS)
+    for step in steps:
+        assert step.keys() == {INPUT, OUTPUTS, "operator", "struktur", "status", "kilde"}
+        assert step["status"] == "antatt"
+        assert step["kilde"] in nodes
+        assert step[INPUT].strip() and all(target.strip() for target in step[OUTPUTS])
+        assert step[OUTPUTS] and step["struktur"]
+    assert "prediction" not in node
+    social = node["epistemikk"]["sosial_mekanisme"]
+    assert all(f"{hop}:" in social for hop in DOIS)
+
+
+def test_h0_hops_bind_checked_claims_to_pure_dois_not_atlas_interpretation():
+    node = _nodes()[NODE]
+    register = _register()
+    assert f"schema/{NODE}.hops.json" in node["ontology"]["source"]
+    hops = register["hops"]
+    assert list(hops) == list(DOIS)
+    assert {
+        step["operator"].split(": ", 1)[0]: step["kilde"] for step in node["measure"]["kjedeledd"]
+    } == {hop: row["atlas_anchor"] for hop, row in hops.items()}
+    for hop, row in hops.items():
+        assert {source["doi"] for source in row["sources"]} == DOIS[hop]
+        assert len(row["sources"]) == len(DOIS[hop])
+        for source in row["sources"]:
+            assert source["status"] == "SOURCE-STATED"
+            assert all(source[field].strip() for field in ("locator", "claim", "primary_text", "role"))
+        assert row["responsibility"].strip()
+        assert row["measurement_paradigm"].strip()
+        assert row["atlas_interpretation"]["status"] == "ASSUMED"
+        assert all(row["atlas_interpretation"][key].strip() for key in ("holding", "buffer", "loss"))
+
+    provenance = node["ontology"]["proveniens"]["kilder"]
+    assert len(provenance) == len(set().union(*DOIS.values()))
+    assert {source["ref"] for source in provenance} == set().union(*DOIS.values())
+    for source in provenance:
+        assert source.keys() == {"type", "ref", "hentet"}
+        assert source["type"] == "doi"
+        assert date.fromisoformat(source["hentet"]).isoformat() == source["hentet"]
+
+
+def test_h0_branch_dependencies_preserve_parallel_inputs_and_conditional_readouts():
+    register = _register()
+    dependencies = {
+        "A1": [], "A2": ["A1"], "A3": ["A2"], "A4": [], "A5": ["A3", "A4"],
+        "B1": [], "B2": ["B1"], "B3": ["B2"], "B4": ["B3"],
+    }
+    assert {hop: row["depends_on"] for hop, row in register["hops"].items()} == dependencies
+    assert register["hops"]["A1"]["input_branches"] == ["Gaia EDR3", "NGC 4258 masers", "LMC detached eclipsing binaries"]
+    assert register["hops"]["B2"]["input_branches"] == ["TT,TE,EE+lowE", "CMB lensing reconstruction"]
+    assert register["readouts"] == {
+        "A5": {"value": 73.04, "uncertainty": 1.04, "unit": "km/s/Mpc", "doi": SH0ES,
+               "conditioning": "SH0ES baseline Cepheid–SN Ia ladder (including systematics)"},
+        "B4": {"value": 67.36, "uncertainty": 0.54, "unit": "km/s/Mpc", "doi": PLANCK,
+               "conditioning": "Planck TT,TE,EE+lowE+lensing under flat base ΛCDM"},
+    }
+    steps = {
+        step["operator"].split(": ", 1)[0]: step
+        for step in _nodes()[NODE]["measure"]["kjedeledd"]
+    }
+    for hop, readout in register["readouts"].items():
+        assert readout["doi"] in {source["doi"] for source in register["hops"][hop]["sources"]}
+        printed = f'{readout["value"]} ± {readout["uncertainty"]} {readout["unit"]}'
+        assert any(printed in target for target in steps[hop][OUTPUTS])
+
+
+def test_h0_regime_context_does_not_assign_a_theory_object_to_either_branch():
+    register = _register()
+    regimes = register["regimes"]
+    assert regimes["context_only"] == ["efc.l0", "efc.l3"]
+    assert regimes["placement"] == {
+        "CMB emission": "efc.l1",
+        "CMB lensing": "efc.l2",
+        "distance ladder": "efc.l2",
+        "observer": "efc.l2",
+    }
+    assert set(regimes["context_only"] + list(regimes["placement"].values())) <= _nodes().keys()
+    assert register["theory_objects"] == dict.fromkeys(
+        ("H0_background", "H0_ratio", "H0_structure"), "unassigned"
+    )

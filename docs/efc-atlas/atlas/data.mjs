@@ -1547,7 +1547,7 @@ export const NODES = [
     "evidence": "proxy",
     "one": "H0 from two independent channels \u00b7 perspective: consensus",
     "what": "Planck vs SH0ES \u2014 proxy chain: CMB (LCDM extrapolation) -> H0 ~ 67 -> cepheid/SN ladder -> H0 ~ 73 -> gap -> tension",
-    "how": "Buffer role: two independent measurement chains buffer each other \u2014 which is exactly why\u2026 Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=Planck vs SH0ES; observabel=H0 from two independent channels; teori=Hubble-tension H0; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
+    "how": "Buffer role: Atlas interpretation: ladder calibration and CMB likelihoods retain different\u2026 Epistemic: modellrelativ / proxy / institusjonell. S-axis: RCMP instrument=Planck vs SH0ES; observabel=H0 from two independent channels; teori=Hubble-tension H0; overlap=True; deklarasjon=RCMP: instrument, observable and theory have overlapping domains of validity.",
     "sAxis": {
       "regime": null,
       "sector": null,
@@ -1572,7 +1572,7 @@ export const NODES = [
       ],
       [
         "Social mechanism",
-        "The Hubble tension is CURRENTLY contested \u2014 distance scale vs CMB, two career paths; every new measurement shifts the\u2026"
+        "A1: Gaia/DPAC publishes astrometry; maser and eclipsing-binary teams provide separate geometric anchors. A2: SH0ES\u2026"
       ]
     ],
     "cond": []
