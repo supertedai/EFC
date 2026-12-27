@@ -47,9 +47,12 @@ jobs:
         schema/efc_fs8.*
         schema/regime_node.schema.json
         schema/regime_nodes.jsonld
+        schema/obs.h0_tension.hops.json
         scripts/maintenance/efc_atlas_generator.py
         docs/efc-atlas/**
         tests/test_atlas_check_gate.py
+        tests/test_atlas_h0_hops.py
+        tests/test_atlas_proveniens.py
         scripts/efc_public_agent.py
         tests/test_public_agent.py
         scripts/maintenance/efc_schema_check.py

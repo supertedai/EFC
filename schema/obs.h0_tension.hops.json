@@ -274,7 +274,7 @@
       "atlas_anchor": "obs.cmb_tt",
       "depends_on": [],
       "responsibility": "Planck instrument teams deliver calibrated frequency maps; the component-separation team processes those inputs and releases CMB and foreground maps. Planck IV describes separation rather than establishing instrument calibration.",
-      "measurement_paradigm": "Multifrequency microwave temperature and linear polarization maps with Galactic and other foreground separation. Baseline high-multipole Plik uses HFI frequency cross-spectra and foreground models; Commander supplies low-multipole TT and SMICA supplies the lensing reconstruction map. LFI/HFI channels and sky masks enter the analysis.",
+      "measurement_paradigm": "Multifrequency microwave temperature and linear polarization maps with Galactic and other foreground separation. Baseline high-multipole Plik uses HFI frequency cross-spectra and foreground models; Commander supplies low-multipole TT and SMICA supplies the CMB maps used for lensing reconstruction. LFI/HFI channels and sky masks enter the analysis.",
       "sources": [
         {
           "doi": "10.1051/0004-6361/201833881",
