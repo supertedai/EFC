@@ -1151,7 +1151,7 @@
             "metode": "saturation_pressure"
           },
           {
-            "fra": "Material parameters and a pressure in [0, 208.566] MPa",
+            "fra": "Material parameters and a pressure in [0, 208.566] MPa, passed to the method in Pa (p_ice_ih_max = 208566000.0)",
             "til": [
               "melting temperature T_m(P) in K for ice Ih"
             ],
@@ -1187,8 +1187,10 @@
             ],
             "operator": "W4: place the point against the computed boundaries and name the phase",
             "struktur": [
-              "the label is read off the curves W1-W3 compute, not from a phase table",
-              "outside the computable region the label is unknown, never a guess"
+              "the sub-critical interior is read off the curves W1-W3 compute",
+              "outside it the label comes from supplied reference points, not from a curve: t_critical and p_critical above the critical temperature, and t_vap_ref and p_vap_ref at and above the boiling point",
+              "the boiling-point branch exists BECAUSE the computed curve is 1.7 % low — water.py says so in its own comment, so the reference point is used there",
+              "MEASURED DEFECT, card t_16f9962c: below the sublimation window (t < 50 K) both curves are NaN, every comparison against NaN is false, and the label falls through to solid or liquid by pressure instead of unknown — classify(30 K, 1e9 Pa) returns liquid. The buffer the node promises does not hold in this corner, and this step does not claim it does."
             ],
             "status": "drevet",
             "kilde": "efc.water_phase_engine",
