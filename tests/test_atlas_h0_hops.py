@@ -137,6 +137,26 @@ def test_h0_branch_dependencies_preserve_parallel_inputs_and_conditional_readout
         assert any(printed in target for target in steps[hop][OUTPUTS])
 
 
+def test_h0_analogy_scope_matches_documented_mapping_and_boundary():
+    pattern = _nodes()[NODE]["fractal"]["pattern"]
+    analogy = _register()["analogy"]
+    assert pattern == (
+        "structural analogy to rainbow observations: signal -> proxy -> measure; "
+        "mapping and limits are specified in schema/obs.h0_tension.hops.json"
+    )
+    assert analogy["status"] == "ASSUMED"
+    assert "rainbow" in analogy["avbildning"].lower()
+    assert "rainbow" in analogy["bryter_der"].lower()
+    assert analogy["avbildning"].strip() and analogy["bryter_der"].strip()
+
+
+def test_h0_a4_locator_names_the_velocity_variants_section():
+    a4 = _register()["hops"]["A4"]
+    sh0es = next(s for s in a4["sources"] if s["doi"] == SH0ES)
+    assert sh0es["locator"] == "Riess et al. (2022), §6.12, Velocity Variants (arXiv:2112.04510 p. 47)"
+    assert "Velocity Variants" in sh0es["locator"]
+
+
 def test_h0_regime_context_does_not_assign_a_theory_object_to_either_branch():
     register = _register()
     regimes = register["regimes"]
