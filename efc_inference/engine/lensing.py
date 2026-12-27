@@ -52,7 +52,24 @@ class EFCLensing(EFCEngine):
             # Divide each sum by the outer length before addition. A
             # finite pair of lengths may otherwise sum to +inf.
             radial = (cut / outer) * ((cut / outer + core / outer) / (1 + inner / outer)) / inner
-            kappa = radial * dispersion * dispersion / (2 * gravity * critical)
+            numerator = radial * dispersion * dispersion
+            denominator = (2 * gravity * critical)
+            kappa = numerator / denominator
+            # A far-tail radius can round the radial factor to a subnormal
+            # before divide-by-density or dispersion restores a normal result.
+            # Retry only affected samples using the same rationalized formula.
+            tiny = np.finfo(float).tiny
+            retry = ((radial < tiny) | (radial * dispersion < tiny)
+                     | (numerator < tiny) | (denominator < tiny)
+                     | (kappa == 0) | ~np.isfinite(kappa))
+            if retry.any():
+                log_r = np.log(radius[retry])
+                log_a = .5 * np.logaddexp(2 * log_r, 2 * np.log(core))
+                log_b = .5 * np.logaddexp(2 * log_r, 2 * np.log(cut))
+                log_radial = (np.log(cut) + np.logaddexp(np.log(cut), np.log(core))
+                              - log_a - log_b - np.logaddexp(log_a, log_b))
+                kappa[retry] = np.exp(log_radial + 2 * np.log(dispersion)
+                                      - np.log(2 * gravity) - np.log(critical))
         if not np.isfinite(kappa).all() or np.any(kappa == 0):
             raise ValueError("Convergence outside numerical range")
         return kappa

@@ -44,8 +44,12 @@ It uses synthetic examples without external data, writes only to stdout and
 never fetches code itself. A zero exit means the checks ran successfully.
 Read each `bridges` entry's `status` for the default interface. A restricted
 entry can also supply `checked_methods`. A partial calculation never unlocks
-a different method. For the wider suite use the commands at the top or replay
-with `python3 reports/atlas-779/replay.py . "$work/replay"`.
+a different method. The wider suite includes five tests that read the actual remote-tracking
+ref `origin/main`. The detached fetch above is enough for the revision runner
+but does not create that ref. Before the wider suite in a fresh checkout, run
+`git fetch --no-tags --depth=1 https://github.com/supertedai/EFC.git refs/heads/main:refs/remotes/origin/main`
+and record `git rev-parse origin/main` separately. Leave HEAD on the reviewed
+commit. Use the commands at the top or replay with `python3 reports/atlas-779/replay.py . "$work/replay"`.
 
 ## Resolving nodes in an isolated checkout
 
@@ -71,9 +75,8 @@ node, wrong unit, unreviewed direction or out-of-window coordinate.
 | `efc.lag_d` | Expansion rate in km/s/Mpc | Redshift 0 to 2 | No independent entropy dynamics or estimate of g and T |
 | `h2o.liquid` | Saturation pressure in Pa | Temperature 273.16 to 373.15 K | Liquid-vapour boundary only. The triple point is an input |
 
-The water calculation requires `--preview-water` and returns
-`kind=candidate_preview` and `declared=false`. The atlas still has a single
-directed computation edge. The preview never writes a relation.
+The liquid-water calculation is an isolated preview. Calling it directly
+requires `--preview-water`. The comparison always marks it as undeclared.
 The water probe compares adjacent log pressure ratios with a separate
 Gauss-Legendre integration of the same constitutive law. This checks the
 implementation. It provides no independent experimental measurement.
@@ -100,6 +103,48 @@ source. The remaining example needs no parameters. The report shows differences
 between generated regime text and curated text. It leaves both intact. Example
 output units describe only the exercised method. A passing example grants no
 permission to route other nodes or promote any hypothesis.
+
+### Check the route decisions and external comparisons
+
+Run these in the same clean, isolated checkout as above. Keep the inventory
+and review local. They include nonpublic nodes and use synthetic test inputs.
+
+```sh
+python3 -B reports/atlas-779/check_revision.py --expect "$EXPECTED" --review
+python3 -B scripts/maintenance/efc_atlas_calculate.py --diagnose
+python3 -B reports/atlas-779/check_revision.py --expect "$EXPECTED" --compare
+python3 -B reports/atlas-779/search_eval.py --expect "$EXPECTED"
+```
+
+The review reports explicit sources for one engine and local reference
+values for that engine and fifteen more. The four restricted defaults
+only report available methods and reasons for withholding the default.
+Diagnostics demonstrate parameter blindness, dependence on additional
+geometry and halo prescriptions, and the mass-unit dependence of active mu.
+The twelve additional examples in the inventory bind test inputs to their
+source functions and report unknown units explicitly. Their fixture hashes
+document reproducibility and carry no calibration authority.
+
+The comparison is **retrospective**. Its two JSON records include the
+revision, source, unit, actual coordinates and values, attribution limits
+and a digest of each record before the sha256 field is added. No verdict
+is issued. No output is eligible for training or written to the ledger.
+
+* H(z) uses all eight redshifts and total uncertainties from
+  [Moresco et al., Table 4](https://arxiv.org/pdf/1201.3609#page=22).
+  Compute the sum of squared residuals divided by squared total errors
+  for each reduction separately, alongside flat LCDM at the same H0 and
+  matter density. BC03 and MaStro reduce the same data. No covariance
+  matrix or model ranking is assumed. The solver constraint residual
+  is an internal diagnostic on a separate 201-point grid.
+* Water uses [NISTIR 5078, table 1](https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf)
+  at 20, 40, 60, 80 and 100 degrees Celsius. The tabulated IAPWS-95
+  pressures are calculated references. Convert MPa to Pa and report
+  signed relative differences. There is no independent phase measurement.
+* Search compares topic ranking with a phrase-count baseline over the
+  public nodes. This twelve-topic set was used to develop the ranking.
+  Retain broad-query warnings. Testing research decisions still requires
+  new examples and independent labels.
 
 ## Local engine checks
 

@@ -133,7 +133,6 @@ def test_runner_against_clean_snapshot(tmp_path, monkeypatch):
 
     work, inputs = tmp_path / "src", tmp_path / "inputs"
     paths = (suite / "paths.txt").read_text().splitlines()
-    paths += ["scripts/maintenance/efc_atlas_routes.py", "scripts/maintenance/atlas_homo_checks.py"]
     for name in paths:
         target = inputs / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -264,3 +263,93 @@ def test_first_failed_checkpoint_blocks_all_later_states(flags):
     assert np.isnan(result[[0, -1]]).all()
     assert result[1:-1].tolist() == expected
     assert engine.classify(params, 20.) == ("M" if all(flags) else "G0")
+
+
+def test_review_accounts_for_all_engines_without_implied_execution():
+    from scripts.maintenance import atlas_review
+    data = routes.inventory(BANK)
+    rows = atlas_review.review(data)
+    assert rows.keys() == data["bridges"].keys()
+    assert Counter(row["decision"] for row in rows.values()) == {
+        "declared": 1, "local_only": 15, "restricted_only": 4}
+    for target, row in rows.items():
+        assert row["transfers_evidence"] is False and row["reason"]
+        if row["decision"] == "restricted_only":
+            assert "fixture" not in row and not row["sources"]
+            assert row["methods"] == data["bridges"][target]["checked_methods"]
+            continue
+        fixture = row["fixture"]
+        assert len(fixture["values"]) == len(fixture["inputs"]) > 0
+        assert fixture["axes"] and fixture["unit"] and fixture["parameters_from"]
+        assert fixture["source"].endswith(".compute")
+        assert np.isfinite(fixture["values"]).all()
+    assert rows["efc.water_phase_engine"]["sources"] == []
+    assert rows["efc.efc_background_engine"]["sources"] == ["efc.lag_d"]
+    data["routes"]["efc.klima_engine"]["calculated_for"] = ["efc.lag_c0"]
+    with pytest.raises(ValueError):
+        atlas_review.review(data)
+
+
+def test_historical_replay_keeps_reductions_and_observables_separate():
+    import hashlib
+    from scripts.maintenance import atlas_compare
+    results = atlas_compare.compare(BANK, "b"*40)
+    for record in results:
+        digest = record.pop("sha256")
+        raw = json.dumps(record, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
+        assert digest == hashlib.sha256(raw).hexdigest()
+        assert record["revision"] == "b"*40
+        assert record["selection"] == "retrospective" and record["verdict"] is None
+        assert record["transfers_evidence"] is record["eligible_for_training"] is False
+    expansion, liquid = results
+    assert liquid["declared"] is False and expansion["declared"] is True
+    assert liquid["calculation"]["kind"] == "candidate_preview"
+    assert liquid["subject"] == "h2o.liquid" and liquid["kind"] == "IAPWS95_reference_table"
+    assert liquid["tabulated_Pa"] == pytest.approx([2339.3, 7384.9, 19946., 47414., 101420.])
+    assert liquid["calculation"]["inputs"] == [293.15, 313.15, 333.15, 353.15, 373.15]
+    assert liquid["relative_error"][-1] == pytest.approx(-.01803682, abs=1e-7)
+    assert expansion["subject"] == "efc.lag_d"
+    assert expansion["kind"] == "published_chronometer_estimates"
+    assert expansion["calculation"]["inputs"] == [.1791, .1993, .3519, .5929, .6797, .7812, .8754, 1.037]
+    assert expansion["max_relative_difference"] == pytest.approx(8.12114e-7, rel=.005)
+    assert 0 < expansion["constraint_residual_max"] < 1e-5
+    assert expansion["reductions"].keys() == {"BC03", "MaStro"}
+    for key, target, baseline in (("BC03", 4.61442958, 4.61442035), ("MaStro", 6.69279059, 6.69281122)):
+        row = expansion["reductions"][key]
+        assert len(row["reference"]["standardised_residuals"]) == 8
+        assert row["reference"]["sum_squares"] == pytest.approx(target, abs=2e-7)
+        assert row["flat_lcdm"]["sum_squares"] == pytest.approx(baseline, abs=2e-7)
+
+
+@pytest.mark.parametrize("key,value", [
+    ("inputs", [1., 0.]), ("output_unit", "MPa"), ("input_unit", "degC"),
+    ("values", [611.657]), ("values", [611.657, np.nan]), ("kind", "measurement")])
+def test_reject_wrong_comparison_axis_or_provenance(monkeypatch, key, value):
+    from scripts.maintenance import atlas_compare
+    item = routes.inspect_node(BANK, "h2o.liquid", ["273.16", "300"], "K", preview_water=True)
+    item["calculation"][key] = value
+    monkeypatch.setattr(routes, "inspect_node", lambda *a, **kw: item)
+    with pytest.raises(ValueError, match="Wrong source"):
+        atlas_compare._read(BANK, *routes.WATER, [273.16, 300.], "K", "Pa")
+
+
+def test_comparison_cannot_relabel_a_different_source_or_scope(monkeypatch):
+    from scripts.maintenance import atlas_compare
+    original = routes.inspect_node(BANK, "h2o.liquid", ["300"], "K", preview_water=True)
+    for field in ("node", "contract", "flag", "coordinate", "bounds", "promote"):
+        item = deepcopy(original)
+        if field == "node":
+            item["node"] = "h2o.gas"
+        elif field == "promote":
+            item["route"]["declared"] = True
+        elif field == "flag":
+            item["route"]["contract"]["transfers_evidence"] = 0
+        elif field == "bounds":
+            item["route"]["input"]["max"] = "400"
+        elif field == "coordinate":
+            item["calculation"]["coordinate"] = "z"
+        else:
+            item["route"]["contract"]["limits"] = "Also sublimation"
+        monkeypatch.setattr(routes, "inspect_node", lambda *a, **k: item)
+        with pytest.raises(ValueError, match="Wrong source"):
+            atlas_compare._read(BANK, *routes.WATER, [300.], "K", "Pa")

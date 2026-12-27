@@ -31,6 +31,8 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--emne", help="Find a topic without calculating anything")
     mode.add_argument("--node", help="Inspect one node and its checked capability")
+    mode.add_argument("--compare", action="store_true", help="Compare with published historical reference values")
+    mode.add_argument("--review", action="store_true", help="Run and explain the routing decision for every engine")
     parser.add_argument("--values", nargs="+", help="Coordinates for a declared calculation")
     parser.add_argument("--input-unit", help="K for temperature or 1 for redshift")
     parser.add_argument("--preview-water", action="store_true",
@@ -58,8 +60,15 @@ def main():
     sync = engines.sync.avvik(engines.sync.ATLAS.read_text(encoding="utf-8"))
     if sync:
         raise ValueError(f"Atlas and runtime differ at {sorted(sync)}")
-    report = (routes.inspect_node(bank, args.node, args.values, args.input_unit, preview_water=args.preview_water)
-              if args.node is not None else routes.inventory(bank))
+    if args.compare:
+        from scripts.maintenance.atlas_compare import compare
+        report = {"comparisons": compare(bank, revision)}
+    elif args.review:
+        from scripts.maintenance.atlas_review import review
+        report = {"decisions": review(routes.inventory(bank))}
+    else:
+        report = (routes.inspect_node(bank, args.node, args.values, args.input_unit, preview_water=args.preview_water)
+                  if args.node is not None else routes.inventory(bank))
     verify_checkout(revision)
     print(json.dumps({"revision": revision, "nodes": len(bank["nodes"]),
                       "relations": len(bank["relations"]), **report},
