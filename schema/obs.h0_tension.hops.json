@@ -273,8 +273,8 @@
     "B1": {
       "atlas_anchor": "obs.cmb_tt",
       "depends_on": [],
-      "responsibility": "The Planck component-separation team processes the frequency maps and releases CMB and foreground maps.",
-      "measurement_paradigm": "Multifrequency microwave temperature and linear polarization maps with Galactic and other foreground separation. The LFI and HFI frequency channels and sky masks are part of the analysis; component maps are not the sole route into the high-multipole likelihood.",
+      "responsibility": "Planck instrument teams deliver calibrated frequency maps; the component-separation team processes those inputs and releases CMB and foreground maps. Planck IV describes separation rather than establishing instrument calibration.",
+      "measurement_paradigm": "Multifrequency microwave temperature and linear polarization maps with Galactic and other foreground separation. Baseline high-multipole Plik uses HFI frequency cross-spectra and foreground models; Commander supplies low-multipole TT and SMICA supplies the lensing reconstruction map. LFI/HFI channels and sky masks enter the analysis.",
       "sources": [
         {
           "doi": "10.1051/0004-6361/201833881",
@@ -322,7 +322,7 @@
           "role": "Planck legacy spectra likelihood",
           "status": "SOURCE-STATED",
           "locator": "Planck 2018 V, abstract",
-          "primary_text": "a hybrid method using different approximations at low",
+          "primary_text": "a hybrid method using different approximations at low (ℓ < 30) and high (ℓ ≥ 30) multipoles",
           "claim": "Planck uses different low- and high-multipole likelihood approximations, combining low-multipole EE information with temperature and high-multipole spectra."
         },
         {

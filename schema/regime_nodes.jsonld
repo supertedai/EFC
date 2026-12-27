@@ -4185,7 +4185,7 @@
       "id": "obs.h0_tension",
       "regime": {
         "name": "Hubble-tension H0",
-        "validity": "Comparison of the SH0ES baseline distance ladder and the Planck TT,TE,EE+lowE+lensing inference conditional on flat base ΛCDM. Atlas phase-chain placement: L1 CMB emission; L2 observer, late-time geometry, CMB lensing and distance ladder; L0 and L3 context only. H0_background, H0_ratio and H0_structure are distinct and unassigned to these branches.",
+        "validity": "Comparison of the SH0ES baseline distance ladder and the Planck TT,TE,EE+lowE+lensing inference conditional on flat base ΛCDM. Atlas phase-chain placement: L1 CMB emission; L2 observer, late-time geometry, CMB lensing and distance ladder; L0 and L3 context only. The EFC atlas classifies H0_background as recovers GR, H0_ratio and H0_structure as EFC predicts (docs/validation-ledger/data/atlas.json); these are atlas status labels, not independent literature findings. All three are distinct and unassigned to the SH0ES and Planck estimates.",
         "law_form": "the observation's law form: the signal is the regime's imprint, not the regime itself"
       },
       "phase": "observation",
@@ -4278,7 +4278,8 @@
             "operator": "B1: process frequency maps and separate diffuse components",
             "struktur": [
               "Planck 2018 LFI/HFI frequency maps and sky masks",
-              "multifrequency foreground separation"
+              "calibrated frequency maps are inputs to Planck IV component separation, not calibrated by that paper",
+              "Plik high-multipole HFI frequency cross-spectra with foreground modelling; Commander low-multipole TT and SMICA lensing use component-separated maps"
             ],
             "status": "antatt",
             "kilde": "obs.cmb_tt"
@@ -4340,6 +4341,11 @@
         "source": "Atlas context: docs/validation-ledger/data/atlas.json (phenomena) and schema/framework_atlas.jsonld (layer-axis comparison, distinct from the phase-chain placements here). Hop-to-DOI links, source claims and atlas interpretations: schema/obs.h0_tension.hops.json.",
         "proveniens": {
           "kilder": [
+            {
+              "type": "intern",
+              "ref": "docs/validation-ledger/data/atlas.json",
+              "hentet": "2026-12-27"
+            },
             {
               "type": "doi",
               "ref": "10.1051/0004-6361/202039657",
@@ -4412,7 +4418,7 @@
             }
           ],
           "begrensning": "DOI establishes identity and persistence, not truth — and even this is not the ultimate",
-          "fullstendig": true
+          "fullstendig": false
         }
       },
       "observer": {

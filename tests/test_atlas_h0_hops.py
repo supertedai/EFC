@@ -104,12 +104,49 @@ def test_h0_hops_bind_checked_claims_to_pure_dois_not_atlas_interpretation():
         assert all(row["atlas_interpretation"][key].strip() for key in ("holding", "buffer", "loss"))
 
     provenance = node["ontology"]["proveniens"]["kilder"]
-    assert len(provenance) == len(set().union(*DOIS.values()))
-    assert {source["ref"] for source in provenance} == set().union(*DOIS.values())
+    doi_sources = [source for source in provenance if source["type"] == "doi"]
+    assert len(doi_sources) == len(set().union(*DOIS.values()))
+    assert {source["ref"] for source in doi_sources} == set().union(*DOIS.values())
+    assert any(s["type"] == "intern" and s["ref"] == "docs/validation-ledger/data/atlas.json" for s in provenance)
+    assert node["ontology"]["proveniens"]["fullstendig"] is False
     for source in provenance:
         assert source.keys() == {"type", "ref", "hentet"}
-        assert source["type"] == "doi"
         assert date.fromisoformat(source["hentet"]).isoformat() == source["hentet"]
+
+
+def _assert_branch_integrity(steps):
+    # Pin each free-text interface independently, rather than only the register graph.
+    expected = {
+        "A1": ("Gaia EDR3 parallaxes", "Milky Way parallax scale", "geometric anchors"),
+        "A2": ("Geometric anchors", "SN Ia host distance moduli", "calibrate Cepheids"),
+        "A3": ("Cepheid host distance moduli", "Calibrated standardized SN Ia absolute magnitude", "standardize SN Ia"),
+        "A4": ("Pantheon+ SN and host redshift records", "Flow-corrected redshifts", "revise redshifts"),
+        "A5": ("Calibrated SN Ia absolute magnitude", "SH0ES baseline H0", "fit the calibrated"),
+        "B1": ("Planck multifrequency", "CMB temperature and polarization maps", "process frequency maps"),
+        "B2": ("Planck temperature and polarization map products", "TT,TE,EE+lowE", "construct complementary"),
+        "B3": ("Planck TT,TE,EE+lowE", "Joint posterior for the base", "fit the joint Planck"),
+        "B4": ("Joint posterior for flat base ΛCDM", "Planck baseline H0", "read out the marginalized"),
+    }
+    assert len(steps) == len(expected)
+    for step, (hop, (source, target, operator)) in zip(steps, expected.items()):
+        assert source in step[INPUT]
+        assert any(target in value for value in step[OUTPUTS])
+        assert step["operator"].startswith(hop + ": ") and operator in step["operator"]
+        forbidden = ("Cepheid", "SN Ia", "SH0ES") if hop.startswith("B") else ("Planck", "CMB likelihood")
+        assert all(term not in " ".join([step[INPUT], *step[OUTPUTS], step["operator"]]) for term in forbidden)
+
+
+def test_step_interfaces_and_cross_branch_mutations():
+    from copy import deepcopy
+    import pytest
+    steps = _nodes()[NODE]["measure"]["kjedeledd"]
+    _assert_branch_integrity(steps)
+    for index, field, value in [(7, INPUT, "SN Ia light curves"), (2, INPUT, "Planck CMB maps"),
+                                (7, OUTPUTS, ["SH0ES baseline H0"]), (2, "operator", "A3: fit Planck data")]:
+        mutant = deepcopy(steps)
+        mutant[index][field] = value
+        with pytest.raises(AssertionError):
+            _assert_branch_integrity(mutant)
 
 
 def test_h0_branch_dependencies_preserve_parallel_inputs_and_conditional_readouts():
@@ -171,3 +208,9 @@ def test_h0_regime_context_does_not_assign_a_theory_object_to_either_branch():
     assert register["theory_objects"] == dict.fromkeys(
         ("H0_background", "H0_ratio", "H0_structure"), "unassigned"
     )
+    validity = _nodes()[NODE]["regime"]["validity"]
+    for term in ("H0_background", "H0_ratio", "H0_structure", "unassigned", "recovers GR", "EFC predicts"):
+        assert term in validity
+    hypotheses = register["open_hypotheses"]
+    assert hypotheses["status"] == "ASSUMED"
+    assert hypotheses["A4_A5"].strip() and hypotheses["B3"].strip()
