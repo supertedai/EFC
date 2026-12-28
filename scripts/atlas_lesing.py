@@ -514,6 +514,58 @@ def _norm(s: str) -> str:
     return " ".join(s.lower().replace("-", " ").replace("_", " ").split())
 
 
+# ---------------------------------------------------------------------------
+# THE ID-BRO (S6, t_f22d6367) — one id, two surfaces
+#
+# The phenomenon surface (docs/validation-ledger/data/atlas.json → phenomena)
+# and the node surface (schema/regime_nodes.jsonld → nodes) use DIFFERENT ids
+# for the same observation: `BAO_scale` is the phenomenon, `obs.bao` the node
+# that reads it. The `alias` field on the node is the bridge: a node carries
+# the phenomenon ids it observes. These two functions read the bridge in both
+# directions, so a reader can enter from either surface and land on the node.
+# The alias is a REFERENCE (the node observes the phenomenon), never an
+# identity: the node is the reading, not the thing read.
+# ---------------------------------------------------------------------------
+
+
+def alias_til_noder(atlas: dict) -> dict[str, list[str]]:
+    """Reverse the id-bro: phenomenon id -> the node ids that carry it as alias.
+
+    Several nodes could in principle observe the same phenomenon, so the value
+    is a list. An empty dict is a valid answer: a register with no bridge.
+    """
+    ut: dict[str, list[str]] = {}
+    for n in atlas.get("noder") or []:
+        for a in n.get("alias") or []:
+            if not isinstance(a, str):
+                continue
+            ut.setdefault(a, []).append(n["id"])
+    return ut
+
+
+def node_til_alias(atlas: dict, node_id: str) -> list[str]:
+    """The phenomenon ids a node observes, or []. `KeyError` if the node is absent.
+
+    The empty list is NOT the same as a missing node: a node without a
+    phenomenon counterpart answers [] honestly, while an unknown node is a
+    reader error that must not be hidden as «no alias».
+    """
+    for n in atlas.get("noder") or []:
+        if n.get("id") == node_id:
+            return list(n.get("alias") or [])
+    raise KeyError(f"the node `{node_id}` does not exist in the atlas")
+
+
+def alias_til_node(atlas: dict, fenomen_id: str) -> list[str]:
+    """The node(s) that observe the named phenomenon id, via the id-bro.
+
+    A phenomenon with no observation node answers [] — that is the measured
+    state for the H0 channel diagnostics (H0_background/H0_ratio/H0_structure),
+    and it must stay a visible [] rather than a guessed node.
+    """
+    return list(alias_til_noder(atlas).get(fenomen_id, []))
+
+
 def _strenger(verdi) -> list[str]:
     """Every string value in a nested calculation, keys excluded."""
     if isinstance(verdi, str):
@@ -654,12 +706,17 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
             beskrivelse = f"{edge['subject']} {edge['predicate']} {edge['object']}"
             for endpoint in (edge["subject"], edge["object"]):
                 via_kant.setdefault(endpoint, beskrivelse)
+    # The id-bro (S6): a phenomenon id must resolve to the node that observes
+    # it, exactly as a node id does. `BAO_scale` -> obs.bao. The alias is a
+    # declared reference, so it ranks with the node id — not as loose prose.
+    alias_index = {_norm(a): ids for a, ids in alias_til_noder(atlas).items()}
+    alias_for = alias_index.get(naal, [])
     treff = []
     navnerang = {}
     for n in atlas["noder"]:
         tekst = _norm(json.dumps(n, ensure_ascii=False))
         if (n.get("id") not in related and n.get("id") not in via_kant
-                and naal not in tekst):
+                and n.get("id") not in alias_for and naal not in tekst):
             continue
         # Three levels, not two. «sol» hit `batteri.lading` as a WORD — because
         # the word exists in a text inside the node — but the node is not about
@@ -671,6 +728,8 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
         buss = str(n.get("buss_domene") or "").lower()
         if n.get("id") in related:
             trefftype = "relasjon"
+        elif n.get("id") in alias_for:
+            trefftype = "alias"
         elif ordmonster.search(id_tekst):
             trefftype = "id"
         elif buss and (naal == buss or naal in buss.split(".")):
@@ -746,7 +805,7 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
     # a fallback.
     # A word in a declared calculation is narrower than the register and than
     # loose prose: the edge was written about exactly these two nodes.
-    _rang = {"relasjon": 0, "id": 0, "domene": 1, "kant": 2, "navnerom": 3,
+    _rang = {"relasjon": 0, "id": 0, "alias": 0, "domene": 1, "kant": 2, "navnerom": 3,
              "ord": 4, "delstreng": 5}
     # Public before internal within each rank, then word-hit specificity.
     treff.sort(key=lambda x: (_rang[x["trefftype"]],
@@ -770,7 +829,7 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
     # ordinary prose and formula symbols («the», «and», «x», «1»), so counting
     # it as precise silenced the too-broad warning for every function word.
     # It ranks above loose prose; it does not vouch for the question.
-    presise = [t for t in treff if t["trefftype"] in ("id", "domene", "relasjon")]
+    presise = [t for t in treff if t["trefftype"] in ("id", "alias", "domene", "relasjon")]
     for_bredt = not presise and len(treff) > _VIS_MAKS
     raad = None
     if for_bredt:
@@ -1726,6 +1785,7 @@ def helhet(atlas: dict, node_id: str) -> dict:
         "finnes": True,
         "id": node_id,
         "node": n,
+        "alias": node_til_alias(atlas, node_id),
         "episenter": n.get("episenter"),
         "felt": reg,
         "domene": eget,

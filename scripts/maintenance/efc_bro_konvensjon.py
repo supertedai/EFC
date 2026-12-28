@@ -130,6 +130,11 @@ ATLAS_EIDE: tuple[str, ...] = (
     # in /measure/instrument (MOTOR_EIDE, unchanged).
     "/measure/device",
     "/measure/operator_id",
+    # S6 (t_f22d6367): the id-bro to the phenomenon surface. Which phenomenon
+    # ids a node observes is a curated claim ABOUT the node in the atlas — not
+    # something an engine derives from its parameters. Engines emit no
+    # phenomenon-surface id, so the atlas carries it alone (like /id).
+    "/alias",
 )
 
 #: Paths where the engine may emit a SUBSET of the atlas's list.
