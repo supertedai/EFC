@@ -1120,6 +1120,84 @@
           "T_m(P) via dv_melt = 1/rho_vann - 1/rho_is",
           "P_sub(T) via constant L_s"
         ],
+        "kjedeledd": [
+          {
+            "fra": "IAPWS R6-95/R14-08 material constants supplied to the engine",
+            "til": [
+              "latent heats, densities, critical constants and the triple point as engine parameters"
+            ],
+            "operator": "W0: adopt the material parameters the three boundary computations read",
+            "struktur": [
+              "canonical parameter set from the bridge fixture (tests/test_engine_manifest_bridge.py#PARAMS)",
+              "the triple point enters as the calibration anchor, not as a fitted value"
+            ],
+            "status": "antatt",
+            "kilde": "efc.water_phase_engine"
+          },
+          {
+            "fra": "Material parameters and a temperature in [273.16, 373.15] K",
+            "til": [
+              "saturation vapour pressure P_sat(T) in Pa"
+            ],
+            "operator": "W1: integrate Clausius-Clapeyron with the Watson latent heat to the vapour boundary",
+            "struktur": [
+              "Watson correlation L_v(T) with n = 0.33, evaluated inside the method",
+              "numerical integration from the triple-point anchor, no table lookup",
+              "outside the declared window every sample is NaN rather than an extrapolation"
+            ],
+            "status": "drevet",
+            "kilde": "efc.water_phase_engine",
+            "motor": "efc_inference/engine/water.py:WaterPhaseEngine",
+            "metode": "saturation_pressure"
+          },
+          {
+            "fra": "Material parameters and a pressure in [0, 208.566] MPa, passed to the method in Pa (p_ice_ih_max = 208566000.0)",
+            "til": [
+              "melting temperature T_m(P) in K for ice Ih"
+            ],
+            "operator": "W2: invert Clausius-Clapeyron along the melting boundary",
+            "struktur": [
+              "dv_melt = 1/rho_water - 1/rho_ice — the negative slope of the ice Ih boundary",
+              "ice Ih only; the high-pressure ice phases are outside the declared window"
+            ],
+            "status": "drevet",
+            "kilde": "efc.water_phase_engine",
+            "motor": "efc_inference/engine/water.py:WaterPhaseEngine",
+            "metode": "melting_temperature"
+          },
+          {
+            "fra": "Material parameters and a temperature in [50.0 K, triple point]",
+            "til": [
+              "sublimation pressure P_sub(T) in Pa"
+            ],
+            "operator": "W3: integrate Clausius-Clapeyron with a constant latent heat of sublimation",
+            "struktur": [
+              "L_s held constant across the window — a coarser treatment than W1's Watson term",
+              "the same triple-point anchor closes the three curves at one point"
+            ],
+            "status": "drevet",
+            "kilde": "efc.water_phase_engine",
+            "motor": "efc_inference/engine/water.py:WaterPhaseEngine",
+            "metode": "sublimation_pressure"
+          },
+          {
+            "fra": "The three computed boundaries and one (T, P) point",
+            "til": [
+              "phase label: solid, liquid, gas, supercritical, coexistence or unknown"
+            ],
+            "operator": "W4: place the point against the computed boundaries and name the phase",
+            "struktur": [
+              "the interior t_sublim_min <= T < t_vap_ref with 0 <= P <= p_ice_ih_max is read off the curves W1-W3 compute",
+              "outside that interior the label comes from supplied reference points, not from a curve: t_critical and p_critical at and above the critical temperature, t_vap_ref and p_vap_ref at and above the boiling point",
+              "the boiling-point branch exists BECAUSE the computed curve is 1.7 % low — water.py says so in its own comment, so the reference point is used there",
+              "MEASURED DEFECT, card t_16f9962c: a NaN from EITHER curve is swallowed, because every comparison against NaN is false, and the label falls through to the side the else branch picks instead of unknown. melting_temperature returns NaN whenever P > p_ice_ih_max, at ANY temperature in the window, and the label becomes liquid: classify(300 K, 3e8 Pa) and classify(200 K, 3e8 Pa) both return liquid WITHOUT having evaluated a melt boundary, because there is none to evaluate above the ice Ih limit. The label is unjustified at every point in that band, including wherever it happens to be right. What the phase actually is there is not asserted: nothing in this repository computes a boundary beyond ice Ih. sublimation_pressure additionally returns NaN below 50 K, and the label becomes solid at every ordinary pressure. Either NaN alone is sufficient; both are NaN only above p_ice_ih_max below 50 K. The engine-owned buffer.role promises NaN/unknown outside the windows and does not hold in either case; this step does not claim it does."
+            ],
+            "status": "drevet",
+            "kilde": "efc.water_phase_engine",
+            "motor": "efc_inference/engine/water.py:WaterPhaseEngine",
+            "metode": "classify"
+          }
+        ],
         "placement": "P-T space — the engine computes one (T,P) point at a time",
         "compression": "boundary curves + phase classification (solid/liquid/gas/supercritical + coexistence/unknown)"
       },

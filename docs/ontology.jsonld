@@ -2047,7 +2047,7 @@
       "label": "fra",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 9,
+      "usedAsProperty": 14,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -2307,7 +2307,7 @@
       "label": "kilde",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 97,
+      "usedAsProperty": 102,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -2327,7 +2327,7 @@
       "label": "kjedeledd",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 1,
+      "usedAsProperty": 2,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -2622,6 +2622,16 @@
       "inDocuments": 1
     },
     {
+      "@id": "efc:metode",
+      "@type": "rdf:Property",
+      "label": "metode",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 4,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:model",
       "@type": "rdf:Property",
       "label": "model",
@@ -2637,7 +2647,7 @@
       "label": "motor",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 120,
+      "usedAsProperty": 124,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -2807,7 +2817,7 @@
       "label": "operator",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 9,
+      "usedAsProperty": 14,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -3437,7 +3447,7 @@
       "label": "status",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 206,
+      "usedAsProperty": 211,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -3487,7 +3497,7 @@
       "label": "struktur",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 9,
+      "usedAsProperty": 14,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -3617,7 +3627,7 @@
       "label": "til",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 9,
+      "usedAsProperty": 14,
       "usedAsValue": 0,
       "inDocuments": 1
     },
