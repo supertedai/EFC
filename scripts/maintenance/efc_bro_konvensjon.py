@@ -79,6 +79,7 @@ MOTOR_EIDE: tuple[str, ...] = (
 #: claim anything the atlas has not taken a position on.
 ATLAS_EIDE: tuple[str, ...] = (
     "/id",
+    "/decision_rule_id",
     "/nivaa",
     "/epistemikk",
     "/perspektiv",

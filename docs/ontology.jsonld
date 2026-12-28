@@ -1722,6 +1722,16 @@
       "inDocuments": 2
     },
     {
+      "@id": "efc:decision_rule_id",
+      "@type": "rdf:Property",
+      "label": "decision_rule_id",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 128,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:deep",
       "@type": "rdf:Property",
       "label": "deep",
