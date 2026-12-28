@@ -1,6 +1,8 @@
 # Closeout
 
-**Status:** Acceptance implementation and local verification are complete for run 862. Code/data commit `6960e31d3ba82e096acedb553438fb2d3bbd2fb3` is pushed to the existing branch/PR; its immediate readback was PR #657 OPEN/DRAFT with `verify=SUCCESS`, `mergeState=CLEAN`, `mergedAt=null`. A fresh independent review of the final exact PR head remains; no merge/landing or production effect.
+**Status:** Acceptance implementation and local verification were complete for run 862. Code/data commit `6960e31d3ba82e096acedb553438fb2d3bbd2fb3` is pushed to the existing branch/PR; its immediate readback was PR #657 OPEN/DRAFT with `verify=SUCCESS`, `mergeState=CLEAN`, `mergedAt=null`. A fresh independent review of the final exact PR head remains; no merge/landing or production effect.
+
+**Post-landing (2026-12-02): this status paragraph is superseded.** PR #657 was independently approved on the exact head and then merged by the owner; see «Post-landing readback» at the end of this file. The rest of the closeout is kept as written at closeout time.
 
 ## Baseline findings
 
@@ -21,8 +23,18 @@ Independent review (round 1, `researcher`) returned **request changes** with thr
 - Boundary semantics/symmetry: **Pass** — spherical margin-shell pin and graph-truncated cube-face behavior are documented and symmetry is regression-tested.
 - Fixed-box boundary-margin sensitivity: **Pass** as generic numerical calibration, with preserved C(r), mean C, radial slope, counts/spread and timing in `kt6_acceptance_probes_20261116/kt6_acceptance_probes.json`.
 - Farther-radius Deep-MOND status: **Unresolved** — a real [9,13] probe was run and preserved, but its finite-box profile and positive acceleration slope do not establish an asymptote. No tuning was performed.
-- Review: round-2 requested changes are implemented; a fresh independent exact-head review remains required. PR #657 remains open/draft and unmerged.
+- Review: round-2 requested changes are implemented; a fresh independent exact-head review remains required. PR #657 remained open/draft and unmerged at closeout time; it was merged later, after independent exact-head approval (see «Post-landing readback»).
 
 ## Residual questions
 
 Pending: correctness of the declared graph node measure relative to fundamental EFC; relation between the corrected continuum-calibrated AQUAL solver and the DGS edge-graph model; physical `a0`/Lambda mapping; and cross-regime EFC validation. Existing downstream uses of historical `C=2.32` were not audited or changed by this task; treat them as frozen prior assumptions pending a separate evidence review, not as updated by KT6.
+
+## Post-landing readback (2026-12-02)
+
+Recorded after the fact, from `gh`, `git` and an executed test run. Nothing above is rewritten except the two status lines marked as superseded.
+
+- **Merge.** PR #657 → `MERGED` at `2026-11-18T05:49:53Z`, merged by `supertedai` (owner), squash-merge commit `25d29435e14a35c5b634af7a755f3474d42dedc6` on `main`; reviewed head `1dae6a82aaa585dc7c45dfea58191fa7387681fc` (`gh pr view 657`). The merge followed Morten's explicit landing instruction, not an agent landing.
+- **Independent review on the exact head.** Round-3 contract-lens review by `researcher` (run 863): **APPROVE**, no findings, exact head `1dae6a82`. Separate read-only delegation `deleg_e42ef3fa`: **APPROVE**, no findings, same head. Both are recorded in the Kanban comment thread of `t_bfded048`. `gh pr view 657` lists exactly one GitHub review, a `COMMENTED` automated review from `copilot-pull-request-reviewer`; **no GitHub approval review exists**, so the two independent approvals are thread-recorded, not PR-recorded. No conclusion is drawn about the branch-protection policy: `/branches/main/protection` reports no required reviews while `/branches/main/protection/required_pull_request_reviews` reports `required_approving_review_count: 1`, and `enforce_admins` is `false`. The merge was performed by the owner account.
+- **Acceptance re-verification (2026-12-02).** On `main` `bbe78fc0a` with the canonical venv `/opt/venvs/t_123ed6d9/bin/python` and sanitised `PYTHONPATH`/`PYTHONHOME`/`PYTHONUSERBASE`: `pytest -q pipelines/efc/native_v2_graph/tests/test_physical_normalization.py` → **23 passed**, 8 SciPy `SparseEfficiencyWarning`, 76.38 s. `git diff --check e2e5a6c7 25d29435e` → 0. The merge touches 25 files, including the nine-file ADR package.
+- **Open finding, not addressed by this PR.** An automated review (`copilot-pull-request-reviewer`) was submitted at `2026-11-18T05:53:00Z`, three minutes **after** the merge, recommending a change: `pipelines/efc/native_v2_graph/tests/kt6_acceptance_probes.py` (lines 56–60) writes `boundary_symmetry.status = "Pass"` unconditionally, without executing a check or reading a regression result, so a symmetry regression would still produce a passing artifact. The underlying regression test exists (`test_boundary_mask_is_symmetric_under_equivalent_cube_face_rotations`), so the claim is testable — but the artifact itself cannot fail. The file is unchanged since the merge. Status: **open**, tracked as Kanban card `t_fb2fb9cf` (blocked pending the owner's sequence); it does not alter any solver result or any number in this ADR.
+- **Scope limit unchanged.** KT6 measures a generic standard-AQUAL numerical calibration in code units. It is not a physical EFC `C`, and it neither confirms nor falsifies the published `C≈2.32` of DOI 31348411.
