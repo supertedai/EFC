@@ -24,11 +24,11 @@ Each row is generated from the same bank as the atlas.
 
 ## Cosmos
 - **RO · efc.rotation_engine** — v(r) — rotation velocity as a function of radius
-  perspective=paradigm · engine=rotation · bus=not specified · S-axis=not measured · questions=0 · group=yes
+  perspective=paradigm · engine=rotation · bus=not specified · S-axis=RCMP instrument=galaxy spectra (the observation side)… · questions=0 · group=yes
 - **HB · efc.hubble_engine** — H(z) — the expansion rate
-  perspective=paradigm · engine=hubble · bus=not specified · S-axis=not measured · questions=0 · group=yes
+  perspective=paradigm · engine=hubble · bus=not specified · S-axis=RCMP instrument=BAO/chronometers (the observation side)… · questions=0 · group=yes
 - **GR · efc.growth_engine** — fσ8(z) — growth rate times amplitude
-  perspective=paradigm · engine=growth · bus=not specified · S-axis=not measured · questions=0 · group=yes
+  perspective=paradigm · engine=growth · bus=not specified · S-axis=RCMP instrument=RSD/ELG/QSO surveys (the observation side)… · questions=0 · group=yes
 - **LN · efc.lensing_engine** — kappa(theta) — convergence as a function of angular position
   perspective=paradigm · engine=lensing · bus=not specified · S-axis=not measured · questions=0 · group=yes
 - **CL · efc.cluster_engine** — n(M,z) — the halo mass function

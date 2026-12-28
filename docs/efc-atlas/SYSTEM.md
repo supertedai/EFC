@@ -189,7 +189,7 @@ Source `efc_inference/engine/rotation.py#EFCRotation.efc_r_velocity`
 
 **What it does.** the observation side is galaxy spectra; the engine computes the curve — proxy chain: spectral lines -> v(r) (observation) -> referenced potential and entropy profile -> v(r)…
 
-**How it's built.** Buffer role: The baryonic potential is supplied. A flat curve is not guaranteed. Epistemic: hypotese / proxy / minoritet.
+**How it's built.** Buffer role: The baryonic potential is supplied. A flat curve is not guaranteed. Epistemic: hypotese / proxy / minoritet. S-axis: RCMP instrument=galaxy spectra (the observation side); observabel=v(r) — rotation velocity as a function of radius; teori=EFCRotation (rotation-curve engine); overlap=True; proxykjede=spectral lines -> v(r) (observation) -> referenced potential and entropy profile -> v(r) (conditional).
 
 **Steps in execution.**
 
@@ -215,7 +215,7 @@ Source `efc_inference/engine/hubble.py#EFCHubble.compute`
 
 **What it does.** the observation side is BAO/chronometers; the engine computes the rate — proxy chain: BAO/SNIa -> H(z) (observation) -> H(z) -> EFC parameters (inference)
 
-**How it's built.** Buffer role: the background energy is the buffer that holds the expansion — modelled, not… Epistemic: hypotese / proxy / minoritet.
+**How it's built.** Buffer role: the background energy is the buffer that holds the expansion — modelled, not… Epistemic: hypotese / proxy / minoritet. S-axis: RCMP instrument=BAO/chronometers (the observation side); observabel=H(z) — the expansion rate; teori=EFCHubble (the EFCVariantA cosmology); overlap=True; kjoringer=1.
 
 **Steps in execution.**
 
@@ -241,7 +241,7 @@ Source `efc_inference/engine/growth.py#EFCGrowth.compute`
 
 **What it does.** the observation side is RSD/ELG/QSO; the engine computes the growth — proxy chain: RSD measurements -> fσ8 (observation) -> fσ8 -> EFC parameters (inference)
 
-**How it's built.** Buffer role: the structure's matter buffer grows through the coupling field — modelled, not… Epistemic: hypotese / proxy / minoritet.
+**How it's built.** Buffer role: the structure's matter buffer grows through the coupling field — modelled, not… Epistemic: hypotese / proxy / minoritet. S-axis: RCMP instrument=RSD/ELG/QSO surveys (the observation side); observabel=fσ8(z) — growth rate times amplitude; teori=EFCGrowth (growth ODE with EFC-H); overlap=True; kjoringer=1.
 
 **Steps in execution.**
 

@@ -5001,6 +5001,16 @@
       },
       "buss_domene": "kosmos.galakser",
       "synlighet": "offentlig",
+      "rcmp": {
+        "instrument": "galaxy spectra (the observation side)",
+        "observabel": "v(r) — rotation velocity as a function of radius",
+        "teori": "EFCRotation (rotation-curve engine)",
+        "overlap": true,
+        "proxykjede": [
+          "spectral lines -> v(r) (observation)",
+          "referenced potential and entropy profile -> v(r) (conditional)"
+        ]
+      },
       "falsifiserbarhet": {
         "status": "terskel_ikke_fastsatt",
         "grunn": "THE THRESHOLD IS NOT fixed — and the field is NOT tested by this engine. The engine runs the LCDM limit of the EFC frame: mu -> 1 (the GR/Poisson sublimit) with alpha_cosmo = 0 and flat FLRW background, as ontology.assumes and docs/bro-konvensjon.md state. A fit to rotation curves through this engine therefore says nothing for or against the entropy field, and no falsifier for the field belongs to this node. The earlier text («fitted just as well without the field», «a K that varies from galaxy to galaxy») read as if the engine tested the field; it does not. Which test of the field the atlas shall carry, and with which threshold, is the owner's decision and is not written here."
@@ -5111,6 +5121,22 @@
       },
       "buss_domene": "kosmos.kosmologi",
       "synlighet": "offentlig",
+      "rcmp": {
+        "instrument": "BAO/chronometers (the observation side)",
+        "observabel": "H(z) — the expansion rate",
+        "teori": "EFCHubble (the EFCVariantA cosmology)",
+        "overlap": true,
+        "kjoringer": [
+          {
+            "instrument": "BAO/chronometers (the observation side)",
+            "observabel": "H(z) — the expansion rate",
+            "proxykjede": [
+              "BAO/SNIa -> H(z) (observation)",
+              "H(z) -> EFC parameters (inference)"
+            ]
+          }
+        ]
+      },
       "ville_falsifisere": "H(z) measurements that exclude the EFC-deformed expansion at Omega_m=0.3, H0=70.0."
     },
     {
@@ -5250,6 +5276,22 @@
         "outcome_source": "arbiter"
       },
       "synlighet": "offentlig",
+      "rcmp": {
+        "instrument": "RSD/ELG/QSO surveys (the observation side)",
+        "observabel": "fσ8(z) — growth rate times amplitude",
+        "teori": "EFCGrowth (growth ODE with EFC-H)",
+        "overlap": true,
+        "kjoringer": [
+          {
+            "instrument": "RSD/ELG/QSO surveys (the observation side)",
+            "observabel": "fσ8(z) — growth rate times amplitude",
+            "proxykjede": [
+              "RSD measurements -> fσ8 (observation)",
+              "fσ8 -> EFC parameters (inference)"
+            ]
+          }
+        ]
+      },
       "ville_falsifisere": "DESI DR2 full-shape fσ8(z~0.7) outside ~1σ of 0.430 — the sealed prediction."
     },
     {

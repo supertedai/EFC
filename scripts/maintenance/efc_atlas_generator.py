@@ -636,8 +636,16 @@ def sakse_tekst(node: dict) -> str:
         parter.append(f"EBE {klipp(mp['ebe_function'], GRENSER['sakse'])}")
     rcmp = node.get("rcmp")
     if isinstance(rcmp, dict) and rcmp:
-        felt = [f"{k}={klipp(str(v), GRENSER['sakse'])}"
-                for k, v in rcmp.items() if v not in (None, "", [], {})]
+        felt = []
+        for k, v in rcmp.items():
+            if v in (None, "", [], {}):
+                continue
+            if k == "proxykjede" and isinstance(v, list):
+                felt.append(f"proxykjede={klipp(' -> '.join(str(x) for x in v), GRENSER['sakse'])}")
+            elif k == "kjoringer" and isinstance(v, list):
+                felt.append(f"kjoringer={len(v)}")
+            else:
+                felt.append(f"{k}={klipp(str(v), GRENSER['sakse'])}")
         if felt:
             parter.append("RCMP " + "; ".join(felt))
     return " · ".join(parter)

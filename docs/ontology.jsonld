@@ -2257,7 +2257,7 @@
       "label": "instrument",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 148,
+      "usedAsProperty": 153,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -2325,6 +2325,16 @@
       "@id": "efc:kjedeledd",
       "@type": "rdf:Property",
       "label": "kjedeledd",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 2,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
+      "@id": "efc:kjoringer",
+      "@type": "rdf:Property",
+      "label": "kjoringer",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
       "usedAsProperty": 2,
@@ -2747,7 +2757,7 @@
       "label": "observabel",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 20,
+      "usedAsProperty": 25,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -2877,7 +2887,7 @@
       "label": "overlap",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 20,
+      "usedAsProperty": 23,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -3072,6 +3082,16 @@
       "inDocuments": 1
     },
     {
+      "@id": "efc:proxykjede",
+      "@type": "rdf:Property",
+      "label": "proxykjede",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 3,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:quoteSha256",
       "@type": "rdf:Property",
       "label": "quoteSha256",
@@ -3087,7 +3107,7 @@
       "label": "rcmp",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 20,
+      "usedAsProperty": 23,
       "usedAsValue": 0,
       "inDocuments": 1
     },
@@ -3567,7 +3587,7 @@
       "label": "teori",
       "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
       "usedAsClass": 0,
-      "usedAsProperty": 20,
+      "usedAsProperty": 23,
       "usedAsValue": 0,
       "inDocuments": 1
     },
