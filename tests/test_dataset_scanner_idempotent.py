@@ -51,7 +51,10 @@ DAY2 = dt.date(2026, 9, 18)
 
 # Canned page content and roadmap: every term below is one of the scanner's own
 # search terms, so the fixture yields findings without touching the network.
-PAGE = "<html><h2>DESI data release</h2><p>KiDS DR5 cosmic shear</p></html>"
+# Terms are release identifiers (which names a release the roadmap does not
+# carry yet) — the phrases that any release index page carries were removed
+# 2026-12-21 (card t_c48937e1), see test_a_phrase_that_any_release_index_carries.
+PAGE = "<html><h2>DESI DR3</h2><p>KiDS DR6</p></html>"
 ROADMAP = "<p>DESI DR1 is published</p>"
 
 
@@ -154,11 +157,11 @@ def test_an_unchanged_finding_keeps_its_first_seen(rig):
     assert before, "the fixture produced no findings"
     assert set(before.values()) == {DAY1.isoformat()}, before
 
-    rig.page = PAGE + "<p>Simons first light</p>"
+    rig.page = PAGE + "<p>Simons DR2</p>"
     rig.run(DAY2)
 
     after = rig.first_seen()
-    assert after[("Simons Observatory", "first light")] == DAY2.isoformat(), (
+    assert after[("Simons Observatory", "DR2")] == DAY2.isoformat(), (
         "a finding that appears for the first time today must be stamped today")
     for key, seen in before.items():
         assert after[key] == seen, (
@@ -173,7 +176,7 @@ def test_a_legacy_report_keeps_its_observation_dates(rig):
         "date": "2026-09-10",
         "known": ["DESI DR1"],
         "findings": [{
-            "source": "DESI", "term": "data release",
+            "source": "DESI", "term": "DR3",
             "url": "https://data.desi.lbl.gov/doc/releases/",
             "timestamp": "2026-09-10T07:25:28.189627",
         }],
@@ -182,7 +185,7 @@ def test_a_legacy_report_keeps_its_observation_dates(rig):
     rig.run(DAY2)
 
     seen = rig.first_seen()
-    assert seen[("DESI", "data release")] == "2026-09-10", (
+    assert seen[("DESI", "DR3")] == "2026-09-10", (
         "the legacy timestamp was dropped and the finding re-stamped as new — the "
         "observation date is the one fact the report exists to carry")
     assert "date" not in rig.json(), (
@@ -283,7 +286,7 @@ def test_a_run_reads_the_expiry_it_wrote(rig, capsys):
     """The expiry has a consequence on the path that produces the artifact."""
     rig.run(DAY1)
     rig.report.write_text(json.dumps(report_shape(
-        [finding("2020-01-01")], stale_after=90)), encoding="utf-8")
+        [finding("2020-01-01", term="DR3")], stale_after=90)), encoding="utf-8")
 
     rig.run(DAY1)
 
@@ -296,6 +299,91 @@ def test_a_run_reads_the_expiry_it_wrote(rig, capsys):
 def test_dry_run_writes_nothing(rig):
     rig.run(DAY1, "--dry-run")
     assert not rig.report.exists(), "--dry-run wrote the report"
+
+
+# --- handling a finding: the report follows the pages that were read -------
+
+def test_a_handled_finding_leaves_the_report(rig, capsys):
+    """The loop-breaker.
+
+    Measured 2026-12-21 (card t_c48937e1): the two findings had stood 94 days
+    against a 90-day expiry. A finding is handled by taking the dataset into
+    the Roadmap or by sharpening the search terms — and a sharpened scanner
+    that found nothing returned before the write, so the handled finding stayed
+    in the report and the round raised the same card again.
+    """
+    rig.run(DAY1)
+    assert rig.first_seen(), "the fixture produced no findings"
+    capsys.readouterr()
+
+    rig.page = "<html><p>a page this scanner has nothing to name</p></html>"
+    rig.run(DAY2)
+
+    assert rig.json()["findings"] == [], (
+        "a finding that a page which WAS read no longer yields is still in the "
+        "report — the round would raise the card again for a handled finding")
+    assert "handled" in capsys.readouterr().out, "the removal was silent"
+    assert rig.mod.check_stale(str(rig.report), today=DAY2) == 0, (
+        "the stale gate still answers for a finding the run removed")
+
+
+def test_a_source_that_could_not_be_read_keeps_its_finding(rig):
+    """An outage is not a handling: the finding keeps its observation date."""
+    rig.run(DAY1)
+    before = rig.first_seen()
+    assert before, "the fixture produced no findings"
+
+    rig.mod.fetch_url = lambda url, timeout=10: ""
+    rig.run(DAY2)
+
+    assert rig.first_seen() == before, (
+        "a page that could not be fetched dropped the finding it carried — the "
+        "next successful read would re-date the observation as first seen today")
+
+
+def test_a_release_the_roadmap_does_not_name_is_still_a_finding(rig):
+    """Sharpening removed phrases, not the scanner's teeth."""
+    rig.page = "<html><h2>KiDS DR6</h2></html>"
+    rig.run(DAY1)
+
+    pairs = {(f["source"], f["term"]) for f in rig.json()["findings"]}
+    assert pairs == {("KiDS", "DR6")}, pairs
+
+
+def test_an_alias_for_a_dataset_the_roadmap_names_is_not_a_finding(rig):
+    """KiDS DR5 is the release whose weak-lensing catalogue the Roadmap carries
+    as KiDS Legacy (kids.strw.leidenuniv.nl/DR5/legacy_wl.php, measured
+    2026-12-21)."""
+    with open(rig.mod.ROADMAP, "w", encoding="utf-8") as f:
+        f.write("<p>KiDS Legacy and DESI DR1</p>")
+    rig.page = "<html><h2>KiDS-ESO-DR5</h2><p>KiDS DR5</p></html>"
+
+    rig.run(DAY1)
+
+    assert rig.json()["findings"] == [], (
+        "a release the Roadmap already carries under another name was reported "
+        "as a new dataset")
+
+
+def test_a_known_dataset_spelled_differently_is_not_a_finding():
+    """Punctuation is not identity: KiDS-Legacy is KiDS Legacy."""
+    mod = load_scanner()
+
+    assert mod.is_known("KiDS", "KiDS-Legacy", {"KiDS Legacy"}), (
+        "a hyphen split one dataset into two")
+    assert mod.is_known("KiDS", "DR5", {"KiDS Legacy"}), "the alias is not read"
+    assert not mod.is_known("KiDS", "DR6", {"KiDS Legacy"}), (
+        "the next release must still be a finding")
+
+
+def test_a_phrase_that_any_release_index_carries_is_not_a_dataset(rig):
+    """«data release», «cosmic shear», «BAO» are satisfied by every fetch."""
+    rig.page = ("<h2>Data releases</h2><p>cosmic shear, BAO, full-shape, CMB, "
+                "first light, galaxy clustering</p>")
+    rig.run(DAY1)
+
+    assert rig.report.exists(), "a clean scan wrote no report"
+    assert rig.json()["findings"] == [], rig.json()["findings"]
 
 
 # --- the committed artifact -------------------------------------------------
@@ -311,8 +399,24 @@ def test_the_committed_report_carries_provenance_and_an_expiry():
     assert isinstance(report.get("stale_after_days"), int), report.get("stale_after_days")
     assert report["stale_after_days"] > 0, report["stale_after_days"]
 
-    assert report["findings"], "the report carries no findings — the fixture is empty"
-    for f in report["findings"]:
+    # An empty findings list is the healthy state — nothing outstanding — so it
+    # is the SHAPE of a finding that is checked, not the presence of one (a
+    # report that must always carry a finding is a gate that is red or empty).
+    findings = report.get("findings")
+    assert isinstance(findings, list), findings
+    for f in findings:
         assert f.get("source") and f.get("term"), f
         assert str(f.get("url", "")).startswith("http"), f
         dt.date.fromisoformat(f["first_seen"])  # raises if it is not a real date
+
+
+def test_every_committed_finding_is_a_term_the_scanner_still_searches():
+    """A finding nobody searches for any more cannot be re-observed or aged."""
+    report = json.loads(REPORT.read_text(encoding="utf-8"))
+    mod = load_scanner()
+    searched = {(s["name"], t) for s in mod.DATA_SOURCES for t in s["search_terms"]}
+
+    for f in report.get("findings") or []:
+        assert (f["source"], f["term"]) in searched, (
+            f"{f['source']}/{f['term']} is not among the scanner's search terms "
+            f"— it entered the report from a term that has since been removed")

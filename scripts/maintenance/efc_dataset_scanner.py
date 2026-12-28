@@ -51,6 +51,32 @@ search terms), not to sit in the report forever. The report therefore declares
 its own expiry (`stale_after_days`), the scanner READS it on every run, and
 `--check-stale` answers it for a consumer that wants to gate on it — an expiry
 nothing reads is a date without a consequence.
+
+Handling a finding has to be able to END it
+-------------------------------------------
+Measured 2026-12-21 (card t_c48937e1): the DESI and KiDS findings had stood
+for 94 days against a 90-day expiry. A finding was handled by sharpening the
+search terms — and the sharpened scanner then found nothing, returned before
+the write, and left the handled finding in the report. The round raised the
+same card again, and could keep doing so forever: the artifact was not a
+function of the scan, only of the scans that still found something.
+
+A run now always writes the report it measured: a finding that a source that
+WAS read no longer yields is handled and leaves the report, and a finding whose
+source could not be fetched is KEPT with its observation date — an outage is
+not a handling, and dropping it would re-date the observation as new on the
+next successful read.
+
+A search term names a release
+-----------------------------
+A phrase that any release index carries («data release», «cosmic shear», «BAO»)
+or that merely restates the page's own address («DR5» on .../DR5/) is satisfied
+by every fetch and can therefore report nothing. Measured 2026-12-21: the DESI
+index page says «Data Releases» in its own heading and the KiDS DR5 page says
+«DR5» eighteen times — both were findings for 94 days with no dataset behind
+them. A release the Roadmap already carries under another name is not a new
+dataset either, and the identity is written down in KNOWN_ALIASES with where it
+was measured.
 """
 from __future__ import annotations
 import json
@@ -71,29 +97,60 @@ READER = "scripts/maintenance/efc_dataset_scanner.py"
 # expired. Declared in the artifact, read back by the scanner.
 STALE_AFTER_DAYS = 90
 
-# Known data release URLs to check
+# Known data release URLs to check.
+#
+# A search term is a RELEASE IDENTIFIER the roadmap does not carry yet: the
+# next release is listed as well, so a new release is found without editing the
+# scanner (a term already carried by the Roadmap is not a finding — see
+# is_known). Phrases that any release index page carries ("data release",
+# "cosmic shear", "BAO", "full-shape", "CMB", "first light") were removed
+# 2026-12-21 (card t_c48937e1): satisfied by every fetch, they can report
+# nothing but themselves. Measured against the live pages that day: the DESI
+# index carried "DR1" (known), the KiDS DR5 page carried "DR5" (the page's own
+# release, alias below) — the two findings the round had carried for 94 days.
+# The Euclid page could NOT be read from this host (TLS: certificate not valid
+# for www.euclid-ec.org), so its list was not measured against a live page; the
+# terms are release identifiers only, and the source yields nothing while the
+# URL fails.
 DATA_SOURCES = [
     {
         "name": "Euclid",
         "url": "https://www.euclid-ec.org/science-results/",
-        "search_terms": ["DR1", "data release", "cosmic shear", "galaxy clustering"],
+        "search_terms": ["DR1", "DR2", "DR3", "DR4"],
     },
     {
         "name": "DESI",
         "url": "https://data.desi.lbl.gov/doc/releases/",
-        "search_terms": ["DR2", "BAO", "full-shape", "data release"],
+        "search_terms": ["DR1", "DR2", "DR3", "DR4"],
     },
     {
         "name": "KiDS",
         "url": "https://kids.strw.leidenuniv.nl/DR5/",
-        "search_terms": ["DR5", "cosmic shear", "KiDS-Legacy"],
+        "search_terms": ["DR5", "KiDS-ESO-DR5", "DR6"],
     },
     {
         "name": "Simons Observatory",
         "url": "https://simonsobservatory.org/news/",
-        "search_terms": ["first light", "data release", "CMB"],
+        "search_terms": ["DR1", "DR2"],
     },
 ]
+
+#: A release the Roadmap already carries under another name. A finding is a
+#: dataset nobody has taken a position on; the same dataset under a second name
+#: is not one, but the scanner can only know that if the identity is written
+#: down together with where it was measured.
+#:
+#: KiDS DR5 is the fifth KiDS data release (KiDS-ESO-DR5); its weak-lensing
+#: catalogue is KiDS-Legacy — kids.strw.leidenuniv.nl/DR5/legacy_wl.php:
+#: «Details of the fifth data release ... is presented in Wright, Kuijken, ...,
+#: 2024», and the catalogue is distributed from that page as «the KiDS-Legacy
+#: weak-lensing catalogue»; Wright et al. 2025 (arXiv:2503.19442) calls it «the
+#: final data release from the Kilo-Degree Survey (KiDS-Legacy)». The Roadmap's
+#: known set carries "KiDS Legacy". Measured 2026-12-21 (card t_c48937e1).
+KNOWN_ALIASES = {
+    ("KiDS", "DR5"): "KiDS Legacy",
+    ("KiDS", "KiDS-ESO-DR5"): "KiDS Legacy",
+}
 
 MODEL = os.environ.get("OPENAI_MODEL", "gpt-5")
 
@@ -124,35 +181,55 @@ def fetch_url(url, timeout=10):
         return ""
 
 
+def _norm(name) -> str:
+    """A dataset name as it is compared: case, hyphens and spacing neutral."""
+    return re.sub(r"[\s\-_]+", " ", str(name)).strip().lower()
+
+
+def is_known(source: str, term: str, known) -> bool:
+    """True when the Roadmap already carries this dataset.
+
+    Spelled differently it is the same dataset («KiDS-Legacy» for «KiDS
+    Legacy»); by an alias in KNOWN_ALIASES it is the same dataset under a
+    different release name (KiDS DR5 → KiDS Legacy).
+    """
+    name = KNOWN_ALIASES.get((source, term), term)
+    want = _norm(name)
+    return any(want in _norm(k) for k in known)
+
+
 def scan_for_new_datasets():
     """Check each data source for new releases.
 
     A finding carries no clock stamp: WHEN an observation was first made is a
     property of the report, not of the fetch (the pages are re-read on every
     run, and a re-read is not a new observation).
+
+    Returns (findings, read): what the pages yield, and the names of the
+    sources whose page was actually read. A source whose page could not be
+    fetched was not looked at — its findings are not thereby handled.
     """
     known = check_roadmap_datasets()
     findings = []
+    read = set()
 
     for source in DATA_SOURCES:
         html = fetch_url(source["url"])
         if not html:
             print(f"  {source['name']}: could not fetch {source['url']}")
             continue
+        read.add(source["name"])
 
         # Look for release announcements
         for term in source["search_terms"]:
-            if term.lower() in html.lower():
-                # Check if it's already known
-                is_new = not any(term.lower() in k.lower() for k in known)
-                if is_new:
-                    findings.append({
-                        "source": source["name"],
-                        "term": term,
-                        "url": source["url"],
-                    })
+            if term.lower() in html.lower() and not is_known(source["name"], term, known):
+                findings.append({
+                    "source": source["name"],
+                    "term": term,
+                    "url": source["url"],
+                })
 
-    return findings
+    return findings, read
 
 
 def read_report(path: str = REPORT_PATH):
@@ -199,17 +276,39 @@ def first_seen(finding: dict, today: str) -> str:
             or today)
 
 
-def build_report(known, findings: list, previous, today: str) -> dict:
-    """The report as content: a pure function of known, findings, first_seen."""
+def _entry(f: dict, observed: str) -> dict:
+    """One finding as the report carries it."""
+    return {"source": f["source"], "term": f["term"], "url": f["url"],
+            "first_seen": observed}
+
+
+def build_report(known, findings: list, previous, today: str, read=None) -> dict:
+    """The report as content: a pure function of known, findings, first_seen.
+
+    A finding the previous report carried and this run no longer finds, for a
+    source that WAS read, has been handled — the Roadmap took the dataset in,
+    or the search terms were sharpened past it — and leaves the report. A
+    finding from a source that was not read is kept with its observation date:
+    an outage is not a handling, and dropping it would re-date the observation
+    as new the next time the page answers. `read=None` means the caller did not
+    say which sources were read, so nothing is treated as handled.
+    """
     seen = {(f.get("source"), f.get("term")): first_seen(f, today)
             for f in (previous or {}).get("findings") or []}
+    found = {(f["source"], f["term"]) for f in findings}
+    entries = [_entry(f, seen.get((f["source"], f["term"])) or today)
+               for f in findings]
+    for f in (previous or {}).get("findings") or []:
+        key = (f.get("source"), f.get("term"))
+        if key in found:
+            continue                        # re-observed: carried above
+        if read is None or key[0] not in read:
+            entries.append(_entry(f, seen[key]))  # not looked at: still open
     return {
         "reader": READER,
         "stale_after_days": STALE_AFTER_DAYS,
         "known": sorted(known),
-        "findings": [{"source": f["source"], "term": f["term"], "url": f["url"],
-                      "first_seen": seen.get((f["source"], f["term"])) or today}
-                     for f in findings],
+        "findings": entries,
     }
 
 
@@ -304,20 +403,18 @@ def main():
         print(f"  - {d}")
 
     print(f"\nScanning {len(DATA_SOURCES)} sources...")
-    findings = scan_for_new_datasets()
+    findings, read = scan_for_new_datasets()
 
-    if not findings:
+    if findings:
+        print(f"\n{len(findings)} potential new dataset(s):")
+        for f in findings:
+            print(f"  [{f['source']}] {f['term']} — {f['url']}")
+    else:
         print("\nNo new datasets found.")
-        return 0
-
-    print(f"\n{len(findings)} potential new dataset(s):")
-    for f in findings:
-        print(f"  [{f['source']}] {f['term']} — {f['url']}")
 
     # The report is COMPARED as text, not field by field: the file is either
     # exactly what this run renders, or it is not touched at all. A day boundary
-    # alone therefore changes nothing. The exit code above (findings exist) is
-    # independent of whether the file needed writing.
+    # alone therefore changes nothing.
     today = datetime.date.today().isoformat()
     previous, problem = read_report(REPORT_PATH)
     if problem:
@@ -328,12 +425,20 @@ def main():
         print("  refusing to rewrite it: the observations it carries would be "
               "re-dated as new. Fix or remove the file, then re-run.")
         return 1
-    new_report = build_report(known, findings, previous, today)
+    new_report = build_report(known, findings, previous, today, read=read)
     new_text = json.dumps(new_report, indent=2)
     old_text = None
     if os.path.exists(REPORT_PATH):
         with open(REPORT_PATH, encoding="utf-8") as f:
             old_text = f.read()
+
+    still_open = {(f["source"], f["term"]) for f in new_report["findings"]}
+    for f in (previous or {}).get("findings") or []:
+        key = (f.get("source"), f.get("term"))
+        if key not in still_open:
+            print(f"  handled: [{key[0]}] {key[1]} — no longer yielded by a page "
+                  f"that was read (first seen {first_seen(f, today)}); removed "
+                  f"from the report")
 
     if old_text == new_text:
         print("\nReport unchanged — skipping write (idempotent).")
@@ -353,7 +458,7 @@ def main():
               f"{f['first_seen']}, {f['age_days']} days (expiry "
               f"{f['stale_after_days']}): handle it and re-run")
 
-    return 1
+    return 1 if findings else 0
 
 
 if __name__ == "__main__":
