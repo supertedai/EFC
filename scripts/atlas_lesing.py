@@ -1734,6 +1734,8 @@ def helhet(atlas: dict, node_id: str) -> dict:
             "hvem": m.get("measurer"),
             "hvor": m.get("placement"),
             "instrument": m.get("instrument"),
+            "device": m.get("device"),
+            "operator_id": m.get("operator_id"),
             "proxy": m.get("proxy_chain") or [],
             "kompresjon": m.get("compression"),
         },
@@ -1771,6 +1773,23 @@ def helhet(atlas: dict, node_id: str) -> dict:
     }
 
 
+def _instrument_tekst(instr) -> str:
+    """Render ``measure.instrument`` — legacy free text or the structured
+    procedure object S1 introduced — as one readable line."""
+    if instr is None:
+        return ""
+    if isinstance(instr, str):
+        return instr
+    if isinstance(instr, dict):
+        deler = [str(instr.get("navn", "?"))]
+        if instr.get("versjon"):
+            deler.append(f"v={instr['versjon']}")
+        if instr.get("parameterregime"):
+            deler.append(f"regime={instr['parameterregime']}")
+        return " ".join(deler)
+    return str(instr)
+
+
 def helhet_tekst(atlas: dict, node_id: str) -> str:
     """The whole thing as readable text — for the CLI and for the eye."""
     h = helhet(atlas, node_id)
@@ -1790,9 +1809,16 @@ def helhet_tekst(atlas: dict, node_id: str) -> str:
     L.append("")
     L.append("  THE MEASUREMENT")
     for k, navn in (("hva", "what"), ("hvem", "who"), ("hvor", "where"),
-                    ("instrument", "instrument"), ("kompresjon", "compression")):
+                    ("kompresjon", "compression")):
         if h["maal"].get(k):
             L.append(f"    {navn:11} {str(h['maal'][k])[:130]}")
+    instr = _instrument_tekst(h["maal"].get("instrument"))
+    if instr:
+        L.append(f"    instrument  {instr[:130]}")
+    if h["maal"].get("device"):
+        L.append(f"    device      {str(h['maal']['device'])[:130]}")
+    if h["maal"].get("operator_id"):
+        L.append(f"    operator_id {h['maal']['operator_id']}")
     if h["maal"]["proxy"]:
         L.append(f"    proxy       {' -> '.join(str(x) for x in h['maal']['proxy'])[:130]}")
     else:

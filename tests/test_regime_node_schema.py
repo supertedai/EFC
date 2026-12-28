@@ -1004,3 +1004,155 @@ def test_expansion_scope_and_local_response_against_engine():
     z = np.array([0., 0.5, 1., 2.])
     hz = bg.EFCBackgroundEngine().compute(params, z)
     np.testing.assert_allclose(hz, 70*np.sqrt(0.3*(1+z)**3 + 0.7), rtol=1e-7)
+
+
+# --------------------------------------------------------------------------
+# S1 (t_b65a0409): instrument as a procedure, device, operator_id enum
+# --------------------------------------------------------------------------
+
+# The single source of the proposed enum and the free-text classification.
+import operator_id_prosedyre as P  # noqa: E402  (scripts/maintenance on path)
+
+
+def _maal_props() -> dict:
+    return _schema()["$defs"]["RegimeNode"]["properties"]["measure"]["properties"]
+
+
+def _bank_with_measure(node_id: str, instrument, *, device=None,
+                       operator_id=None, drop_instrument=False) -> dict:
+    inst = copy.deepcopy(_instance())
+    node = next(n for n in inst["nodes"] if n["id"] == node_id)
+    if drop_instrument:
+        del node["measure"]["instrument"]
+    else:
+        node["measure"]["instrument"] = instrument
+    if device is not None:
+        node["measure"]["device"] = device
+    if operator_id is not None:
+        node["measure"]["operator_id"] = operator_id
+    return inst
+
+
+def test_s1_instrument_is_procedure_or_legacy_string():
+    """instrument is the measurement procedure (navn/versjon/parameterregime)
+    OR the legacy free text — the compatibility form is explicit, not 128
+    already-filled procedures. The procedure object is INLINED (not a $ref):
+    the same RegimeNode def also validates engine regime_node()
+    self-descriptions standalone, and a $ref to #/$defs/... would not resolve
+    there."""
+    ins = _maal_props()["instrument"]
+    assert "oneOf" in ins
+    grener = ins["oneOf"]
+    assert grener[0]["type"] == "string"
+    assert grener[1]["type"] == "object"
+    assert set(grener[1]["required"]) == {"navn", "versjon", "parameterregime"}
+
+
+def test_s1_device_is_a_separate_field():
+    dev = _maal_props()["device"]
+    assert dev["type"] == "string"
+    assert dev["minLength"] == 1
+
+
+def test_s1_operator_id_is_a_closed_enum():
+    op = _maal_props()["operator_id"]
+    assert op["type"] == "string"
+    assert "enum" in op
+    assert len(op["enum"]) == len(set(op["enum"]))
+
+
+def test_s1_instrument_prosedyre_requires_navn_versjon_parameterregime():
+    # The procedure object is INLINED in the oneOf (not a $ref): the same
+    # RegimeNode def also validates engine regime_node() self-descriptions
+    # standalone, and a $ref to #/$defs/... would not resolve there.
+    ip = _maal_props()["instrument"]["oneOf"][1]
+    assert ip["type"] == "object"
+    assert set(ip["required"]) == {"navn", "versjon", "parameterregime"}
+    assert ip["additionalProperties"] is False
+
+
+@requires_jsonschema
+def test_s1_structured_instrument_with_device_and_operator_id_is_valid():
+    _assert_valid(_bank_with_measure(
+        "h2o.solid",
+        {"navn": "ITS-90 calibration", "versjon": None, "parameterregime": None},
+        device="triple-point cell", operator_id="triple_point_cell"))
+
+
+@requires_jsonschema
+def test_s1_legacy_free_text_instrument_still_validates():
+    """The free text is NOT migrated — the old string must still validate."""
+    _assert_valid(_bank_with_measure("h2o.solid", "calibrated thermometer"))
+
+
+@requires_jsonschema
+def test_s1_operator_id_rejects_unknown_value():
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_measure("h2o.solid", "x", operator_id="invented_procedure")))
+
+
+@requires_jsonschema
+def test_s1_device_rejects_empty_string():
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_measure("h2o.solid", "x", device="")))
+
+
+@requires_jsonschema
+def test_s1_instrument_prosedyre_rejects_invented_key():
+    """The procedure object is closed — an invented field must be rejected."""
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_measure(
+            "h2o.solid",
+            {"navn": "x", "versjon": None, "parameterregime": None,
+             "invented": "field"})))
+
+
+def test_s1_schema_enum_matches_the_script_enum():
+    """Drift guard: the enum in the schema is the list the script carries."""
+    assert P.schema_enum() == P.enum_verdier()
+
+
+def test_s1_every_bank_instrument_text_is_classified():
+    """All 104 distinct free-text names are classified — none is unlabelled."""
+    inst = _instance()
+    tekster = {n["measure"]["instrument"] for n in inst["nodes"]
+               if isinstance(n.get("measure", {}).get("instrument"), str)}
+    for tekst in tekster:
+        assert tekst in P.INSTRUMENT_TEKST_TIL_ID, f"unclassified: {tekst!r}"
+        v = P.INSTRUMENT_TEKST_TIL_ID[tekst]
+        assert v is None or v in P.OPERATOR_ID_ENUM, f"{tekst!r} -> {v!r}"
+
+
+def test_s1_every_node_can_emit_a_structured_instrument():
+    """'125/125 nodes can emit a structured instrument': the lift is
+    mechanical for every node — the free text enters navn, versjon and
+    parameterregime stay empty."""
+    inst = _instance()
+    k = P.klassifisering(inst["nodes"])
+    assert k["can_emit_structured_instrument"] == len(inst["nodes"])
+
+
+def test_s1_chain_links_with_a_procedure_are_counted_as_zero():
+    """'count the chain links where a procedure exists': no migration in S1,
+    so the 14 links carry only free-text `operator` — 0 with a procedure. The
+    count must grow when the free text is migrated in a separate PR."""
+    inst = _instance()
+    k = P.klassifisering(inst["nodes"])
+    assert k["chain_links_total"] == 14
+    assert k["chain_links_with_procedure"] == 0
+
+
+def test_s1_chain_link_operator_remains_free_text():
+    """`operator` in the chain link is still free text (not replaced in S1);
+    the `operator_id` enum is a separate, closed list."""
+    s = _schema()
+    ledd = s["$defs"]["RegimeNode"]["properties"]["measure"]["properties"] \
+        ["kjedeledd"]["items"]["properties"]
+    assert "operator" in ledd
+    assert ledd["operator"]["type"] == "string"
+
+
+def test_s1_device_and_operator_id_are_atlas_owned():
+    import efc_bro_konvensjon as K
+    assert K.eier("/measure/device") == "atlas"
+    assert K.eier("/measure/operator_id") == "atlas"
