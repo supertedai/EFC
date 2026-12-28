@@ -1,0 +1,42 @@
+stage: external-field scan (Dirichlet uniform gradient)
+  g_ext/a0=0      E(r=4) perp=4.4261 parallel=4.4261 C=1.1065 resid=2.5e-10
+  g_ext/a0=0.01   E(r=4) perp=4.4255 parallel=4.4214 C=1.1064 resid=2.3e-10
+  g_ext/a0=0.03   E(r=4) perp=4.4193 parallel=4.3886 C=1.1048 resid=2.5e-10
+  g_ext/a0=0.1    E(r=4) perp=4.3199 parallel=4.2088 C=1.0800 resid=6.1e-10
+  g_ext/a0=0.3    E(r=4) perp=3.1773 parallel=2.9244 C=0.7943 resid=9.0e-10
+  g_ext/a0=1      E(r=4) perp=1.3936 parallel=1.5846 C=0.3484 resid=9.4e-10
+  g_ext/a0=3      E(r=4) perp=1.1640 parallel=1.2242 C=0.2910 resid=3.4e-10
+  g_ext/a0=10     E(r=4) perp=1.1514 parallel=1.1573 C=0.2878 resid=5.7e-10
+  monotone at r=2: False   E = 2.471 2.471 2.472 2.471 2.394 1.869 1.512 1.474
+  monotone at r=3: True   E = 3.559 3.559 3.558 3.526 3.085 1.634 1.302 1.280
+  monotone at r=4: True   E = 4.426 4.425 4.419 4.320 3.177 1.394 1.164 1.151
+  monotone at r=5: True   E = 5.342 5.340 5.323 5.095 3.017 1.282 1.097 1.088
+  monotone at r=6: True   E = 6.274 6.269 6.233 5.797 2.825 1.229 1.063 1.057
+  dlnE/dlng_ext over 0.03<g_ext/a0<3: r=3:-0.337 r=4:-0.494 r=5:-0.601
+  heuristic E(r=4): 4.063 4.061 4.049 3.914 2.999 1.411 1.054 1.005
+stage: Newtonian control
+  newton control g_ext/a0=0      E(r=4)=1.1504801157
+  newton control g_ext/a0=0.1    E(r=4)=1.1505295845
+  newton control g_ext/a0=1      E(r=4)=1.1505295842
+  newton control g_ext/a0=10     E(r=4)=1.1505295953
+stage: boundary sensitivity
+  r_bc=15.0 g_ext/a0=0.1   E(r=4) perp=4.3044 parallel=4.2146
+  r_bc=15.0 g_ext/a0=1     E(r=4) perp=1.3911 parallel=1.5879
+  r_bc=20.0 g_ext/a0=0.1   E(r=4) perp=4.3199 parallel=4.2088
+  r_bc=20.0 g_ext/a0=1     E(r=4) perp=1.3936 parallel=1.5846
+  r_bc=30.0 g_ext/a0=0.1   E(r=4) perp=4.3317 parallel=4.2040
+  r_bc=30.0 g_ext/a0=1     E(r=4) perp=1.3951 parallel=1.5826
+stage: neighbour-mass cross-check
+  neighbour M_ext=10    D=12    g_ext=0.2313 (g_ext/a0=0.231) E(r=3)=3.1021
+  neighbour M_ext=40    D=12    g_ext=0.4933 (g_ext/a0=0.493) E(r=3)=2.3229
+  neighbour M_ext=40    D=6     g_ext=1.389 (g_ext/a0=1.39) E(r=3)=1.4399
+wrote /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt5.json
+merging into existing /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt5.json
+stage: Newtonian control
+  newton control g_ext/a0=0      E(r=4)=1.1504801157
+  newton control g_ext/a0=0.1    E(r=4)=1.1504825246
+  newton control g_ext/a0=1      E(r=4)=1.1504825243
+  newton control g_ext/a0=10     E(r=4)=1.1504825049
+  pure-MOND control g_ext/a0=0      E(r=4)=4.3570 E(r=3)=3.5278
+  pure-MOND control g_ext/a0=1      E(r=4)=0.8393 E(r=3)=0.9886
+wrote /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt5.json

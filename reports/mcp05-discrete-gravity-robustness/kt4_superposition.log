@@ -1,0 +1,55 @@
+stage: variants
+  baseline N=41 h=1          ratio_peak=0.1408 ratio_saddle=0.3683 ratio_core=0.1408 resid=9.6e-10
+  box N=61 h=1               ratio_peak=0.1622 ratio_saddle=0.3758 ratio_core=0.1622 resid=6.0e-10
+  box N=31 h=1               ratio_peak=0.1239 ratio_saddle=0.3618 ratio_core=0.1239 resid=3.8e-10
+  refined N=81 h=0.5         ratio_peak=0.1358 ratio_saddle=0.3577 ratio_core=0.1358 resid=4.8e-10
+  published rule             ratio_peak=0.2161 ratio_saddle=0.4982 ratio_core=0.2161 resid=9.3e-10
+  dirichlet bc               ratio_peak=0.2227 ratio_saddle=0.3845 ratio_core=0.2227 resid=7.2e-10
+wrote /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+merging into existing /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+stage: a0 scan (the parameter the paper does not state)
+  a0=0.03     ratio_peak=0.0367 ratio_saddle=0.2071 ratio_rms=0.2830 ratio_core=0.0367 x_mid=2.08 resid=2.4e-10
+  a0=0.1      ratio_peak=0.0728 ratio_saddle=0.3003 ratio_rms=0.3371 ratio_core=0.0728 x_mid=0.625 resid=3.9e-10
+  a0=0.3      ratio_peak=0.1111 ratio_saddle=0.3455 ratio_rms=0.3557 ratio_core=0.1111 x_mid=0.208 resid=4.6e-10
+  a0=1        ratio_peak=0.1408 ratio_saddle=0.3683 ratio_rms=0.3630 ratio_core=0.1408 x_mid=0.0625 resid=9.6e-10
+  a0=3        ratio_peak=0.1522 ratio_saddle=0.3771 ratio_rms=0.3652 ratio_core=0.1522 x_mid=0.0208 resid=7.8e-10
+  a0=10       ratio_peak=0.1564 ratio_saddle=0.3806 ratio_rms=0.3660 ratio_core=0.1564 x_mid=0.00625 resid=6.6e-10
+wrote /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+merging into existing /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+stage: source smearing
+  r_s/h=None ratio_peak=0.1408 ratio_rms=0.3630
+  r_s/h=1.0 ratio_peak=0.1408 ratio_rms=0.3630
+  r_s/h=2.0 ratio_peak=0.2583 ratio_rms=0.3631
+wrote /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+merging into existing /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+stage: controls
+  newton control dphi_peak=6.555e-12 ratio=2.047e-12
+  noise floor {"tol_1e-08": {"ratio_peak": 0.14081995425459076, "ratio_saddle": 0.36833670109548544, "dphi_peak": 0.9172662584676741, "residual": [1.583821318316212e-09, 1.5838211570797594e-09, 9.646658947344868e-10]}, "tol_1e-10": {"ratio_peak": 0.1408199548386284, "ratio_saddle": 0.36833669992269386, "dphi_peak": 0.9172662617839435, "residual": [7.756143053612685e-11, 7.756100646216932e-11, 7.52971583188965e-12]}}
+wrote /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+merging into existing /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+stage: gauge dependence and the gauge-invariant replacement
+  phi_bc=+0.0: ratio_peak=0.1408 dphi_peak=0.9173 phi_max=6.5138 shift measured/predicted +0.0000/-0.0
+  phi_bc=+1.0: ratio_peak=0.2552 dphi_peak=1.9173 phi_max=7.5138 shift measured/predicted -1.0000/-1.0
+  phi_bc=-2.5: ratio_peak=0.6214 dphi_peak=2.4943 phi_max=4.0138 shift measured/predicted +2.5000/+2.5
+  gradient-level (gauge invariant) a0=1.0: max|dg|/max|g|=0.0354 mean ratio=0.3545
+  gradient-level (gauge invariant) a0=10.0: max|dg|/max|g|=0.0432 mean ratio=0.3581
+wrote /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+merging into existing /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+stage: separation scan
+  d=4h: ratio_peak=0.2324 ratio_saddle=0.3866 resid=9.7e-10
+  d=8h: ratio_peak=0.1785 ratio_saddle=0.3865 resid=5.3e-10
+  d=12h: ratio_peak=0.1459 ratio_saddle=0.3888 resid=4.1e-10
+  d=16h: ratio_peak=0.1218 ratio_saddle=0.3878 resid=3.8e-10
+wrote /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+merging into existing /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+stage: box dependence in the deep-MOND regime
+  N=31   r_bc=15.0: ratio_peak=0.1385 ratio_saddle=0.3751 resid=7.4e-10
+  N=41   r_bc=20.0: ratio_peak=0.1564 ratio_saddle=0.3806 resid=6.6e-10
+  N=81   r_bc=40.0: ratio_peak=0.1921 ratio_saddle=0.3896 resid=5.1e-10
+wrote /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+merging into existing /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json
+stage: the a0 values the paper reports
+  a0=0.001  ratio_peak=0.0007 ratio_saddle=0.0054 resid=1.1e-11
+  a0=0.5    ratio_peak=0.1262 ratio_saddle=0.3575 resid=3.6e-10
+  a0=2      ratio_peak=0.1492 ratio_saddle=0.3748 resid=6.4e-10
+wrote /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_kt4.json

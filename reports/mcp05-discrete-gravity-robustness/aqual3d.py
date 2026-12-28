@@ -432,10 +432,22 @@ def solve_field(mesh: Mesh, rho, a0, G=1.0, rule="normalized", mu="standard",
 
     pin = mesh.pin
     b = rhs.copy()
-    b[pin] = phi_bc
+    # phi_bc may be a scalar (uniform Dirichlet value) or a full array; the
+    # array form exists so that a uniform external field can be imposed as a
+    # linear gradient on the Dirichlet surface (see kt5_efe.py).  The scalar
+    # path is unchanged.
+    _bc_arr = None
+    if np.ndim(phi_bc) > 0:
+        _bc_arr = np.broadcast_to(np.asarray(phi_bc, dtype=float), pin.shape)
+        b[pin] = _bc_arr[pin]
+    else:
+        b[pin] = phi_bc
 
     Phi = np.zeros_like(rho)
-    Phi[pin] = phi_bc
+    if _bc_arr is None:
+        Phi[pin] = phi_bc
+    else:
+        Phi[pin] = _bc_arr[pin]
 
     if rule == "normalized":
         w_func = lambda P: face_weights_face_mu(P, mesh.h, a0, mu_f, floor=w_floor)
@@ -449,7 +461,10 @@ def solve_field(mesh: Mesh, rho, a0, G=1.0, rule="normalized", mu="standard",
     if initial == "analytic" and M_eff > 0:
         Phi = initial_potential(mesh, M_eff, a0, G,
                                 mu if isinstance(mu, str) else "standard")
-        Phi[pin] = phi_bc
+        if _bc_arr is None:
+            Phi[pin] = phi_bc
+        else:
+            Phi[pin] = _bc_arr[pin]
         lin_total = 0
         cg_incomplete = 0
     else:

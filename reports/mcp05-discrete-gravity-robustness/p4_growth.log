@@ -1,0 +1,31 @@
+stage: baseline
+  LambdaCDM: sigma8=0.8110 fsigma8(0.51)=0.4742 (paper 0.473, dev +0.25%)
+  convergence spread over rtol 1e-8..1e-12 and a_start 1e-2..1e-4: 5.60e-10
+stage: eq (16) as written
+  eq.(16) as written: eps0(z=0)=0.000e+00 eps(z=0.51)=0.000e+00
+stage: families
+  extra_lambda   b=0.02:+0.14%  b=0.04:+0.28%  b=0.08:+0.56%  b=0.12:+0.83%  b=0.16:+1.10%
+  times_total    b=0.02:+6.98%  b=0.04:+13.15%  b=0.08:+23.53%  b=0.12:+31.86%  b=0.16:+38.66%
+  times_ol_a     b=0.02:+0.03%  b=0.04:+0.07%  b=0.08:+0.14%  b=0.12:+0.20%  b=0.16:+0.27%
+  times_late     b=0.02:+0.14%  b=0.04:+0.28%  b=0.08:+0.56%  b=0.12:+0.83%  b=0.16:+1.10%
+  times_matter   b=0.02:+6.85%  b=0.04:+12.92%  b=0.08:+23.16%  b=0.12:+31.41%  b=0.16:+38.15%
+stage: required amplitude
+  extra_lambda   eps0=0.5% needs beta=0.0711
+  extra_lambda   eps0=0.8% needs beta=0.1153
+  extra_lambda   eps0=1.0% needs beta=0.1454
+  times_total    eps0=0.5% needs beta=0.0014
+  times_total    eps0=0.8% needs beta=0.0022
+  times_total    eps0=1.0% needs beta=0.0027
+  times_late     eps0=0.5% needs beta=0.0711
+  times_late     eps0=0.8% needs beta=0.1153
+  times_late     eps0=1.0% needs beta=0.1454
+stage: internal consistency
+  paper table: sigma8 ratio 0.9926 (0.74% suppression) vs fsigma8 ratio 0.9789 (2.11%)
+stage: sensitivity
+  Omega_m 0.30/0.315/0.33 x source reading: eps0 = 0.576% 1.262% 0.561% 1.226% 0.547% 1.190%
+stage: Poisson-channel sensitivity
+  Poisson-channel mu-1 = 1e-4..1e-2, -1e-3, -3e-3: eps0 = -0.04% -0.11% -0.38% -1.14% -3.83% 0.38% 1.12%
+  eps0=0.5% needs mu_growth-1 = -0.00133
+  eps0=0.8% needs mu_growth-1 = -0.00213
+  eps0=1.0% needs mu_growth-1 = -0.00267
+wrote /opt/agent-work/EFC/.worktrees/t_df5199b0/reports/mcp05-discrete-gravity-robustness/results_p4.json
