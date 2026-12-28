@@ -5,6 +5,15 @@
   "period_days": 7,
   "changes": [
     {
+      "date": "2026-12-28",
+      "sha": "d51580210313",
+      "summary": "S3: mandatory decision_rule_id with sha256-bro to a locked PREREG",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "d51580210313"
+    },
+    {
       "date": "2026-12-27",
       "sha": "ceba6dfbf1a8",
       "summary": "fix(atlas): withdraw an asserted phase the repository cannot compute",
@@ -720,7 +729,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "ceba6dfbf1a834443247f184221a6604dea82256",
+    "last_processed_sha": "d51580210313a89f243d47a5e9c2b4df10289e45",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
