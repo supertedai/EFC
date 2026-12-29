@@ -140,6 +140,17 @@ def test_runner_against_clean_snapshot(tmp_path, monkeypatch):
     checkout(inputs, work, build=False)
     head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=work, text=True).strip()
 
+    # Replay groups S and D collect schema tests inside this snapshot.
+    # A passing test in the full checkout can mask a missing dependency here.
+    schema = subprocess.run(
+        [sys.executable, "-B", "-m", "pytest", "--collect-only", "-q",
+         "-p", "no:cacheprovider",
+         "tests/test_regime_node_schema.py::test_scoped_calculation_rejects_overclaims",
+         "tests/test_regime_node_schema.py::test_h2o_transitions_meet_at_triple_point"],
+        cwd=work, capture_output=True, text=True,
+    )
+    assert schema.returncode == 0, schema.stdout + schema.stderr
+
     for term in ("tilbakekobling", "entropitilbakekobling"):
         proc = subprocess.run([sys.executable, "-B", "reports/atlas-779/check_revision.py",
                                "--expect", head, "--emne", term], cwd=work, text=True,
