@@ -1,5 +1,8 @@
 """Tests for meta-control layers (L0-L3, EBE, RBC)."""
 
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -78,6 +81,49 @@ class TestEpistemicLevels:
         widths = [LEVEL_MULTIPLIERS[EpistemicLevel(i)] for i in range(4)]
         assert ebe == sorted(ebe, reverse=True)
         assert widths == sorted(widths, reverse=True)
+
+
+def test_ebe_source_and_prior_confidence_remain_separate():
+    """Guard the label fix in 46943636 against regression (t_ff2095c6).
+
+    EBE L-layers describe proximity to measurement; prior.confidence levels
+    describe parameter certainty. Identical L labels do not map the axes.
+    """
+    from efc_inference.meta import epistemic_levels as levels
+
+    root = Path(__file__).resolve().parents[2]
+    source = root / "docs/papers/efc/EBE-Core-Principles/data/l_layers.json"
+    layers = json.loads(source.read_text(encoding="utf-8"))["layers"]
+    expected_names = ["Raw Measurement", "Calibrated Data", "Derived Quantities", "Theoretical Constructs"]
+    assert [row["id"] for row in layers] == ["L0", "L1", "L2", "L3"]
+    assert [row["name"] for row in layers] == expected_names
+    loaded = levels.load_canonical_layers(str(source))
+    for row in layers:
+        assert loaded[row["id"]] == {key: row[key] for key in (
+            "name", "description", "proximity", "confidence_factor"
+        )}
+        assert levels.CANONICAL_LAYERS[row["id"]] == {
+            key: row[key] for key in ("proximity", "confidence_factor")
+        }
+
+    # Pin all four prior settings independently of the EBE values, and the
+    # namespace visible to callers; neither data axis is a conversion table.
+    ew = levels.EpistemicWeighting()
+    for i, (width, penalty) in enumerate(zip((10.0, 3.0, 1.5, 1.0), (-2.0, -0.5, -0.1, 0.0))):
+        ew.set_level(f"p{i}", levels.EpistemicLevel(i))
+        assert ew.summary()[f"p{i}"] == {
+            "level": f"L{i}", "namespace": "prior.confidence",
+            "multiplier": width, "penalty": penalty,
+        }
+
+    # The original defect was in source comments, not runtime arithmetic.
+    # Check the class declaration itself so reintroducing those labels fails.
+    import inspect
+    import re
+    enum_source = inspect.getsource(levels.EpistemicLevel)
+    for i, label in enumerate(("Speculative", "Preliminary", "Established", "Confirmed")):
+        assert re.search(rf"(?m)^\s*L{i}\s*=\s*{i}\s*#\s*{label}\s*$", enum_source)
+    assert "not an EBE L-layer" in levels.EpistemicLevel.__doc__
 
 
 class TestEBEBoundary:

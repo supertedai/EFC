@@ -1083,8 +1083,10 @@
                   "type": "string",
                   "enum": [
                     "confirmed",
-                    "contradicted"
-                  ]
+                    "contradicted",
+                    "invalid_instrument"
+                  ],
+                  "description": "The closed outcome vocabulary for a landed arbiter verdict (S2, 2026-12-28). Three classes, matching the four-outcome model in docs/ebe-core-principles-addendum-2026-12-28.md: 'confirmed' = evidence for the claim; 'contradicted' = evidence against the claim; 'invalid_instrument' = an invalid or insufficient measurement instrument. An instrument outcome is NEVER evidence for or against — the numbers stand as measurements and the claim stays unresolved. The instrument gate that produces it is the I1 diagnostic I/GYLDIG/U (I takes precedence over U), documented in reports/mcp01-tdl/fase12/instrument-outcome-contract-v1.md; it bridges S1's instrument/operator fields and S3's decision_rule_id."
                 },
                 "gap_sigma": {
                   "type": "number"
