@@ -725,9 +725,50 @@
             },
             "deklarasjon": {
               "type": "string"
+            },
+            "proxykjede": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "description": "The RCMP proxy chain (proxy accounting, DOI 10.6084/m9.figshare.31222900): the ordered transformation steps from the raw input to what is actually read out or computed, each link a proxy with its own regime and uncertainty budget. On the computation side (S7) this is the engine's own chain from the observation to the computed observable; a single-run motor may carry it at the top level beside the single instrument/observabel."
+            },
+            "kjoringer": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "instrument",
+                  "observabel",
+                  "proxykjede"
+                ],
+                "properties": {
+                  "instrument": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "observabel": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "proxykjede": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                }
+              },
+              "minItems": 1,
+              "description": "Per-run RCMP declarations for the computation side (S7): a motor can declare several runs (kjoringer), each with its own instrument, observable and proxy chain. The single instrument/observabel/teori/overlap above stays the observation-side form carried by obs.* nodes; kjoringer is the motor-side form. INLINED (not a $ref) so the same RegimeNode def also validates an engine's regime_node() self-description standalone."
             }
           },
-          "description": "RCMP: instrument, observable and theory have overlapping domains of validity."
+          "description": "RCMP: instrument, observable and theory have overlapping domains of validity. Extended for the computation side (S7) with proxykjede (proxy accounting) and kjoringer (per-run declarations for motors)."
         },
         "nivaa": {
           "type": "object",

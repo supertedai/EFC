@@ -5,6 +5,15 @@
   "period_days": 7,
   "changes": [
     {
+      "date": "2026-12-28",
+      "sha": "8bbfb9a0853a",
+      "summary": "S7: RCMP block for the computation side — motors and runs",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "8bbfb9a0853a"
+    },
+    {
       "date": "2026-12-27",
       "sha": "ceba6dfbf1a8",
       "summary": "fix(atlas): withdraw an asserted phase the repository cannot compute",
@@ -720,7 +729,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "ceba6dfbf1a834443247f184221a6604dea82256",
+    "last_processed_sha": "8bbfb9a0853abdf7974806a6dc2b26d6ed5d515e",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }

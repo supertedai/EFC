@@ -97,6 +97,8 @@ ATLAS_EIDE: tuple[str, ...] = (
     "/rcmp/teori",
     "/rcmp/overlap",
     "/rcmp/deklarasjon",
+    "/rcmp/proxykjede",
+    "/rcmp/kjoringer",
     "/stipulasjoner/alene_status",
     "/stipulasjoner/buss_status",
     "/stipulasjoner/ikke_falsifiserbar_grunn",

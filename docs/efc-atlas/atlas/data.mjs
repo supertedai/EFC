@@ -6,7 +6,7 @@ export const META = {
   sourcePath: 'schema/regime_nodes.jsonld',
   buildCmd: 'node docs/efc-atlas/atlas/build.mjs',
   stats: [{ k: 'Nodes', v: '118 · 54 without a group yet' },
-          { k: 'S-axis', v: '41 of 118 measured · 54 without a group yet' },
+          { k: 'S-axis', v: '44 of 118 measured · 54 without a group yet' },
           { k: 'Perspectives', v: 'paradigm / consensus / academia' }],
   intro: `_**One source, two views.** This atlas is generated from regime_nodes.jsonld — the bank is the truth; the atlas is its mirror._`,
   onePara: `Energy-Flow Cosmology: an entropic, structural atlas of the universe — from grid microphysics to society's energy flow. 118 nodes, 20 engine nodes. The NATS bus: 37 domains, measured 2026-11-17 by unknown (scripts/atlas_volum.py) — read by measurement code, and no schedule runs that measurement (0 of 22 workflow files). 54 of the 118 without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other).`,
@@ -1685,13 +1685,22 @@ export const NODES = [
     "evidence": "proxy",
     "one": "v(r) \u2014 rotation velocity as a function of radius \u00b7 perspective: paradigm",
     "what": "the observation side is galaxy spectra; the engine computes the curve \u2014 proxy chain: spectral lines -> v(r) (observation) -> referenced potential and entropy profile -> v(r)\u2026",
-    "how": "Buffer role: The baryonic potential is supplied. A flat curve is not guaranteed. Epistemic: hypotese / proxy / minoritet.",
+    "how": "Buffer role: The baryonic potential is supplied. A flat curve is not guaranteed. Epistemic: hypotese / proxy / minoritet. S-axis: RCMP instrument=galaxy spectra (the observation side); observabel=v(r) \u2014 rotation velocity as a function of radius; teori=EFCRotation (rotation-curve engine); overlap=True; proxykjede=spectral lines -> v(r) (observation) -> referenced potential and entropy profile -> v(r) (conditional).",
     "sAxis": {
       "regime": null,
       "sector": null,
       "ebe": null,
       "klarhet": null,
-      "rcmp": null
+      "rcmp": {
+        "instrument": "galaxy spectra (the observation side)",
+        "observabel": "v(r) \u2014 rotation velocity as a function of radius",
+        "teori": "EFCRotation (rotation-curve engine)",
+        "overlap": true,
+        "proxykjede": [
+          "spectral lines -> v(r) (observation)",
+          "referenced potential and entropy profile -> v(r) (conditional)"
+        ]
+      }
     },
     "steps": [
       [
@@ -1735,13 +1744,28 @@ export const NODES = [
     "evidence": "proxy",
     "one": "H(z) \u2014 the expansion rate \u00b7 perspective: paradigm",
     "what": "the observation side is BAO/chronometers; the engine computes the rate \u2014 proxy chain: BAO/SNIa -> H(z) (observation) -> H(z) -> EFC parameters (inference)",
-    "how": "Buffer role: the background energy is the buffer that holds the expansion \u2014 modelled, not\u2026 Epistemic: hypotese / proxy / minoritet.",
+    "how": "Buffer role: the background energy is the buffer that holds the expansion \u2014 modelled, not\u2026 Epistemic: hypotese / proxy / minoritet. S-axis: RCMP instrument=BAO/chronometers (the observation side); observabel=H(z) \u2014 the expansion rate; teori=EFCHubble (the EFCVariantA cosmology); overlap=True; kjoringer=1.",
     "sAxis": {
       "regime": null,
       "sector": null,
       "ebe": null,
       "klarhet": null,
-      "rcmp": null
+      "rcmp": {
+        "instrument": "BAO/chronometers (the observation side)",
+        "observabel": "H(z) \u2014 the expansion rate",
+        "teori": "EFCHubble (the EFCVariantA cosmology)",
+        "overlap": true,
+        "kjoringer": [
+          {
+            "instrument": "BAO/chronometers (the observation side)",
+            "observabel": "H(z) \u2014 the expansion rate",
+            "proxykjede": [
+              "BAO/SNIa -> H(z) (observation)",
+              "H(z) -> EFC parameters (inference)"
+            ]
+          }
+        ]
+      }
     },
     "steps": [
       [
@@ -1784,13 +1808,28 @@ export const NODES = [
     "evidence": "proxy",
     "one": "f\u03c38(z) \u2014 growth rate times amplitude \u00b7 perspective: paradigm",
     "what": "the observation side is RSD/ELG/QSO; the engine computes the growth \u2014 proxy chain: RSD measurements -> f\u03c38 (observation) -> f\u03c38 -> EFC parameters (inference)",
-    "how": "Buffer role: the structure's matter buffer grows through the coupling field \u2014 modelled, not\u2026 Epistemic: hypotese / proxy / minoritet.",
+    "how": "Buffer role: the structure's matter buffer grows through the coupling field \u2014 modelled, not\u2026 Epistemic: hypotese / proxy / minoritet. S-axis: RCMP instrument=RSD/ELG/QSO surveys (the observation side); observabel=f\u03c38(z) \u2014 growth rate times amplitude; teori=EFCGrowth (growth ODE with EFC-H); overlap=True; kjoringer=1.",
     "sAxis": {
       "regime": null,
       "sector": null,
       "ebe": null,
       "klarhet": null,
-      "rcmp": null
+      "rcmp": {
+        "instrument": "RSD/ELG/QSO surveys (the observation side)",
+        "observabel": "f\u03c38(z) \u2014 growth rate times amplitude",
+        "teori": "EFCGrowth (growth ODE with EFC-H)",
+        "overlap": true,
+        "kjoringer": [
+          {
+            "instrument": "RSD/ELG/QSO surveys (the observation side)",
+            "observabel": "f\u03c38(z) \u2014 growth rate times amplitude",
+            "proxykjede": [
+              "RSD measurements -> f\u03c38 (observation)",
+              "f\u03c38 -> EFC parameters (inference)"
+            ]
+          }
+        ]
+      }
     },
     "steps": [
       [
