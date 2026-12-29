@@ -200,6 +200,10 @@ def _oppgjoer_status(node: dict) -> str | None:
        it is a dict whose `outcome` is "confirmed" or "contradicted"
        (case-insensitive), whose `node` names THIS node, and whose
        `correlation` is identical to the declared contract correlation. A
+       verdict whose `outcome` is "invalid_instrument" (S2, 2026-12-28) is a
+       recognized, valid outcome that carries NO settlement marker: the
+       measurement instrument is invalid or insufficient, which is never
+       evidence for or against the claim. A
        present-but-invalid verdict (an explicit null, a non-dict value such
        as a string, list, number or bool, or a dict with a missing or
        mismatched node, correlation or outcome) fails closed to no marker —
@@ -238,6 +242,13 @@ def _oppgjoer_status(node: dict) -> str | None:
             if not isinstance(res_outcome, str):
                 return None
             res_outcome = res_outcome.strip().lower()
+            if res_outcome == "invalid_instrument":
+                # A recognized, valid outcome that is NOT evidence (S2,
+                # 2026-12-28): the measurement instrument is invalid or
+                # insufficient, so the prediction is neither settled nor
+                # pending — no settlement marker. An instrument outcome must
+                # never read as evidence for or against the claim.
+                return None
             if res_outcome not in ("confirmed", "contradicted"):
                 return None
             if not (isinstance(contract_corr, str) and contract_corr.strip()):
