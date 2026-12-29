@@ -111,9 +111,9 @@ def _infra_bare(filer: list[str]) -> bool:
     return bool(filer) and all(f in infra for f in filer)
 
 
-def _hent_commits(siden: str) -> list[dict]:
+def _hent_commits(siden: str, slutt: str = "HEAD") -> list[dict]:
     ut = _git("log", "--no-merges", "--format=%H%x1f%aI%x1f%s%x1e",
-              f"{siden}..HEAD") if siden else ""
+              f"{siden}..{slutt}") if siden else ""
     if not ut:
         return []
     commits = []
@@ -172,7 +172,8 @@ def _hoved() -> int:
     if not siste:
         # Empty or unreachable seed: use the canonical repair point.
         siste = _los_opp_startpunkt(siste)
-    commits = _hent_commits(siste)
+    slutt = _git("rev-parse", "HEAD")
+    commits = _hent_commits(siste, slutt)
     if not commits:
         print("changelog_projeksjon: no new commits since last projection")
         return 0
@@ -190,7 +191,13 @@ def _hoved() -> int:
     kjente_ider = {e.get("id") or e.get("sha") for e in eksisterende}
     friske = [c for c in nye if c["id"] not in kjente_ider]
     cl["changes"] = friske + eksisterende
-    cl.setdefault("metadata", {})["last_processed_sha"] = commits[-1]["sha"]
+    # A range containing a merge can include incomparable branch commits.
+    # Anchor to HEAD after projecting the whole range; otherwise alternating
+    # branch commits can repeatedly replace the cursor. Linear ranges keep
+    # the established last-relevant-commit behavior.
+    merge = _git("rev-list", "--merges", "-n", "1", f"{siste}..{slutt}")
+    cursor = slutt if merge else commits[-1]["sha"]
+    cl.setdefault("metadata", {})["last_processed_sha"] = cursor
     with open(JSON, "w", encoding="utf-8") as f:
         json.dump(cl, f, ensure_ascii=False, indent=2)
 
