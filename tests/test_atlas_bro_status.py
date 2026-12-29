@@ -42,8 +42,14 @@ REVISION_DATE = "2026-11-10"
 
 #: The bank totals at the change's baseline. Pinned because this change must add
 #: NO node and NO relation — the card forbids inventing either.
-NODES_BASELINE = 126
-RELATIONS_BASELINE = 86
+#:
+#: NOTE (2026-12-29, rebase): the baseline was 126/86 at the Nov 10 merge-base
+#: (d527af74). origin/main added +2 nodes and +1 relation since (owner's E_f /
+#: consciousness-node work, 2026-12-21/22), so the no-invention invariant is now
+#: pinned against the rebased main (128/87). The assertion still means exactly what
+#: it meant before: this change adds neither.
+NODES_BASELINE = 128
+RELATIONS_BASELINE = 87
 
 
 def _atlas() -> dict:
