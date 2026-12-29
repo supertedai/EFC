@@ -1,7 +1,7 @@
 {
  "name": "EFC DOI coverage and consistency matrix",
  "schema": "efc-doi-coverage-matrix/1",
- "input_digest": "ab906c057267154ec41f94455fb5871e8791d2579b0aea569941747fc6d984f4",
+ "input_digest": "05bef07950d7f38a69c1eca927d7262106be8c491c969ff16bf87e8f53f5fbe7",
  "sources": {
   "inventory": "figshare/doi-map.json",
   "classification": "docs/validation-ledger/data/evidence-register.json",
@@ -16,7 +16,7 @@
   "unique_dois": 166,
   "duplicate_doi_groups": 7,
   "dirs_without_doi": 2,
-  "atlas_union_literal_urls": 25,
+  "atlas_union_literal_urls": 28,
   "empirical": 67,
   "methodological": 27,
   "structural": 89,
@@ -2011,7 +2011,7 @@
    ],
    "category_overlap": false,
    "class": "changelog",
-   "in_atlas_literal_url": false,
+   "in_atlas_literal_url": true,
    "disposition": "changelog_only"
   },
   {
@@ -2045,7 +2045,7 @@
    ],
    "category_overlap": false,
    "class": "changelog",
-   "in_atlas_literal_url": false,
+   "in_atlas_literal_url": true,
    "disposition": "changelog_only"
   },
   {
@@ -2730,7 +2730,7 @@
    ],
    "category_overlap": false,
    "class": "changelog",
-   "in_atlas_literal_url": false,
+   "in_atlas_literal_url": true,
    "disposition": "changelog_only"
   },
   {
