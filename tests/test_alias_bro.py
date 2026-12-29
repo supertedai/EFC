@@ -160,3 +160,37 @@ def test_finn_loeser_et_fenomen_id_til_noden(atlas: dict) -> None:
     treff = [t for t in svar["treff"] if t["id"] == "obs.bao"]
     assert treff, "obs.bao not reachable from the phenomenon id BAO_scale"
     assert treff[0]["trefftype"] == "alias", treff[0]["trefftype"]
+
+
+def test_alias_lookup_does_not_discard_collisions(monkeypatch):
+    """A normalized search must not silently pick the last observation."""
+    nodes = [{"id": "obs.one", "alias": ["Test_scale"]},
+             {"id": "obs.two", "alias": ["Test-scale"]}]
+    sample = {"noder": nodes, "relasjoner": [], "ref": "HEAD",
+              "kilde": "git:HEAD", "commit": "dummy"}
+    monkeypatch.setattr(atlas_lesing, "les_atlas", lambda *a, **kw: sample)
+    monkeypatch.setattr(atlas_lesing, "_dekning", lambda *a: {})
+    monkeypatch.setattr(atlas_lesing, "_navnerom", lambda *a: [])
+
+    def matches(query):
+        result = atlas_lesing.finn(ROT, query, ref="HEAD")
+        return [hit["id"] for hit in result["treff"] if hit["trefftype"] == "alias"]
+
+    for _ in range(2):
+        assert matches("Test_scale") == ["obs.one"]
+        assert matches("Test-scale") == ["obs.two"]
+        assert matches("test scale") == ["obs.one", "obs.two"]
+        assert matches("unknown_alias") == []
+        nodes.reverse()
+
+
+def test_all_registered_aliases_and_unmapped_channels(atlas):
+    for node, alias in BRO.items():
+        assert atlas_lesing.alias_til_node(atlas, alias) == [node]
+        result = atlas_lesing.finn(ROT, alias, ref="HEAD")
+        assert [hit["id"] for hit in result["treff"]
+                if hit["trefftype"] == "alias"] == [node]
+    for alias in UFORDELT:
+        assert atlas_lesing.alias_til_node(atlas, alias) == []
+    with pytest.raises(KeyError):
+        atlas_lesing.node_til_alias(atlas, "obs.not_registered")

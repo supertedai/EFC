@@ -720,8 +720,12 @@ def finn(repo: str | Path, emne: str, ref: str = STANDARD_REF, *,
     # The id-bro (S6): a phenomenon id must resolve to the node that observes
     # it, exactly as a node id does. `BAO_scale` -> obs.bao. The alias is a
     # declared reference, so it ranks with the node id — not as loose prose.
-    alias_index = {_norm(a): ids for a, ids in alias_til_noder(atlas).items()}
-    alias_for = alias_index.get(naal, [])
+    # Preserve exact identifiers. If separators or case were normalized,
+    # show every candidate instead of silently keeping the last one.
+    aliases = alias_til_noder(atlas)
+    exact_alias = aliases.get(emne.strip())
+    alias_for = (set(exact_alias) if exact_alias is not None else
+                 {nid for a, ids in aliases.items() if _norm(a) == naal for nid in ids})
     treff = []
     navnerang = {}
     for n in atlas["noder"]:

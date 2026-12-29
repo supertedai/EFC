@@ -6,6 +6,15 @@
   "changes": [
     {
       "date": "2026-12-28",
+      "sha": "1e4167c8eb1f",
+      "summary": "S6: regenerate ontology (efc:alias) and doi-coverage digests after alias field",
+      "categories": {
+        "ledger_data": 3
+      },
+      "id": "1e4167c8eb1f"
+    },
+    {
+      "date": "2026-12-28",
       "sha": "d51580210313",
       "summary": "S3: mandatory decision_rule_id with sha256-bro to a locked PREREG",
       "categories": {
@@ -729,7 +738,7 @@
     }
   ],
   "metadata": {
-    "last_processed_sha": "d51580210313a89f243d47a5e9c2b4df10289e45",
+    "last_processed_sha": "709d99966e2878ce39a1a04266486deadb5a7c01",
     "generated_at": "2026-09-17T12:53:30.886435+00:00"
   }
 }
