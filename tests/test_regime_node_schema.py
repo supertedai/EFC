@@ -282,6 +282,104 @@ def test_settlement_result_rejects_a_verdict_missing_any_core_field(missing: str
 
 
 # --------------------------------------------------------------------------
+# decision_rule_id — the mandatory decision-rule bro (S3, t_c19e1060)
+# --------------------------------------------------------------------------
+
+# Three states, kept apart: missing (undeclared — flagged by the guard), empty
+# (the explicit "no PREREG" declaration), and a 64-hex sha256 (a bro to a
+# locked PREREG). The field is declared in the schema with a strict pattern,
+# and is mandatory on every atlas node via the guard below — NOT via
+# JSON-Schema `required`, because the same RegimeNode definition also validates
+# engine `regime_node()` self-descriptions, which are partial nodes outside the
+# register-only scope of S3. Missing must never be folded into empty, and a
+# prediction.sealing_sha256 must never be silently read as a decision-rule bro.
+
+SHA256_BRO = "fbb53d618f5e8843710739c192f8eb8e4bd2fd6458bf8ad8aedd2390f3e575dd"
+
+
+def _decision_rule_vakt(inst: dict) -> list[tuple[str, str]]:
+    """The decision_rule_id guard. Every node must carry the field, empty
+    (explicit no-PREREG) or a 64-hex sha256 bro. Returns (node_id, problem)
+    for each node that fails — 'missing' is a distinct problem from
+    'malformed', so an undeclared node is never read as 'none'."""
+    problems: list[tuple[str, str]] = []
+    for n in inst["nodes"]:
+        if "decision_rule_id" not in n:
+            problems.append((n["id"], "missing"))
+        elif not re.fullmatch(r"(|[0-9a-f]{64})", n["decision_rule_id"]):
+            problems.append((n["id"], f"malformed: {n['decision_rule_id']!r}"))
+    return problems
+
+
+def _bank_with_decision_rule(node_id: str, value: str | None = None,
+                             drop: bool = False) -> dict:
+    inst = copy.deepcopy(_instance())
+    node = next(n for n in inst["nodes"] if n["id"] == node_id)
+    if drop:
+        del node["decision_rule_id"]
+    else:
+        node["decision_rule_id"] = value
+    return inst
+
+
+def test_decision_rule_id_is_declared_in_the_schema():
+    """The field is declared in the schema with the empty-or-64hex pattern.
+    Mandatory-ness is enforced by the guard, not `required` — the same node
+    definition validates partial engine self-descriptions."""
+    s = _schema()
+    props = s["$defs"]["RegimeNode"]["properties"]
+    assert "decision_rule_id" in props
+    assert props["decision_rule_id"]["pattern"] == "^(|[0-9a-f]{64})$"
+
+
+def test_decision_rule_id_vakt_accepts_a_fully_declared_bank():
+    """Every atlas node declares the field; the guard is silent."""
+    assert _decision_rule_vakt(_instance()) == []
+
+
+def test_decision_rule_id_vakt_flags_missing_distinct_from_empty():
+    """A node WITHOUT the field is 'missing' — a distinct, flagged problem,
+    never folded into the explicit empty (no-PREREG) declaration."""
+    problems = _decision_rule_vakt(_bank_with_decision_rule("h2o.solid", drop=True))
+    assert ("h2o.solid", "missing") in problems
+
+
+@requires_jsonschema
+def test_decision_rule_id_empty_is_explicit_none():
+    """The empty string is valid and declares NO pre-registered decision rule."""
+    _assert_valid(_bank_with_decision_rule("h2o.solid", ""))
+
+
+@requires_jsonschema
+def test_decision_rule_id_accepts_sha256_bro():
+    """A 64-hex sha256 is the bro form to a locked PREREG."""
+    _assert_valid(_bank_with_decision_rule("efc.growth_engine", SHA256_BRO))
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("verdi", ["abc", "fbb53d6", "X" * 64, "not a hash"])
+def test_decision_rule_id_rejects_malformed(verdi: str):
+    """Only empty or a 64-hex sha256 is a valid decision_rule_id."""
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_decision_rule("h2o.solid", verdi)))
+
+
+def test_decision_rule_id_prediction_seal_is_not_silently_mapped():
+    """A prediction.sealing_sha256 must never be silently read as a
+    decision-rule bro: nodes that carry a sealed prediction keep an EMPTY
+    decision_rule_id until a documented decision-rule bro is traced."""
+    inst = _instance()
+    sealed = [n for n in inst["nodes"]
+              if n.get("prediction", {}).get("sealing_sha256")]
+    assert sealed, "expected at least one sealed-prediction node"
+    for n in sealed:
+        assert n["decision_rule_id"] == "", (
+            f"{n['id']}: prediction.sealing_sha256 must not be auto-mapped "
+            "to decision_rule_id")
+        assert n["decision_rule_id"] != n["prediction"]["sealing_sha256"]
+
+
+# --------------------------------------------------------------------------
 # The H2O instance
 # --------------------------------------------------------------------------
 

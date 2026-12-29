@@ -16,6 +16,7 @@
   "nodes": [
     {
       "id": "h2o.solid",
+      "decision_rule_id": "",
       "regime": {
         "name": "ice Ih",
         "validity": "T <= T_m(P); T >= 50 K (the sublimation limit) where P <= p_triple; P <= 208.566 MPa (the ice Ih limit, IAPWS R14-08)",
@@ -129,6 +130,7 @@
     },
     {
       "id": "h2o.liquid",
+      "decision_rule_id": "",
       "regime": {
         "name": "liquid water",
         "validity": "T_m(P) <= T <= the boiling point; P_sat(T) <= P <= p_ice_ih_max; calibration window 273.16-373.15 K (WaterPhaseEngine)",
@@ -242,6 +244,7 @@
     },
     {
       "id": "h2o.gas",
+      "decision_rule_id": "",
       "regime": {
         "name": "water vapor",
         "validity": "P <= P_sat(T) for T in [273.16, 373.15] K; P <= 101325 Pa is certainly gas above; higher P: unknown (WaterPhaseEngine)",
@@ -355,6 +358,7 @@
     },
     {
       "id": "h2o.supercritical",
+      "decision_rule_id": "",
       "regime": {
         "name": "supercritical water",
         "validity": "T > 647.096 K AND P > 22.064 MPa (critical point, IAPWS)",
@@ -468,6 +472,7 @@
     },
     {
       "id": "h2o.triple_point",
+      "decision_rule_id": "",
       "regime": {
         "name": "triple point",
         "validity": "exact point: T = 273.16 K, P = 611.657 Pa (IAPWS-95 definition)",
@@ -582,6 +587,7 @@
     },
     {
       "id": "lys.sol",
+      "decision_rule_id": "",
       "regime": {
         "name": "white sunlight",
         "validity": "electromagnetic radiation from the sun; the visible part is 400-700 nm — the sun emits the whole spectrum (UV, IR, radio ...), the observer sees a few nm",
@@ -685,6 +691,7 @@
     },
     {
       "id": "h2o.droplet",
+      "decision_rule_id": "",
       "regime": {
         "name": "liquid droplet",
         "validity": "liquid water (the h2o.liquid regime) in the atmosphere; approximately spherical form via surface tension; rainbow optics applies for droplet diameter ~0.1-2 mm",
@@ -798,6 +805,7 @@
     },
     {
       "id": "optikk.dispersjon",
+      "decision_rule_id": "",
       "regime": {
         "name": "dispersion in water",
         "validity": "n(lambda) falls with wavelength in the visible range; NIST (20 C, 101.325 kPa): n(450 nm) ~ 1.3397 and n(650 nm) ~ 1.3317 — blue is refracted more strongly than red, both ~1.33",
@@ -900,6 +908,7 @@
     },
     {
       "id": "regnbue",
+      "decision_rule_id": "",
       "regime": {
         "name": "rainbow",
         "validity": "primary arc ~42 degrees from the anti-solar direction; secondary arc ~50-51 degrees with reversed colour order; REQUIRES liquid (spherical) droplets — ice crystals give haloes (22/46 degrees) instead",
@@ -1003,6 +1012,7 @@
     },
     {
       "id": "regnbue.observator",
+      "decision_rule_id": "",
       "regime": {
         "name": "human observer",
         "validity": "the eye: ~400-700 nm; anti-solar geometry — the sun behind the observer, droplets in front",
@@ -1105,6 +1115,7 @@
     },
     {
       "id": "efc.water_phase_engine",
+      "decision_rule_id": "",
       "regime": {
         "name": "H2O phase-boundary computation",
         "validity": "vapour [273.16, 373.15] K; melt [0, 208.566] MPa (ice Ih); sublimation [50.0 K, t_triple] — for canonical parameters identical to the h2o nodes' validity ranges",
@@ -1284,6 +1295,7 @@
     },
     {
       "id": "efc.kleiber_engine",
+      "decision_rule_id": "",
       "regime": {
         "name": "Metabolic scaling computation",
         "validity": "body mass inside the window the caller declares (the fixture declares [0.001, 10000] kg and claims no dataset coverage); scaling exponent inside the window the caller declares (the fixture declares [0.71, 0.78], our reading of the quarter-power literature rather than an endpoint quoted from it); NaN outside either",
@@ -1397,6 +1409,7 @@
     },
     {
       "id": "efc.l0",
+      "decision_rule_id": "",
       "regime": {
         "name": "L0 — pre-inflation",
         "validity": "S -> 0; pre-inflation; quantum-dominated — the regime is defined by its limit, not by a measurement",
@@ -1505,6 +1518,7 @@
     },
     {
       "id": "efc.l1",
+      "decision_rule_id": "",
       "regime": {
         "name": "L1 — CMB",
         "validity": "S ~ 0; z ~ 1100; linear; GR valid (mu ~ 1) — here EFC looks like LCDM (the L0/L1 limit)",
@@ -1616,6 +1630,7 @@
     },
     {
       "id": "efc.l2",
+      "decision_rule_id": "",
       "regime": {
         "name": "L2 — the late universe",
         "validity": "S > 0; structure growth; mu < 1 at perturbation level — EFC differs from LCDM HERE",
@@ -1728,6 +1743,7 @@
     },
     {
       "id": "efc.l3",
+      "decision_rule_id": "",
       "regime": {
         "name": "L3 — the far future",
         "validity": "S -> 1; structure saturation — the end station of growth",
@@ -1837,6 +1853,7 @@
     },
     {
       "id": "batteri.celle",
+      "decision_rule_id": "",
       "regime": {
         "name": "the LiFePO4 cell — the chemical regime",
         "validity": "SOC in [0,1] is the regime coordinate: the OCV curve is flat in the middle and steep at the ends — the voltage is the read-out, SOC is the state. Cell vs pack: the measurements are PACK voltage; the cell level is a BMS-internal proxy. The 16S series is assumed from pack voltage ~53 V but is not documented in the atlas.",
@@ -1946,6 +1963,7 @@
     },
     {
       "id": "batteri.lading",
+      "decision_rule_id": "",
       "regime": {
         "name": "The charging regime — CC/CV",
         "validity": "CC: constant current, rising voltage. CV: constant voltage, falling current. The knee between them is the transition — the charging regime's phase boundary.",
@@ -2048,6 +2066,7 @@
     },
     {
       "id": "batteri.buffer",
+      "decision_rule_id": "",
       "regime": {
         "name": "The battery as buffer",
         "validity": "SOC in [0,1] is the fill level — the capacity (kWh) is the buffer's volume; the buffer acts over the whole SOC interval, not only full/not-full",
@@ -2156,6 +2175,7 @@
     },
     {
       "id": "batteri.inverter",
+      "decision_rule_id": "",
       "regime": {
         "name": "The inverter — the regime converter",
         "validity": "DC in, AC out (50 Hz, 230 V) — two regimes in one house; the conversion is reversible (inverter/charger)",
@@ -2258,6 +2278,7 @@
     },
     {
       "id": "obs.bao",
+      "decision_rule_id": "",
       "regime": {
         "name": "BAO — the standard ruler",
         "validity": "r_d (sound horizon at baryon drag) is a standard ruler calibrated at the drag epoch — frozen into the L1 plasma, measured in the L2 structure; BOSS r_d=147.09 Mpc, JSON-LD 147.18 Mpc. Ledger state: DESI DR2 alpha=-0.119+-0.227 (0.52 sigma), an untested and non-discriminating null measurement, delta-AIC=+1.74 — NO EFC preference; BOSS DR12 delta-chi2=-7.77 is a pipeline result (mcmc not_run); the interpretation is that any signal lies in the growth sector, not the background.",
@@ -2415,6 +2436,7 @@
     },
     {
       "id": "obs.cmb_tt",
+      "decision_rule_id": "",
       "regime": {
         "name": "CMB TT/EE/TE acoustic peaks",
         "validity": "the peaks are L1's linear acoustic oscillations frozen at recombination — the mu ~ 1 regime's purest reading; Planck measures the acoustic scale to 0.03 % precision",
@@ -2535,6 +2557,7 @@
     },
     {
       "id": "obs.cmb_lensing",
+      "decision_rule_id": "",
       "regime": {
         "name": "CMB Lensing Reconstruction",
         "validity": "the CMB photons carry the imprint of L2's mass through lensing — a reading of L2 structure via L1's light",
@@ -2648,6 +2671,7 @@
     },
     {
       "id": "obs.bbn",
+      "decision_rule_id": "",
       "regime": {
         "name": "BBN light elements",
         "validity": "BBN is the phase chain's earliest reading — D/H frozen in minutes after the start; the atlas places it in L0 (the background axis)",
@@ -2760,6 +2784,7 @@
     },
     {
       "id": "obs.fsigma8",
+      "decision_rule_id": "",
       "regime": {
         "name": "f-sigma-8(z) linear growth",
         "validity": "the growth rate is the direct signature of L2 — where the R(k,S) of EFC differs from GR growth; the atlas places it in L1 (their linear axis)",
@@ -2901,6 +2926,7 @@
     },
     {
       "id": "obs.s8",
+      "decision_rule_id": "",
       "regime": {
         "name": "S8-tension",
         "validity": "the S8 tension is the L1-L2 signature: the CMB's S8 prediction meets L2's measured structure — a regime tension",
@@ -3014,6 +3040,7 @@
     },
     {
       "id": "obs.eg",
+      "decision_rule_id": "",
       "regime": {
         "name": "E_G gravitational-slip statistics",
         "validity": "E_G combines lens and dynamics — a clean test of whether light and mass bend alike (Phi = Psi)",
@@ -3126,6 +3153,7 @@
     },
     {
       "id": "obs.isw",
+      "decision_rule_id": "",
       "regime": {
         "name": "ISW cross-correlation",
         "validity": "ISW is a real L1xL2 bridge: CMB photons pick up L2's potential change — a cross-regime measurement; the ledger has an internal consistency/prediction test (Planck x DESI) that awaits observational confrontation",
@@ -3237,6 +3265,7 @@
     },
     {
       "id": "obs.ksz",
+      "decision_rule_id": "",
       "regime": {
         "name": "kSZ peculiar velocities",
         "validity": "kSZ measures the peculiar velocities of clusters — the only direct velocity measurement of L2 structure",
@@ -3349,6 +3378,7 @@
     },
     {
       "id": "obs.cluster_mass",
+      "decision_rule_id": "",
       "regime": {
         "name": "cluster-mass scaling",
         "validity": "the clusters are L2's largest bound structures — their mass is the integral of growth",
@@ -3463,6 +3493,7 @@
     },
     {
       "id": "obs.cluster_hmf",
+      "decision_rule_id": "",
       "regime": {
         "name": "cluster-halo mass density N(M,z)",
         "validity": "N(M,z)'s exponential tail is sensitive to sigma8 — a growth measurement through counting",
@@ -3576,6 +3607,7 @@
     },
     {
       "id": "obs.rar",
+      "decision_rule_id": "",
       "regime": {
         "name": "Radial Acceleration Relation",
         "validity": "RAR is the galaxy scale's tightest regularity — every galaxy follows the same curve; the atlas places it in L3 (the local axis)",
@@ -3703,6 +3735,7 @@
     },
     {
       "id": "obs.bullet",
+      "decision_rule_id": "",
       "regime": {
         "name": "the Bullet cluster delta-kappa",
         "validity": "the offset shows that the mass follows the collisionless components — a direct collision reading; the atlas places it in L3 (the local axis)",
@@ -3814,6 +3847,7 @@
     },
     {
       "id": "obs.satellites",
+      "decision_rule_id": "",
       "regime": {
         "name": "missing satellites / TBTF / core-cusp",
         "validity": "the tension between simulated and observed subhalos is L2's small-scale problem; the atlas places it in L3 (the local axis)",
@@ -3927,6 +3961,7 @@
     },
     {
       "id": "obs.jwst_ems",
+      "decision_rule_id": "",
       "regime": {
         "name": "early massive structure (JWST z>10)",
         "validity": "early massive structure challenges the collapse timeline — L2 starts earlier than expected",
@@ -4039,6 +4074,7 @@
     },
     {
       "id": "obs.gw_ct",
+      "decision_rule_id": "",
       "regime": {
         "name": "Gravitational-wave speed c_T",
         "validity": "c_T = c within 1e-15 — a local measurement that cuts down the model space for the L1 theories; the atlas places it in L0 (the background axis)",
@@ -4150,6 +4186,7 @@
     },
     {
       "id": "obs.pta_gwb",
+      "decision_rule_id": "",
       "regime": {
         "name": "PTA gravitational-wave background",
         "validity": "the nHz background has two open interpretations: SMBH mergers (L2 late universe) or primordial (the atlas's L0 statement) — the node declares both without choosing",
@@ -4261,6 +4298,7 @@
     },
     {
       "id": "obs.h0_tension",
+      "decision_rule_id": "",
       "regime": {
         "name": "Hubble-tension H0",
         "validity": "Comparison of the SH0ES baseline distance ladder and the Planck TT,TE,EE+lowE+lensing inference conditional on flat base ΛCDM. Atlas phase-chain placement: L1 CMB emission; L2 observer, late-time geometry, CMB lensing and distance ladder; L0 and L3 context only. The EFC atlas classifies H0_background as recovers GR, H0_ratio and H0_structure as EFC predicts (docs/validation-ledger/data/atlas.json); these are atlas status labels, not independent literature findings. All three are distinct and unassigned to the SH0ES and Planck estimates.",
@@ -4567,6 +4605,7 @@
     },
     {
       "id": "obs.w0wa",
+      "decision_rule_id": "",
       "regime": {
         "name": "w0-wa dynamical dark energy",
         "validity": "w0-wa is the background's end-station probe: if w != -1, the expansion moves towards another L3; the atlas places it in L0 (the background axis)",
@@ -4680,6 +4719,7 @@
     },
     {
       "id": "obs.cc",
+      "decision_rule_id": "",
       "regime": {
         "name": "cosmological constant / vacuum energy",
         "validity": "the vacuum energy problem is the terminal station's deepest gap — the measured value is ~10^120 away from the NAIVE theoretical QFT estimate (cutoff-dependent assumption); the atlas places it in L0 (the background axis)",
@@ -4793,6 +4833,7 @@
     },
     {
       "id": "efc.victron_cccv_engine",
+      "decision_rule_id": "",
       "regime": {
         "name": "Victron charge engine — the CC/CV knee",
         "validity": "The CC->CV knee: the first instant at which the current falls (dI/dt < -0.1) while the voltage is within 0.05 of its maximum — read as the phase boundary of the charge regime",
@@ -4899,6 +4940,7 @@
     },
     {
       "id": "efc.rotation_engine",
+      "decision_rule_id": "",
       "regime": {
         "name": "The rotation engine — galaxy rotation",
         "validity": "Uniform kernel diagnostic (entropy scale 1.0, length scale 1.0, velocity scale 200.0). Neither legacy branch permits a four-parameter fit. Separate EFC-R calculation requires a referenced baryonic potential, its derivative and a nonzero entropy gradient at galaxy scales.",
@@ -5008,6 +5050,7 @@
     },
     {
       "id": "efc.hubble_engine",
+      "decision_rule_id": "",
       "regime": {
         "name": "The Hubble engine — the expansion",
         "validity": "H(z) for z >= 0 — EFC-deformed expansion: Omega_m=0.3, H0=70.0, alpha_cosmo=0.0 (alpha=0 = the LCDM baseline); the engine COMPUTES the rate via the injected background model — it classifies no regime boundary itself",
@@ -5115,6 +5158,7 @@
     },
     {
       "id": "efc.growth_engine",
+      "decision_rule_id": "",
       "regime": {
         "name": "The growth engine — fσ8",
         "validity": "fσ8(z) via the growth ODE with EFC-deformed H(a): Omega_m=0.3, H0=70.0, sigma8=0.8, alpha_cosmo=0.0, efc_variant_a has no μ channel (μ=1 hardcoded; a given mu_0 has no effect — the channel exists in EFCVariantC+) — the L2 regime's growth of structure (perturbation level)",
@@ -5254,6 +5298,7 @@
     },
     {
       "id": "efc.lensing_engine",
+      "decision_rule_id": "",
       "regime": {
         "name": "The lensing engine — kappa(theta) [stub]",
         "validity": "EFC angular prediction stub (alpha_lens=0.0, kappa_EFC=0.0). piemd_kappa computes a circular baseline for a supplied lens at projected radii R >= 0 with 0 < core < cut and Sigma_crit > 0.",
@@ -5360,6 +5405,7 @@
     },
     {
       "id": "efc.cluster_engine",
+      "decision_rule_id": "",
       "regime": {
         "name": "The cluster engine — n(M,z) [stub]",
         "validity": "EFC cluster prediction stub (Omega_m=0.3, sigma8=0.8, alpha_cluster=0.0). Conditional PS or ST at one redshift requires supplied positive masses, mean density, rms fluctuations and their signed logarithmic slopes.",
@@ -5467,6 +5513,7 @@
     },
     {
       "id": "homo.fluxus",
+      "decision_rule_id": "",
       "regime": {
         "name": "Homo Fluxus — the human as a flow process",
         "validity": "The human is not a thing that moves, but a flow pattern that requires continuous energy and entropy throughput: R = κ·⟨τ_ref⟩_E/τ_leak with τ_ref = ρ_E/(σ+ε); above R_c ≈ 1/e ≈ 0.37 the flow becomes self-modelling (a flow subject); below, it is a flow object. Source: Homo Fluxus v1/v2 (DOI 32099389, 31940604) — framework, not measurement.",
@@ -5579,6 +5626,7 @@
     },
     {
       "id": "homo.homeostase_buffer",
+      "decision_rule_id": "",
       "regime": {
         "name": "the homeostasis buffer — the body's holding",
         "validity": "The body holds 37 °C, blood pH, glucose and osmolality within narrow bands by damping disturbances — the broad buffer logic on the chemical/thermal axis. ANALOGY to the battery's SOC buffer and the ice's thermal buffer (latent heat), not identity. Source: Levin 2019 (homeostasis as holding).",
@@ -5701,6 +5749,7 @@
     },
     {
       "id": "homo.feber_regime",
+      "decision_rule_id": "",
       "regime": {
         "name": "fever — the body's controlled regime shift",
         "validity": "Fever is a CONTROLLED shift of the setpoint (37 → 38–40 °C): the buffer switches regime to fight infection. ANALOGY to the CC→CV knee in charging: a governed regime shift with a new plateau, not identity. Outside control, the fever becomes hyperthermia — regime breach.",
@@ -5823,6 +5872,7 @@
     },
     {
       "id": "homo.aksjonspotensial",
+      "decision_rule_id": "",
       "regime": {
         "name": "the action potential — the neuron's holding→release",
         "validity": "The membrane potential CHARGES (the Na+ channels stand ready, the gradient builds) and FIRES (threshold → depolarisation → repolarisation) — holding→release in pure form. ANALOGY to the sun's flares, Earth's quakes and the battery's charging — the same form, different axes; ANALOGY, not identity.",
@@ -5945,6 +5995,7 @@
     },
     {
       "id": "homo.hjerte_syklus",
+      "decision_rule_id": "",
       "regime": {
         "name": "the heart's cycle — the periodic flow",
         "validity": "The heart is a periodic holding→release: filling (diastole, the buffer charges) → expulsion (systole, the buffer empties) — with the sinus node as pacemaker. ANALOGY to the charge cycle in the battery — ANALOGY, not identity: the heart never goes to zero.",
@@ -6072,6 +6123,7 @@
     },
     {
       "id": "homo.genregulering",
+      "decision_rule_id": "",
       "regime": {
         "name": "gene regulation — expression's regime switches",
         "validity": "Gene expression is not a smooth flow but switches: transcription factors and epigenetic marks hold genes off or on, and trigger programs when thresholds are crossed. ANALOGY to the atlas's other switches (the neuron's threshold, the CC→CV knee) — the genome is NOT an EFC regime without further ado; this is the framework's mapping of the regulatory logic.",
@@ -6176,6 +6228,7 @@
     },
     {
       "id": "homo.cellesyklus",
+      "decision_rule_id": "",
       "regime": {
         "name": "the cell cycle — division's periodic regime",
         "validity": "The cell goes through periodic phases (G1, S, G2, M) with checkpoints that hold it back until the criteria are met — holding→release at every checkpoint. ANALOGY to the heart's fill-press cycle and the charge cycle: periodic, controlled, never unattended transitions.",
@@ -6298,6 +6351,7 @@
     },
     {
       "id": "homo.metabolisme",
+      "decision_rule_id": "",
       "regime": {
         "name": "the metabolism — the biochemistry of energy flow",
         "validity": "The metabolism is homo.fluxus's energy flow in molecular form: glycolysis and the Krebs cycle charge the reducing agents (NADH/FADH₂), and the electron transport chain with ATP synthase converts the proton gradient into ATP — a continuous charge/discharge cycle with energy-dependent regulation. ANALOGY to the battery's chemical buffer — not identity: the metabolism is open and dissipative, the battery is closed.",
@@ -6420,6 +6474,7 @@
     },
     {
       "id": "efc.solar_flare_engine",
+      "decision_rule_id": "",
       "regime": {
         "name": "The Sun's holding->release (magnetic buffer)",
         "validity": "holding: B < 0.3 T — the buffer charges, no release; release: B >= 0.3 T — the buffer is released. IDEALIZED regime model (Avallon-style buffer): the whole buffer is released at the threshold; real flares release a fraction. Invalid input (negative or non-finite B) is outside the window and yields NaN — never a guess: the buffer is charged from B = 0, and B^2 would otherwise have made the energy positive also for negative B. Does NOT predict single events.",
@@ -6524,6 +6579,7 @@
     },
     {
       "id": "efc.jordskjelv_engine",
+      "decision_rule_id": "",
       "regime": {
         "name": "The Earth's holding->release (fault buffer)",
         "validity": "holding: stress < 3000000.0 Pa — the fault charges, no release; release: stress >= 3000000.0 Pa — the buffer is released. IDEALIZED regime model (Burridge-Knopoff-style charging): the release happens at a fixed threshold. Moment and magnitude require independently supplied mean slip in metres (slip_m). Missing or nonpositive slip gives NaN. Stress drop divided by rigidity is strain. Invalid input (negative or non-finite stress) is outside the window and gives NaN — never a guess: the buffer charges from stress = 0. Does NOT predict single earthquakes.",
@@ -6629,6 +6685,7 @@
     },
     {
       "id": "homo.immunologi",
+      "decision_rule_id": "",
       "regime": {
         "name": "The immune system — threshold-governed defence with memory",
         "validity": "The immune response is activated at thresholds (antigen concentration, danger signals) and leaves memory that lowers the next activation threshold — a threshold-controlled buffer with learning. ANALOGY to the neuron's V_th and the sun's b_crit (the holding→release form), not identity: the immune response is distributed and adaptive, not a simple trigger.",
@@ -6738,6 +6795,7 @@
     },
     {
       "id": "homo.sovn_vaaken",
+      "decision_rule_id": "",
       "regime": {
         "name": "Sleep/wake — the brain's regime shift",
         "validity": "The brain alternates between two regimes: awake (low synchrony, desynchronised activity) and sleep (high synchrony, slow waves; REM as its own sub-regime). The transition is a real regime shift with bistable networks — an ANALOGY to the phase regime boundaries in H2O (two stable states with one transition), not identity: sleep is homeostatically driven (sleep need accumulates as a buffer that must be emptied).",
@@ -6865,6 +6923,7 @@
     },
     {
       "id": "homo.okologi",
+      "decision_rule_id": "",
       "regime": {
         "name": "ecosystem regimes — alternative stable states",
         "validity": "Ecosystems can have alternative stable states with tipping points between them (e.g. clear lake -> turbid lake; forest -> savanna). ANALOGY to regime boundaries and bistability in H2O and the brain's sleep/wake — not identity: ecosystem states are statistical and spatially heterogeneous. Hysteresis: the way back requires more than the way in.",
@@ -6969,6 +7028,7 @@
     },
     {
       "id": "homo.evolusjon",
+      "decision_rule_id": "",
       "regime": {
         "name": "Evolution — stasis and outbursts in deep time",
         "validity": "Punctuated equilibrium (Eldredge & Gould) shows the form in evolutionary time: long periods of stasis (holding) interrupted by rapid change (release) at speciation. ANALOGY to holding->release in the neuron, the flares of the sun and the quakes of the earth — not identity: the outbreaks of evolution are statistical phenomena over generations, not single triggers. THE HYPOTHESIS OF THE FRAMEWORK: the same form in biological deep time.",
@@ -7091,6 +7151,7 @@
     },
     {
       "id": "efc.mu_kz_engine",
+      "decision_rule_id": "",
       "perspektiv": "paradigme",
       "regime": {
         "name": "The action's Poisson coupling mu(k,z) in fixed code units",
@@ -7267,6 +7328,7 @@
         "alene_status": "the self-description is the atlas's root node; no external parent is physically or ontologically correct"
       },
       "id": "efc.selv.atlas",
+      "decision_rule_id": "",
       "ville_falsifisere": "The self-application would fail if the atlas could not be described by its own schema.",
       "epistemikk": {
         "sannhetsstatus": "hypotese",
@@ -7362,6 +7424,7 @@
         "alene_status": "the schema describes the atlas's frame; it is an internal root and has no physical parent"
       },
       "id": "efc.selv.skjema",
+      "decision_rule_id": "",
       "ville_falsifisere": "The self-application would fail if the atlas could not be described by its own schema.",
       "epistemikk": {
         "sannhetsstatus": "hypotese",
@@ -7458,6 +7521,7 @@
         "alene_status": "the chosen time coordinate is an internal epistemic node, not a physical sub-node of another regime"
       },
       "id": "efc.selv.paradigme_tid",
+      "decision_rule_id": "",
       "ville_falsifisere": "The self-application would fail if the atlas could not be described by its own schema.",
       "epistemikk": {
         "sannhetsstatus": "hypotese",
@@ -7556,6 +7620,7 @@
         "alene_status": "the chosen mass concept is an internal epistemic node, not a physical sub-node of another regime"
       },
       "id": "efc.selv.paradigme_masse",
+      "decision_rule_id": "",
       "ville_falsifisere": "The self-application would fail if the atlas could not be described by its own schema.",
       "epistemikk": {
         "sannhetsstatus": "hypotese",
@@ -7586,6 +7651,7 @@
     },
     {
       "id": "efc.romvaer_engine",
+      "decision_rule_id": "",
       "perspektiv": "paradigme",
       "stipulasjoner": {
         "stipulert_av_oss": true,
@@ -7694,6 +7760,7 @@
     },
     {
       "id": "efc.oekonomi_engine",
+      "decision_rule_id": "",
       "perspektiv": "paradigme",
       "stipulasjoner": {
         "stipulert_av_oss": true,
@@ -7796,6 +7863,7 @@
     },
     {
       "id": "efc.orbital_engine",
+      "decision_rule_id": "",
       "perspektiv": "paradigme",
       "stipulasjoner": {
         "stipulert_av_oss": true,
@@ -7908,6 +7976,7 @@
     },
     {
       "id": "efc.klima_engine",
+      "decision_rule_id": "",
       "perspektiv": "paradigme",
       "stipulasjoner": {
         "stipulert_av_oss": true,
@@ -8022,6 +8091,7 @@
     },
     {
       "id": "efc.samfunn_engine",
+      "decision_rule_id": "",
       "perspektiv": "paradigme",
       "stipulasjoner": {
         "stipulert_av_oss": true,
@@ -8123,6 +8193,7 @@
     },
     {
       "id": "efc.tidevann_engine",
+      "decision_rule_id": "",
       "perspektiv": "paradigme",
       "stipulasjoner": {
         "stipulert_av_oss": true,
@@ -8232,6 +8303,7 @@
     },
     {
       "id": "efc.transient_engine",
+      "decision_rule_id": "",
       "perspektiv": "paradigme",
       "stipulasjoner": {
         "stipulert_av_oss": true,
@@ -8345,6 +8417,7 @@
     },
     {
       "id": "efc.enerflyt_engine",
+      "decision_rule_id": "",
       "regime": {
         "name": "abundance",
         "validity": "abundance: P > C + L — the buffer fills; balance: P ~ C + L; scarcity: C + L > P — the buffer empties and the release regime is rationing/redistribution. Does NOT predict when the crisis arrives — only where the buffer crosses the threshold in the model."
@@ -8544,6 +8617,7 @@
         "lengdeskala": "—"
       },
       "id": "efc.grid_higgs",
+      "decision_rule_id": "",
       "synlighet": "offentlig",
       "ville_falsifisere": "INTERNAL (theoretical work, not a measurement): would be falsified if the framework does not give a SINGLE quantity that differs from standard Higgs + GR — or if it gives one already excluded at the LHC. A bridge that does not give a differential prediction is not a bridge.",
       "open_questions": [
@@ -8647,6 +8721,7 @@
         "lengdeskala": "—"
       },
       "id": "efc.gr_qft_bro",
+      "decision_rule_id": "",
       "synlighet": "offentlig",
       "ville_falsifisere": "INTERNAL: would be falsified if the bridge did not REDUCE to GR in the one limit and to QFT in the other. A bridge that does not have both limiting cases is not a bridge between them.",
       "open_questions": [
@@ -8750,6 +8825,7 @@
         "lengdeskala": "—"
       },
       "id": "efc.double_slit",
+      "decision_rule_id": "",
       "synlighet": "offentlig",
       "ville_falsifisere": "INTERNAL: would be falsified if the interference pattern does not follow from the grid resolution — or if it follows just as well WITHOUT it. The last half is the strict one: an explanation that excludes nothing explains nothing.",
       "open_questions": [
@@ -8852,12 +8928,14 @@
         "lengdeskala": "—"
       },
       "id": "efc.grid_mikrofysikk",
+      "decision_rule_id": "",
       "synlighet": "offentlig",
       "ville_falsifisere": "INTERNAL: would be falsified if the radial acceleration relation does not follow from gradient-coupled excitation — or if it follows from any other minimal coupling as well. Then it is not the microphysics that carries it.",
       "buss_domene": "kosmos.kosmologi"
     },
     {
       "id": "efc.grid_mikro_engine",
+      "decision_rule_id": "",
       "regime": {
         "name": "saturated",
         "validity": "low_density: Gamma ~ linear (A) or ~ sqrt-rho (B+); saturated: Gamma -> Gamma0 for rho >> rho_crit. Does NOT predict observed rotation curves alone — this is the bridge, not the finished response."
@@ -9066,6 +9144,7 @@
         "lengdeskala": "—"
       },
       "id": "efc.sort_hull",
+      "decision_rule_id": "",
       "synlighet": "offentlig",
       "ville_falsifisere": "INTERNAL: would be falsified if the S=0 limit does not give a horizon — or gives one whose entropy contradicts Bekenstein-Hawking. The limit must be recognizable as what we already know, not as something new.",
       "open_questions": [
@@ -9165,6 +9244,7 @@
         "lengdeskala": "Å (atoms)"
       },
       "id": "kjemi.periodesystemet",
+      "decision_rule_id": "",
       "synlighet": "offentlig",
       "open_questions": [
         "kjemi.periodesystemet: no bus route — the subject does not exist as a domain in the snapshot (measured 2026-09-18)"
@@ -9264,6 +9344,7 @@
         "lengdeskala": "km"
       },
       "id": "verden.hav",
+      "decision_rule_id": "",
       "buss_domene": "verden.klima",
       "synlighet": "offentlig"
     },
@@ -9361,6 +9442,7 @@
         "lengdeskala": "global"
       },
       "id": "verden.biosfaere",
+      "decision_rule_id": "",
       "buss_domene": "verden.miljo",
       "synlighet": "offentlig"
     },
@@ -9458,11 +9540,13 @@
         "lengdeskala": "km"
       },
       "id": "kosmos.jord.vulkan",
+      "decision_rule_id": "",
       "buss_domene": "kosmos.jord",
       "synlighet": "offentlig"
     },
     {
       "id": "verden.vaer",
+      "decision_rule_id": "",
       "regime": {
         "name": "weather",
         "validity": "site forecast (met-locationforecast-2.0) against METAR measurement; lead time and validity window per site; settlement_version 2"
@@ -9594,6 +9678,7 @@
     },
     {
       "id": "opus.dommekraft",
+      "decision_rule_id": "",
       "regime": {
         "name": "action ledger",
         "validity": "each action carries an expectation before it is performed; once it is performed it is measured against its own outcome. The loop is closed and runs continuously in OPUS_SELV."
@@ -9716,6 +9801,7 @@
     },
     {
       "id": "kosmos.asteroider",
+      "decision_rule_id": "",
       "regime": {
         "name": "near-Earth objects",
         "validity": "JPL Sentry: orbit risk for near-Earth objects, Palermo scale. The predictions apply to year spans (e.g. 2880), not instants — `tidspunkt_kjent` is `nei`. Threshold ps_cum <= -4.0."
@@ -9835,6 +9921,7 @@
     },
     {
       "id": "efc.efc_background_engine",
+      "decision_rule_id": "",
       "regime": {
         "name": "Self-consistent EFC background (FLAT FRW)",
         "validity": "Background solver for FLAT FRW with the EFC action (eq. 1): alpha=0.01, k0=1.0, omega_crit=1000.0, gamma0=0.05, Omega_m=0.3, V0=0.7, nonminimal_sign=+1. This is the FIRST self-consistent EFC background: phi is driven by the flow condition (13), H by (12) and lambda is a response field (eq. 10). Boltzmann/CMB is OPEN — no perturbations, no EFCLASS. Valid only for rho_m < rho_crit (K diverges, eq. 2), for z where radiation is negligible, and with V = const chosen because the paper does not specify V(phi). Super-horizon and ADM stability are open in the paper.",
@@ -9953,6 +10040,7 @@
     },
     {
       "id": "efc.lag_s",
+      "decision_rule_id": "",
       "regime": {
         "name": "EFC-S — the structural sector",
         "validity": "the structure layer: halos, rotation curves, lensing effect. Valid where the structure is stable over timescales where the dynamics is averaged out."
@@ -10057,6 +10145,7 @@
     },
     {
       "id": "efc.lag_s_rotation",
+      "decision_rule_id": "",
       "regime": {
         "name": "EFC-S rotation — the screening form mu = (1 + g_dagger/g_bar)^k",
         "validity": "galaxy rotation curves where the baryonic acceleration g_bar is given by a mass model (SPARC: V_gas, V_disk, V_bul). The registered test regime is g_bar < g_dagger at reference Y.",
@@ -10162,6 +10251,7 @@
     },
     {
       "id": "efc.lag_s_equilibrium",
+      "decision_rule_id": "",
       "regime": {
         "name": "EFC-S equilibrium — rho(1 - S) = E0",
         "validity": "static equilibrium of one structure, with E0 a spatial constant defined locally for that structure (theory/formal/efc-s-model §3)",
@@ -10263,6 +10353,7 @@
     },
     {
       "id": "efc.lag_d",
+      "decision_rule_id": "",
       "regime": {
         "name": "EFC-D — the energy-flow dynamics",
         "validity": "the dynamics: expansion, transition acceleration g+ = c*H0/e. Valid where the flow changes, not where the structure is in equilibrium."
@@ -10367,6 +10458,7 @@
     },
     {
       "id": "efc.lag_c0",
+      "decision_rule_id": "",
       "regime": {
         "name": "EFC-C0 — consciousness (entropy-information capacity as a measure, not as a name)",
         "validity": "ontology: 𝒞_F = the consciousness field (𝒞_F ≡ E_f, notation 2026-12-22); the field = that which lets everything be; everything in the field = the consciousness; C(S) = the field's clarity as a function of S. The consciousness field IS E_f (owner 2026-12-21); resonance with, in and via E_f is what humans, through the ego, call consciousness."
@@ -10517,6 +10609,7 @@
     },
     {
       "id": "kosmos.gammaglimt",
+      "decision_rule_id": "",
       "regime": {
         "name": "gamma-ray burst — the discussion layer from GCN — Gamma-ray Coordinates Network",
         "validity": "applies to the part of GCN — Gamma-ray Coordinates Network that covers gamma-ray bursts. Measured volume: 146 messages over 1 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -10632,6 +10725,7 @@
     },
     {
       "id": "kosmos.interstellart",
+      "decision_rule_id": "",
       "regime": {
         "name": "interstellar — the state layer from MAST/CAOM",
         "validity": "applies to the part of MAST/CAOM that covers interstellar. Measured volume: 54 messages over 1 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -10747,6 +10841,7 @@
     },
     {
       "id": "kosmos.maane",
+      "decision_rule_id": "",
       "regime": {
         "name": "moon — the prediction layer from JPL Horizons",
         "validity": "applies to the part of JPL Horizons that covers the moon. Measured volume: 311 messages over 1 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -10862,6 +10957,7 @@
     },
     {
       "id": "kosmos.noeytrinoer",
+      "decision_rule_id": "",
       "regime": {
         "name": "neutrinos — the discussion layer from GCN — Gamma-ray Coordinates Network",
         "validity": "applies to the part of GCN — Gamma-ray Coordinates Network that covers neutrinos. Measured volume: 13 messages over 1 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -10977,6 +11073,7 @@
     },
     {
       "id": "kosmos.planetsystem",
+      "decision_rule_id": "",
       "regime": {
         "name": "planetary system — the prediction layer from JPL Horizons",
         "validity": "applies to the part of JPL Horizons that covers the planetary system. Measured volume: 2177 messages over 1 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -11092,6 +11189,7 @@
     },
     {
       "id": "kosmos.roentgentransienter",
+      "decision_rule_id": "",
       "regime": {
         "name": "X-ray transients — the state layer from GCN — Gamma-ray Coordinates Network",
         "validity": "applies to the part of GCN — Gamma-ray Coordinates Network that covers X-ray transients. Measured volume: 59 messages over 2 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -11207,6 +11305,7 @@
     },
     {
       "id": "kosmos.romfart",
+      "decision_rule_id": "",
       "regime": {
         "name": "spaceflight — the state layer from Launch Library",
         "validity": "applies to the part of Launch Library that covers spaceflight. Measured volume: 194 messages over 3 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -11322,6 +11421,7 @@
     },
     {
       "id": "kosmos.uklassifisert",
+      "decision_rule_id": "",
       "regime": {
         "name": "unclassified — the state layer from GCN — Gamma-ray Coordinates Network",
         "validity": "applies to the part of GCN — Gamma-ray Coordinates Network that covers unclassified. Measured volume: 30 messages over 2 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -11437,6 +11537,7 @@
     },
     {
       "id": "verden.arbeid",
+      "decision_rule_id": "",
       "regime": {
         "name": "labour — the state layer from Eurostat",
         "validity": "applies to the part of Eurostat that covers labour. Measured volume: 2570 messages over 5 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -11552,6 +11653,7 @@
     },
     {
       "id": "verden.demografi",
+      "decision_rule_id": "",
       "regime": {
         "name": "demography — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers demography. Measured volume: 1656 messages over 4 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -11667,6 +11769,7 @@
     },
     {
       "id": "verden.finans",
+      "decision_rule_id": "",
       "regime": {
         "name": "finance — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers finance. Measured volume: 206 messages over 2 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -11782,6 +11885,7 @@
     },
     {
       "id": "verden.geopolitikk",
+      "decision_rule_id": "",
       "regime": {
         "name": "geopolitics — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers geopolitics. Measured volume: 2582 messages over 4 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -11897,6 +12001,7 @@
     },
     {
       "id": "verden.handel",
+      "decision_rule_id": "",
       "regime": {
         "name": "trade — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers trade. Measured volume: 120 messages over 2 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -12012,6 +12117,7 @@
     },
     {
       "id": "verden.helse",
+      "decision_rule_id": "",
       "regime": {
         "name": "health — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers health. Measured volume: 2606 messages over 5 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -12127,6 +12233,7 @@
     },
     {
       "id": "verden.infrastruktur",
+      "decision_rule_id": "",
       "regime": {
         "name": "infrastructure — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers infrastructure. Measured volume: 1400 messages over 4 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -12242,6 +12349,7 @@
     },
     {
       "id": "verden.kommunikasjon",
+      "decision_rule_id": "",
       "regime": {
         "name": "communication — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers communication. Measured volume: 2591 messages over 4 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -12357,6 +12465,7 @@
     },
     {
       "id": "verden.lov",
+      "decision_rule_id": "",
       "regime": {
         "name": "law — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers law. Measured volume: 2578 messages over 4 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -12472,6 +12581,7 @@
     },
     {
       "id": "verden.militaer",
+      "decision_rule_id": "",
       "regime": {
         "name": "military — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers military. Measured volume: 2600 messages over 4 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -12587,6 +12697,7 @@
     },
     {
       "id": "verden.politikk",
+      "decision_rule_id": "",
       "regime": {
         "name": "politics — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers politics. Measured volume: 2585 messages over 4 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -12702,6 +12813,7 @@
     },
     {
       "id": "verden.sikkerhet",
+      "decision_rule_id": "",
       "regime": {
         "name": "security — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers security. Measured volume: 2588 messages over 4 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -12817,6 +12929,7 @@
     },
     {
       "id": "verden.teknologi",
+      "decision_rule_id": "",
       "regime": {
         "name": "technology — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers technology. Measured volume: 118 messages over 3 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -12932,6 +13045,7 @@
     },
     {
       "id": "verden.transport",
+      "decision_rule_id": "",
       "regime": {
         "name": "transport — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers transport. Measured volume: 111 messages over 2 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -13047,6 +13161,7 @@
     },
     {
       "id": "verden.utdanning",
+      "decision_rule_id": "",
       "regime": {
         "name": "education — the state layer from GDELT GKG",
         "validity": "applies to the part of GDELT GKG that covers education. Measured volume: 2602 messages over 4 topic(s). Further: the share is a READING of the corpus, not a separate measurement."
@@ -13162,6 +13277,7 @@
     },
     {
       "id": "kosmos.galakser_mast",
+      "decision_rule_id": "",
       "regime": {
         "name": "measurement — observasjon.mast-caom",
         "validity": "Instrument reading from observasjon.mast-caom; snapshot of astronomical observations and catalogued sources, not an engine explanation."
@@ -13259,6 +13375,7 @@
     },
     {
       "id": "verden.klima_gdelt",
+      "decision_rule_id": "",
       "regime": {
         "name": "measurement — observasjon.gdelt-gkg",
         "validity": "Instrument reading from observasjon.gdelt-gkg; snapshot of climate-related coverage coded in global news documents, not an engine explanation."
@@ -13356,6 +13473,7 @@
     },
     {
       "id": "verden.klima_worldbank",
+      "decision_rule_id": "",
       "regime": {
         "name": "measurement — tilstand.world-bank",
         "validity": "Instrument reading from tilstand.world-bank; snapshot of climate and development indicators per country and year, not an engine explanation."
@@ -13453,6 +13571,7 @@
     },
     {
       "id": "verden.miljo_mikrobiom",
+      "decision_rule_id": "",
       "regime": {
         "name": "measurement — tilstand.mgnify-mikrobiom",
         "validity": "Instrument reading from tilstand.mgnify-mikrobiom; microbial taxa and functional profiles across sampled environments, not an engine explanation."
@@ -13551,6 +13670,7 @@
     },
     {
       "id": "verden.miljo_gdelt",
+      "decision_rule_id": "",
       "regime": {
         "name": "measurement — observasjon.gdelt-gkg",
         "validity": "Instrument reading from observasjon.gdelt-gkg; environment-related coverage encoded in global news documents, not an engine explanation."
@@ -13649,6 +13769,7 @@
     },
     {
       "id": "verden.oekonomi_worldbank",
+      "decision_rule_id": "",
       "regime": {
         "name": "measurement — tilstand.world-bank",
         "validity": "Instrument reading from tilstand.world-bank; economic indicators by country and year, not an engine explanation."
@@ -13747,6 +13868,7 @@
     },
     {
       "id": "verden.oekonomi_imf",
+      "decision_rule_id": "",
       "regime": {
         "name": "measurement — prediksjon.imf-datamapper",
         "validity": "Instrument reading from prediksjon.imf-datamapper; macroeconomic projections and scenario indicators, not an engine explanation."
@@ -13845,6 +13967,7 @@
     },
     {
       "id": "verden.oekonomi_gdelt",
+      "decision_rule_id": "",
       "regime": {
         "name": "measurement — observasjon.gdelt-gkg",
         "validity": "Instrument reading from observasjon.gdelt-gkg; economic coverage encoded in global news documents, not an engine explanation."
@@ -13943,6 +14066,7 @@
     },
     {
       "id": "kosmos.romvaer_swpc",
+      "decision_rule_id": "",
       "regime": {
         "name": "measurement — tilstand.swpc-kp",
         "validity": "Instrument reading from tilstand.swpc-kp; observation window, not an engine explanation."
@@ -14039,6 +14163,7 @@
     },
     {
       "id": "kosmos.sol_goes",
+      "decision_rule_id": "",
       "regime": {
         "name": "measurement — tilstand.swpc-goes-xray",
         "validity": "Instrument reading from tilstand.swpc-goes-xray; observation window, not an engine explanation."
@@ -14135,6 +14260,7 @@
     },
     {
       "id": "kosmos.transienter_alerce",
+      "decision_rule_id": "",
       "regime": {
         "name": "measurement — hendelse.alerce",
         "validity": "Instrument reading from hendelse.alerce; observation window, not an engine explanation."
@@ -14231,6 +14357,7 @@
     },
     {
       "id": "kosmos.kosmologi_desi_bao",
+      "decision_rule_id": "",
       "regime": {
         "name": "DESI BAO — waiting node",
         "validity": "The BAO part of DESI DR2 is published (obs.bao carries α=−0.119±0.227, 0.52σ, non-discriminating); the live stream observasjon.desi-bao is measured absent (VERDEN_OBS has no kosmos.kosmologi route), so the measurement arrives as a static intake, not as a live stream."
@@ -14331,6 +14458,7 @@
     },
     {
       "id": "verden.klima_isbre",
+      "decision_rule_id": "",
       "regime": {
         "name": "glacier/glaciology — a waiting node",
         "validity": "The observation stream observasjon.isbre is measured absent; the node waits for a connector."

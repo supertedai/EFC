@@ -101,6 +101,11 @@
         "id": {
           "type": "string"
         },
+        "decision_rule_id": {
+          "type": "string",
+          "pattern": "^(|[0-9a-f]{64})$",
+          "description": "The decision-rule identifier (S3, 2026-12-28): how this node's result becomes evidence. A 64-hex sha256 is a bro to the locked PREREG that pre-registers the node's decision rule; an explicit empty string declares that NO pre-registered decision rule is registered for this node. The empty value is a declaration about THIS field — never a null-interpretation that the decision rule was produced post hoc, and a prediction.sealing_sha256 is never silently assumed to be a decision-rule bro. Mandatory on every atlas node (enforced by the decision_rule_id guard, not by JSON-Schema `required`: the same RegimeNode definition also validates engine `regime_node()` self-descriptions, which are partial and outside the register scope)."
+        },
         "regime": {
           "type": "object",
           "required": [
