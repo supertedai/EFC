@@ -122,6 +122,14 @@ ATLAS_EIDE: tuple[str, ...] = (
     # tests/test_kjedeledd_drevet.py checks the binding, so the row stands. An
     # engine EMITTING the list would still be a different change.
     "/measure/kjedeledd",
+    # S1 (t_b65a0409): the physical device and the closed procedure identity
+    # are curated claims about the node's measurement — not derived from an
+    # engine's parameters. Engines are software and emit no physical device;
+    # the operator_id enum is a closed curated registry (same class as
+    # /decision_rule_id). The engine keeps its own free-text self-description
+    # in /measure/instrument (MOTOR_EIDE, unchanged).
+    "/measure/device",
+    "/measure/operator_id",
 )
 
 #: Paths where the engine may emit a SUBSET of the atlas's list.

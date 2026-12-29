@@ -151,8 +151,127 @@
               "description": "The meter: that which performs the measurement (actor/mechanism)."
             },
             "instrument": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Legacy free-text instrument name. NOT migrated in S1 (t_b65a0409): the 128 existing strings stay as they are; the migration is a separate proposal."
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "navn",
+                    "versjon",
+                    "parameterregime"
+                  ],
+                  "properties": {
+                    "navn": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "S1 (t_b65a0409): the procedure's name."
+                    },
+                    "versjon": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "S1 (t_b65a0409): the procedure's version. null until the deferred migration sources it — the free-text instrument names carry no version."
+                    },
+                    "parameterregime": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "S1 (t_b65a0409): the parameter regime the procedure is valid under. null until the deferred migration sources it — the free-text instrument names carry no parameter regime."
+                    }
+                  }
+                }
+              ],
+              "description": "S1 (t_b65a0409): the measurement PROCEDURE — a named procedure with a version and a parameter regime. The legacy free-text form stays valid so the existing bank does not need a data rewrite in the same PR. The physical device is split out into `device`."
+            },
+            "device": {
               "type": "string",
-              "description": "The measuring instrument: the physical device."
+              "minLength": 1,
+              "description": "S1 (t_b65a0409): the physical device, distinct from the procedure. The old `instrument` string mixed the two; the procedure stays in `instrument`, the physical instrument moves here. Absent when the measurement has no physical device (a software engine, a model-dependent derivation, or a node that is a description rather than a sensor)."
+            },
+            "operator_id": {
+              "type": "string",
+              "enum": [
+            "water_phase_engine",
+            "efc_background_solver",
+            "jordskjelv_engine",
+            "kleiber_engine",
+            "klima_engine",
+            "mu_kz_engine",
+            "oekonomi_engine",
+            "orbital_engine",
+            "romvaer_engine",
+            "samfunn_engine",
+            "solar_flare_engine",
+            "tidevann_engine",
+            "transient_engine",
+            "sparc_rar_pool",
+            "act_des_spt",
+            "alerce_alert_stream",
+            "boss_eboss_desi",
+            "cmb_galaxy_survey",
+            "cmb_galaxy_map",
+            "chandra_xmm_hst",
+            "des_bao_cmb",
+            "des_sdss_erosita",
+            "fermi_swift",
+            "goes_xray",
+            "hst_chandra",
+            "hst_simulations",
+            "jwst",
+            "kids_des_hsc_euclid",
+            "ligo_virgo",
+            "mast_caom",
+            "nanograv_epta",
+            "planck",
+            "planck_sh0es",
+            "planck_act_spt",
+            "sdss_kids_boss",
+            "sparc",
+            "galaxy_survey_lensing",
+            "galaxy_surveys",
+            "quasar_spectroscopy",
+            "desi_spectrograph",
+            "bao_chronometers",
+            "rsd_elg_qso",
+            "galaxy_spectra",
+            "halo_counts",
+            "thermometer_barometer",
+            "triple_point_cell",
+            "high_pressure_pt_cell",
+            "high_speed_camera",
+            "spectrometer",
+            "spectroscopy_chemical",
+            "si_kilogram",
+            "si_second",
+            "retina_cones",
+            "retina_ccd",
+            "buoy_stations",
+            "swpc_kp",
+            "vi_sensors_charger",
+            "vi_f_sensors",
+            "vct_sensors",
+            "victron_monitoring",
+            "gdelt_gkg",
+            "imf_datamapper",
+            "mgnify_microbiome",
+            "world_bank_indicators",
+            "national_statistics",
+            "statistics_grid",
+            "sentry_list",
+            "status_list_alertlevel",
+            "taxonomic_search",
+            "ledger",
+            "operator_announcements",
+            "weak_lensing_piemd"
+              ],
+              "description": "S1 (t_b65a0409): the closed enum of measurement-procedure identities (navn + versjon + parameterregime) — not concrete runs, not broad uncontrolled classes. Built from the free-text instrument names in the 128 nodes, measured and grouped; a name that cannot be tied to a procedure is NOT a value here. The single source of the list is scripts/maintenance/operator_id_prosedyre.py (OPERATOR_ID_ENUM); a test binds the schema enum to it."
             },
             "proxy_chain": {
               "type": "array",
