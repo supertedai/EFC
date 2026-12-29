@@ -1,0 +1,646 @@
+{
+  "card": "t_3f251f83",
+  "title": "MCP-01/02 - TDL fase 1.1: rett persistent homologi mot gudhi og generer kantfluks",
+  "generated": "2026-12-09T07:52:03Z",
+  "prereg": {
+    "path": "fase11/PREREG_fase11.md",
+    "sha256": "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f",
+    "written": "2026-12-08T22:10:58Z (self-reported timestamp of the write; there is no external timestamping. The hash is committed together with the results, so the ordering 'hashed before the first measurement' is documented, not attested)"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "executable": "/opt/venvs/t_123ed6d9/bin/python",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "gudhi": null,
+    "pool_used": false,
+    "pool_note": "ADR-132: a new job must stand on main for six hours after a human merge. The two jobs are written and registered in regnepool/manifest.json but NOT merged and NOT run.",
+    "pool_note_2026_12_10": "Addendum: the jobs are merged and have run. Valid pool records in fase11/out/pool/: 1bd56625cef4 (gudhi), ff0ee38c6190 (N=41), a04c62b80632 (N=51, aborted on the script's own 6300 s budget after 3 of 4 rows). The ff0ee38c6190 record carries P3a FAIL x2 and P3c PASS from the older pool_fluks.py driver (blob 857beb90), which evaluated P3a on a single point; the two P3a verdicts are void. P3c is computed correctly (face > edge at N=41 for both sources) but is not set as a pre-registered verdict. The 21-51 sweep in one job has not run. No new pre-registered verdict is set.",
+    "pool_note_2026_12_10_kveld": "Addendum (card t_cf84613a): the top_dimensional_cells encodings are classified. f and -f are type (b), the dual T-construction, reported as expected_difference; f_padinf and -f_padinf were type (a), a +inf border is a no-op in gudhi, and are replaced by two binding Alexander-duality checks with a -inf border. Run locally with gudhi 3.13.0 at 32/64/128 (not in the pool, not blind): vertices and both dual checks identical (max_dev 0.0), no DEVIATION. Output fase11/out/lokal_gudhi/."
+  },
+  "source_pins": {
+    "efc_repo_head_at_start": "e45c777cfc759842d39b662684e174b29e925ff9",
+    "efc_git_status_at_start": "clean (verified with git status before the first file was written)",
+    "phase1_prereg_sha256": "bab1af4a41f823634d45953355ce0dbc0292a546d1597a2867ee2585122eb525",
+    "phase1_f1c_sha256": "7e7f5de164705672a8f72216aa86ce9eb3ad6d88b25cf5d642fe281515d463cb",
+    "lib_chain_sha256": "f517de54715c8c98bb5532d068c5f25d9d972d510e9769416505578e5a941390",
+    "solver": "pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py",
+    "constitutive_law": "pipelines/efc/native_v2_graph/kernel/aqual.py:15-25 (mu = x/sqrt(1+x^2))"
+  },
+  "verdicts": {
+    "p1": {
+      "H1.1_betti_identity": "PASS",
+      "H1.2_mechanism": "FAIL",
+      "H1.3_calibration": "PASS",
+      "H1.4_gudhi": "IKKE KJORT",
+      "phase1_C2_C3_reeval": null
+    },
+    "p2": {
+      "P2a_convergence": "PASS",
+      "P2c_not_divergence_free": "FAIL",
+      "P3d_floor_not_the_cause": "PASS"
+    },
+    "p3": {
+      "P3a_centred_edge": "PASS",
+      "P3a_centred_face": "FAIL",
+      "P3b_dipole_edge": "PASS",
+      "P3b_dipole_face": "PASS",
+      "P3c_face_gt_edge": "PASS"
+    },
+    "p3b_post_hoc": {
+      "edge": {
+        "f_by_N": [
+          0.0009608966158777266,
+          0.00038696304807583903,
+          0.0004934504846212384
+        ],
+        "monotone_decreasing": false,
+        "exponent_p": 0.8410167833968739,
+        "fit_r2": 0.4638182219620588
+      },
+      "face": {
+        "f_by_N": [
+          0.0012359464069683357,
+          0.0016591444067214356,
+          0.001870269210709985
+        ],
+        "monotone_decreasing": false,
+        "exponent_p": -0.5379034160149544,
+        "fit_r2": 0.9258633086065946
+      }
+    },
+    "p4": "BLOKKERT",
+    "p5": {
+      "D1_null_arm": "PASS",
+      "D3_budget": "PASS",
+      "D4_transfer_positive": {
+        "criterion": "delta_learned_minus_random > 0.05 on test would mean the cells carry transferable information",
+        "triggered": false
+      },
+      "C_all": "IKKE EN BUDSJETTARM",
+      "D2_instrument": "PASS",
+      "per_K_test_improvement": [
+        {
+          "K": 1,
+          "delta_learned_minus_random": -0.0006740245088525492,
+          "improvement_C_K": -0.0007387858754946369
+        },
+        {
+          "K": 4,
+          "delta_learned_minus_random": -0.001426168560683554,
+          "improvement_C_K": -0.001621632302088485
+        },
+        {
+          "K": 16,
+          "delta_learned_minus_random": -0.0034708074538037786,
+          "improvement_C_K": -0.0059492685996144325
+        }
+      ]
+    }
+  },
+  "falsified_predictions": [
+    "H1.2 white-noise persistence < 0.10 < 0.25 < smooth (measured 0.4748 vs 0.3961)",
+    "P2c max|div j|/max|j| > 0.5 in every realisation (eight: 0.385-0.390)",
+    "P3a face monotone decreasing with N (1.236e-3 -> 1.513e-3 -> 1.445e-3)",
+    "P3c face > edge, as a universal (fails for eight at a0=0.5)"
+  ],
+  "status_codes": {
+    "persistence_implementation": "Betti curves (alive H1 count per filtration level) match an independent Euler-characteristic + union-find algorithm (9683 levels, 0 mismatches); the birth-death pairing that longest_H1/C3 depends on is NOT independently verified, and H1.3 ran on the same implementation; gudhi NOT RUN",
+    "coexact_residual": "DERIVED from the pinned solver",
+    "flux": "DERIVED, static; not measured, no time dependence",
+    "time_series": "BLOCKED (no documented spatial evolution law in the inspected corpus)",
+    "gudhi_comparison": "PASS in pool 2026-12-10: job 1bd56625cef4, mini14, gudhi 3.13.0, EFC 8372b03a, n_grid 64; vertices (lower-star) encoding identical to ours (max_dev 0.0) in H0 and H1 for ring, smooth, white after dropping zero-length pairs. Not blind: outcome known from a pre-run on .12. Runs 18f97ce52260 (old comparison), 185544e2c2c3 and e141cf7f391e (old code via quarantine) are invalid. Addendum 2026-12-10 evening: two duality checks (T(-f) and T(f) with a -inf border) added to the verdict; they pass locally at 32/64/128 with max_dev 0.0. The direct top-cell encodings are a documented type-(b) difference. Addendum 2026-12-11: the changed job ran in the pool as 70374b9be322 (mini14, gudhi 3.13.0, EFC fdfa126f, pool_persistens.py blob 21791705, n_grid 64): verdict PASS, selftest pass; vertices and both dual checks match with max_dev 0.0 in H0 and H1 for ring, smooth, white; direct_T(f) and direct_T(-f) are expected_difference. Not blind: outcome known from the local runs. The first order that night, 9264e382f19c, ran the old blob 5d3122eb via quarantine and is invalid.",
+    "overall": "forelopig - no independent party has run the code, no peer review"
+  },
+  "deliverables": [
+    {
+      "path": "RAPPORT_fase11.md",
+      "bytes": 50216,
+      "sha256": "6e3ab064fd2468c417328ccca7fca04bd35b4e1beca5b57fd6360d6d9612454f"
+    },
+    {
+      "path": "fase11/PREREG_fase11.md",
+      "bytes": 17493,
+      "sha256": "5432d82d603bc42b38a17f44e7718b052fa83a7b8c3fae9bd1859e26b4f2265f"
+    },
+    {
+      "path": "fase11/PREREG_fase11.sha256",
+      "bytes": 83,
+      "sha256": "7c2f4ffd26dd4f6be476b584e942c73dd9eee40efee0ae0300573bff07cc07c7"
+    },
+    {
+      "path": "fase11/data/slice_edge_N21.npz",
+      "bytes": 1624,
+      "sha256": "d1eb18915df7c3869e3511377ce5822e8ba8e19eb26c62818d5c015a4a0670d5"
+    },
+    {
+      "path": "fase11/data/slice_edge_N31.npz",
+      "bytes": 5390,
+      "sha256": "20ee18365db387abf26e54e160cfa10e3363e8c2bdfec953abe6abf40f98353f"
+    },
+    {
+      "path": "fase11/lib_chain.py",
+      "bytes": 17484,
+      "sha256": "f517de54715c8c98bb5532d068c5f25d9d972d510e9769416505578e5a941390"
+    },
+    {
+      "path": "fase11/lib_flux.py",
+      "bytes": 10103,
+      "sha256": "d0f47d4ec70b25766d22bb780e479987c7fd387af2e26f521265248338a73914"
+    },
+    {
+      "path": "fase11/lib_tdl.py",
+      "bytes": 13431,
+      "sha256": "58e4614e2b5f35755560f3688daeb11a98b13a171e95700e5451ac4a391ef892"
+    },
+    {
+      "path": "fase11/logs/p1_stdout.txt",
+      "bytes": 272,
+      "sha256": "168abca300d8168b5b0aab4b23c39980390023cf1868ac38c9f5fee5b1e2b01e"
+    },
+    {
+      "path": "fase11/logs/p2_stdout.txt",
+      "bytes": 2292,
+      "sha256": "acf424c262dd0449cb4229c270de10a71fff83bebcac8f2be0d3119c4c9cbfaf"
+    },
+    {
+      "path": "fase11/logs/p3_stdout.txt",
+      "bytes": 2027,
+      "sha256": "245e21ccae4d3ec9c53c2f91f5f6b84a6f97d4fa45c9df4edd505085597f8858"
+    },
+    {
+      "path": "fase11/logs/p3_stdout_note.md",
+      "bytes": 1324,
+      "sha256": "534a11197cf0d0797897207ff67cead225168bf9ddfe805db53b13f94b816d04"
+    },
+    {
+      "path": "fase11/logs/p3b_stdout.txt",
+      "bytes": 615,
+      "sha256": "dda849d8eab2d5c8e72dd0b9a84a5085a8aee9ad280d1ba99286d562dca97d02"
+    },
+    {
+      "path": "fase11/logs/p4_stdout.txt",
+      "bytes": 779,
+      "sha256": "3bf23363654e18739d85455c101e48e700c644617c6eb1ded5c857a170554a59"
+    },
+    {
+      "path": "fase11/logs/p5_stdout.txt",
+      "bytes": 447,
+      "sha256": "caf9252e5fe7fe11536b4f42443083ede8ac4a48d43d24c20cc29f1c899c8356"
+    },
+    {
+      "path": "fase11/logs/p5b_structural.txt",
+      "bytes": 5932,
+      "sha256": "322a956da0b96e2bf16390fedd5904cfa430bb9f4c2b18ec72afe3b75d3cedff"
+    },
+    {
+      "path": "fase11/logs/woodbury_dense_check.txt",
+      "bytes": 940,
+      "sha256": "f84eb76dc7290d914426c731cba46f9622e12257b81c221e33b53a1ffb06cfb1"
+    },
+    {
+      "path": "fase11/out/p1.json",
+      "bytes": 10240,
+      "sha256": "091e3fa48f94523fb36399effabc0fff9d1496589a980ca43efadde311454819"
+    },
+    {
+      "path": "fase11/out/p2.json",
+      "bytes": 24198,
+      "sha256": "99c8247aeb6cf5a8213320dfb75c76417aa85f6445a8cbbaa4690d992f35cb3c"
+    },
+    {
+      "path": "fase11/out/p3.json",
+      "bytes": 9238,
+      "sha256": "b4b7600eecf1bd8beafe5f93d23bb1ba0e4aec7ef283d71d7882dc06606a82b9"
+    },
+    {
+      "path": "fase11/out/p3b.json",
+      "bytes": 1847,
+      "sha256": "773199e3a9b40b686f6a5b769fd42d4472cc76e82d707d469ec0d3fa1fd86993"
+    },
+    {
+      "path": "fase11/out/p4.json",
+      "bytes": 20108,
+      "sha256": "266b836fc3f048a837f31a384f5f4cf3a0c869d58ce2007fa50b8c2b976e6120"
+    },
+    {
+      "path": "fase11/out/p5.json",
+      "bytes": 15640,
+      "sha256": "e8b2fe20f8a9944acdcd3ec9e86115e59e0beda9cfee0fd6508a962467a3caca"
+    },
+    {
+      "path": "fase11/out/pool/1bd56625cef4.json",
+      "bytes": 11065,
+      "sha256": "64d99db29e74ebbb2cd626391325766eea0faecb286f24083d2721fe89ef3736"
+    },
+    {
+      "path": "fase11/out/pool/70374b9be322.json",
+      "bytes": 16900,
+      "sha256": "7fd67e4ec822005d22c4112e001c60643044ba7a74a87f644be8fcb628b43b85"
+    },
+    {
+      "path": "fase11/out/pool/a04c62b80632.json",
+      "bytes": 4354,
+      "sha256": "a3a9ad029e45df85a85a6af51572d852485b84b940d2eb042f05a5b02e7adc5b"
+    },
+    {
+      "path": "fase11/out/pool/ff0ee38c6190.json",
+      "bytes": 4986,
+      "sha256": "835c66f54f97c29483f477c59251529e473815d13285088dc1a67209b7907d23"
+    },
+    {
+      "path": "fase11/p1_persistens.py",
+      "bytes": 7967,
+      "sha256": "524a2acbc4f40c24207601e1b2362304ef011e8887dc904373d81a88c4bb96cb"
+    },
+    {
+      "path": "fase11/p2_flux.py",
+      "bytes": 4773,
+      "sha256": "f20b82d98a2dbdb2d79fc98e6d9e0a21dd91fa7092ee45dae91394b9bdf6ecbd"
+    },
+    {
+      "path": "fase11/p3_residual.py",
+      "bytes": 5682,
+      "sha256": "263dad795717942455d8360337f3527d56dfbc2926039ee305d12acc49357d13"
+    },
+    {
+      "path": "fase11/p3b_boundary.py",
+      "bytes": 3360,
+      "sha256": "528702ce268d26712384408e5b01fc66ad2db6b0d0306d421a507422969b90ec"
+    },
+    {
+      "path": "fase11/p4_dynamikk.py",
+      "bytes": 4224,
+      "sha256": "e72967a8c7e689094eddf883ab2a4ba33056c4ab955e7172dc182265578d5f91"
+    },
+    {
+      "path": "fase11/p5_celler.py",
+      "bytes": 16204,
+      "sha256": "76207057e8cf4f220d407588b8f1d75ca4e1138a0eead299e98d47668c84c9f7"
+    },
+    {
+      "path": "fase11/p5b_structural.py",
+      "bytes": 6677,
+      "sha256": "7f1394babd73ff66eba19949942510a8c8d1114f6fa0ea9a8b5c4d37ea420ab2"
+    },
+    {
+      "path": "fase11/verify_woodbury.py",
+      "bytes": 6333,
+      "sha256": "78b94aab5352f5220372fde26fa8c9cc06734f80333c1bacf55fd4ea6edf240f"
+    },
+    {
+      "path": "make_manifest.py",
+      "bytes": 7948,
+      "sha256": "a3eee2652a158ee4c40e56f93e19028c7d3912b9b011457a67253e3d2b640546"
+    },
+    {
+      "path": "pool_fluks.py",
+      "bytes": 10539,
+      "sha256": "30f1ce0cdc8b79faf0e8572ee03bb7034bacc247983d8de9e06c210aec234154"
+    },
+    {
+      "path": "pool_persistens.py",
+      "bytes": 16971,
+      "sha256": "f446208adf9035ae235884926d188723a35bdcc3e479809d5ec5ce8919365902"
+    },
+    {
+      "path": "regnepool/manifest.json",
+      "bytes": 13963,
+      "sha256": "668068493dd408b700c18a5bea2a7b1a937cc53dc1ced07cb086d72af3098da1",
+      "sha256_fase12_bestillinger_foer_748": "d9e1c29ddcebbd0c59b4694f186ee3f015e692cd2d8edef4b12846b4fffd1be9",
+      "blob_fase12_bestillinger_foer_748": "ec54d474",
+      "blob_fase12_tredje_boksforsoek": "4ddf2d80",
+      "note": "pool job registration; jobs merged in PR #728-#730; tdl11_gudhi description updated 2026-12-10 (card t_cf84613a); job tdl12_fluks added 2026-12-10 (card t_6f7ae030, fase 1.2); 2026-12-11: tdl12_fluks parameter key N renamed to n (the queue accepts only [a-z][a-z0-9_]* keys and rejected all 17 orders) and typed int in [21, 61], since the queue client turns n=41 into the integer 41, which the worker would not match against string choices; argv still passes --N {n}; pool_fluks12.py is unchanged and itself refuses N outside the ladder 21, 31, 41, 51, 61"
+    },
+    {
+      "path": "fase11/out/lokal_gudhi/n32.json",
+      "bytes": 15473,
+      "sha256": "0b7b17cc85a19556d70c4ff9216a40ecc8d0b8df859243a7d7f09976696e79ae"
+    },
+    {
+      "path": "fase11/out/lokal_gudhi/n64.json",
+      "bytes": 15504,
+      "sha256": "95e0568634acc139d5db804d28e6d2327c7c43bfd11c6003e62fb8815c61d364"
+    },
+    {
+      "path": "fase11/out/lokal_gudhi/n128.json",
+      "bytes": 15600,
+      "sha256": "b9478f928d7a04e4e3f4e43134f9a670b35322984ff3a1dfaf2983cefbe7e1cd"
+    }
+  ],
+  "not_committed": {
+    "fase11/out/cases/*.npz": "per-realisation phi/j/w caches, 9 MB total; reproducible by running fase11/p2_flux.py, and each field's sha256 is recorded in out/p2.json"
+  },
+  "prereg_fase12": {
+    "card": "t_6f7ae030",
+    "path": "fase12/PREREG_fase12.md",
+    "sha256": "db21ee71f8342b39bcfaf78faf9ee53cd73e4bcde55e491a43b17d888f128578",
+    "locked": "2026-12-10T17:51:54Z (self-reported; the hash is committed before any phase 1.2 ball row or epsilon probe is run, so the ordering is documented in git, not attested)",
+    "locked_by": "Morten Magnusson, in chat: \u00abl\u00e5s fila\u00bb (2026-12-10); relayed by the parent session as \u00abl\u00e5s PREREG_fase12 og merge 733\u00bb. Choices V1-V4 = A: \u00abJa, A p\u00e5 alle\u00bb. DROPP-21 gives the verdict: \u00abJa, DROPP-21 d\u00f8mmer\u00bb.",
+    "reviews": [
+      "draft ce8e8e44: Opus review t_3c701cbc BLOCK 0.85",
+      "revision 2 (findings 1-2): BLOCK 0.65 -> BLOCK 0.75 (unit-dependent singularity rule) -> PASS 0.85",
+      "revision 3 (findings 3-12): BLOCK 0.7 -> PASS 0.85",
+      "recording of choices V1-V4: PASS 0.9",
+      "lock commit: PASS 0.9"
+    ],
+    "pr": "https://github.com/supertedai/EFC/pull/735 merged into wt/tdl12-prereg; EFC#733",
+    "files": [
+      {
+        "path": "fase12/PREREG_fase12.md",
+        "sha256": "db21ee71f8342b39bcfaf78faf9ee53cd73e4bcde55e491a43b17d888f128578"
+      },
+      {
+        "path": "fase12/styrke.py",
+        "sha256": "0e9d182040692a5c303ce501cedf2640b056f5aebefb2186086c485f0df6777c"
+      },
+      {
+        "path": "fase12/styrke_mc.json",
+        "sha256": "9c88185353b029c4e10c390be5866792be41c3fdf0d94f478958f1cd4e288dfe"
+      },
+      {
+        "path": "fase12/styrke_mc.py",
+        "sha256": "431312947a1a345d466c7b6ee08a010e055307126cd85470d871808b75b65f59"
+      },
+      {
+        "path": "fase12/PREREG_fase12.sha256",
+        "sha256": "48ebe929f2ca6c123423cbf02017ef1f0c1b2db4ed6bdf7f70b6ef6194e24cb8"
+      }
+    ],
+    "note": "MANIFEST.json otherwise describes the phase 1.1 deliverable set; this key only records the phase 1.2 pre-registration lock. WARNING: make_manifest.py rewrites MANIFEST.json and SHA256SUMS from scratch and would drop this key and the fase12 lines; the lock itself also stands in fase12/PREREG_fase12.sha256 and in git.",
+    "analysis_code": [
+      {
+        "path": "pool_fluks12.py",
+        "sha256": "acb46b04e921cefcdc8a6b8f5c8192314283383172405c0b40dc3b411218bb26",
+        "note": "one row per job; written after the lock; needs an independent review PASS before the quarantine starts (PREREG \u00a76)"
+      },
+      {
+        "path": "fase12/analyse_fase12.py",
+        "sha256": "221f3fae747591274976aa5f880cdb2001fdb52f8485fc4d321d345df290a44c",
+        "note": "imports regel_full from fase12/styrke_mc.py after checking the \u00a72 hashes"
+      }
+    ]
+  },
+  "fase12_rapport": {
+    "card": "t_386fae78",
+    "kjede_kort": "t_6f7ae030",
+    "generated": "2026-12-13T19:13:41Z",
+    "main_head_at_analysis": "7cf802d5e7b391383164283def24323873cf81f2",
+    "prereg_sha256": "db21ee71f8342b39bcfaf78faf9ee53cd73e4bcde55e491a43b17d888f128578",
+    "analyse_sha256": "221f3fae747591274976aa5f880cdb2001fdb52f8485fc4d321d345df290a44c",
+    "pool_fluks12_sha256": "acb46b04e921cefcdc8a6b8f5c8192314283383172405c0b40dc3b411218bb26",
+    "pool_rows": {
+      "bestilt": 17,
+      "vellykket": 16,
+      "mangler": [
+        "boks N=61 dipole edge"
+      ],
+      "tidsavbrudd": 9,
+      "note": "boks N=61 x4 gikk over 6600 s to ganger; tredje forsok (14400 s, EFC#748, Mortens ord \u00abJa, hev til 4 t\u00bb) lyktes for tre av fire. Boks N=61 dipole edge feilet tre ganger (6600 s, 6600 s, 14400 s) og mangler. Raden er beskrivende (PREREG \u00a73.6) og endrer ingen dom."
+    },
+    "verdicts": {
+      "Q1": "falsifisert (centred edge KONSTANT; centred face ikke testet, \u00a74.2-vakt)",
+      "Q2": "ikke lest (kontrollen feilet, \u00a74.1)",
+      "Q3": "bekreftet (ingen DROPP-21 eller MODELLBRUDD)",
+      "per_arm": {
+        "centred edge": "KONSTANT",
+        "centred face": "UAVKLART (ikke testet for Q1/Q2, \u00a74.2-vakt)",
+        "dipole edge": "KONSTANT (ikke lest som funn, \u00a74.1)",
+        "dipole face": "KONSTANT (ikke lest som funn, \u00a74.1)"
+      }
+    },
+    "files": [
+      {
+        "path": "RAPPORT_fase12.md",
+        "bytes": 24281,
+        "sha256": "821117de0cf37518d375200f7571fa7e9aefefdc9c80110ecc962b666367140e"
+      },
+      {
+        "path": "fase12/analyse/analyse_fase12.md",
+        "bytes": 4130,
+        "sha256": "105bac7d609aa23f7f39cef9d3d01b927d078f48543e258982544e475ad60ff7"
+      },
+      {
+        "path": "fase12/analyse/analyse_fase12.json",
+        "bytes": 12081,
+        "sha256": "9fe33f223f7c204faba0fae62313122a8b4e1ab8a971d8c515e017979634e054"
+      },
+      {
+        "path": "fase12/out/rader.jsonl",
+        "bytes": 36134,
+        "sha256": "f3c898d32f73879e5c3a61cdd7e84a7a83dc5d11b36fc42df66d124750a1412d"
+      },
+      {
+        "path": "fase12/out/pool/0f20abff0ed0.json",
+        "bytes": 4149,
+        "sha256": "afe496182623d7a6c5d5f828bc07e6ed385157bf1291f323aa371bad136c5e3e"
+      },
+      {
+        "path": "fase12/out/pool/178c02e9ec6c.json",
+        "bytes": 3830,
+        "sha256": "80429b42c868d4f699ccde05ff2238914b98352f42eb009182120acc20702d3f"
+      },
+      {
+        "path": "fase12/out/pool/327c805c6799.json",
+        "bytes": 4214,
+        "sha256": "adc94a93a923df062dc3027a895ab1cb99018b49dca2efcb883d5711a103d72a"
+      },
+      {
+        "path": "fase12/out/pool/3a0a9f695afe.json",
+        "bytes": 4151,
+        "sha256": "b3503e601194a368c07e0f9504eac8b1fa48f814c8036f16b58a221f31446f13"
+      },
+      {
+        "path": "fase12/out/pool/42bc2db7ee64.json",
+        "bytes": 4184,
+        "sha256": "28901c15d3617f59323f539f7dfd6e10e2cd313e29c9a022e9c39ed39ccf98e2"
+      },
+      {
+        "path": "fase12/out/pool/4ee0dc02bf8c.json",
+        "bytes": 4117,
+        "sha256": "9a83356e990741c8ce0cf20ba6b77953e42af36526f8aa55a1a513776be76f44"
+      },
+      {
+        "path": "fase12/out/pool/5d8c926c707a.json",
+        "bytes": 3798,
+        "sha256": "08bfe05a7d8cbe802418a4d9e4e9a23aeda5acb04e566bc77e70e021ca5a52a8"
+      },
+      {
+        "path": "fase12/out/pool/673ca7923adc.json",
+        "bytes": 4189,
+        "sha256": "79e9d624a14dd030873d475c555c644301ed12990617ddc449d1a818b32677e0"
+      },
+      {
+        "path": "fase12/out/pool/7d4fd6a254f1.json",
+        "bytes": 4260,
+        "sha256": "1058272e986a90736777418b837d827c0bf6f4e176c4e730a4471beec3530caf"
+      },
+      {
+        "path": "fase12/out/pool/7f2e6adda6da.json",
+        "bytes": 4194,
+        "sha256": "ff0b970486e1fb153aeded65cf079df8094b58c7567b7ce2819d57528c7775ba"
+      },
+      {
+        "path": "fase12/out/pool/930db0d1bc2d.json",
+        "bytes": 4147,
+        "sha256": "9a9d676aa7445356e79fb6e1ad0e88148c7d38ebf10e956fe941b4929987b015"
+      },
+      {
+        "path": "fase12/out/pool/9fbbdfb200ad.json",
+        "bytes": 4129,
+        "sha256": "640fa692a8ab9820758477fa47dbc9eda6873324a7fe93ecd6cec38e00af7f07"
+      },
+      {
+        "path": "fase12/out/pool/a15758f2e005.json",
+        "bytes": 4185,
+        "sha256": "275c289625b1c345dfc29e2890c69bfb96e63a520129538e24b2124d2f3d5dee"
+      },
+      {
+        "path": "fase12/out/pool/a39e762b29e0.json",
+        "bytes": 3836,
+        "sha256": "b2a61550ffec799a0514580dce73b34102bad126173242b22824e0acd27001d7"
+      },
+      {
+        "path": "fase12/out/pool/a51d29f17b7b.json",
+        "bytes": 3830,
+        "sha256": "9679fa69875c891249547db66d0d12feed834f55d3d49d780153eb8c6a96eb32"
+      },
+      {
+        "path": "fase12/out/pool/f7733ab4e02d.json",
+        "bytes": 4151,
+        "sha256": "f0c0e1a8039807c3836a77b66af5643e0d287efff2678a5daeaa2824a6caf557"
+      },
+      {
+        "path": "fase12/out/pool_feilet/5310ebc4f383.json",
+        "bytes": 1896,
+        "sha256": "1ba94d5d876e465a8b8b46d6480f0ae89c5698333a1a4991ff91e17c70bd9cd6"
+      },
+      {
+        "path": "fase12/out/pool_feilet/532ace2d4d27.json",
+        "bytes": 1896,
+        "sha256": "7630276b6911124f3f5552c94ec05adce0195068040eeb95b6d3596b24895d5d"
+      },
+      {
+        "path": "fase12/out/pool_feilet/682e86260ad9.json",
+        "bytes": 1892,
+        "sha256": "e92e8f07dde6a2a01388b0a443abb595afc58cd3dc7d8a9fc7c90d48e9fa9f60"
+      },
+      {
+        "path": "fase12/out/pool_feilet/6a1076416a52.json",
+        "bytes": 1900,
+        "sha256": "19099e6b641dc98c5ce4123d282e2eefc83dd06d09471cff8d0b5026347533e3"
+      },
+      {
+        "path": "fase12/out/pool_feilet/6ccb013d4c50.json",
+        "bytes": 1902,
+        "sha256": "08a10f6f5f6e01ffd1157adc22c1d24edd2f5eea573b5d357b19bee9a1632c64"
+      },
+      {
+        "path": "fase12/out/pool_feilet/8fe0e2bd91b1.json",
+        "bytes": 1902,
+        "sha256": "26bfe8763d1e6c19722563808fa0a193bb54e2a9e3021eef1d8e10694de93cc6"
+      },
+      {
+        "path": "fase12/out/pool_feilet/dcd3e848af0b.json",
+        "bytes": 1894,
+        "sha256": "a452448a715d05abd537e3114d5fc679f6640542bab741ecbcb8b60a6764ae42"
+      },
+      {
+        "path": "fase12/out/pool_feilet/e97f78765cd5.json",
+        "bytes": 1898,
+        "sha256": "9d2fabfe4bfa5e25ccd7f8d47ba1bf6084c94929611f64cc310fdc2ef20b46b0"
+      },
+      {
+        "path": "fase12/out/pool_feilet/fc8a0a42d4a9.json",
+        "bytes": 1902,
+        "sha256": "e7f48410ddd429dc15f6dd2795f398e4d6e2d30b3a64a76127073f40ac5f7cd2"
+      },
+      {
+        "path": "fase12/analyse/kjoring.txt",
+        "bytes": 258,
+        "sha256": "fa7eb5a0dbab18700777c5893b7b4ca88beaaa94cd5119c3509fda609d2387f5"
+      },
+      {
+        "path": "fase12/logs/analyse.log",
+        "bytes": 6758,
+        "sha256": "738615f28fd00817db7e818b27d9ee08b775f72c33e4f9968b1d67d3329c0b26"
+      },
+      {
+        "path": "fase12/logs/analyse_13av17/ANALYSE",
+        "bytes": 175,
+        "sha256": "fa76d4389342d456c1afdbf79bfec34c1c3012ec339c4feaac39073ee4df4fe9"
+      },
+      {
+        "path": "fase12/logs/analyse_13av17/analyse_fase12.json",
+        "bytes": 11800,
+        "sha256": "9f62a8b47c9b8bbc1539df20c21f2791389118547352165d52d4ca56cd71f4e1"
+      },
+      {
+        "path": "fase12/logs/analyse_13av17/analyse_fase12.md",
+        "bytes": 4113,
+        "sha256": "524a3cec5237b5ac4feae68a4d52a30471612078efd468d1784021830545f27a"
+      },
+      {
+        "path": "fase12/logs/analyse_13av17/kjoring.txt",
+        "bytes": 258,
+        "sha256": "fa7eb5a0dbab18700777c5893b7b4ca88beaaa94cd5119c3509fda609d2387f5"
+      },
+      {
+        "path": "fase12/logs/analyse_naar_ferdig.py",
+        "bytes": 3953,
+        "sha256": "f31261e44c0c980919399076cb9164001ce5caf72499a4619b9770ea4cbea02a"
+      },
+      {
+        "path": "fase12/logs/bestill_kule.sh",
+        "bytes": 1990,
+        "sha256": "a808a8fb39dc19f80703824f3155add4683ab75ed791efc150420938c58a0c7a"
+      },
+      {
+        "path": "fase12/logs/bestill_rest.sh",
+        "bytes": 1646,
+        "sha256": "b0400f72dfe52f9a5615750e02c0c8f9a04bc36a5517639a1101ee9fcc1f2b5c"
+      },
+      {
+        "path": "fase12/logs/forsoek1/ANALYSE",
+        "bytes": 35,
+        "sha256": "57a5139b00e1a73e9a452d9790cba0e5c9914f660a32f7a303732faa03765198"
+      },
+      {
+        "path": "fase12/logs/forsoek1/BESTILT",
+        "bytes": 8,
+        "sha256": "ba1512a13ffe645ec8db7e6777552d65ab2219530e11681fda8235a31a6e136e"
+      },
+      {
+        "path": "fase12/logs/forsoek1/analyse.log",
+        "bytes": 95,
+        "sha256": "3f53e204a137015e2c74435292482149c82dc22bc43a8eaa8c4c648c06c0c559"
+      },
+      {
+        "path": "fase12/logs/forsoek1/bestill.log",
+        "bytes": 1418,
+        "sha256": "f08a94dae6f2eb266c1584c9558da8194c01aa95c0ad6533f31a0294f7b60d52"
+      },
+      {
+        "path": "fase12/logs/kjor.log",
+        "bytes": 147,
+        "sha256": "2049d542d89cd486150d73fc893355896f0c38438d4a85fbb553dba5eb7dd71c"
+      },
+      {
+        "path": "fase12/logs/kjor_eps.sh",
+        "bytes": 2329,
+        "sha256": "15b637cb1e3139006ee7ce0d62d1f1532638934436cdcf0aacb269de8a333c52"
+      },
+      {
+        "path": "fase12/logs/bestill.log",
+        "bytes": 3748,
+        "sha256": "2e5269cf2aafa5fe7102c91c1a1b232fc5774137b0c63f95d94ad1e279545b11"
+      },
+      {
+        "path": "fase12/logs/bestill_tredje.sh",
+        "bytes": 2125,
+        "sha256": "e86c26b60ee7a82e9b017b2cee6866959719eca7e9e0ac456434288595796b6d"
+      }
+    ],
+    "note": "Lagt til for h\u00e5nd etter analysen. make_manifest.py kjenner ikke fase 1.2 og SKAL IKKE kj\u00f8res: den omskriver MANIFEST.json/SHA256SUMS og ville droppet prereg_fase12 og fase12-linjene (se prereg_fase12.note). I samme PR ble SHA256SUMS-linjen for regnepool/manifest.json oppdatert til dagens hash (linjen var stale paa main etter EFC#738/#743/#745/#747/#748; sha256sum -c feilet paa clean main foer denne PR-en). 2026-12-13T19:45Z korrekturrunde (review runde 1, t_386fae78): fire funn rettet \u2014 \u00a72 \u03b5_R/\u03b5_tol-faktor korrigert til maalt 72\u2013632\u00d7 (per-arm 150\u2013632\u00d7); \u00a76 boks N=61 sekunder rettet til 8130.8/9278.2/8412.3 s; fase12/analyse/kjoring.txt, fase12/logs/bestill.log og fase12/logs/bestill_tredje.sh committet inn i evidenssettet (fantes paa analyseverten, referert men ikke committet). 2026-12-17 (claude-code, uavhengig review BLOCK): rapporten rettet (avvik listet, Q1-marginen 1.36e-8, face/edge, proveniens); resten av kjoerelogene committet (kjor_eps.sh, kjor.log, bestill_kule.sh, bestill_rest.sh, analyse_naar_ferdig.py, analyse.log, forsoek1/, analyse_13av17/); regnepool-manifestet pinnet i begge versjoner."
+  }
+}

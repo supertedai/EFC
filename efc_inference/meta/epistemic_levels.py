@@ -1,11 +1,22 @@
 """
-L0-L3 Epistemic Level Weighting
+L0-L3 prior-confidence weighting
 
 Controls prior width based on how well-established a parameter is:
   L0 (speculative):  10x wider priors — parameter barely constrained
   L1 (preliminary):  3x wider priors — some evidence but weak
   L2 (established):  1.5x wider priors — reasonable evidence
   L3 (confirmed):    1x priors (nominal) — strong empirical support
+
+NAMESPACE: these levels are ``prior.confidence.L0`` .. ``prior.confidence.L3``.
+They are NOT the EBE epistemic L-layers (EBE Core Principles,
+``l_layers.json``), which run the opposite way: EBE L0 is Raw Measurement
+(confidence_factor 1.0) and EBE L3 is Theoretical Constructs (0.4). Here L0
+is the LEAST established level and L3 the MOST. Never pass an EBE L-layer
+(or an RCMP epistemic layer, an atlas regime class or an EFC level, which
+reuse the same labels) into this enum: the weighting would be inverted.
+
+The multipliers and penalties below are hand-set; they are not derived from
+the EBE confidence_factor.
 
 This is a META-CONTROL layer, not a data module.
 It modifies the effective prior width, not the data or physics.
@@ -28,19 +39,21 @@ from pathlib import Path
 from typing import Optional
 
 
+# Qualified name for these levels, so they cannot be read as EBE L-layers.
+NAMESPACE = "prior.confidence"
+
+
 class EpistemicLevel(IntEnum):
-    L0 = 0  # Speculative  (Raw Measurement proximity)
-    L1 = 1  # Preliminary  (Calibrated Data)
-    L2 = 2  # Established  (Derived Quantities)
-    L3 = 3  # Confirmed    (Theoretical Constructs — closest to data)
+    """Prior-confidence level (``prior.confidence.L*``), not an EBE L-layer."""
+    L0 = 0  # Speculative
+    L1 = 1  # Preliminary
+    L2 = 2  # Established
+    L3 = 3  # Confirmed
 
 
-# Prior width multiplier per level
-# Derived from canonical EBE confidence_factor:
-#   L0: conf=1.0 → mult = 1/conf * 10 = 10.0  (widest priors)
-#   L1: conf=0.9 → mult = 1/0.9 * 2.7 ≈ 3.0
-#   L2: conf=0.7 → mult = 1/0.7 * 1.05 ≈ 1.5
-#   L3: conf=0.4 → mult = 1.0 (reference, no widening)
+# Prior width multiplier per level (hand-set; least established = widest).
+# Not derived from the EBE confidence_factor, which orders L0..L3 the
+# opposite way (see module docstring).
 LEVEL_MULTIPLIERS = {
     EpistemicLevel.L0: 10.0,
     EpistemicLevel.L1: 3.0,
@@ -50,7 +63,7 @@ LEVEL_MULTIPLIERS = {
 
 # Log-penalty per level (softer priors get a small penalty
 # to prefer simpler, better-constrained models)
-# Scaled by canonical proximity: L0=1.0, L1=0.75, L2=0.5, L3=0.25
+# Hand-set; not scaled by the EBE proximity.
 LEVEL_PENALTIES = {
     EpistemicLevel.L0: -2.0,   # Strong penalty for speculative params
     EpistemicLevel.L1: -0.5,   # Mild penalty
@@ -58,7 +71,10 @@ LEVEL_PENALTIES = {
     EpistemicLevel.L3: 0.0,    # No penalty
 }
 
-# Canonical EBE definitions (from l_layers.json)
+# Canonical EBE L-layer definitions (from l_layers.json), kept as reference
+# data for load_canonical_layers(). They are a DIFFERENT axis from
+# EpistemicLevel above and run the opposite way; nothing in this module
+# maps one onto the other.
 CANONICAL_LAYERS = {
     "L0": {"proximity": 1.0, "confidence_factor": 1.0},
     "L1": {"proximity": 0.75, "confidence_factor": 0.9},
@@ -151,6 +167,7 @@ class EpistemicWeighting:
         return {
             name: {
                 "level": f"L{level.value}",
+                "namespace": NAMESPACE,
                 "multiplier": LEVEL_MULTIPLIERS[level],
                 "penalty": LEVEL_PENALTIES[level],
             }

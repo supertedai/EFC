@@ -1,0 +1,59 @@
+{
+  "schema": "efc-deliverable-ingest/1",
+  "tool_version": "1.0.0",
+  "series": "MCP-01",
+  "batch": "fields",
+  "card": "t_ae885840",
+  "ingested_at": "2026-12-08T21:48:26Z",
+  "source": {
+    "host": "hermes",
+    "path": "/opt/hermes-tavle/kanban/workspaces/t_ae885840/out/fields"
+  },
+  "manifests": [
+    {
+      "name": "SHA256SUMS-fields.txt",
+      "sha256": "4f2423015721dec2165c076249fe9730c0f5dc49686b4e4795c7ccd00b222f26"
+    }
+  ],
+  "files": [
+    {
+      "name": "matrix_edge_N21.json",
+      "sha256": "dc28f9246621b55108fb204f14739bbf31294a55891422e99ca99ea4bd426740",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-fields.txt"
+      ]
+    },
+    {
+      "name": "matrix_edge_N31.json",
+      "sha256": "2b4cfcf564c59d7125412551640b4e9db76e7cd442d62318e685cd52173f44fb",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-fields.txt"
+      ]
+    },
+    {
+      "name": "matrix_face_N21.json",
+      "sha256": "01796c6cf5e2dec91b1ac3d9fafacfac626a78e6bd5a58d95ba1898efca0c4a5",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-fields.txt"
+      ]
+    },
+    {
+      "name": "matrix_face_N31.json",
+      "sha256": "6861bfcf521bef503a9082380e4361a8b347204238dac4c983b9797e0ddd318a",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-fields.txt"
+      ]
+    }
+  ],
+  "excluded": [],
+  "unmanifested": [],
+  "notes": [
+    "The four .npz potential fields in the source are left out on purpose (binary, regenerable; hashes in ../../MANIFEST.json). The tool's 'left out' count is measured against the ingester-built manifest and therefore shows 0.",
+    "Manifests here are not files from the source: the ingester built them in sha256sum form from the worker's MANIFEST.json (its deliverables list), which is the verbatim source of every hash."
+  ],
+  "pointer_form": "EFC:<repository path>@<commit that added the file>"
+}

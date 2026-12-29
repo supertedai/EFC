@@ -1,0 +1,162 @@
+{
+  "card": "t_ae885840",
+  "title": "MCP-01/02 \u2014 TDL fase 1: Hodge, persistent homologi og celleinferens",
+  "generated": "2026-12-08T21:40:09Z",
+  "prereg": {
+    "path": "PREREG.md",
+    "sha256": "bab1af4a41f823634d45953355ce0dbc0292a546d1597a2867ee2585122eb525"
+  },
+  "environment": {
+    "python": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.41",
+    "executable": "/opt/venvs/t_123ed6d9/bin/python",
+    "gudhi_or_ripser_used": false,
+    "gpu_used": false,
+    "pool_used": false,
+    "pool_note": "ADR-132-poolen kan ikke ta nye jobber uten merge til main + 6 t karantene; manifestet har i dag bare mcp05_robusthet. Kjoeringen er lokal og lett (sekunder-minutter per ledd)."
+  },
+  "source_pins": {
+    "efc_repo_head": "e45c777cfc759842d39b662684e174b29e925ff9",
+    "efc_git_status_after": "",
+    "efc_git_status_clean": true,
+    "steg9": "opus-filer/morten/MCP01-EFC-NATIVE-STEG9-2026-12-06.md",
+    "steg9_sha256": "e6f52751771b46d69e5c60f8c381f9b778003afc1e203319174e46db47fe025c",
+    "p4d2c_sha256": "d30a043e953bd6aada1a38e315c0db28e978874765ccf5f81302e503b47ab318",
+    "p4d2c_addendum2_sha256": "c7cd1a4e1001ddcad8914cca2bb494b6c045227424ecfe86e2b4b75739f8ee8e",
+    "bank_f47a552a": {
+      "id": "f47a552a-72db-4c16-adb7-2fd1f8cab62e",
+      "content_hash": "89935fa7e38040b92b16fe9059be8977014c710e7d3fbac7d34161007b5726c9"
+    },
+    "bank_db1ca85b": {
+      "id": "db1ca85b-277b-415c-927e-0665f658f559",
+      "content_hash": "63ee1cbabe6e342e249f1df07c17c3ca4632ea74089622e0cdb8fbe73e2aff58"
+    },
+    "reconciliation_report_sha256": "0df8d17cc47f39631967e471049b155c495903c9b283a9916a5310416b566359"
+  },
+  "deliverables": [
+    {
+      "path": "PREREG.md",
+      "bytes": 14169,
+      "sha256": "bab1af4a41f823634d45953355ce0dbc0292a546d1597a2867ee2585122eb525"
+    },
+    {
+      "path": "RAPPORT.md",
+      "bytes": 23743,
+      "sha256": "b67aa12c673f44da1c1b5bb83411a979886c9615355f61941626eed8a8c3e83c"
+    },
+    {
+      "path": "f1a_chain_complex.py",
+      "bytes": 13556,
+      "sha256": "3d21d2328ba9387b8665ba0b7037664633d118cd01e9ecf260b4a9af59cf176a"
+    },
+    {
+      "path": "f1b_efc_artifacts.py",
+      "bytes": 11811,
+      "sha256": "093cc137e0b4f47c3757b40fa3a7ec021df1ffab23e4b294f979fc301d748ea5"
+    },
+    {
+      "path": "f1c_persistent.py",
+      "bytes": 14477,
+      "sha256": "7e7f5de164705672a8f72216aa86ce9eb3ad6d88b25cf5d642fe281515d463cb"
+    },
+    {
+      "path": "f1d_inference.py",
+      "bytes": 7379,
+      "sha256": "f89bb8323bd36fea0271b3371920f045f77f197ceed55f535a67180091ef48c3"
+    },
+    {
+      "path": "lib_chain.py",
+      "bytes": 17484,
+      "sha256": "f517de54715c8c98bb5532d068c5f25d9d972d510e9769416505578e5a941390"
+    },
+    {
+      "path": "logs/f1a_stdout.txt",
+      "bytes": 483,
+      "sha256": "05a84af589db9866a5b09afad5308333ff4041f087df263f20b8e72a75bb1471"
+    },
+    {
+      "path": "out/f1a.json",
+      "bytes": 18029,
+      "sha256": "69b7042d86bb3ffb1cd8b9e2420fb135b5612118ab1aa690e97b226073f993b1"
+    },
+    {
+      "path": "out/f1b.json",
+      "bytes": 31621,
+      "sha256": "12db23598c396521d006cd221114ab619c38043e71d274751bda197ef16d5a5d"
+    },
+    {
+      "path": "out/f1c.json",
+      "bytes": 6524,
+      "sha256": "fcf7b2331edd87ffc049e18dfd10431cff26a0ebd5760f620c2581396572301d"
+    },
+    {
+      "path": "out/f1d.json",
+      "bytes": 1931,
+      "sha256": "84c79849547034049eca434846be864440c623a913315e57c61441bf453a59bf"
+    },
+    {
+      "path": "out/fields/field_edge_N21.npz",
+      "bytes": 259323,
+      "sha256": "eb41f335bbde7a5cb2835a51e92baace60a1326c394907b55e2773b521632679"
+    },
+    {
+      "path": "out/fields/field_edge_N31.npz",
+      "bytes": 1650299,
+      "sha256": "9ee10c7fa5afb6226b4de702bbf018685e48d63493dcebe109a298ae2dbbe9e1"
+    },
+    {
+      "path": "out/fields/field_face_N21.npz",
+      "bytes": 289633,
+      "sha256": "adff02099d03709b52b499e6fcc790df6c1134d30c6069ed869fe0b995c68753"
+    },
+    {
+      "path": "out/fields/field_face_N31.npz",
+      "bytes": 1671421,
+      "sha256": "a464f2c9726088e0e3540610a42d9069e7217b217a601c10d82646901184478b"
+    },
+    {
+      "path": "out/fields/matrix_edge_N21.json",
+      "bytes": 22646,
+      "sha256": "dc28f9246621b55108fb204f14739bbf31294a55891422e99ca99ea4bd426740"
+    },
+    {
+      "path": "out/fields/matrix_edge_N31.json",
+      "bytes": 22750,
+      "sha256": "2b4cfcf564c59d7125412551640b4e9db76e7cd442d62318e685cd52173f44fb"
+    },
+    {
+      "path": "out/fields/matrix_face_N21.json",
+      "bytes": 22866,
+      "sha256": "01796c6cf5e2dec91b1ac3d9fafacfac626a78e6bd5a58d95ba1898efca0c4a5"
+    },
+    {
+      "path": "out/fields/matrix_face_N31.json",
+      "bytes": 22962,
+      "sha256": "6861bfcf521bef503a9082380e4361a8b347204238dac4c983b9797e0ddd318a"
+    }
+  ],
+  "resource_usage": {
+    "wall_seconds": {
+      "f1a": 2.516244888305664,
+      "f1b": 37.898210525512695,
+      "f1c": 2.7825512886047363,
+      "f1d": 0.0918436050415039
+    },
+    "solver_runs_seconds": {
+      "N21_edge": 6.6,
+      "N21_face": 6.9,
+      "N31_edge": 86.6,
+      "N31_face": 95.1
+    },
+    "largest_complex_checked": {
+      "nodes": 9261,
+      "edges": 26460,
+      "faces": 25200,
+      "cubes": 8000
+    },
+    "largest_persistence_complex_cells": 16129,
+    "gpu_used": false
+  }
+}

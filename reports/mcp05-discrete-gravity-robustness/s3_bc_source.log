@@ -1,0 +1,18 @@
+S3  base: L=8.0 R_bc=4 h=0.25 N=33 M=0.01 a0=1.0 r_M=0.1
+
+-- boundary condition
+  sphere                 r=1.0 C=0.99737 C_six=1.9947 dev=-6.4e-03 flux=-1.000 | r=2.0 C=0.98084 C_six=1.9617 dev=-1.5e-03 flux=-1.000  resid=7.4e-10 s=6
+  dirichlet-1.5h         r=1.0 C=0.99768 C_six=1.9954 dev=-6.0e-03 flux=-1.000 | r=2.0 C=0.98178 C_six=1.9636 dev=-5.3e-04 flux=-1.000  resid=4.0e-10 s=9
+  dirichlet-3h           r=1.0 C=0.99768 C_six=1.9954 dev=-6.1e-03 flux=-1.000 | r=2.0 C=0.98177 C_six=1.9635 dev=-5.4e-04 flux=-1.000  resid=3.5e-10 s=11
+  dirichlet-6h           r=1.0 C=0.99764 C_six=1.9953 dev=-6.1e-03 flux=-1.000 | r=2.0 C=0.98171 C_six=1.9634 dev=-6.0e-04 flux=-1.000  resid=7.8e-11 s=14
+  open                   Gauss defect: h*sum(rhs)/(4 pi G M) = 1.000000 (a solution needs 0)
+  open+pin               r=1.0 C=0.99890 flux=-1.000 | r=2.0 C=0.98487 flux=-1.000  resid=8.3e-09
+
+-- source distribution
+  point                  r=1.0 C=0.99737 C_six=1.9947 dev=-6.4e-03 flux=-1.000 | r=2.0 C=0.98084 C_six=1.9617 dev=-1.5e-03 flux=-1.000  resid=7.4e-10 s=2
+  sphere r<2h            r=1.0 C=0.99525 C_six=1.9905 dev=-8.5e-03 flux=-1.000 | r=2.0 C=0.98077 C_six=1.9615 dev=-1.6e-03 flux=-1.000  resid=3.6e-10 s=2
+  sphere r<4h            r=1.0 C=0.92581 C_six=1.8516 dev=-7.8e-02 flux=-1.000 | r=2.0 C=0.98059 C_six=1.9612 dev=-1.7e-03 flux=-1.000  resid=6.2e-10 s=2
+  offset 1.5h            r=1.0 C=0.99737 C_six=1.9947 dev=-6.4e-03 flux=-1.000 | r=2.0 C=0.98084 C_six=1.9617 dev=-1.5e-03 flux=-1.000  resid=7.4e-10 s=5
+-> results_s3_bc_source.json
+
+total 81s

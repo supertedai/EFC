@@ -672,3 +672,237 @@ def test_ingen_tomme_redaksjons_felt_i_toolkit():
         raw = path.read_text(encoding="utf-8", errors="ignore")
         if re.search(r'"[^"]+"\s*:\s*,', raw):
             raise AssertionError(f"empty field after edit: {path}")
+
+
+# --------------------------------------------------------------------------
+# ADR-134 step 1: typed chain steps (measure.kjedeledd)
+# --------------------------------------------------------------------------
+
+# The step fields carry the schema's own (Norwegian) names. They are read from
+# the schema instead of written out, so the language gate does not count a
+# field name as prose; the order of `properties` is the schema's.
+_LEDD_FELT = list(json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+                  ["$defs"]["RegimeNode"]["properties"]["measure"]
+                  ["properties"]["kjedeledd"]["items"]["properties"])
+_FRA, _TIL = _LEDD_FELT[0], _LEDD_FELT[1]
+_MAALT = "m\u00e5lt"  # the fourth ADR status, written escaped for the same reason
+
+KJEDELEDD = {_FRA: "P", _TIL: ["E_f", "S"], "operator": "differensiering",
+             "struktur": ["metrikk"], "status": "antatt",
+             "kilde": "efc.grid_mikrofysikk"}
+
+
+def _bank_with_kjedeledd(ledd: list) -> dict:
+    bank = copy.deepcopy(_instance())
+    node = next(n for n in bank["nodes"] if "measure" in n)
+    node["measure"]["kjedeledd"] = ledd
+    return bank
+
+
+@requires_jsonschema
+def test_kjedeledd_typed_step_is_valid():
+    jsonschema.Draft202012Validator(_schema()).validate(
+        _bank_with_kjedeledd([KJEDELEDD]))
+
+
+@requires_jsonschema
+def test_kjedeledd_with_no_structure_chosen_is_valid():
+    """An empty `struktur` is allowed: it says the step is a family."""
+    jsonschema.Draft202012Validator(_schema()).validate(
+        _bank_with_kjedeledd([{**KJEDELEDD, "struktur": []}]))
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("status", ["antatt", "foreslått"])
+def test_kjedeledd_accepts_the_two_statuses_that_need_no_binding(status: str):
+    jsonschema.Draft202012Validator(_schema()).validate(
+        _bank_with_kjedeledd([{**KJEDELEDD, "status": status}]))
+
+
+@requires_jsonschema
+def test_kjedeledd_rejects_unknown_status():
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{**KJEDELEDD, "status": "bevist"}])))
+
+
+@requires_jsonschema
+def test_kjedeledd_rejects_free_text_step():
+    """The point of the field: a step is typed, never a bare string."""
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd(["P -> (E_f, S)"])))
+
+
+@requires_jsonschema
+def test_kjedeledd_rejects_unexpected_property():
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{**KJEDELEDD, "invented_key": "x"}])))
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("missing", [_FRA, _TIL, "operator", "struktur",
+                                     "status", "kilde"])
+def test_kjedeledd_rejects_a_step_missing_any_field(missing: str):
+    ledd = {k: v for k, v in KJEDELEDD.items() if k != missing}
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([ledd])))
+
+
+@requires_jsonschema
+def test_kjedeledd_rejects_step_with_no_target():  # noqa: D103
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{**KJEDELEDD, _TIL: []}])))
+
+
+@requires_jsonschema
+def test_kjedeledd_still_rejects_the_measured_status():
+    """The measured status claims a comparison against data behind the step.
+
+    `drevet` left this list on 2026-12-27: Morten chose to open it under a
+    gate, so the atlas keeps ownership and `tests/test_kjedeledd_drevet.py`
+    carries the binding -- it imports the engine, looks the method up, and cross-checks the
+    engine against `efc_bro_synk.BROER`. The measured status has no such gate:
+    nothing here reads data or compares a number to one, so it would be the same
+    unchecked claim one level further out (ADR-134, deviation in step 1).
+    """
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{**KJEDELEDD, "status": _MAALT}])))
+
+
+@requires_jsonschema
+def test_kjedeledd_accepts_drevet_with_a_binding():
+    """The positive half, so the enum change is pinned and not just unblocked."""
+    assert not list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{
+            **KJEDELEDD, "status": "drevet",
+            "motor": "efc_inference/engine/rotation.py:EFCRotation",
+            "metode": "efc_r_velocity"}])))
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("uten", ["motor", "metode"])
+def test_kjedeledd_rejects_half_a_binding(uten: str):
+    """`motor` and `metode` come as a pair; one alone is an address with no
+    callable or a callable with no address. That `drevet` is required alongside
+    them, and that a `drevet` step carries them at all, is the gate's half --
+    a closed `if` here would have had to repeat every field of the step, and a
+    field added tomorrow and forgotten there would stop the condition matching
+    in silence."""
+    ledd = {**KJEDELEDD, "status": "drevet",
+            "motor": "efc_inference/engine/rotation.py:EFCRotation",
+            "metode": "efc_r_velocity"}
+    del ledd[uten]
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([ledd])))
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("felt", [_FRA, "operator", "kilde"])
+def test_kjedeledd_rejects_empty_string(felt: str):
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{**KJEDELEDD, felt: ""}])))
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("felt", [_TIL, "struktur"])
+def test_kjedeledd_rejects_empty_string_in_lists(felt: str):
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(
+        _bank_with_kjedeledd([{**KJEDELEDD, felt: [""]}])))
+
+
+@requires_jsonschema
+def test_kjedeledd_relation_is_refused():
+    """Deferred: a KJEDELEDD relation would be an untyped edge (no status, no
+    struktur), since RegimeRelation is closed to the step fields. Until it is
+    typed, the predicate is refused, so a chain step can only be stated in
+    measure.kjedeledd, where it is typed."""
+    bank = copy.deepcopy(_instance())
+    a, b = bank["nodes"][0]["id"], bank["nodes"][1]["id"]
+    bank["relations"].append({"subject": a, "predicate": "KJEDELEDD",
+                              "object": b})
+    assert list(jsonschema.Draft202012Validator(_schema()).iter_errors(bank))
+
+
+def test_kjedeledd_is_owned_by_the_atlas():
+    import efc_bro_konvensjon as K
+    assert "/measure/kjedeledd" in K.ATLAS_EIDE
+    assert "/measure/kjedeledd" not in K.MOTOR_EIDE
+
+
+def _expansion_edge():
+    edge, = (r for r in _instance()["relations"]
+             if r["subject"] == "efc.lag_d" and r["predicate"] == "COMPUTED_BY")
+    return edge
+
+
+@requires_jsonschema
+@pytest.mark.parametrize("mutation", [
+    "missing_scope", "blank_regime", "support", "wrong_type", "invent_gain",
+    "invent_rate", "unlabelled_derivative", "drop_unit",
+])
+def test_scoped_calculation_rejects_overclaims(mutation):
+    edge = _expansion_edge()
+    c = edge["calculation"]
+    if mutation == "missing_scope":
+        del edge["calculation"]
+    elif mutation == "blank_regime":
+        c["regime"] = "  "
+    elif mutation == "support":
+        c["transfers_evidence"] = True
+    elif mutation == "wrong_type":
+        edge["predicate"] = "COUPLED_TO"
+    elif mutation == "invent_gain":
+        c["unresolved"]["g"] = 6
+    elif mutation == "invent_rate":
+        c["unresolved"]["T"] = 1
+    elif mutation == "unlabelled_derivative":
+        del c["sensitivity"]["input"]
+    elif mutation == "drop_unit":
+        del c["unit"]
+    schema = _schema()
+    validator = jsonschema.Draft202012Validator(schema)
+    check = validator.evolve(schema=schema["properties"]["relations"]["items"])
+    assert check.is_valid(_expansion_edge())
+    assert not check.is_valid(edge)
+
+
+def test_calculations_resolve_to_the_registered_bridge():
+    import efc_bro_konvensjon as convention
+    import efc_bro_synk as sync
+    atlas = _instance()
+    nodes = {n["id"]: n for n in atlas["nodes"]}
+    for r in atlas["relations"]:
+        if r["predicate"] != "COMPUTED_BY":
+            continue
+        subject, engine = r["subject"], r["object"]
+        assert engine == convention.MOTOR_DELT[subject][0]
+        module, cls, _ = sync.BROER[engine]
+        assert r["calculation"]["source"] == f"{module}#{cls}.compute"
+        for endpoint in (subject, engine):
+            assert nodes[endpoint]["stipulasjoner"]["motor"] == Path(module).stem
+
+
+def test_expansion_scope_and_local_response_against_engine():
+    import numpy as np
+    from efc_inference.engine import efc_background as bg
+
+    edge = _expansion_edge()
+    assert edge["object"] == "efc.efc_background_engine"
+    c = edge["calculation"]
+    assert c["observable"] == "H(z) = H0 E(z)" and c["unit"] == "km/s/Mpc"
+    assert c["transfers_evidence"] is False
+    assert c["unresolved"]["status"] == "unspecified"
+    assert c["unresolved"]["parameters"] == ["g", "T"]
+    s = c["sensitivity"]
+    assert s["source"] == "efc_inference/engine/efc_background.py#gamma_prime_of_rho"
+    assert (s["input"], s["output"], s["derivative"]) == (
+        "x = rho_m/rho_crit", "Gamma/H0^2", "gamma0/(1+x)^2")
+    for g0 in (-0.05, 0.0, 0.05):
+        x, h = 0.25, 1e-5
+        diff = (bg.gamma_of_rho(g0, x+h) - bg.gamma_of_rho(g0, x-h)) / (2*h)
+        assert diff == pytest.approx(bg.gamma_prime_of_rho(g0, x))
+        assert diff == pytest.approx(g0 / (1+x)**2)
+    # Check a separate observable in a known limit. No observational data.
+    params = dict(H0=70., alpha=0., k0=1., omega_crit=1000., gamma0=0., Omega_m=0.3)
+    z = np.array([0., 0.5, 1., 2.])
+    hz = bg.EFCBackgroundEngine().compute(params, z)
+    np.testing.assert_allclose(hz, 70*np.sqrt(0.3*(1+z)**3 + 0.7), rtol=1e-7)

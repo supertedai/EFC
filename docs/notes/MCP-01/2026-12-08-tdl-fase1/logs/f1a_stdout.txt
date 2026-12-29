@@ -1,0 +1,17 @@
+{
+  "A1_ddBoundary": "ACCEPT",
+  "A2_betti": "ACCEPT",
+  "A3_euler": "ACCEPT",
+  "A1b_ddBoundary_21": "ACCEPT",
+  "A4_reconstruction": "ACCEPT",
+  "A5_orthogonality": "ACCEPT",
+  "A6_harmonic_dim": "ACCEPT",
+  "A7_pure_gradient_null": "ACCEPT",
+  "A8_injected_circulation": "REJECT",
+  "A8b_cycle_vs_harmonic": "M\u00c5LING",
+  "A9_mixture": "ACCEPT",
+  "A10_representation_split": "ACCEPT",
+  "A11_invariance": "ACCEPT",
+  "A12_weighted_inner_product": "M\u00c5LING"
+}
+seconds 2.52

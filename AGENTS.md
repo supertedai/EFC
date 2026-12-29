@@ -583,6 +583,8 @@ python efc_mcp_server.py
 | EFC-H | `/theory/formal/efc-h-model/` | Halo profiles |
 | EFC-C0 | `/theory/formal/efc-c0-model/` | Consciousness |
 
+The consciousness field itself is the owner's ontological postulate **𝒞_F ≡ E_f** (2026-12-21), defined in `/theory/formal/notation/` §2a. It is not a measurable index. Keep it distinct from the information capacity C = C₀(1−S) of EFC-C0, the clarity function C(S), the Consciousness Bridge index C, and the deprecated ISW metric 𝒞.
+
 ---
 
 ## Validation Checklist

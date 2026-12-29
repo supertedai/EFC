@@ -12,8 +12,10 @@ moment magnitude (the Gutenberg-Richter framework). It does NOT CLAIM
 predictive power for single earthquakes — it computes the observables of
 the form.
 
-Moment magnitude: Mw = (2/3)(log10 M0 - 9.1), M0 = mu * A * D with the
-slip D = stress drop / mu (Kanamori).
+Moment magnitude: Mw = (2/3)(log10 M0 - 9.1), M0 = mu * A * D in N m.
+D is mean slip in metres, supplied independently. Stress drop / mu is
+strain. No fault geometry or slip law is assumed here.
+https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity
 """
 from __future__ import annotations
 
@@ -30,11 +32,30 @@ class JordskjelvEngine(EFCEngine):
         "lade_rate",     # Pa/year — stress accumulation
         "terskel",       # Pa — the stress drop at release
         "areal",         # m^2 — rupture area
+        "slip_m",        # m — mean slip over the rupture, supplied independently
     ]
 
     @property
     def name(self) -> str:
         return "jordskjelv"
+
+    @staticmethod
+    def _positive(params: dict, *names: str) -> bool:
+        for name in names:
+            value = params.get(name)
+            if (isinstance(value, (bool, np.bool_))
+                    or not isinstance(value, (int, float, np.integer, np.floating))
+                    or value <= 0):
+                return False
+            try:
+                if not np.isfinite(float(value)):
+                    return False
+            except OverflowError:
+                return False
+        return True
+
+    def validate_params(self, params_dict: dict) -> bool:
+        return self._positive(params_dict, *self.REQUIRED_PARAMS)
 
     # ------------------------------------------------------------------
     # Physics
@@ -53,17 +74,23 @@ class JordskjelvEngine(EFCEngine):
 
     def gjentakelsestid(self, params: dict) -> float:
         """Time between releases at a constant charge rate (idealized)."""
-        return float(params["terskel"] / params["lade_rate"])
+        if not self._positive(params, "terskel", "lade_rate"):
+            return float("nan")
+        years = float(params["terskel"]) / float(params["lade_rate"])
+        return years if np.isfinite(years) and years > 0 else float("nan")
 
     def seismisk_moment(self, params: dict) -> float:
-        """M0 = mu * A * D, with the slip D = threshold / mu (Kanamori)."""
-        d = params["terskel"] / params["skjaermodul"]
-        return float(params["skjaermodul"] * params["areal"] * d)
+        """M0 in N m, conditional on a positive mean slip in metres."""
+        if not self._positive(params, "skjaermodul", "areal", "slip_m"):
+            return float("nan")
+        mu, area, slip = (float(params[key]) for key in ("skjaermodul", "areal", "slip_m"))
+        moment = mu * area * slip
+        return moment if np.isfinite(moment) and moment > 0 else float("nan")
 
     def magnitude(self, params: dict) -> float:
         """Moment magnitude Mw = (2/3)(log10 M0 - 9.1)."""
         m0 = self.seismisk_moment(params)
-        if m0 <= 0:
+        if not np.isfinite(m0) or m0 <= 0:
             return float("nan")
         return float((2 / 3) * (np.log10(m0) - 9.1))
 
@@ -76,8 +103,8 @@ class JordskjelvEngine(EFCEngine):
 
         Holding: stress < threshold -> the buffer holds, release = 0.
         Release: stress >= threshold -> the moment is released
-        (idealized: M0 is computed with the DECLARED stress drop, not
-        the local one).
+        with the supplied mean slip. Missing slip invalidates the moment
+        computation. Recurrence time is available independently.
 
         Invalid input (negative or non-finite stress) is outside the
         window and gives NaN — never a guess. Previously NaN, -1 and
@@ -85,6 +112,8 @@ class JordskjelvEngine(EFCEngine):
         """
         spenning = np.asarray(coordinates, dtype=float)
         ut = np.full(spenning.shape, np.nan)
+        if not self.validate_params(params_dict):
+            return ut
         gyldig = self._gyldig_spenning(spenning)
         ut[gyldig] = 0.0
         kritisk = gyldig & (spenning >= params_dict["terskel"])
@@ -97,21 +126,21 @@ class JordskjelvEngine(EFCEngine):
 
     def regime_node(self, params: dict) -> dict:
         terskel = params["terskel"]
-        t_rep = self.gjentakelsestid(params)
-        mw = self.magnitude(params)
         validity = (
             "holding: stress < " + str(terskel) + " Pa — the fault "
             "charges, no release; release: stress >= " + str(terskel)
             + " Pa — the buffer is released. IDEALIZED regime model "
             "(Burridge-Knopoff-style charging): the release happens at "
-            "a fixed threshold and the whole stress drop is released. "
+            "a fixed threshold. Moment and magnitude require independently "
+            "supplied mean slip in metres (slip_m). Missing or nonpositive "
+            "slip gives NaN. Stress drop divided by rigidity is strain. "
             "Invalid input (negative or non-finite stress) is outside "
             "the window and gives NaN — never a guess: the buffer "
             "charges from stress = 0. Does NOT predict single "
             "earthquakes."
         )
         law_form = ("recurrence time = threshold / charge rate; "
-                    "M0 = mu * A * (threshold/mu); "
+                    "M0 [N m] = mu [Pa] * A [m^2] * slip_m [m]; "
                     "Mw = (2/3)(log10 M0 - 9.1)")
         return {
             "id": "efc.jordskjelv_engine",
@@ -129,7 +158,7 @@ class JordskjelvEngine(EFCEngine):
             },
             "maale_paradigme": {
                 "koordinater": ["energi", "rom", "tid"],
-                "enheter": "motor-specific (SI)",
+                "enheter": "Pa, Pa/year, years, m^2, slip in m, seismic moment in N m",
                 "status": "avledet",
                 "alternativer": ["coordinate-free formulations"]
             },
@@ -153,10 +182,10 @@ class JordskjelvEngine(EFCEngine):
                 "instrument": "JordskjelvEngine (efc_inference/engine/jordskjelv.py)",
                 "proxy_chain": [
                     "charge rate -> recurrence time",
-                    "stress drop -> slip -> M0 -> Mw (Kanamori)",
+                    "rigidity + rupture area + supplied mean slip -> M0 -> Mw (Kanamori)",
                 ],
                 "placement": "the fault's stress buffer — the engine computes one stress point at a time",
-                "compression": "charge rate + threshold + area -> (t_rep, M0, Mw)",
+                "compression": "charge rate + threshold -> t_rep, rigidity + area + slip_m -> M0, Mw",
             },
             "episenter": "the threshold: the point where the fault releases what it has held — the analogy to the neuron's V_th and the sun's b_crit is the form's own",
             "buffer": {
@@ -171,7 +200,7 @@ class JordskjelvEngine(EFCEngine):
                 "source": "elastic rebound (Reid), the Burridge-Knopoff tradition, Kanamori's Mw; the idealisations are the engine's own",
             },
             "observer": {
-                "bandwidth": "the engine sees only voltage and charge rate — no friction law, no pore pressure",
+                "bandwidth": "supplied stress, loading, rigidity, area and slip — no friction law, no pore pressure",
                 "awareness": "instrument_window",
                 "er_del_av_systemet": True,
             },

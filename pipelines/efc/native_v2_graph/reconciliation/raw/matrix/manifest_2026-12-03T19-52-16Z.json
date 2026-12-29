@@ -1,0 +1,75 @@
+{
+  "argv": [
+    "/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py",
+    "--solver",
+    "--watch-parent-pipe",
+    "--out",
+    "/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/matrix",
+    "--N",
+    "31",
+    "41",
+    "--modes",
+    "edge",
+    "face",
+    "--source-modes",
+    "legacy_continuum",
+    "--dump-field",
+    "--label",
+    "matrix_legacy_hi"
+  ],
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "python": "3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]",
+  "executable": "/opt/venvs/t_123ed6d9/bin/python",
+  "started_utc": "2026-12-03T19:52:16Z",
+  "solver_pid": 3825770,
+  "solver_pgid": 3825770,
+  "watch_parent_pipe": true,
+  "runs": [
+    {
+      "N": 31,
+      "mode": "edge",
+      "source_mode": "legacy_continuum",
+      "path": "/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/matrix/matrix_edge_legacy_continuum_N31.json",
+      "journal": "/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/matrix/journal_2026-12-03T19-52-16Z_edge_legacy_continuum_N31.jsonl",
+      "field_sha256": "fe051dc2176e46c03ff5b6b2f2a89254c3a976683a33ba8ccef0b6565bcfde2c",
+      "iterations": 13,
+      "converged": true,
+      "wall_time_s": 95.30330443382263
+    },
+    {
+      "N": 31,
+      "mode": "face",
+      "source_mode": "legacy_continuum",
+      "path": "/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/matrix/matrix_face_legacy_continuum_N31.json",
+      "journal": "/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/matrix/journal_2026-12-03T19-52-16Z_face_legacy_continuum_N31.jsonl",
+      "field_sha256": "26d78bb6eeaa3549a28416d5308b4fb126a9eefe0f854d26700180bc52600ffd",
+      "iterations": 14,
+      "converged": true,
+      "wall_time_s": 103.04170608520508
+    },
+    {
+      "N": 41,
+      "mode": "edge",
+      "source_mode": "legacy_continuum",
+      "path": "/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/matrix/matrix_edge_legacy_continuum_N41.json",
+      "journal": "/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/matrix/journal_2026-12-03T19-52-16Z_edge_legacy_continuum_N41.jsonl",
+      "field_sha256": "c1d139ba3f8c9c8bf88e10805d4da3217a909fd63b8ae8358926c0cb89acbbd2",
+      "iterations": 13,
+      "converged": true,
+      "wall_time_s": 520.752818107605
+    },
+    {
+      "N": 41,
+      "mode": "face",
+      "source_mode": "legacy_continuum",
+      "path": "/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/matrix/matrix_face_legacy_continuum_N41.json",
+      "journal": "/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/matrix/journal_2026-12-03T19-52-16Z_face_legacy_continuum_N41.jsonl",
+      "field_sha256": "73d0b3f5ebf30ef7cf06fa28be1cf840d5e45292927c71e25161cc6bea87dc2f",
+      "iterations": 13,
+      "converged": true,
+      "wall_time_s": 514.5157701969147
+    }
+  ],
+  "finished_utc": "2026-12-03T20:12:51Z"
+}

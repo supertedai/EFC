@@ -20,14 +20,35 @@ contain open questions, partial results, and provisional conclusions.
 
 ```
 docs/notes/
+├── DELIVERABLE_INGEST.md          # Procedure: research-session deliverables → hash-verified PR (2026-12-04)
+├── MCP-01/2026-12-08/            # MCP-01/02 T1–T4 independent check (t_f1cfb3ee): GPT-proposed, Opus-executed; provisional — see its README.md and INGEST.json
+├── MCP-01/2026-12-08-tdl-fase1/   # MCP-01/02 TDL phase 1 (t_ae885840): Hodge, persistent homology, cell inference; researcher-executed, provisional — see its README.md
+├── MCP-05/2026-12-04/            # MCP-05 deliverables, hash-pinned, mostly provisional — see its README.md and INGEST.json
+├── MCP-05/2026-12-06/            # MCP-05 pilot B1b (#719): GPT-proposed, Opus-executed; provisional, negative result — see its README.md
 ├── EFC_Content_Source_Policy_v1.0.md  # Source/content policy for external news + research (2026-08-19)
 ├── EFC_native_v2_graph_spec.md   # v2 graph kernel specification
 ├── growth_bug_2026.md            # Growth ODE friction correction + reproducer audit (2026-04-19)
 ├── bro-speilretning_klima-noden_t_6ec0b913.md  # Which side owns which field in an engine↔atlas bridge (2026-09-18)
+├── efc_s_sign_draft_t_3ba9a04d.md  # DRAFT, not adopted: EFC-S/H S domain, EFC-R sign, insensitive-fit guard (2026-12-22)
 └── README.md                     # This file
 ```
 
 ## File Descriptions
+
+### DELIVERABLE_INGEST.md
+
+**Full title**: Deliverable ingest — from a research session's working directory to a pull request
+**Status**: Procedure (2026-12-04), implemented by `scripts/ingest_deliverables.py`
+
+Research sessions on the Hermes server leave their deliverables in a working
+directory with `sha256sum` manifests; none of it reached git, so none of it
+was indexed. The procedure verifies every file against its manifest
+(fail-closed), copies the verified files under `docs/notes/<series>/<date>/`
+or next to the producing pipeline, records each file as `forelopig` unless a
+working-memory entry is named as the settlement, and commits only that
+directory. Push and draft PR follow independent review; the working-memory
+entry then points back as `EFC:<path>@<commit>`. Merge and publication stay
+with the owner.
 
 ### EFC_Content_Source_Policy_v1.0.md
 

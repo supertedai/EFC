@@ -15,7 +15,29 @@ PYTHON ?= python3
 install:
 	uv sync --frozen --extra verify
 
-check:
+# The atlas generator is the build step for docs/efc-atlas/ (data.mjs,
+# INDEKS.md, SYSTEM.md, atlas.html). Measured 2026-12-22 (t_582d0728): it had
+# stopped on a code for a node removed from the bank (kosmos.stjerner, removed
+# 2026-11-17) and stayed broken for five weeks while `make check` was green,
+# because nothing here ran it. Run it, then require that the committed
+# surfaces equal what it builds.
+#
+# `git status --porcelain`, not `git diff`: diff does not list UNTRACKED
+# files, so a surface removed from git (`git rm`) and recreated by the
+# generator, or a new file it starts writing, left the diff empty and the
+# gate green. Porcelain lists those too (t_1f8ae492). It covers the whole
+# generated directory, so a stray untracked file there turns it red as well;
+# on CI the checkout is clean.
+#
+# git's own exit code is checked SEPARATELY: if `git status` fails (not a
+# repository, «dubious ownership»), the captured output is empty, and an empty
+# output is exactly what «in sync» looks like. Measured in review: without
+# this, a failing git gave exit 0.
+atlas-check:
+	$(PYTHON) scripts/maintenance/efc_atlas_generator.py
+	status="$$(git status --porcelain --untracked-files=all -- docs/efc-atlas/)" || { echo "atlas-check: git status failed; the comparison was not made"; exit 2; }; test -z "$$status" || { echo "atlas-check: the committed surfaces are not what the generator builds:"; echo "$$status"; exit 1; }
+
+check: atlas-check
 	$(PYTHON) scripts/maintenance/statement_graph_check.py
 	$(PYTHON) scripts/maintenance/validate_activity_log.py
 	$(PYTHON) scripts/maintenance/validate_risk_register.py

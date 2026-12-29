@@ -144,6 +144,12 @@ GUARDED = (
     "public/",
     "scripts/",
     "tests/",
+    # Hand-written atlas proposals for Morten to read (O15, EFC#750). They are
+    # prose written in this repository, not the node bank or one of its
+    # generated mirrors, so the U2 reason below does not reach them: the
+    # longest declared prefix wins in area_of(), and this one is longer than
+    # "docs/efc-atlas/".
+    "docs/efc-atlas/forslag/",
 )
 
 # area -> class, and class -> reason. Longest prefix wins. An area that is not
@@ -387,7 +393,23 @@ def reference_counts(root: Path, rev: str, words: list[str],
         return None, ("the reference could not be read: "
                       + ls.stderr.strip()[:200])
     tops = set(ls.stdout.split())
-    prefixes = [p for p in GUARDED if p.split("/", 1)[0] in tops]
+
+    def _at_reference(prefix: str) -> bool:
+        # A guarded prefix can be newer than the reference (a nested prefix
+        # such as docs/efc-atlas/forslag/ added by the change under test). An
+        # absent prefix is zero debt at the reference, not an unreadable one:
+        # passing it to `git archive` would fail the whole read.
+        if prefix.split("/", 1)[0] not in tops:
+            return False
+        try:
+            e = subprocess.run(["git", "cat-file", "-e",
+                                f"{rev}:{prefix.rstrip('/')}"], cwd=root,
+                               capture_output=True, timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            return True          # let the archive call report the real error
+        return e.returncode == 0
+
+    prefixes = [p for p in GUARDED if _at_reference(p)]
     if not prefixes:
         return {}, ""
     try:

@@ -26,6 +26,10 @@ Checks:
         CITATION.cff, citations.bib, *.jsonld) must carry the SAME
         canonical Figshare DOI. Papers that register zero DOIs pass.
         Conflicts are hard errors — run efc_sync_dois.py to reconcile.
+  [C14] No two tracked paths differ only in letter case (files or
+        directories). On a case-insensitive filesystem (macOS, Windows)
+        such a pair is one file on disk: checkout writes one over the
+        other and git reports the second as modified (kanban t_e505c64c).
 
 Usage: scripts/maintenance/efc_verify.py [--quiet]
 """
@@ -249,6 +253,31 @@ def check_c8_doi_consistency(issues, dirs):
             ))
 
 
+def _tracked_paths():
+    """Paths in the git index, or the disk walk outside a git tree."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from pathlib import Path
+    from _repo_tre import git_indeks, _fra_disk, IGNORERTE_KATALOGER
+    root = Path(REPO)
+    paths = git_indeks(root)
+    return paths if paths is not None else _fra_disk(root, IGNORERTE_KATALOGER)
+
+
+def check_c14_case_collisions(issues, paths=None):
+    if paths is None:
+        paths = _tracked_paths()
+    seen = {}
+    for p in paths:
+        parts = p.split("/")
+        for i in range(1, len(parts) + 1):
+            prefix = "/".join(parts[:i])
+            seen.setdefault(prefix.lower(), set()).add(prefix)
+    for variants in sorted(seen.values(), key=lambda v: sorted(v)[0].lower()):
+        if len(variants) > 1:
+            issues.append(Issue("C14", " | ".join(sorted(variants)),
+                                "paths differ only in letter case; keep one (git rm --cached the other)"))
+
+
 def main():
     quiet = "--quiet" in sys.argv
     issues = []
@@ -258,6 +287,7 @@ def main():
     check_c4_version_consistency(issues)
     check_c5_catalogue_fresh(issues, dirs)
     check_c8_doi_consistency(issues, dirs)
+    check_c14_case_collisions(issues)
 
     errors = [i for i in issues if i.severity == "error"]
     warns = [i for i in issues if i.severity == "warn"]

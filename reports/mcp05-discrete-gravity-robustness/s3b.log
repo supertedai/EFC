@@ -1,0 +1,10 @@
+S3b  L=8.0 R_bc=4.0 h=0.25 N=33, 6 masses r_M in [0.6, 2.0]
+  sphere               p=+0.5055 (sc 0.0081, n=6)  mean r_t/r_M=1.1828  C(10 r_M)=nan
+  dirichlet-1.5h       p=+0.5059 (sc 0.0081, n=6)  mean r_t/r_M=1.1831  C(10 r_M)=nan
+  dirichlet-6.0h       p=+0.5058 (sc 0.0081, n=6)  mean r_t/r_M=1.1831  C(10 r_M)=nan
+  open+pin             p=+0.5451 (sc 0.0170, n=6)  mean r_t/r_M=1.2287  C(10 r_M)=nan
+  source r<2h          p=+0.5038 (sc 0.0062, n=6)  mean r_t/r_M=1.1837  C(10 r_M)=nan
+  offset 1.5h          p=+0.5055 (sc 0.0081, n=6)  mean r_t/r_M=1.1828  C(10 r_M)=nan
+-> results_s3b_p_variants.json
+
+total 101s

@@ -5,7 +5,7 @@
   "totals": {
     "known_dois": 166,
     "orphan_dois": 0,
-    "files_referencing_dois": 1606
+    "files_referencing_dois": 1605
   },
   "dois": {
     "10.6084/m9.figshare.28098299": {
@@ -1086,7 +1086,6 @@
         "docs/papers/efc/EFC-R-SPARC/EFC-R-SPARC.jsonld",
         "docs/papers/efc/EFC-R-SPARC/README.md",
         "docs/papers/efc/EFC-R-SPARC/data/parameters.json",
-        "docs/papers/efc/EFC-R-SPARC/efc-r-sparc.jsonld",
         "docs/papers/efc/EFC-R-SPARC/index.json",
         "docs/papers/efc/EFC-R-SPARC/metadata.json",
         "docs/papers/efc/EFC-R-SPARC/src/efc_r_sparc.py",
@@ -1108,7 +1107,7 @@
         "figshare/doi-map.json",
         "reports/figshare-check.json"
       ],
-      "referenced_beyond_catalog": 37
+      "referenced_beyond_catalog": 36
     },
     "10.6084/m9.figshare.31026151": {
       "title": "Resolving the H0 and S8 Tensions Through Local-Global Inference Separation: An Energy-Flow Cosmology Analysis",

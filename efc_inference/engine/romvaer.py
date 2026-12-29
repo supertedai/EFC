@@ -49,6 +49,11 @@ class RomvaerEngine(EFCEngine):
         """The charging current: southward Bz (negative) charges;
         northward shields. Kp ~ coefficient * (-Bz/10) * (v/100) for
         Bz < 0."""
+        # Never turn missing measurements into a quiet event or a maximum storm.
+        gain = params["lade_koeffisient"]
+        if (not np.isfinite([bz, hastighet, gain]).all()
+                or hastighet < 0 or gain < 0):
+            return float("nan")
         if bz >= 0:
             charging_current = 0.0
         else:
@@ -59,14 +64,22 @@ class RomvaerEngine(EFCEngine):
 
     def utlad(self, kp: float, params: dict, tikk: int = 1) -> float:
         """The buffer discharges: Kp falls with the discharge rate per tick."""
-        return float(max(0.0, kp - params["utladningsrate"] * tikk))
+        rate = params["utladningsrate"]
+        if (not np.isfinite([kp, rate, tikk]).all() or not 0 <= kp <= 9
+                or rate < 0 or tikk < 0 or not float(tikk).is_integer()):
+            return float("nan")
+        return float(max(0.0, kp - rate * tikk))
 
     def storm_niva(self, params: dict, kp: float) -> str:
         """The NOAA G scale: Kp 5=G1, 6=G2, 7=G3, 8=G4, 9=G5."""
-        if kp < params["storm_terskel"]:
+        if not np.isfinite(kp) or not 0 <= kp <= 9:
+            return "invalid"
+        threshold = params["storm_terskel"]
+        if not np.isfinite(threshold) or not 5 <= threshold <= 9:
+            return "invalid"
+        if kp < threshold:
             return "ingen"
-        levels = {5: "G1", 6: "G2", 7: "G3", 8: "G4", 9: "G5"}
-        return levels.get(int(np.floor(kp)), "G5")
+        return f"G{int(np.floor(kp)) - 4}"
 
     # ------------------------------------------------------------------
     # The EFCEngine contract
@@ -76,8 +89,10 @@ class RomvaerEngine(EFCEngine):
                 coordinates: np.ndarray) -> np.ndarray:
         """Given (Bz, speed) pairs (N x 2), return the expected Kp."""
         coords = np.asarray(coordinates, dtype=float)
-        if coords.ndim == 1:
-            coords = coords.reshape(1, -1)
+        if coords.shape == (2,):
+            coords = coords.reshape(1, 2)
+        if coords.ndim != 2 or coords.shape[1] != 2:
+            raise ValueError("Expected a (Bz, speed) pair or an array of pairs")
         return np.array([
             self.forventet_kp(params_dict, float(row[0]), float(row[1]))
             for row in coords

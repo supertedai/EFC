@@ -8,106 +8,140 @@ name: efc-schema
 # (tests/test_atlas_oppslag.py, tests/test_atlas_arbiter_konnektor.py) and
 # watches the sources they read, so those tests are CI-enforced instead of run
 # by nobody.
+#
+# Required on main as `schema-gate` (t_8a2df9c1, owner's words 2026-12-22:
+# «ja, gjør efc-schema påkrevd med alltid-jobb»). A required check must report
+# on EVERY PR, so the workflow has no path filter: `changes` decides whether
+# the full `schema` job is needed, and `schema-gate` always runs and is red
+# unless `schema` succeeded or was skipped on purpose.
+# The watched paths live in ONE place: `WATCHED` below.
 
 on:
   push:
     branches: [main]
-    paths:
-      - "efc_inference/engine/**"
-      - "efc_inference/arbiter/**"
-      - "efc_inference/core/cosmology_model.py"
-      - "efc_inference/core/__init__.py"
-      - "efc_inference/__init__.py"
-      - "docs/likelihood-ledger/**"
-      - "docs/evaluation-ledger/schema.json"
-      - "docs/model-comparison/schema.json"
-      - "docs/concepts.jsonld"
-      - "docs/ontology.jsonld"
-      - "docs/nats-koblingskart.md"
-      - "schema/framework_atlas.*"
-      - "schema/efc_fs8.*"
-      - "schema/regime_node.schema.json"
-      - "schema/regime_nodes.jsonld"
-      - "scripts/maintenance/efc_schema_check.py"
-      - "scripts/maintenance/efc_atlas_export.py"
-      - "scripts/maintenance/efc_bro_synk.py"
-      - "scripts/maintenance/efc_bro_konvensjon.py"
-      - "scripts/maintenance/bygg_kildenoder.py"
-      - "scripts/maintenance/arbiter_vakt_kjoer.py"
-      - "scripts/maintenance/_repo_tre.py"
-      - "tests/test_efc_schema_check.py"
-      - "tests/test_workflows_parse.py"
-      - "tests/test_repo_konfigurasjon.py"
-      - "tests/test_regime_node_schema.py"
-      - "tests/test_usikkerhetslag.py"
-      - "scripts/atlas_lesing.py"
-      - "scripts/atlas_kilder.py"
-      - "scripts/atlas_oppgjoer.py"
-      - "scripts/atlas_arbiter_konnektor.py"
-      - "schema/atlas_dekning.json"
-      - "schema/nats_domener.snapshot.json"
-      - "tests/test_atlas_kilder.py"
-      - "tests/test_atlas_arbiter_konnektor.py"
-      - "tests/test_atlas_oppslag.py"
-      - "tests/test_efc_provenance.py"
-      - "tests/test_bro_konvensjon.py"
-      - "tests/test_holding_release_motorer.py"
-      - ".github/workflows/*.yml"
-      - "requirements.txt"
-      - "Makefile"
-      - ".github/workflows/efc-schema.yml"
   pull_request:
-    paths:
-      - "efc_inference/engine/**"
-      - "efc_inference/arbiter/**"
-      - "efc_inference/core/cosmology_model.py"
-      - "efc_inference/core/__init__.py"
-      - "efc_inference/__init__.py"
-      - "docs/likelihood-ledger/**"
-      - "docs/evaluation-ledger/schema.json"
-      - "docs/model-comparison/schema.json"
-      - "docs/concepts.jsonld"
-      - "docs/ontology.jsonld"
-      - "docs/nats-koblingskart.md"
-      - "schema/framework_atlas.*"
-      - "schema/efc_fs8.*"
-      - "schema/regime_node.schema.json"
-      - "schema/regime_nodes.jsonld"
-      - "scripts/maintenance/efc_schema_check.py"
-      - "scripts/maintenance/efc_atlas_export.py"
-      - "scripts/maintenance/efc_bro_synk.py"
-      - "scripts/maintenance/efc_bro_konvensjon.py"
-      - "scripts/maintenance/bygg_kildenoder.py"
-      - "scripts/maintenance/arbiter_vakt_kjoer.py"
-      - "scripts/maintenance/_repo_tre.py"
-      - "tests/test_efc_schema_check.py"
-      - "tests/test_workflows_parse.py"
-      - "tests/test_repo_konfigurasjon.py"
-      - "tests/test_regime_node_schema.py"
-      - "tests/test_usikkerhetslag.py"
-      - "scripts/atlas_lesing.py"
-      - "scripts/atlas_kilder.py"
-      - "scripts/atlas_oppgjoer.py"
-      - "scripts/atlas_arbiter_konnektor.py"
-      - "schema/atlas_dekning.json"
-      - "schema/nats_domener.snapshot.json"
-      - "tests/test_atlas_kilder.py"
-      - "tests/test_atlas_arbiter_konnektor.py"
-      - "tests/test_atlas_oppslag.py"
-      - "tests/test_efc_provenance.py"
-      - "tests/test_bro_konvensjon.py"
-      - "tests/test_holding_release_motorer.py"
-      - ".github/workflows/*.yml"
-      - "requirements.txt"
-      - "Makefile"
-      - ".github/workflows/efc-schema.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      schema: ${{ steps.decide.outputs.schema }}
+    env:
+      WATCHED: |
+        efc_inference/engine/**
+        efc_inference/arbiter/**
+        efc_inference/core/cosmology_model.py
+        efc_inference/core/__init__.py
+        efc_inference/__init__.py
+        docs/likelihood-ledger/**
+        docs/evaluation-ledger/schema.json
+        docs/model-comparison/schema.json
+        docs/concepts.jsonld
+        docs/ontology.jsonld
+        docs/nats-koblingskart.md
+        schema/framework_atlas.*
+        schema/efc_fs8.*
+        schema/regime_node.schema.json
+        schema/regime_nodes.jsonld
+        schema/obs.h0_tension.hops.json
+        scripts/maintenance/efc_atlas_generator.py
+        docs/efc-atlas/**
+        tests/test_atlas_check_gate.py
+        tests/test_atlas_h0_hops.py
+        tests/test_atlas_proveniens.py
+        scripts/efc_public_agent.py
+        tests/test_public_agent.py
+        scripts/maintenance/efc_schema_check.py
+        scripts/maintenance/efc_atlas_export.py
+        scripts/maintenance/efc_bro_synk.py
+        scripts/maintenance/efc_bro_konvensjon.py
+        scripts/maintenance/bygg_kildenoder.py
+        scripts/maintenance/arbiter_vakt_kjoer.py
+        scripts/maintenance/_repo_tre.py
+        tests/test_efc_schema_check.py
+        tests/test_workflows_parse.py
+        tests/test_repo_konfigurasjon.py
+        tests/test_regime_node_schema.py
+        tests/test_kjedeledd_drevet.py
+        tests/test_mutasjonsregister.py
+        efc_inference/mutasjoner/**
+        tests/test_usikkerhetslag.py
+        scripts/atlas_lesing.py
+        scripts/atlas_contracts.py
+        scripts/atlas_engine_scopes.json
+        scripts/maintenance/atlas_probe*.py
+        tests/test_atlas_engine_scopes.py
+        tests/test_atlas_units.py
+        tests/test_atlas_rotation.py
+        tests/test_atlas_projections.py
+        tests/test_atlas_revision.py
+        reports/atlas-779/**
+        scripts/maintenance/efc_atlas_calculate.py
+        tests/test_atlas_calculate.py
+        tests/test_atlas_house.py
+        docs/papers/efc/bullet_cluster_efc/src/asig_2d_piemd.py
+        docs/papers/efc/jwst_hmf_prereg_v4/src/jwst_hmf_prereg_v4.py
+        theory/formal/efc-r-model/minimal_spec.tex
+        docs/papers/efc/EFC_Relativistic_Action_Field_Equations_Perturbation_Theory_and_Extraction/index.json
+        scripts/atlas_inngang.py
+        scripts/atlas_feltvekt.py
+        scripts/atlas_navigasjon.py
+        scripts/atlas_volum.py
+        scripts/maintenance/efc_atlas_check_engines.py
+        scripts/maintenance/doi_coverage_register.py
+        figshare/doi-map.json
+        docs/validation-ledger/data/atlas.json
+        docs/validation-ledger/data/evidence-register.json
+        docs/validation-ledger/data/doi_coverage*.json
+        tests/_gitmiljo.py
+        src/efc/**
+        tests/test_*engine*.py
+        tests/test_mu_kz_module.py
+        tests/test_grid_mikro_engine.py
+        tests/test_cosmology_engine_bridges.py
+        tests/test_atlas_feltvekt.py
+        tests/test_atlas_layers.py
+        tests/test_atlas_engine_checks.py
+        tests/test_atlas_browser.py
+        tests/test_atlas_relasjonsretning.py
+        tests/test_efc_background.py
+        tests/test_doi_coverage_register.py
+        scripts/atlas_kilder.py
+        scripts/atlas_oppgjoer.py
+        scripts/atlas_arbiter_konnektor.py
+        schema/atlas_dekning.json
+        schema/nats_domener.snapshot.json
+        tests/test_atlas_kilder.py
+        tests/test_atlas_arbiter_konnektor.py
+        tests/test_atlas_oppslag.py
+        tests/test_efc_provenance.py
+        tests/test_bro_konvensjon.py
+        tests/test_atlas_lag_s_splitt.py
+        tests/test_holding_release_motorer.py
+        .github/workflows/*.yml
+        requirements.txt
+        Makefile
+        .github/workflows/efc-schema.yml
+        scripts/maintenance/efc_schema_endret.py
+        tests/test_efc_schema_endret.py
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Decide whether the schema job must run (any doubt means run)
+        id: decide
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 scripts/maintenance/efc_schema_endret.py
+
   schema:
+    needs: changes
+    if: needs.changes.outputs.schema == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -119,11 +153,39 @@ jobs:
       - name: Install validator and test runner (pinned ranges, same as requirements.txt)
         run: python3 -m pip install --quiet "jsonschema>=4.18,<5" "rfc3339-validator>=0.1,<1" "pytest>=8,<9" "PyYAML>=6,<7" "emcee>=3,<4" "numpy>=1.22,<3" "scipy>=1.8,<2"
 
+      - name: Install the offline atlas browser test dependencies
+        run: |
+          python3 -m pip install --quiet "playwright>=1.52,<2"
+          python3 -m playwright install chromium
+
       - name: C10 — registered schema/instance pairs valid and closed
         run: python3 scripts/maintenance/efc_schema_check.py
 
       - name: Motor↔atlas-broen — fila i deklarert format, ingen avvik
         run: python3 scripts/maintenance/efc_bro_synk.py --sjekk
 
+      - name: Atlas generator — it builds, and the committed surfaces are what it builds
+        run: make atlas-check PYTHON=python3
+
       - name: Unit tests for the schema gate, the atlas readers, and workflow parsing
-        run: python3 -m pytest tests/test_efc_schema_check.py tests/test_workflows_parse.py tests/test_regime_node_schema.py tests/test_usikkerhetslag.py tests/test_repo_konfigurasjon.py tests/test_efc_provenance.py tests/test_bro_konvensjon.py tests/test_holding_release_motorer.py tests/test_atlas_kilder.py tests/test_atlas_arbiter_konnektor.py tests/test_atlas_oppslag.py -q
+        env:
+          ATLAS_BROWSER_REQUIRED: "1"
+        run: python3 -m pytest tests/test_efc_schema_check.py tests/test_workflows_parse.py tests/test_regime_node_schema.py tests/test_kjedeledd_drevet.py tests/test_mutasjonsregister.py tests/test_usikkerhetslag.py tests/test_repo_konfigurasjon.py tests/test_efc_provenance.py tests/test_bro_konvensjon.py tests/test_atlas_lag_s_splitt.py tests/test_holding_release_motorer.py tests/test_atlas_kilder.py tests/test_atlas_arbiter_konnektor.py tests/test_atlas_oppslag.py tests/test_atlas_check_gate.py tests/test_atlas_h0_hops.py tests/test_atlas_proveniens.py tests/test_public_agent.py tests/test_efc_schema_endret.py tests/test_atlas_feltvekt.py tests/test_atlas_layers.py tests/test_atlas_engine_checks.py tests/test_atlas_engine_scopes.py tests/test_atlas_units.py tests/test_atlas_rotation.py tests/test_atlas_projections.py tests/test_atlas_revision.py tests/test_atlas_calculate.py tests/test_atlas_house.py tests/test_atlas_browser.py tests/test_atlas_relasjonsretning.py tests/test_efc_background.py tests/test_doi_coverage_register.py -q
+
+  schema-gate:
+    needs: [changes, schema]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: The schema check ran and passed, or was skipped on purpose
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          NEEDED: ${{ needs.changes.outputs.schema }}
+          SCHEMA: ${{ needs.schema.result }}
+        run: |
+          echo "changes=$CHANGES needed=$NEEDED schema=$SCHEMA"
+          if [ "$CHANGES" != "success" ]; then echo "the changes job did not succeed"; exit 1; fi
+          if [ "$NEEDED" = "true" ] && [ "$SCHEMA" = "success" ]; then exit 0; fi
+          if [ "$NEEDED" = "false" ] && [ "$SCHEMA" = "skipped" ]; then exit 0; fi
+          echo "schema did not pass: needed=$NEEDED result=$SCHEMA"
+          exit 1

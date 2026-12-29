@@ -1120,6 +1120,84 @@
           "T_m(P) via dv_melt = 1/rho_vann - 1/rho_is",
           "P_sub(T) via constant L_s"
         ],
+        "kjedeledd": [
+          {
+            "fra": "IAPWS R6-95/R14-08 material constants supplied to the engine",
+            "til": [
+              "latent heats, densities, critical constants and the triple point as engine parameters"
+            ],
+            "operator": "W0: adopt the material parameters the three boundary computations read",
+            "struktur": [
+              "canonical parameter set from the bridge fixture (tests/test_engine_manifest_bridge.py#PARAMS)",
+              "the triple point enters as the calibration anchor, not as a fitted value"
+            ],
+            "status": "antatt",
+            "kilde": "efc.water_phase_engine"
+          },
+          {
+            "fra": "Material parameters and a temperature in [273.16, 373.15] K",
+            "til": [
+              "saturation vapour pressure P_sat(T) in Pa"
+            ],
+            "operator": "W1: integrate Clausius-Clapeyron with the Watson latent heat to the vapour boundary",
+            "struktur": [
+              "Watson correlation L_v(T) with n = 0.33, evaluated inside the method",
+              "numerical integration from the triple-point anchor, no table lookup",
+              "outside the declared window every sample is NaN rather than an extrapolation"
+            ],
+            "status": "drevet",
+            "kilde": "efc.water_phase_engine",
+            "motor": "efc_inference/engine/water.py:WaterPhaseEngine",
+            "metode": "saturation_pressure"
+          },
+          {
+            "fra": "Material parameters and a pressure in [0, 208.566] MPa, passed to the method in Pa (p_ice_ih_max = 208566000.0)",
+            "til": [
+              "melting temperature T_m(P) in K for ice Ih"
+            ],
+            "operator": "W2: invert Clausius-Clapeyron along the melting boundary",
+            "struktur": [
+              "dv_melt = 1/rho_water - 1/rho_ice — the negative slope of the ice Ih boundary",
+              "ice Ih only; the high-pressure ice phases are outside the declared window"
+            ],
+            "status": "drevet",
+            "kilde": "efc.water_phase_engine",
+            "motor": "efc_inference/engine/water.py:WaterPhaseEngine",
+            "metode": "melting_temperature"
+          },
+          {
+            "fra": "Material parameters and a temperature in [50.0 K, triple point]",
+            "til": [
+              "sublimation pressure P_sub(T) in Pa"
+            ],
+            "operator": "W3: integrate Clausius-Clapeyron with a constant latent heat of sublimation",
+            "struktur": [
+              "L_s held constant across the window — a coarser treatment than W1's Watson term",
+              "the same triple-point anchor closes the three curves at one point"
+            ],
+            "status": "drevet",
+            "kilde": "efc.water_phase_engine",
+            "motor": "efc_inference/engine/water.py:WaterPhaseEngine",
+            "metode": "sublimation_pressure"
+          },
+          {
+            "fra": "The three computed boundaries and one (T, P) point",
+            "til": [
+              "phase label: solid, liquid, gas, supercritical, coexistence or unknown"
+            ],
+            "operator": "W4: place the point against the computed boundaries and name the phase",
+            "struktur": [
+              "the interior t_sublim_min <= T < t_vap_ref with 0 <= P <= p_ice_ih_max is read off the curves W1-W3 compute",
+              "outside that interior the label comes from supplied reference points, not from a curve: t_critical and p_critical at and above the critical temperature, t_vap_ref and p_vap_ref at and above the boiling point",
+              "the boiling-point branch exists BECAUSE the computed curve is 1.7 % low — water.py says so in its own comment, so the reference point is used there",
+              "MEASURED DEFECT, card t_16f9962c: a NaN from EITHER curve is swallowed, because every comparison against NaN is false, and the label falls through to the side the else branch picks instead of unknown. melting_temperature returns NaN whenever P > p_ice_ih_max, at ANY temperature in the window, and the label becomes liquid: classify(300 K, 3e8 Pa) and classify(200 K, 3e8 Pa) both return liquid WITHOUT having evaluated a melt boundary, because there is none to evaluate above the ice Ih limit. The label is unjustified at every point in that band, including wherever it happens to be right. What the phase actually is there is not asserted: nothing in this repository computes a boundary beyond ice Ih. sublimation_pressure additionally returns NaN below 50 K, and the label becomes solid at every ordinary pressure. Either NaN alone is sufficient; both are NaN only above p_ice_ih_max below 50 K. The engine-owned buffer.role promises NaN/unknown outside the windows and does not hold in either case; this step does not claim it does."
+            ],
+            "status": "drevet",
+            "kilde": "efc.water_phase_engine",
+            "motor": "efc_inference/engine/water.py:WaterPhaseEngine",
+            "metode": "classify"
+          }
+        ],
         "placement": "P-T space — the engine computes one (T,P) point at a time",
         "compression": "boundary curves + phase classification (solid/liquid/gas/supercritical + coexistence/unknown)"
       },
@@ -1203,6 +1281,119 @@
       "buss_domene": "verden.miljo",
       "synlighet": "offentlig",
       "ville_falsifisere": "A measured phase boundary for H2O that deviates from the IAPWS-95 value outside the uncertainty IAPWS-95 itself states for the point. (The reference is the standard, not a number here — the number is the standard's.)"
+    },
+    {
+      "id": "efc.kleiber_engine",
+      "regime": {
+        "name": "Metabolic scaling computation",
+        "validity": "body mass inside the window the caller declares (the fixture declares [0.001, 10000] kg and claims no dataset coverage); scaling exponent inside the window the caller declares (the fixture declares [0.71, 0.78], our reading of the quarter-power literature rather than an endpoint quoted from it); NaN outside either",
+        "law_form": "B(M) = B0 * M**b — power law evaluated directly, no table lookup and no mass inference"
+      },
+      "phase": "computation_engine",
+      "measure": {
+        "target": "basal metabolic rate B(M)",
+        "measurer": "direct evaluation of the power law",
+        "instrument": "KleiberEngine (efc_inference/engine/kleiber.py)",
+        "proxy_chain": [
+          "B(M) = B0 * M**b",
+          "B(M)/M via the same refusal, divided by the same mass"
+        ],
+        "placement": "mass axis — the engine computes one body mass at a time",
+        "compression": "one rate per mass, plus the declared windows that bound it"
+      },
+      "episenter": "The body-mass axis — the engine reads mass alone, and declares the window outside which it will not answer",
+      "buffer": {
+        "role": "the two declared windows are the buffer: outside the mass window a sample is NaN, and outside the exponent window EVERY sample is NaN rather than a number computed under an unsupported exponent",
+        "note": "the refusal is the answer — the engine damps its own overreach instead of extrapolating."
+      },
+      "ontology": {
+        "assumes": [
+          "the normalization and exponent passed in belong to the taxon group being asked about",
+          "basal rate is the quantity measured, not field or active metabolic rate"
+        ],
+        "source": "Model: West, Brown & Enquist 1997 (doi:10.1126/science.276.5309.122). Measurement across taxa: Savage et al. 2004 (doi:10.1111/j.0269-8463.2004.00856.x). Normalization: Kleiber's 70 kcal/day/kg^(3/4) converted to SI. Both DOIs resolved against Crossref 2026-12-26 — what is verified is their identity. The exponent window [0.71, 0.78] is NOT quoted from either paper: no page or table was read for those endpoints, so the pair is OUR reading, declared per call like the mass window.",
+        "proveniens": {
+          "kilder": [
+            {
+              "type": "doi",
+              "ref": "10.1126/science.276.5309.122",
+              "hentet": "2026-12-26"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1111/j.0269-8463.2004.00856.x",
+              "hentet": "2026-12-26"
+            },
+            {
+              "type": "intern",
+              "ref": "schema/regime_nodes.jsonld#efc.kleiber_engine",
+              "hentet": "2026-12-26"
+            }
+          ],
+          "begrensning": "DOI establishes identity and persistence, not truth. supertedai/biology cites doi:10.1038/nature01457 for this exponent window; that DOI resolves to a prion-antibody paper and is deliberately not used here.",
+          "fullstendig": false
+        }
+      },
+      "observer": {
+        "bandwidth": "the engine sees one number — body mass in kg. No temperature, no taxon, no activity state.",
+        "awareness": "instrument_window",
+        "er_del_av_systemet": true
+      },
+      "emergence": {
+        "loop": "mass -> distribution network -> metabolic rate -> growth -> mass",
+        "properties": [
+          "B(M) in W",
+          "B(M)/M in W/kg",
+          "the declared exponent window"
+        ]
+      },
+      "fractal": {
+        "pattern": "one power law at every body mass — the quarter-power exponent is the claim that the same branching pattern repeats across scales",
+        "note": "the engine is an instance of the pattern; it does not derive it."
+      },
+      "coupling": {
+        "local": "each mass is evaluated on its own, with no coupling between samples",
+        "global": "NOT measured here. Whether metabolic scaling follows from an EFC flow regime is a hypothesis this engine neither tests nor carries.",
+        "empathy_note": "the engine issues no COMPUTED_BY edge: it computes an established biological law, and the link to EFC is a separate, human decision."
+      },
+      "perspektiv": "paradigme",
+      "stipulasjoner": {
+        "stipulert_av_oss": true,
+        "terskler": [
+          "0.71 and 0.78 — the exponent window the fixture declares; outside it the engine refuses every sample",
+          "the mass window is declared per call, not fixed here"
+        ],
+        "motor": "kleiber"
+      },
+      "epistemikk": {
+        "sannhetsstatus": "hypotese",
+        "evidensstatus": "proxy",
+        "konsensusstatus": "minoritet",
+        "sosial_mekanisme": "Allometric scaling is canonized in biology and has been measured across taxa for ninety years. The EFC reading of it is OURS and is not carried by the field — an error in this engine hits only us, and nobody in biology gains from re-checking it.",
+        "konsensus_er_ikke_sannhet": true
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "masse",
+          "energi",
+          "tid"
+        ],
+        "enheter": "kg, W (J/s)",
+        "status": "avledet",
+        "alternativer": [
+          "field or active metabolic rate instead of basal",
+          "cell-count rather than mass normalization"
+        ]
+      },
+      "nivaa": {
+        "indeks": 0,
+        "forelder": null,
+        "tidsskala": "day (basal turnover)",
+        "lengdeskala": "organism"
+      },
+      "buss_domene": "verden.helse",
+      "synlighet": "offentlig",
+      "ville_falsifisere": "A basal metabolic rate measured for a taxon inside the declared mass window that deviates from B0*M**b beyond the uncertainty the cited measurement itself states for that mass range. The reference is the published measurement, not a number invented here — and that uncertainty is as unread here as the exponent endpoints: falsifying this means going to the paper for it."
     },
     {
       "id": "efc.l0",
@@ -4072,7 +4263,7 @@
       "id": "obs.h0_tension",
       "regime": {
         "name": "Hubble-tension H0",
-        "validity": "The H0 tension is the signature of the L1-L2 bridge: the early regime's prediction meets a local measurement — a gap with dataset-/analysis-dependent significance (latest analyses ~5 sigma). The atlas distinguishes three H0 channels: H0_background (EFC recovers GR), H0_ratio and H0_structure (EFC predicts) — different status classes, not one prediction",
+        "validity": "Comparison of the SH0ES baseline distance ladder and the Planck TT,TE,EE+lowE+lensing inference conditional on flat base ΛCDM. Atlas phase-chain placement: L1 CMB emission; L2 observer, late-time geometry, CMB lensing and distance ladder; L0 and L3 context only. The EFC atlas classifies H0_background as recovers GR, H0_ratio and H0_structure as EFC predicts (docs/validation-ledger/data/atlas.json); these are atlas status labels, not independent literature findings. All three are distinct and unassigned to the SH0ES and Planck estimates.",
         "law_form": "the observation's law form: the signal is the regime's imprint, not the regime itself"
       },
       "phase": "observation",
@@ -4085,31 +4276,223 @@
           "cepheid/SN ladder -> H0 ~ 73",
           "gap -> tension"
         ],
-        "placement": "the observer stands at L2 and reads the signal from its instrument — the observation is ALWAYS a reading, never the thing itself",
-        "compression": "raw data -> one summarising measure"
+        "kjedeledd": [
+          {
+            "fra": "Gaia EDR3 parallaxes, NGC 4258 water masers and LMC detached eclipsing binaries",
+            "til": [
+              "Milky Way parallax scale",
+              "NGC 4258 geometric distance",
+              "LMC geometric distance"
+            ],
+            "operator": "A1: establish three parallel geometric anchors",
+            "struktur": [
+              "Gaia EDR3 parallax zero point",
+              "VLBI maser disk model",
+              "eclipsing-binary geometry and surface-brightness–colour relation"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          },
+          {
+            "fra": "Geometric anchors and Cepheid period and photometry samples",
+            "til": [
+              "Calibrated Cepheid period–luminosity scale",
+              "SN Ia host distance moduli"
+            ],
+            "operator": "A2: calibrate Cepheids and transfer the distance scale to SN Ia hosts",
+            "struktur": [
+              "matched HST/WFC3 photometry",
+              "period–luminosity relation with colour, metallicity and extinction treatment"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          },
+          {
+            "fra": "Cepheid host distance moduli and Pantheon+ SN Ia light curves",
+            "til": [
+              "Calibrated standardized SN Ia absolute magnitude",
+              "Standardized Hubble-flow SN Ia magnitudes with covariance"
+            ],
+            "operator": "A3: standardize SN Ia photometry and calibrate luminosity using the Cepheid hosts",
+            "struktur": [
+              "Pantheon+ cross-survey calibration and light-curve standardization",
+              "matched Cepheid hosts and SN covariance"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          },
+          {
+            "fra": "Pantheon+ SN and host redshift records",
+            "til": [
+              "Flow-corrected redshifts for the matched Hubble-flow SNe"
+            ],
+            "operator": "A4: revise redshifts, convert reference frame and correct peculiar velocities",
+            "struktur": [
+              "heliocentric-to-CMB frame conversion",
+              "host-group redshifts and 2M++ flow corrections in the SH0ES baseline"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          },
+          {
+            "fra": "Calibrated SN Ia absolute magnitude, standardized Hubble-flow magnitudes and corrected redshifts",
+            "til": [
+              "SH0ES baseline H0 = 73.04 ± 1.04 km/s/Mpc including systematics"
+            ],
+            "operator": "A5: fit the calibrated low-redshift magnitude–redshift relation and report H0",
+            "struktur": [
+              "SH0ES joint ladder fit of a_B and M_B, baseline sample and covariance (Eqs. 4–5, Table 7)",
+              "adopted low-redshift distance–redshift relation and systematic uncertainty"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          },
+          {
+            "fra": "Planck multifrequency temperature and polarization observations",
+            "til": [
+              "CMB temperature and polarization maps",
+              "Foreground maps"
+            ],
+            "operator": "B1: process frequency maps and separate diffuse components",
+            "struktur": [
+              "Planck 2018 LFI/HFI frequency maps and sky masks",
+              "calibrated frequency maps are inputs to Planck IV component separation, not calibrated by that paper",
+              "Plik high-multipole HFI frequency cross-spectra with foreground modelling; Commander low-multipole TT and SMICA lensing use component-separated maps"
+            ],
+            "status": "antatt",
+            "kilde": "obs.cmb_tt"
+          },
+          {
+            "fra": "Planck temperature and polarization map products",
+            "til": [
+              "TT,TE,EE+lowE power-spectrum likelihood",
+              "CMB lensing reconstruction likelihood"
+            ],
+            "operator": "B2: construct complementary spectra and lensing likelihood inputs",
+            "struktur": [
+              "low- and high-multipole likelihoods and foreground and instrument nuisance treatment",
+              "reconstructed lensing-potential power spectrum"
+            ],
+            "status": "antatt",
+            "kilde": "obs.cmb_lensing"
+          },
+          {
+            "fra": "Planck TT,TE,EE+lowE and CMB lensing reconstruction likelihoods",
+            "til": [
+              "Joint posterior for the base ΛCDM parameters"
+            ],
+            "operator": "B3: fit the joint Planck likelihood under flat base ΛCDM",
+            "struktur": [
+              "spatially flat six-parameter ΛCDM and base-parameter priors",
+              "CMB and lensing predictions and nuisance parameters; model extensions in Planck VI Table 5"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          },
+          {
+            "fra": "Joint posterior for flat base ΛCDM from Planck TT,TE,EE+lowE+lensing",
+            "til": [
+              "Planck baseline H0 = 67.36 ± 0.54 km/s/Mpc (68%)"
+            ],
+            "operator": "B4: read out the marginalized derived present-day H0",
+            "struktur": [
+              "Planck 2018 baseline Plik combination with lowE and lensing, without BAO",
+              "flat base ΛCDM and the 68% interval convention"
+            ],
+            "status": "antatt",
+            "kilde": "obs.h0_tension"
+          }
+        ],
+        "placement": "The observer is in L2. The Planck branch uses CMB emission placed in L1 and lensing placed in L2; the SH0ES distance ladder is placed in L2. These are atlas placements, not data-model identifications.",
+        "compression": "Geometric anchors, stellar and SN Ia data yield a calibrated ladder estimate; CMB spectra and lensing yield a model-conditioned posterior estimate. Each branch is then summarized as H0 and an uncertainty."
       },
-      "episenter": "The H0 tension is the signature of the L1-L2 bridge: the early regime's prediction meets a local measurement — a gap with dataset-/analysis-dependent significance (latest analyses ~5 sigma). The atlas distinguishes three H0 channels: H0_background (EFC recovers GR), H0_ratio and H0_structure (EFC predicts) — different status classes, not one prediction",
+      "episenter": "The atlas compares a locally calibrated distance-ladder estimate with a model-conditioned inference from the CMB. The gap belongs to the comparison; this node does not assign a mechanism or any EFC H0 object to either estimate.",
       "buffer": {
-        "role": "two independent measurement chains buffer each other — which is exactly why neither can be pushed aside",
-        "note": "every observation has a buffer that holds the signal until it is read."
+        "role": "Atlas interpretation: ladder calibration and CMB likelihoods retain different information.",
+        "note": "The companion hop register distinguishes interpretive holding, buffer and loss from source-stated claims."
       },
       "ontology": {
         "assumes": [
           "the signal carries the regime's state",
           "the instrument and the theory have overlapping validity range (RCMP)"
         ],
-        "source": "docs/validation-ledger/data/atlas.json (phenomena); instrument: Planck vs SH0ES. The atlas's L axis gives L0-L1 (layer axis: L0 background, L1 linear, L2 non-linear, L3 local/galactic) — a DIFFERENT axis from the regime nodes' phase chain efc.l0-l3; both declared.; H0 values: framework_atlas.jsonld:75-76 (Planck 67.36, SH0ES 73.04 km/s/Mpc)",
+        "source": "Atlas context: docs/validation-ledger/data/atlas.json (phenomena) and schema/framework_atlas.jsonld (layer-axis comparison, distinct from the phase-chain placements here). Hop-to-DOI links, source claims and atlas interpretations: schema/obs.h0_tension.hops.json.",
         "proveniens": {
           "kilder": [
             {
               "type": "intern",
-              "ref": "schema/regime_nodes.jsonld#obs.h0_tension",
-              "hentet": "2026-09-18"
+              "ref": "docs/validation-ledger/data/atlas.json",
+              "hentet": "2026-12-27"
             },
             {
-              "type": "intern",
-              "ref": "docs/validation-ledger/data/atlas.json",
-              "hentet": "2026-09-18"
+              "type": "doi",
+              "ref": "10.1051/0004-6361/202039657",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1051/0004-6361/202039653",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.3847/2041-8213/ab552d",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1038/s41586-019-0999-4",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.3847/2041-8213/abdbaf",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.3847/2041-8213/ac5c5b",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.3847/1538-4357/ac8b7a",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.3847/1538-4357/ac8e04",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1017/pasa.2022.41",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.3847/1538-4357/ac4698",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1051/0004-6361/201833881",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1051/0004-6361/201936386",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1051/0004-6361/201833886",
+              "hentet": "2026-12-27"
+            },
+            {
+              "type": "doi",
+              "ref": "10.1051/0004-6361/201833910",
+              "hentet": "2026-12-27"
             }
           ],
           "begrensning": "DOI establishes identity and persistence, not truth — and even this is not the ultimate",
@@ -4123,19 +4506,19 @@
         "c_s_posisjon": "C(S) point from: S>0; differentiated clarity; L2 reading in the observer's narrow window."
       },
       "emergence": {
-        "loop": "L1 extrapolation -> H0_low; ladder -> H0_high; gap -> tension",
+        "loop": "Planck CMB spectra and lensing -> flat-ΛCDM posterior H0; SH0ES calibration and Hubble flow -> ladder H0; compare the two conditional estimates",
         "properties": [
           "H0",
           "H0 gap (dataset-/analysis-dependent)"
         ]
       },
       "fractal": {
-        "pattern": "the same observation pattern as the H2O, rainbow and battery nodes: signal -> proxy -> measure — the observation is a window, not reality",
+        "pattern": "structural analogy to rainbow observations: signal -> proxy -> measure; mapping and limits are specified in schema/obs.h0_tension.hops.json",
         "note": "every regime has its observations; every observation has its window."
       },
       "coupling": {
-        "local": "the measurement is local, in Planck vs SH0ES's field",
-        "global": "the observation carries the whole regime's information to the observer in L2",
+        "local": "SH0ES ties geometric anchors to Cepheids and Hubble-flow supernovae; Planck records microwave temperature and polarization and reconstructs lensing.",
+        "global": "The L2 observer compares a local distance-ladder estimate with an estimate inferred from CMB emission and lensing under a specified background model.",
         "empathy_note": "a local reading, a global meaning — that is the essence of observation."
       },
       "perspektiv": "konsensus",
@@ -4152,7 +4535,7 @@
         "sannhetsstatus": "modellrelativ",
         "evidensstatus": "proxy",
         "konsensusstatus": "institusjonell",
-        "sosial_mekanisme": "The Hubble tension is CURRENTLY contested — distance scale vs CMB, two career paths; every new measurement shifts the narrative, and both sides have institutional backing",
+        "sosial_mekanisme": "A1: Gaia/DPAC publishes astrometry; maser and eclipsing-binary teams provide separate geometric anchors. A2: SH0ES calibrates Cepheids and host distances. A3: Pantheon+ supplies SN standardization and covariance; SH0ES calibrates absolute magnitude. A4: Carr and Peterson study redshifts and flows; SH0ES tests flow corrections. A5: SH0ES fits the ladder and reports systematic variants. B1: Planck map teams calibrate frequency maps and separate components. B2: Planck likelihood and lensing teams produce complementary inputs. B3: Planck parameter analysts choose a baseline and report extensions. B4: Planck reports the result conditional on model and data combination. SH0ES reports approximately 5σ disagreement with Planck (Riess et al. 2022, DOI 10.3847/2041-8213/ac5c5b). Under common FLRW these are different estimators of the same H(0). Residual A4/A5 bias and B3 model choice are open hypotheses; SH0ES tests variants and Planck reports model dependence. The cause remains open; see the hop register for sources and interpretive buffers.",
         "konsensus_er_ikke_sannhet": true
       },
       "maale_paradigme": {
@@ -4518,24 +4901,24 @@
       "id": "efc.rotation_engine",
       "regime": {
         "name": "The rotation engine — galaxy rotation",
-        "validity": "rotation curves v(r) from the EFC kernel (fallback: parametric) — entropy scale 1.0, length scale 1.0, velocity scale 200.0; flat rotation WITHOUT a dark-matter assumption — read as the L2 regime's local test (analogy, not proven)",
-        "law_form": "v(r) via efc_core; fallback v = vs*sqrt(r/(r+ls)) — numerical curve, no table"
+        "validity": "Uniform kernel diagnostic (entropy scale 1.0, length scale 1.0, velocity scale 200.0). Neither legacy branch permits a four-parameter fit. Separate EFC-R calculation requires a referenced baryonic potential, its derivative and a nonzero entropy gradient at galaxy scales.",
+        "law_form": "Legacy efc_core with fixed density and entropy, flagged fallback v = vs*sqrt(r/(r+ls)). Conditional efc_r_velocity uses v^2 = r d[Phi_N (1 + alpha S)]/dr."
       },
       "phase": "regime_engine",
       "measure": {
         "target": "v(r) — rotation velocity as a function of radius",
-        "measurer": "EFCRotation (efc_core + parametric fallback)",
+        "measurer": "EFCRotation.compute (legacy) or explicit efc_r_velocity",
         "instrument": "the observation side is galaxy spectra; the engine computes the curve",
         "proxy_chain": [
           "spectral lines -> v(r) (observation)",
-          "v(r) -> EFC parameters (inference)"
+          "referenced potential and entropy profile -> v(r) (conditional)"
         ],
         "placement": "the engine classifies the local structure of the L2 regime — the galaxy as gravitational space",
-        "compression": "one rotation curve -> four EFC parameters"
+        "compression": "one speed per radius, no fitted parameters"
       },
       "episenter": "the radius framework: the flatness of the curve is the test — hypothesis, not a verdict",
       "buffer": {
-        "role": "the matter buffer of the galaxy keeps the curve flat through the coupling field — interpretation, not measurement",
+        "role": "The baryonic potential is supplied. A flat curve is not guaranteed",
         "note": "the buffer belongs to the model, not to the engine."
       },
       "ontology": {
@@ -4544,7 +4927,7 @@
           "rotation curves are a pure gravitational measurement",
           "the EFC core is correct for the galaxy scale"
         ],
-        "source": "efc_core; parametric fallback — efc_inference/engine/rotation.py",
+        "source": "efc_inference/engine/rotation.py and theory/formal/efc-r-model/minimal_spec.tex",
         "proveniens": {
           "kilder": [
             {
@@ -4568,10 +4951,9 @@
         "er_del_av_systemet": true
       },
       "emergence": {
-        "loop": "mass -> coupling field -> flat rotation — the flatness of the curve is the signature of the loop",
+        "loop": "Potential and empirical entropy profile -> conditional speed",
         "properties": [
-          "v_flat",
-          "r_scale"
+          "v(r)"
         ]
       },
       "fractal": {
@@ -4604,7 +4986,7 @@
           "masse",
           "tid"
         ],
-        "enheter": "engine-specific (SI)",
+        "enheter": "legacy diagnostic in code units, EFC-R in kpc and km/s",
         "status": "avledet",
         "alternativer": [
           "coordinate-free formulations",
@@ -4621,7 +5003,7 @@
       "synlighet": "offentlig",
       "falsifiserbarhet": {
         "status": "terskel_ikke_fastsatt",
-        "grunn": "THE THRESHOLD IS NOT fixed — the criterion exists in plain text, but the node is not finished: would be falsified if the SPARC rotation curves can be fitted just as well without the field — or if the best fit requires a K that varies from galaxy to galaxy. A constant that must be adjusted per"
+        "grunn": "THE THRESHOLD IS NOT fixed — and the field is NOT tested by this engine. The engine runs the LCDM limit of the EFC frame: mu -> 1 (the GR/Poisson sublimit) with alpha_cosmo = 0 and flat FLRW background, as ontology.assumes and docs/bro-konvensjon.md state. A fit to rotation curves through this engine therefore says nothing for or against the entropy field, and no falsifier for the field belongs to this node. The earlier text («fitted just as well without the field», «a K that varies from galaxy to galaxy») read as if the engine tested the field; it does not. Which test of the field the atlas shall carry, and with which threshold, is the owner's decision and is not written here."
       }
     },
     {
@@ -4874,25 +5256,25 @@
       "id": "efc.lensing_engine",
       "regime": {
         "name": "The lensing engine — kappa(theta) [stub]",
-        "validity": "STUB: the convergence kappa(theta) — the physics is NOT implemented (alpha_lens=0.0, kappa_EFC=0.0); the engine describes the contract, not the computation — no measurement is claimed",
-        "law_form": "(contract: kappa(theta) from alpha_lens/kappa_EFC — awaiting implementation)"
+        "validity": "EFC angular prediction stub (alpha_lens=0.0, kappa_EFC=0.0). piemd_kappa computes a circular baseline for a supplied lens at projected radii R >= 0 with 0 < core < cut and Sigma_crit > 0.",
+        "law_form": "PIEMD baseline kappa(R) = Sigma(R)/Sigma_crit. No EFC angular closure."
       },
       "phase": "regime_engine",
       "measure": {
         "target": "kappa(theta) — convergence as a function of angular position",
         "measurer": "EFCLensing (stub — compute() raises NotImplementedError)",
-        "instrument": "the observation side is weak lensing; the engine computes nothing yet",
+        "instrument": "Weak lensing. piemd_kappa evaluates a circular single-lens baseline.",
         "proxy_chain": [
-          "shear -> kappa (observation)",
-          "kappa -> EFC parameters (awaiting the physics)"
+          "lens parameters -> Sigma(R)",
+          "Sigma(R)/Sigma_crit -> kappa(R)"
         ],
-        "placement": "the place of the engine in L2 is reserved, not taken",
-        "compression": "no compression yet — the contract is defined, the value is not"
+        "placement": "No prediction for the CMB lensing potential.",
+        "compression": "Circular symmetry excludes directional structure."
       },
-      "episenter": "the angular frame: the lensing is the L2 structure's mapping — the contract stands, the physics waits",
+      "episenter": "Projected radius in the lens plane.",
       "buffer": {
-        "role": "the structure's mass buffer bends light — the mechanism is observed, the engine does not model it yet",
-        "note": "the buffer belongs to reality, not to the engine."
+        "role": "The supplied lens sets the surface density",
+        "note": "No change in the mass distribution is inferred."
       },
       "ontology": {
         "assumes": [
@@ -4900,7 +5282,7 @@
           "weak lensing is a valid imaging instrument",
           "The EFC deformation can be translated into kappa — unverified"
         ],
-        "source": "stub contract; efc_inference/engine/lensing.py",
+        "source": "Conditional baseline in docs/papers/efc/bullet_cluster_efc/src/asig_2d_piemd.py. EFC lensing parameters alone are insufficient.",
         "proveniens": {
           "kilder": [
             {
@@ -4924,23 +5306,23 @@
         "er_del_av_systemet": true
       },
       "emergence": {
-        "loop": "mass -> curvature -> kappa — the loop is observed, not modelled here",
+        "loop": "The PIEMD baseline specifies the mass profile externally.",
         "properties": []
       },
       "fractal": {
-        "pattern": "mapping as regime — the same pattern as the observation chains in the atlas (analogy)",
-        "note": "the stub carries the pattern without the computation."
+        "pattern": "Observed projection of a spatial distribution.",
+        "note": "No inter-regime inference."
       },
       "coupling": {
-        "local": "the contract is local per line of sight",
-        "global": "kappa is the L2 mapping — coupled to obs.cmb_lensing (OBSERVED_IN, when the physics exists)",
-        "empathy_note": "the stub knows what it cannot do — and says so."
+        "local": "Convergence per supplied radius.",
+        "global": "The CMB lensing observation has an OBSERVED_THROUGH link only.",
+        "empathy_note": "The EFC contribution remains unspecified."
       },
       "perspektiv": "paradigme",
       "stipulasjoner": {
         "stipulert_av_oss": true,
         "terskler": [
-          "the kappa map — observed, not modelled — stub boundary"
+          "The EFC angular map is unresolved."
         ],
         "motor": "lensing"
       },
@@ -4956,7 +5338,7 @@
           "rom",
           "tid"
         ],
-        "enheter": "engine-specific (SI)",
+        "enheter": "R in kpc, dispersion in km/s, Sigma_crit in Msun/kpc^2, kappa dimensionless",
         "status": "avledet",
         "alternativer": [
           "coordinate-free formulations",
@@ -4980,25 +5362,25 @@
       "id": "efc.cluster_engine",
       "regime": {
         "name": "The cluster engine — n(M,z) [stub]",
-        "validity": "STUB: the mass function n(M,z) — the physics is NOT implemented (Omega_m=0.3, sigma8=0.8, alpha_cluster=0.0); the engine describes the contract, not the computation — no measurement is claimed",
-        "law_form": "(contract: n(M,z) from Omega_m/sigma8/alpha_cluster — awaiting implementation)"
+        "validity": "EFC cluster prediction stub (Omega_m=0.3, sigma8=0.8, alpha_cluster=0.0). Conditional PS or ST at one redshift requires supplied positive masses, mean density, rms fluctuations and their signed logarithmic slopes.",
+        "law_form": "dn/dlnM = (rho_m/M) f(sigma) |d ln sigma/d ln M|. dn/dM = (dn/dlnM)/M. No alpha_cluster closure."
       },
       "phase": "regime_engine",
       "measure": {
         "target": "n(M,z) — the halo mass function",
         "measurer": "EFCCluster (stub — compute() raises NotImplementedError)",
-        "instrument": "the observation side is halo counts; the engine computes nothing yet",
+        "instrument": "Halo counts. Conditional mass functions require a supplied spectrum.",
         "proxy_chain": [
-          "halo counts -> n(M,z) (observation)",
-          "n(M,z) -> EFC parameters (awaiting the physics)"
+          "sigma and slope -> dn/dlnM with PS or ST",
+          "dn/dlnM -> dn/dM"
         ],
-        "placement": "the place of the engine in L2 is reserved, not taken",
-        "compression": "no compression yet — the contract is defined, the value is not"
+        "placement": "No EFC growth or collapse model is selected.",
+        "compression": "Each sample specifies an abundance per logarithmic or linear mass."
       },
-      "episenter": "the mass space: the halo mass function is the count of the L2 structure — the contract stands, the physics waits",
+      "episenter": "The chosen mass coordinate sets the abundance units.",
       "buffer": {
-        "role": "the halos are the structure's densest buffers — observed, not modelled here yet",
-        "note": "the buffer belongs to reality, not to the engine."
+        "role": "The mean density sets the abundance scale",
+        "note": "No halo formation history is inferred."
       },
       "ontology": {
         "assumes": [
@@ -5006,7 +5388,7 @@
           "the halo mass function is a valid structure instrument",
           "The EFC deformation can be translated into n(M,z) — unverified"
         ],
-        "source": "stub contract; efc_inference/engine/cluster.py",
+        "source": "Conditional baseline in docs/papers/efc/jwst_hmf_prereg_v4/src/jwst_hmf_prereg_v4.py. EFC cluster parameters alone are insufficient.",
         "proveniens": {
           "kilder": [
             {
@@ -5030,23 +5412,23 @@
         "er_del_av_systemet": true
       },
       "emergence": {
-        "loop": "density -> collapse -> clusters — the loop is observed, not modelled here",
+        "loop": "Growth and the spectrum are external inputs.",
         "properties": []
       },
       "fractal": {
-        "pattern": "counting as regime — the same pattern as the observation chains in the atlas (analogy)",
-        "note": "the stub carries the pattern without the computation."
+        "pattern": "Abundance as a function of halo mass.",
+        "note": "No inter-regime inference."
       },
       "coupling": {
-        "local": "the contract is local per mass bin",
-        "global": "n(M,z) is the count of the L2 structure — coupled to obs.klynger (OBSERVED_IN, when the physics exists)",
-        "empathy_note": "the stub knows what it cannot do — and says so."
+        "local": "The conditional abundance is local per mass sample.",
+        "global": "The cluster observations have OBSERVED_THROUGH links only.",
+        "empathy_note": "The EFC contribution remains unspecified."
       },
       "perspektiv": "paradigme",
       "stipulasjoner": {
         "stipulert_av_oss": true,
         "terskler": [
-          "counting as regime — observed, not modelled — stub limit"
+          "No EFC collapse threshold is inferred."
         ],
         "motor": "cluster"
       },
@@ -5063,7 +5445,7 @@
           "masse",
           "tid"
         ],
-        "enheter": "engine-specific (SI)",
+        "enheter": "M in Msun/h, dn/dlnM in h^3/Mpc^3, dn/dM in h^4/(Mpc^3 Msun)",
         "status": "avledet",
         "alternativer": [
           "coordinate-free formulations",
@@ -6144,8 +6526,8 @@
       "id": "efc.jordskjelv_engine",
       "regime": {
         "name": "The Earth's holding->release (fault buffer)",
-        "validity": "holding: stress < 3000000.0 Pa — the fault charges, no release; release: stress >= 3000000.0 Pa — the buffer is released. IDEALIZED regime model (Burridge-Knopoff-style charging): the release happens at a fixed threshold and the whole stress drop is released. Invalid input (negative or non-finite stress) is outside the window and gives NaN — never a guess: the buffer charges from stress = 0. Does NOT predict single earthquakes.",
-        "law_form": "recurrence time = threshold / charge rate; M0 = mu * A * (threshold/mu); Mw = (2/3)(log10 M0 - 9.1)"
+        "validity": "holding: stress < 3000000.0 Pa — the fault charges, no release; release: stress >= 3000000.0 Pa — the buffer is released. IDEALIZED regime model (Burridge-Knopoff-style charging): the release happens at a fixed threshold. Moment and magnitude require independently supplied mean slip in metres (slip_m). Missing or nonpositive slip gives NaN. Stress drop divided by rigidity is strain. Invalid input (negative or non-finite stress) is outside the window and gives NaN — never a guess: the buffer charges from stress = 0. Does NOT predict single earthquakes.",
+        "law_form": "recurrence time = threshold / charge rate; M0 [N m] = mu [Pa] * A [m^2] * slip_m [m]; Mw = (2/3)(log10 M0 - 9.1)"
       },
       "phase": "computation_engine",
       "measure": {
@@ -6154,10 +6536,10 @@
         "instrument": "JordskjelvEngine (efc_inference/engine/jordskjelv.py)",
         "proxy_chain": [
           "charge rate -> recurrence time",
-          "stress drop -> slip -> M0 -> Mw (Kanamori)"
+          "rigidity + rupture area + supplied mean slip -> M0 -> Mw (Kanamori)"
         ],
         "placement": "the fault's stress buffer — the engine computes one stress point at a time",
-        "compression": "charge rate + threshold + area -> (t_rep, M0, Mw)"
+        "compression": "charge rate + threshold -> t_rep, rigidity + area + slip_m -> M0, Mw"
       },
       "episenter": "the threshold: the point where the fault releases what it has held — the analogy to the neuron's V_th and the sun's b_crit is the form's own",
       "buffer": {
@@ -6183,7 +6565,7 @@
         }
       },
       "observer": {
-        "bandwidth": "the engine sees only voltage and charge rate — no friction law, no pore pressure",
+        "bandwidth": "supplied stress, loading, rigidity, area and slip — no friction law, no pore pressure",
         "awareness": "instrument_window",
         "er_del_av_systemet": true
       },
@@ -6229,7 +6611,7 @@
           "rom",
           "tid"
         ],
-        "enheter": "motor-specific (SI)",
+        "enheter": "Pa, Pa/year, years, m^2, slip in m, seismic moment in N m",
         "status": "avledet",
         "alternativer": [
           "coordinate-free formulations"
@@ -6711,8 +7093,8 @@
       "id": "efc.mu_kz_engine",
       "perspektiv": "paradigme",
       "regime": {
-        "name": "The action's derived Poisson coupling mu(k,z)",
-        "validity": "Quasi-static sub-horizon regime (eq. 24-31), condition: k/a >> H — the modes lie deep inside the horizon so that time derivatives can be neglected. THE BACKGROUND IS INPUT, NOT DERIVED: phi_bar, phi_dot_bar, rho_bar and lambda_dot_bar are parameters — a self-consistent EFC background is not solved (the action paper's own limitation). The ansatz mu(a) remains the reference in the growth engine until the background is found. mu < 1 applies ONLY in the stiffness-dominated regime with F > 0, eps terms small against 1 and R > 0 — not universally.",
+        "name": "The action's Poisson coupling mu(k,z) in fixed code units",
+        "validity": "Quasi-static sub-horizon regime (eq. 24-31), condition: k/a >> H — the modes lie deep inside the horizon so that time derivatives can be neglected. THE BACKGROUND IS INPUT, NOT DERIVED: phi_bar, phi_dot_bar, rho_bar and lambda_dot_bar are parameters. The general expression changes with the mass unit and is restricted to code diagnostics. The separate Eq. 17 perturbation takes delta_rho. For gamma0 = 0 and F > 0, Eq. 28 reduces to 1/F. Growth uses its own source.",
         "law_form": "mu = (1 + eps_F + eps_K) / (F (1 + R)) with eps_F (24), eps_K (26), R (29); F = 1 + alpha*phi; K = K0/(1-rho/rho_crit); Gamma' per eq. 48"
       },
       "phase": "computation_engine",
@@ -6727,7 +7109,7 @@
         "placement": "one (a, k) point at a time in the quasi-static regime",
         "compression": "background + (a,k) -> mu"
       },
-      "episenter": "the dominance of stiffness: when R dominates the denominator (with F > 0, eps terms small against 1, R > 0) mu < 1 — the paper's prediction, now computable in the engine layer",
+      "episenter": "stiffness suppresses the fixed-unit response when the denominator dominates",
       "buffer": {
         "role": "the validity range is the module's buffer: quasi-static sub-horizon — outside it the module declares nothing",
         "note": "the module declares the background as input instead of pretending it is derived."
@@ -6740,7 +7122,7 @@
           "the action (eq. 1) and the quasi-static expressions (eq. 24-31) are correctly derived in the paper",
           "the background quantities are given from outside — the module does not derive them"
         ],
-        "source": "EFC Relativistic Action (eq. 2, 24-31, 47-48) — ported from the paper's src/efc_relativistic.py",
+        "source": "EFC Relativistic Action (eq. 2, 17, 24-31, 47-48) — ported from the paper's src/efc_relativistic.py",
         "proveniens": {
           "kilder": [
             {
@@ -6759,7 +7141,7 @@
         "er_del_av_systemet": true
       },
       "emergence": {
-        "loop": "background -> eps terms -> mu -> the growth engine's fσ8 — the coupling L-029 asked for",
+        "loop": "background -> eps terms -> fixed-unit mu, with no injection into growth",
         "properties": [
           "mu",
           "eta",
@@ -6772,7 +7154,7 @@
       },
       "coupling": {
         "local": "each (a,k) point is computed locally",
-        "global": "the module feeds the growth engine with the derived mu — COUPLED_TO efc.growth_engine",
+        "global": "COUPLED_TO efc.growth_engine is a candidate link. No injection is implemented.",
         "empathy_note": "the module knows what it does not know: the background."
       },
       "stipulasjoner": {
@@ -6780,7 +7162,7 @@
         "terskler": [
           "rho >= rho_crit -> K diverges — stiffness boundary",
           "regime condition: k/a >> H — validity boundary",
-          "mu < 1 -> stiffness-dominated — regime condition"
+          "Active mu is a fixed-unit diagnostic only"
         ],
         "motor": "mu_kz"
       },
@@ -6797,7 +7179,7 @@
           "masse",
           "tid"
         ],
-        "enheter": "engine-specific (SI)",
+        "enheter": "fixed code units for active mu, natural units for Eq. 17",
         "status": "avledet",
         "alternativer": [
           "coordinate-free formulations",
@@ -9607,7 +9989,7 @@
               "hentet": "2026-09-18"
             }
           ],
-          "begrensning": "DOI establishes identity and persistence, not truth — and even this is not the ultimate",
+          "begrensning": "DOI establishes identity and persistence, not truth — and even this is not the ultimate. SPLIT 2026-12-22 (t_5e121999), after the SPARC/NFW comparison had been run: a test is recorded against the child whose form it ran — the screening form against efc.lag_s_rotation, the static constraint against efc.lag_s_equilibrium. Evidence is not inherited between this node and its children in either direction. ville_falsifisere is unchanged from before the split; measure.measurer still names SPARC and K, but no SPARC form is left on this node",
           "fullstendig": false
         }
       },
@@ -9638,7 +10020,7 @@
         "terskler": [
           "K = 4.4 +- 0.6 is taken from SPARC, not derived here"
         ],
-        "motor": "rotation",
+        "motor_status": "no engine of its own — sector index. The rotation engine (efc.rotation_engine, EFCRotation) does NOT compute this sector: src/efc/core/efc_core.py fixes rho = 1e-24 and S = 0.5 and the velocity it returns does not depend on its parameters (measured 2026-12-22). The sector's testable claims sit in efc.lag_s_rotation and efc.lag_s_equilibrium, each with its own engine status (split 2026-12-22, t_5e121999)",
         "alene_status": "the structure layer is the root of the chain — it has no lower EFC parent in this model"
       },
       "epistemikk": {
@@ -9672,6 +10054,212 @@
       "buss_domene": "kosmos.kosmologi",
       "synlighet": "offentlig",
       "ville_falsifisere": "would be falsified if rotation curves in SPARC can be explained equally well WITHOUT a scalar energy-flow field — or if K cannot be determined to 4.4 +- 0.6. Concretely: a galaxy whose curve requires a mass model that is not a potential well from the field."
+    },
+    {
+      "id": "efc.lag_s_rotation",
+      "regime": {
+        "name": "EFC-S rotation — the screening form mu = (1 + g_dagger/g_bar)^k",
+        "validity": "galaxy rotation curves where the baryonic acceleration g_bar is given by a mass model (SPARC: V_gas, V_disk, V_bul). The registered test regime is g_bar < g_dagger at reference Y.",
+        "law_form": "V = V_bar sqrt(mu), mu = (1 + g_dagger/g_bar)^k; k and g_dagger shared across galaxies. Y_disk and Y_bul are fitted per galaxy under frihet ups, and fixed at ydisk/ybul under frihet fast (pool_nfw.py)"
+      },
+      "phase": "regime_engine",
+      "measure": {
+        "target": "the rotation curve V(R) of a galaxy, given its baryons",
+        "measurer": "SPARC rotation curves (V_obs, errV) with the SPARC mass model (V_gas, V_disk, V_bul)",
+        "instrument": "reports/sparc-rar/pool_nfw.py (efc_v), with k and g_dagger fitted by reports/sparc-rar/pool_rar.py — NOT efc_inference/engine/rotation.py",
+        "proxy_chain": [
+          "baryons -> g_bar = V_bar^2 / R",
+          "g_bar -> mu = (1 + g_dagger/g_bar)^k -> V = V_bar sqrt(mu)",
+          "V against V_obs -> chi2 per galaxy"
+        ],
+        "placement": "theory space",
+        "compression": "one galaxy's curve -> one chi2 against a comparison model"
+      },
+      "episenter": "the low-acceleration edge of a galaxy, where g_bar falls below g_dagger and the form departs from Newton on the baryons alone",
+      "buffer": {
+        "role": "the two shared parameters k and g_dagger: fitted once on training galaxies and frozen, they carry the form from one galaxy to the next",
+        "note": "the model's, not an engine's"
+      },
+      "ontology": {
+        "assumes": [
+          "the baryonic mass model (Y_disk, Y_bul) gives g_bar",
+          "one screening law with the same k and g_dagger for every galaxy"
+        ],
+        "source": "reports/sparc-rar/pool_nfw.py; reports/sparc-rar/pool_rar.py",
+        "proveniens": {
+          "kilder": [
+            {
+              "type": "intern",
+              "ref": "reports/sparc-rar/pool_nfw.py",
+              "hentet": "2026-12-22"
+            },
+            {
+              "type": "intern",
+              "ref": "reports/sparc-rar/pool_rar.py",
+              "hentet": "2026-12-22"
+            }
+          ],
+          "begrensning": "DOI establishes identity and persistence, not truth — and the node was split out of efc.lag_s AFTER the SPARC/NFW comparison had been run (t_5e121999); the split names the form that was tested, it does not change the test, its registration or its outcome",
+          "fullstendig": false
+        }
+      },
+      "observer": {
+        "bandwidth": "the rotation curve is the window — it sees velocity against radius, not the field that would produce mu",
+        "awareness": "instrument_window",
+        "er_del_av_systemet": true
+      },
+      "emergence": {
+        "loop": "fit k and g_dagger on training galaxies -> freeze -> fit each held-out galaxy's Y -> compare its curve",
+        "properties": [
+          "flat outer rotation curve from baryons and one shared law"
+        ]
+      },
+      "fractal": {
+        "pattern": "every galaxy is read with the same law; only its baryons and Y differ"
+      },
+      "coupling": {
+        "local": "each galaxy's Y is fitted to its own curve",
+        "global": "k and g_dagger are shared by all galaxies"
+      },
+      "perspektiv": "paradigme",
+      "stipulasjoner": {
+        "stipulert_av_oss": true,
+        "terskler": [
+          "k and g_dagger are fitted on the training half, not derived",
+          "the decision rule (|dchi2| <= 2 is a tie, share margin 0.10, median beyond +-2, at least 30 held-out galaxies) is FORHAANDSREGISTRERING 2026-12-21 in reports/sparc-rar/pool_nfw.py, not set here"
+        ],
+        "buss_status": "no bus route measured for this node — the parent's kosmos.kosmologi is not inherited; set when the route is measured (t_5e121999)",
+        "motor_status": "no engine file in efc_inference/engine — the form is computed by reports/sparc-rar/pool_nfw.py (efc_v). EFCRotation (efc.rotation_engine) does not compute it (measured 2026-12-22)"
+      },
+      "epistemikk": {
+        "sannhetsstatus": "hypotese",
+        "evidensstatus": "proxy",
+        "konsensusstatus": "minoritet",
+        "sosial_mekanisme": "our frame — a screening law on the baryons, in the MOND/RAR family, set against the NFW halo that LCDM fits to the same curves",
+        "konsensus_er_ikke_sannhet": true
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "rom"
+        ],
+        "enheter": "rotation curve in km/s against radius in kpc; g in km^2 s^-2 kpc^-1",
+        "status": "avledet",
+        "alternativer": [
+          "baryons + NFW halo (LCDM)"
+        ],
+        "ebe_function": "claim validity = f(S, L, proxy-chain)",
+        "sektor": "S",
+        "klarhetsfunksjon": "C(S) is not estimated by this form — it carries no S"
+      },
+      "nivaa": {
+        "indeks": 1,
+        "forelder": "efc.lag_s",
+        "tidsskala": "cosmic time",
+        "lengdeskala": "kpc"
+      },
+      "synlighet": "offentlig",
+      "ville_falsifisere": "would be falsified if baryons + an NFW halo, with the same baryon freedom, fit held-out SPARC curves better under the rule registered in reports/sparc-rar/pool_nfw.py (FORHAANDSREGISTRERING). Does not test efc.lag_s_equilibrium, K or lensing."
+    },
+    {
+      "id": "efc.lag_s_equilibrium",
+      "regime": {
+        "name": "EFC-S equilibrium — rho(1 - S) = E0",
+        "validity": "static equilibrium of one structure, with E0 a spatial constant defined locally for that structure (theory/formal/efc-s-model §3)",
+        "law_form": "E_f = rho (1 - S), grad E_f = 0 => rho(1 - S) = E0 => rho = E0 / (1 - S)"
+      },
+      "phase": "regime_engine",
+      "measure": {
+        "target": "whether rho(1 - S) is spatially constant in a structure",
+        "measurer": "independent profiles of rho(r) and S(r) — none exists yet for S",
+        "instrument": "none — analytic constraint; no engine evaluates it over profiles",
+        "proxy_chain": [
+          "rho(r) and S(r) -> E_f(r) = rho (1 - S) -> grad E_f"
+        ],
+        "placement": "theory space",
+        "compression": "a whole structure -> one constant E0"
+      },
+      "episenter": "the static structure where the flow potential is flat",
+      "buffer": {
+        "role": "E0: the constant the structure holds, set per structure",
+        "note": "the theory's, not an engine's"
+      },
+      "ontology": {
+        "assumes": [
+          "a static scalar field with differentiable rho and S",
+          "E0 is constant within one structure, not across structures"
+        ],
+        "source": "theory/formal/efc-s-model/index.tex",
+        "proveniens": {
+          "kilder": [
+            {
+              "type": "intern",
+              "ref": "theory/formal/efc-s-model/index.tex",
+              "hentet": "2026-12-22"
+            }
+          ],
+          "begrensning": "DOI establishes identity and persistence, not truth — and the node was split out of efc.lag_s (t_5e121999); the constraint is the theory's own and is not changed here. src/efc/core/efc_core.py forms E_f = rho (1 - S) only with rho and S fixed, so no code tests it over profiles",
+          "fullstendig": false
+        }
+      },
+      "observer": {
+        "bandwidth": "only rho is reachable today; S has no independent measurement, so the constraint is not observed",
+        "awareness": "hypothesis_open",
+        "er_del_av_systemet": true
+      },
+      "emergence": {
+        "loop": "grad E_f = 0 ties rho and S together inside one structure",
+        "properties": [
+          "rho = E0 / (1 - S) (theory §4)",
+          "OPEN, not chosen here: with E0 > 0, rho = E0/(1 - S) gives rho' = E0 S'/(1 - S)^2, so rho rises where S rises — while efc-s-model §4 says that as entropy increases outward, density decreases. The sign conflict stands open in EFC#775 §4.2 (H1-H3)"
+        ]
+      },
+      "fractal": {
+        "pattern": "the same constraint in every connected structure, each with its own E0"
+      },
+      "coupling": {
+        "local": "the gradient of rho is tied to the gradient of S",
+        "global": "E0 is local to each structure; nothing ties E0 across structures"
+      },
+      "perspektiv": "paradigme",
+      "stipulasjoner": {
+        "stipulert_av_oss": false,
+        "terskler": [
+          "no thresholds of its own — the constraint is an equality, rho(1 - S) = E0; a tolerance for «constant» is not set until an independent S profile exists"
+        ],
+        "buss_status": "no bus route measured for this node — the parent's kosmos.kosmologi is not inherited; set when the route is measured (t_5e121999)",
+        "motor_status": "no engine — analytic constraint from theory/formal/efc-s-model. EFCRotation (efc.rotation_engine) does not compute it: efc_core fixes rho and S as constants (measured 2026-12-22)"
+      },
+      "epistemikk": {
+        "sannhetsstatus": "hypotese",
+        "evidensstatus": "ingen",
+        "konsensusstatus": "ingen",
+        "sosial_mekanisme": "our frame — a theory-internal constraint; with no independent S measurement there is no community that has taken a position on it",
+        "konsensus_er_ikke_sannhet": true
+      },
+      "maale_paradigme": {
+        "koordinater": [
+          "rom"
+        ],
+        "enheter": "S dimensionless; rho and E_f in density units",
+        "status": "avledet",
+        "alternativer": [
+          "time evolution of S, rho, E_f (EFC-D, theory §8)"
+        ],
+        "ebe_function": "claim validity = f(S, L, proxy-chain)",
+        "sektor": "S",
+        "klarhetsfunksjon": "C(S) inside one static structure; the constraint does not fix the value of S, and the sign of the radial profile is open (EFC#775 §4.2)"
+      },
+      "nivaa": {
+        "indeks": 1,
+        "forelder": "efc.lag_s",
+        "tidsskala": "static (no time evolution)",
+        "lengdeskala": "kpc to Mpc"
+      },
+      "synlighet": "offentlig",
+      "falsifiserbarhet": {
+        "status": "terskel_ikke_fastsatt",
+        "grunn": "THE THRESHOLD IS NOT fixed: no independent S(r) profile exists, so no tolerance for «rho(1 - S) is constant» can be set, and the sign of the radial profile is open (EFC#775 §4.2). Rotation curves do not test it: they measure neither rho(r) nor S(r)"
+      }
     },
     {
       "id": "efc.lag_d",
@@ -9781,7 +10369,7 @@
       "id": "efc.lag_c0",
       "regime": {
         "name": "EFC-C0 — consciousness (entropy-information capacity as a measure, not as a name)",
-        "validity": "ontology: C = the consciousness field; the field = that which lets everything be; everything in the field = the consciousness; C(S) = the field's clarity as a function of S."
+        "validity": "ontology: 𝒞_F = the consciousness field (𝒞_F ≡ E_f, notation 2026-12-22); the field = that which lets everything be; everything in the field = the consciousness; C(S) = the field's clarity as a function of S. The consciousness field IS E_f (owner 2026-12-21); resonance with, in and via E_f is what humans, through the ego, call consciousness."
       },
       "phase": "regime_engine",
       "measure": {
@@ -9795,7 +10383,7 @@
         "placement": "theory space",
         "compression": "the whole entropy field -> one scalar C"
       },
-      "episenter": "consciousness — C is not a thing in the cosmos, it is the activity that reads S and D along the axes; the node is the C sector, measured via propofol-EEG (Omega, kappa)",
+      "episenter": "consciousness — 𝒞_F is not a thing in the cosmos, it is the activity that reads S and D along the axes; the node is the C sector, measured via propofol-EEG (Omega, kappa)",
       "buffer": {
         "role": "entropy itself: it absorbs energy without the structure changing, until the limit is reached",
         "note": "the model's, not the engine's"
@@ -9805,7 +10393,9 @@
           "S is a field, not just a number",
           "S=0 and S=1 are limit states, not values",
           "Omega and kappa are not separable",
-          "Owner's correction 2026-09-18: S=Structure, D=Dynamics, R=Regime, C(S)=clarity function, EFC-C=CONSCIOUSNESS — not capacity"
+          "Owner's correction 2026-09-18: S=Structure, D=Dynamics, R=Regime, C(S)=clarity function, EFC-C=CONSCIOUSNESS — not capacity",
+          "Owner's position 2026-12-21: E_f IS consciousness. Every node and thing in the field is conscious as a function of being in the field; its capacity and will to resonate with, in and via E_f is what we humans, through the ego, call being conscious.",
+          "Notation 2026-12-22 (owner): the consciousness field is written 𝒞_F ≡ E_f (theory/formal/notation §2a). In this node a plain C is only the measured index (Bridge: C = Omega-hat x kappa-hat x (1 - e^(-gamma Omega-hat kappa-hat)), or the abandoned multiplicative C = Omega x kappa); C(S) is the clarity function; C₀ is the information-capacity constant; the sector label C names EFC-C."
         ],
         "source": "the EFC-C0 paper; Chennu et al. 2016 (propofol-EEG); EFC-Hypothesis (DOI 10.6084/m9.figshare.28098386); CEM (DOI 10.6084/m9.figshare.30275947)",
         "proveniens": {
@@ -9824,6 +10414,26 @@
               "type": "intern",
               "ref": "schema/regime_nodes.jsonld#efc.lag_c0",
               "hentet": "2026-09-18"
+            },
+            {
+              "type": "doi",
+              "ref": "10.6084/m9.figshare.28098347",
+              "hentet": "2026-12-21"
+            },
+            {
+              "type": "doi",
+              "ref": "10.6084/m9.figshare.30478916",
+              "hentet": "2026-12-21"
+            },
+            {
+              "type": "doi",
+              "ref": "10.6084/m9.figshare.31940604",
+              "hentet": "2026-12-21"
+            },
+            {
+              "type": "doi",
+              "ref": "10.6084/m9.figshare.31289806",
+              "hentet": "2026-12-21"
             }
           ],
           "begrensning": "DOI establishes identity and persistence, not truth — and even this is not the ultimate",
@@ -9854,6 +10464,12 @@
         "empathy_note": "entropy increase as a driving force is not consensus — it is ours"
       },
       "perspektiv": "paradigme",
+      "open_questions": [
+        "Field Resonance (DOI 10.6084/m9.figshare.31289806) says it is not a 'consciousness field' in a panpsychist sense. Homo Fluxus v2.0 (DOI 10.6084/m9.figshare.31940604) draws the same line: consciousness is 'something energy flow does at sufficient organization'. Both stand against the owner's position of 2026-12-21 that E_f IS consciousness. Revise the paper or reconcile: the owner's call.",
+        "Consciousness Bridge (DOI 10.6084/m9.figshare.31969983) gives C ~ 0 below a critical Omega-hat, and C ~ 0 for a galaxy cluster. Under the 2026-12-21 position, is C the degree of resonance (what the ego reads) rather than consciousness itself?",
+        "Proposal in docs/drafts/EFC_C_Ontological_Clarification_Ef_is_Consciousness_DRAFT_2026-12-21.md, not decided: is 'conscious' in those papers the local manifestation (resonance degree, clarity, self-reflection) and not the field?",
+        "stipulasjoner.motor is 'klima' and alene_status calls EFC-C0 'the capacity step', against the 2026-09-18 correction (consciousness, not capacity). Which engine, if any, belongs to the node?"
+      ],
       "stipulasjoner": {
         "stipulert_av_oss": true,
         "terskler": [
@@ -14301,6 +14917,37 @@
       "predicate": "INSTANCE_OF",
       "object": "obs.bao",
       "note": "DESI-BAO-observasjonen er en instans av BAO-standarden — koblet 2026-09-19; dataen bæres statisk av obs.bao, live-strømmen mangler."
+    },
+    {
+      "subject": "efc.lag_d",
+      "predicate": "COMPUTED_BY",
+      "object": "efc.efc_background_engine",
+      "calculation": {
+        "observable": "H(z) = H0 E(z)",
+        "unit": "km/s/Mpc",
+        "regime": "Flat FRW dust, constant potential, radiation neglected. Use low redshift, 0 <= rho_m/rho_crit < 1, F > 0 and E > 0.",
+        "source": "efc_inference/engine/efc_background.py#EFCBackgroundEngine.compute",
+        "check": "With flat closure and alpha, gamma0 and both initial field velocities zero, E(z)^2 must equal Omega_m (1+z)^3 + 1 - Omega_m.",
+        "limits": "The solver returns the expansion history. It has no independent entropy state S or current J_mu. This check only tests the implementation.",
+        "transfers_evidence": false,
+        "sensitivity": {
+          "input": "x = rho_m/rho_crit",
+          "output": "Gamma/H0^2",
+          "derivative": "gamma0/(1+x)^2",
+          "unit": "dimensionless",
+          "assumptions": "At fixed gamma0. The sign is that of gamma0. This local derivative does not give the gain of the full loop.",
+          "source": "efc_inference/engine/efc_background.py#gamma_prime_of_rho"
+        },
+        "unresolved": {
+          "hypothesis": "H2 energy-flow and entropy feedback",
+          "status": "unspecified",
+          "parameters": [
+            "g",
+            "T"
+          ],
+          "reason": "The equations do not specify a separate entropy response. The gain, time ratio, uncertainty and discriminating test remain open."
+        }
+      }
     }
   ]
 }

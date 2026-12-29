@@ -1,0 +1,18 @@
+{
+  "d/dt": 5,
+  "\\\\partial_t": 0,
+  "d\\\\Phi/dt": 0,
+  "\\bPhi_?dot\\b": 0,
+  "\\bphi_?dot\\b|\\bphi_?ddot\\b": 33,
+  "time[- ]dependent": 1,
+  "wave equation": 0,
+  "relaxation": 8,
+  "\\bretard": 1,
+  "time[_ ]series|timeseries": 41,
+  "trajectory": 8
+}
+{
+  "grid_flux_time_series": "BLOKKERT",
+  "why": "the only documented dynamical law in the inspected corpus is the homogeneous background eq. (13); with phi homogeneous grad(phi)=0 and the edge flux j = mu grad(Phi) is identically zero, so it cannot generate a flux time series on the lattice. The mapping between the action's phi and the native_v2_graph solver's Phi is not shown (UNMAPPED).",
+  "not_claimed": "this is a measurement of absence in the inspected files, not a claim that no such law exists anywhere"
+}

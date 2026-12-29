@@ -1,0 +1,484 @@
+{
+ "argv": [
+  "--n_grid",
+  "64"
+ ],
+ "bestilt_av": "morten",
+ "exit": 0,
+ "feil": "",
+ "id": "1bd56625cef4",
+ "jobb": "tdl11_gudhi",
+ "param": {},
+ "plattform": "arm64 Darwin 25.5.0",
+ "proveniens": {
+  "efc_commit": "8372b03a1db9eb64faea897db540be18b3308f56",
+  "efc_repo": "supertedai/EFC",
+  "godkjent_tid": 1796865300,
+  "kode_blob_sha1": {
+   "regnepool/manifest.json": "102436ead361298ec29d705a85e9752c24094582",
+   "reports/mcp01-tdl/fase11/lib_tdl.py": "8976d3cf6fdae7af3c25ed9350ed2e2b17a361ba",
+   "reports/mcp01-tdl/pool_persistens.py": "5d3122eb50a5379acf1c8b632517273f33e19918"
+  },
+  "main_venter": false,
+  "min_alder_s": 21600,
+  "paa_main": true,
+  "repo": "supertedai/EFC",
+  "selvplan_versjon": "963499917370b403"
+ },
+ "regnenode": "mini14",
+ "repo": "supertedai/EFC",
+ "resultat": {
+  "fields": {
+   "ring": {
+    "encodings": {
+     "-f": {
+      "H0": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 5,
+       "n_ours": 36,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 4060
+      },
+      "H1": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 36,
+       "n_ours": 1,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3968
+      }
+     },
+     "-f_padinf": {
+      "H0": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 5,
+       "n_ours": 36,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 4060
+      },
+      "H1": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 36,
+       "n_ours": 1,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3968
+      }
+     },
+     "f": {
+      "H0": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 28,
+       "n_ours": 36,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 4060
+      },
+      "H1": {
+       "match": false,
+       "max_dev": 0.002267208132515578,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 1,
+       "n_ours": 1,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3968
+      }
+     },
+     "f_padinf": {
+      "H0": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 28,
+       "n_ours": 36,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 4060
+      },
+      "H1": {
+       "match": false,
+       "max_dev": 0.002267208132515578,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 1,
+       "n_ours": 1,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3968
+      }
+     },
+     "vertices": {
+      "H0": {
+       "match": true,
+       "max_dev": 0.0,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 36,
+       "n_ours": 36,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 4060
+      },
+      "H1": {
+       "match": true,
+       "max_dev": 0.0,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 1,
+       "n_ours": 1,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3968
+      }
+     }
+    },
+    "ours": {
+     "0": {
+      "longest": [
+       0.016162,
+       0.016162,
+       0.017881,
+       0.017881,
+       0.017881
+      ],
+      "max_persistence": 0.017880593520380482,
+      "n_essential": 1,
+      "n_finite": 4095,
+      "n_intervals": 4096,
+      "n_positive": 35,
+      "total_persistence": 0.41207740163039625
+     },
+     "1": {
+      "longest": [
+       0.51705
+      ],
+      "max_persistence": 0.5170502947307533,
+      "n_essential": 0,
+      "n_finite": 3969,
+      "n_intervals": 3969,
+      "n_positive": 1,
+      "total_persistence": 0.5170502947307533
+     }
+    }
+   },
+   "smooth": {
+    "encodings": {
+     "-f": {
+      "H0": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 58,
+       "n_ours": 68,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 4028
+      },
+      "H1": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 55,
+       "n_ours": 41,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3928
+      }
+     },
+     "-f_padinf": {
+      "H0": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 58,
+       "n_ours": 68,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 4028
+      },
+      "H1": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 55,
+       "n_ours": 41,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3928
+      }
+     },
+     "f": {
+      "H0": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 55,
+       "n_ours": 68,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 4028
+      },
+      "H1": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 48,
+       "n_ours": 41,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3928
+      }
+     },
+     "f_padinf": {
+      "H0": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 55,
+       "n_ours": 68,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 4028
+      },
+      "H1": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 48,
+       "n_ours": 41,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3928
+      }
+     },
+     "vertices": {
+      "H0": {
+       "match": true,
+       "max_dev": 0.0,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 68,
+       "n_ours": 68,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 4028
+      },
+      "H1": {
+       "match": true,
+       "max_dev": 0.0,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 41,
+       "n_ours": 41,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3928
+      }
+     }
+    },
+    "ours": {
+     "0": {
+      "longest": [
+       0.38458,
+       0.397301,
+       0.402164,
+       0.41178,
+       0.468167
+      ],
+      "max_persistence": 0.468167129121067,
+      "n_essential": 1,
+      "n_finite": 4095,
+      "n_intervals": 4096,
+      "n_positive": 67,
+      "total_persistence": 6.13277249218078
+     },
+     "1": {
+      "longest": [
+       0.235072,
+       0.249823,
+       0.293232,
+       0.336841,
+       0.396106
+      ],
+      "max_persistence": 0.39610610217382036,
+      "n_essential": 0,
+      "n_finite": 3969,
+      "n_intervals": 3969,
+      "n_positive": 41,
+      "total_persistence": 3.7771346831790353
+     }
+    }
+   },
+   "white": {
+    "encodings": {
+     "-f": {
+      "H0": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 474,
+       "n_ours": 861,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3235
+      },
+      "H1": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 794,
+       "n_ours": 436,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3533
+      }
+     },
+     "-f_padinf": {
+      "H0": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 474,
+       "n_ours": 861,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3235
+      },
+      "H1": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 794,
+       "n_ours": 436,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3533
+      }
+     },
+     "f": {
+      "H0": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 450,
+       "n_ours": 861,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3235
+      },
+      "H1": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 773,
+       "n_ours": 436,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3533
+      }
+     },
+     "f_padinf": {
+      "H0": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 450,
+       "n_ours": 861,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3235
+      },
+      "H1": {
+       "match": false,
+       "max_dev": null,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 773,
+       "n_ours": 436,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3533
+      }
+     },
+     "vertices": {
+      "H0": {
+       "match": true,
+       "max_dev": 0.0,
+       "n_essential_gudhi": 1,
+       "n_essential_ours": 1,
+       "n_gudhi": 861,
+       "n_ours": 861,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3235
+      },
+      "H1": {
+       "match": true,
+       "max_dev": 0.0,
+       "n_essential_gudhi": 0,
+       "n_essential_ours": 0,
+       "n_gudhi": 436,
+       "n_ours": 436,
+       "zero_dropped_gudhi": 0,
+       "zero_dropped_ours": 3533
+      }
+     }
+    },
+    "ours": {
+     "0": {
+      "longest": [
+       0.456005,
+       0.467225,
+       0.47883,
+       0.48148,
+       0.490934
+      ],
+      "max_persistence": 0.4909344622884907,
+      "n_essential": 1,
+      "n_finite": 4095,
+      "n_intervals": 4096,
+      "n_positive": 860,
+      "total_persistence": 115.20915619940864
+     },
+     "1": {
+      "longest": [
+       0.38142,
+       0.387715,
+       0.431655,
+       0.437866,
+       0.474817
+      ],
+      "max_persistence": 0.4748173259606796,
+      "n_essential": 0,
+      "n_finite": 3969,
+      "n_intervals": 3969,
+      "n_positive": 436,
+      "total_persistence": 53.36100713175836
+     }
+    }
+   }
+  },
+  "gudhi_version": "3.13.0",
+  "job": "tdl11_gudhi",
+  "n_grid": 64,
+  "summary": {
+   "compared": "finite pairs with persistence > 1e-10, and essential pairs by birth; zero-length pairs dropped on both sides",
+   "exact_matching_encodings": [
+    "vertices"
+   ],
+   "explanation_required": "if the vertices encoding does not match exactly, the difference must be explained before any of the phase-1.1 diagrams is quoted",
+   "primary_encoding": "vertices",
+   "primary_match": true,
+   "verdict": "PASS"
+  }
+ },
+ "resultat_sha256": "93a85e755fa1cad47a126174364c24a8693c78ff2d7eee724125738d2b6772dd",
+ "sekunder": 3.5,
+ "slag": "pool"
+}

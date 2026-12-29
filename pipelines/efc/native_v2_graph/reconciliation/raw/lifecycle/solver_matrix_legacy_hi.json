@@ -1,0 +1,29 @@
+{
+  "label": "matrix_legacy_hi",
+  "solver_pid": 3825770,
+  "solver_pgid": 3825770,
+  "holder_pid": 3825631,
+  "holder_pgrp": 3825598,
+  "holder_starttime": 51186373,
+  "argv": [
+    "/opt/venvs/t_123ed6d9/bin/python",
+    "/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/pipelines/efc/native_v2_graph/reconciliation/harness/controlled_matrix.py",
+    "--solver",
+    "--watch-parent-pipe",
+    "--out",
+    "/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/matrix",
+    "--N",
+    "31",
+    "41",
+    "--modes",
+    "edge",
+    "face",
+    "--source-modes",
+    "legacy_continuum",
+    "--dump-field",
+    "--label",
+    "matrix_legacy_hi"
+  ],
+  "log": "/opt/agent-work/EFC/.worktrees/graph-aqual-doi-31348411-vs-kt6/.recon/raw/matrix/worker_2026-12-03T19-52-16Z.log",
+  "started_utc": "2026-12-03T19:52:16Z"
+}

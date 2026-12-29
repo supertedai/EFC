@@ -43,11 +43,11 @@ import atlas_navigasjon  # noqa: E402
 # Measured against origin/main 606b3127, 2026-09-17. These are not targets —
 # they are a FLOOR. If they sink, something has become invisible to the
 # navigation.
-BASELINE_MOTORER_TOTALT = 32
+BASELINE_MOTORER_TOTALT = 33
 BASELINE_MOTORER_NAADD = 17
 BASELINE_EMNER_NAADD = 34
 BASELINE_DOMENER_NAADD = 12
-BASELINE_EMNER_TOTALT = 118
+BASELINE_EMNER_TOTALT = 115  # 2026-11-17: bus re-measured (c74c6d37)
 
 
 @pytest.fixture(scope="module")
@@ -392,17 +392,18 @@ class TestFalsifiserbarhetsSkillet:
         e = d["epistemisk"]
         assert "kan_felles" in e, "the distinction is missing"
         n, t_ = e["kan_felles"]
-        assert t_ == 31, f"the denominator must be the 31 EFC nodes, got {t_}"
-        assert n == 27, (
-            f"can be falsified: {n} of {t_} — expected 19 (9 pending, "
-            f"48 measuring)")
+        # 2026-12-26: + efc.kleiber_engine (t_ac8a553f); 2026-12-22: efc.lag_s split into _rotation + _equilibrium (t_5e121999)
+        assert t_ == 34, f"the denominator must be the 34 EFC nodes, got {t_}"
+        assert n == 29, (
+            f"can be falsified: {n} of {t_} — expected 29 (5 EFC nodes "
+            f"pending; the other 84 public nodes measure or observe)")
 
     def test_instrumentene_telles_for_seg(self):
         d = atlas_navigasjon.naviger(REPO, "HEAD")
         e = d["epistemisk"]
         assert "maaler_eller_observert" in e, "the instrument nodes are not named"
         n, t_ = e["maaler_eller_observert"]
-        assert n == t_ == 85, f"expected 80/80, got {n}/{t_}"
+        assert n == t_ == 84, f"expected 84/84, got {n}/{t_}"  # 2026-11-17: kosmos.stjerner pruned (d5a94e95)
 
 
 class TestMotornavnetErEntydig:

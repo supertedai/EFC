@@ -382,6 +382,34 @@ def test_a_reference_puts_the_failure_on_the_change_not_on_the_base(tmp_path, ca
                            "excess": 1}]
 
 
+def test_a_guarded_prefix_the_reference_lacks_is_zero_debt_not_unreadable(
+        tmp_path, capsys):
+    """Measured 2026-12-17 when docs/efc-atlas/forslag/ became guarded: the
+    reference had `docs/` but not the nested prefix, `git archive` refused the
+    pathspec, and the whole scan was exit 2. An absent prefix has no debt at
+    the reference; what the change adds there is the change's own."""
+    root, env = _git_tree(tmp_path)
+    (root / "baseline.json").write_text(json.dumps({"files": {}}),
+                                        encoding="utf-8")
+    _commit(root, env, "feat: base", {"docs/other.md": "clean\n"})
+    _commit(root, env, "feat: a proposal",
+            {"docs/efc-atlas/forslag/p.md": f"one {WORD} line\n"})
+    rc = gate.main(["--root", str(root), "--baseline", str(root / "baseline.json"),
+                    "--referanse", "HEAD^", "--json"])
+    out = json.loads(capsys.readouterr().out)
+    assert rc == 1, out
+    assert out["new"] == [{"file": "docs/efc-atlas/forslag/p.md", "count": 1,
+                           "expected": None, "excess": 1}]
+
+
+def test_the_atlas_proposals_are_guarded_and_the_mirror_is_not():
+    """The nested prefix wins over U2 by length; the generated mirror stays U2."""
+    assert gate.is_guarded("docs/efc-atlas/forslag/2026-12-december-results.md")
+    assert gate.area_of("docs/efc-atlas/forslag/x.md") == "docs/efc-atlas/forslag/"
+    assert not gate.is_guarded("docs/efc-atlas/atlas/data.mjs")
+    assert gate.area_of("docs/efc-atlas/atlas/data.mjs") == "docs/efc-atlas/"
+
+
 def test_an_unreadable_reference_is_a_finding_not_a_false_blame(tmp_path, capsys):
     """Falling back to the record would blame this change for the base branch's
     debt -- the exact failure the reference exists to prevent. So a reference

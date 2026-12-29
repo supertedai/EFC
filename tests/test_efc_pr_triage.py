@@ -99,8 +99,12 @@ def test_only_close_classes_are_auto_act():
 
 
 def test_draft_recent_is_not_dead():
+    # "Recent" is relative to the clock classify() reads. A fixed date
+    # (2026-11-16) passed DEAD_AGE_DAYS on 2026-12-16 and the test went red
+    # with no change in the code it guards.
+    recent = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1))
     pr = mk(is_draft=True, title="EFC research-watch delta",
-            updated_at="2026-11-16T00:00:00Z")
+            updated_at=recent.strftime("%Y-%m-%dT%H:%M:%SZ"))
     assert classify(pr) != "close_dead"
 
 

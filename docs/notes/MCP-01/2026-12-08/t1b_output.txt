@@ -1,0 +1,11 @@
+=== jakt paa hva (m-1)/m kan bety ===
+m=2: maal (m-1)/m = 1/2; treff: ['m1_0^+', 'qU_0^+', 'm1_0^-', 'qU_0^-']
+m=3: maal (m-1)/m = 2/3; treff: ['qU_1^+', 'qU_1^-']
+m=4: maal (m-1)/m = 3/4; treff: ['Phi_0^+', 'Phi_0^-']
+m=5: maal (m-1)/m = 4/5; treff: INGEN
+
+=== arkivert m=2-algebra (P4d.2c §1.1-1.2) reprodusert ===
+  rang av {1,x,y,xy} over de fire atomene = 4 (ventet 4)
+  a=[Fraction(2, 5), Fraction(1, 10), Fraction(1, 10), Fraction(2, 5)] -> (x,y,xy)=(1/2,1/2,2/5) -> rekonstruert [Fraction(2, 5), Fraction(1, 10), Fraction(1, 10), Fraction(2, 5)] lik=True
+  a=[Fraction(1, 10), Fraction(2, 5), Fraction(2, 5), Fraction(1, 10)] -> (x,y,xy)=(1/2,1/2,1/10) -> rekonstruert [Fraction(1, 10), Fraction(2, 5), Fraction(2, 5), Fraction(1, 10)] lik=True
+  m=2 i paritetsfamilien: 2^2 = 4 atomer, 3 kolonner -> samme objektfamilie

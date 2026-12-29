@@ -15,8 +15,15 @@ spec.loader.exec_module(agent)
 
 
 class PublicAgentTests(unittest.TestCase):
-    def make_repo(self, records=None, **config_overrides):
-        root = Path(tempfile.mkdtemp())
+    def make_repo(self, records=None, parent=None, **config_overrides):
+        # NOT resolved: on macOS the temp dir is /var/... -> /private/var/...,
+        # so every case here also runs with the repo under a symlinked
+        # ancestor. The agent must judge that, not crash (t_1f8ae492).
+        if parent is None:
+            root = Path(tempfile.mkdtemp())
+        else:
+            root = parent / "repo"
+            root.mkdir()
         (root / "config").mkdir()
         (root / "docs/public").mkdir(parents=True)
         records = records or [{"id": "a", "title": "A", "target": "docs/public/a.html"}]
@@ -94,6 +101,54 @@ class PublicAgentTests(unittest.TestCase):
         with self.assertRaises(agent.AgentError):
             agent.run(root, config, "pr", True)
         self.assertFalse((root / "reports/efc-public-agent").exists())
+
+    def _symlinked_parent(self):
+        """A parent reached through a symlink, on every platform."""
+        base = Path(tempfile.mkdtemp())
+        (base / "real").mkdir()
+        (base / "link").symlink_to(base / "real", target_is_directory=True)
+        return base, base / "link"
+
+    def test_repo_under_symlinked_ancestor_is_judged_not_crashed(self):
+        """Before t_1f8ae492 this raised ValueError from relative_to()."""
+        _, parent = self._symlinked_parent()
+        root, config = self.make_repo(parent=parent)
+        self.assertNotEqual(root, root.resolve())
+        plan = agent.run(root, config, "dry-run", False)
+        self.assertTrue(plan["review_required"])
+        plan = agent.run(root, config, "pr", True)
+        self.assertTrue((root / "reports/efc-public-agent/public-agent-plan.json").exists())
+
+    def test_escape_is_still_refused_under_symlinked_ancestor(self):
+        base, parent = self._symlinked_parent()
+        outside = base / "outside.json"
+        outside.write_text(json.dumps([{"id": "x", "title": "X",
+                                        "target": "docs/public/a.html"}]))
+        # A source that is a symlink leading out of the repository.
+        root, config = self.make_repo(parent=parent)
+        source = root / "config/input.json"
+        source.unlink()
+        source.symlink_to(outside)
+        with self.assertRaises(agent.AgentError):
+            agent.run(root, config, "pr", True)
+        self.assertFalse((root / "reports").exists())
+        # A directory symlink inside the repo leading out of it.
+        (root / "config/ut").symlink_to(base, target_is_directory=True)
+        cfg = json.loads(config.read_text())
+        cfg["source_files"] = ["config/ut/outside.json"]
+        config.write_text(json.dumps(cfg))
+        with self.assertRaises(agent.AgentError):
+            agent.run(root, config, "pr", True)
+        # A parent reference.
+        cfg["source_files"] = ["../outside.json"]
+        config.write_text(json.dumps(cfg))
+        with self.assertRaises(agent.AgentError):
+            agent.run(root, config, "pr", True)
+        self.assertFalse((root / "reports").exists())
+
+    def test_symlink_walk_outside_root_counts_as_symlinked(self):
+        base = Path(tempfile.mkdtemp()).resolve()
+        self.assertTrue(agent._has_symlink_component(base / "a", base / "b" / "c"))
 
     def test_malformed_config_and_unsupported_mode_fail_without_output(self):
         root, config = self.make_repo()

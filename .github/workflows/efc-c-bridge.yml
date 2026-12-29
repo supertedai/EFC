@@ -1,0 +1,39 @@
+name: efc_c_bridge
+
+# EFC-C Bridge pool job (Hetzner card t_51b21d23). Runs the tests next to the
+# job on NumPy 2, where np.trapz is gone and the reference script crashed in
+# the pool (run cf585fcfe0c1). The tests pin the job to the numbers the draft
+# prints (section 7.2 and the section 8 table).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'reports/efc-c-bridge/**'
+      - 'regnepool/manifest.json'
+      - 'docs/drafts/verify_efc_c_bridge.py'
+      - '.github/workflows/efc-c-bridge.yml'
+  pull_request:
+    paths:
+      - 'reports/efc-c-bridge/**'
+      - 'regnepool/manifest.json'
+      - 'docs/drafts/verify_efc_c_bridge.py'
+      - '.github/workflows/efc-c-bridge.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: python3 -m pip install --quiet "pytest>=8,<9" "numpy>=2.4,<3" "scipy>=1.15,<2"
+      - name: efc_c_bridge
+        run: python3 -m pytest reports/efc-c-bridge -q

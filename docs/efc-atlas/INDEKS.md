@@ -1,6 +1,6 @@
 # Atlas index
 
-> 116 published nodes · 52 without a group yet (20 observations, 18 regime nodes, 10 with an engine, 4 other) · 7 without evidence · 21 open questions
+> 118 published nodes · 54 without a group yet (20 observations, 20 regime nodes, 10 with an engine, 4 other) · 8 without evidence · 25 open questions
 
 Each row is generated from the same bank as the atlas.
 
@@ -59,8 +59,6 @@ Each row is generated from the same bank as the atlas.
   perspective=consensus · engine=not specified · bus=not specified · S-axis=not measured · questions=0 · group=yes
 - **RF · kosmos.romfart** — launch data — planned, flown and settled launches
   perspective=consensus · engine=not specified · bus=not specified · S-axis=not measured · questions=0 · group=yes
-- **ST · kosmos.stjerner** — archival observations — instrument-borne raw data from space…
-  perspective=consensus · engine=not specified · bus=not specified · S-axis=not measured · questions=0 · group=yes
 - **UK · kosmos.uklassifisert** — alerts on transients in real time, from ground and space
   perspective=consensus · engine=not specified · bus=not specified · S-axis=not measured · questions=0 · group=yes
 - **KM · kosmos.galakser_mast** — astronomical observations and catalogued sources
@@ -87,6 +85,8 @@ Each row is generated from the same bank as the atlas.
 ## Structures
 - **WA · efc.water_phase_engine** — phase boundaries P_sat(T), T_m(P), P_sub(T)
   perspective=paradigm · engine=water · bus=not specified · S-axis=not measured · questions=0 · group=yes
+- **KB · efc.kleiber_engine** — basal metabolic rate B(M)
+  perspective=paradigm · engine=kleiber · bus=not specified · S-axis=not measured · questions=0 · group=yes
 - **PS · kjemi.periodesystemet** — the periodic table's structure (118 elements)
   perspective=academia · engine=not specified · bus=no bus route — the subject does not… · S-axis=not measured · questions=1 · group=yes
 
@@ -244,11 +244,15 @@ Each row is generated from the same bank as the atlas.
 - **EE · efc.efc_background_engine** — H(z) and the background fields phi, phi_dot, rho_m, lambda_dot
   perspective=paradigm · engine=efc_background · bus=not specified · S-axis=not measured · questions=0 · group=none (engine)
 - **LS · efc.lag_s** — the structure that the energy-flow field holds up
-  perspective=paradigm · engine=rotation · bus=not specified · S-axis=regime S>0 · sector S · clarity C(S) at S>0: structural… · questions=0 · group=none (regime)
+  perspective=paradigm · engine=not specified · bus=not specified · S-axis=regime S>0 · sector S · clarity C(S) at S>0: structural… · questions=0 · group=none (regime)
+- **SR · efc.lag_s_rotation** — the rotation curve V(R) of a galaxy, given its baryons
+  perspective=paradigm · engine=not specified · bus=no bus route measured for this node… · S-axis=sector S · clarity C(S) is not estimated by this form — it… · questions=0 · group=none (regime)
+- **SE · efc.lag_s_equilibrium** — whether rho(1 - S) is spatially constant in a structure
+  perspective=paradigm · engine=not specified · bus=no bus route measured for this node… · S-axis=sector S · clarity C(S) inside one static structure; the… · questions=0 · group=none (regime)
 - **LD · efc.lag_d** — the energy-flow field J_mu and its divergence
   perspective=paradigm · engine=efc_background · bus=not specified · S-axis=regime S>0 · sector D · clarity C(S) at S>0: dynamic clarity… · questions=0 · group=none (regime)
 - **C0 · efc.lag_c0** — the entropy field S and its boundaries
-  perspective=paradigm · engine=klima · bus=not specified · S-axis=regime S->1 · sector C · clarity C(S) at S->1: saturated… · questions=0 · group=none (regime)
+  perspective=paradigm · engine=klima · bus=not specified · S-axis=regime S->1 · sector C · clarity C(S) at S->1: saturated… · questions=4 · group=none (regime)
 
 ## With no group yet
 
@@ -302,6 +306,8 @@ Each row is generated from the same bank as the atlas.
 - kosmos.asteroider — kosmos.asteroider
 - efc.efc_background_engine — efc.efc_background_engine
 - efc.lag_s — efc.lag_s
+- efc.lag_s_rotation — efc.lag_s_rotation
+- efc.lag_s_equilibrium — efc.lag_s_equilibrium
 - efc.lag_d — efc.lag_d
 - efc.lag_c0 — efc.lag_c0
 

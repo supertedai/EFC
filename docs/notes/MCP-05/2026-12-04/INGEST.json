@@ -1,0 +1,357 @@
+{
+  "schema": "efc-deliverable-ingest/1",
+  "tool_version": "1.0.0",
+  "series": "MCP-05",
+  "batch": "2026-12-04",
+  "card": "t_16b31076",
+  "ingested_at": "2026-12-04T20:43:05Z",
+  "source": {
+    "host": "hermes",
+    "path": "/home/morten/hermes-filer"
+  },
+  "manifests": [
+    {
+      "name": "SHA256SUMS-p0.txt",
+      "sha256": "381074e97cf2ae2a9ee96992d863ea4134ade464f9a8f49602b57b382109d180"
+    },
+    {
+      "name": "SHA256SUMS-p0b.txt",
+      "sha256": "c516d5afab645530f2b140afbe9bb7acf8f30de45e9f419c14ec1d5fce5742e5"
+    },
+    {
+      "name": "SHA256SUMS-p0c.txt",
+      "sha256": "8c0d2d3c83be7571003035cf21b7d541347c894c45077eefe071d964eebb5155"
+    },
+    {
+      "name": "SHA256SUMS-mcp05.txt",
+      "sha256": "50d2e33b301c6d8e34945d5d44b03e2958055468ac1c9b61523a852be049ee02"
+    },
+    {
+      "name": "SHA256SUMS-e2.txt",
+      "sha256": "84714ae936d6786ccaf45a9ad75ea2be93fd2d2b97aa4d9283d1759a6d994a64"
+    },
+    {
+      "name": "SHA256SUMS-e4.txt",
+      "sha256": "c8e35e29a29c6aa2ed902d94436cc0de21b19570fedb8e72ccc0994ce38d6066"
+    }
+  ],
+  "files": [
+    {
+      "name": "MCP05-BESLUTNINGSGRUNNLAG-SAMLET-20261204.md",
+      "sha256": "44e8b6ee30908f6815b9ef5a9e650e29b0fe0136edb6e5216a164da470ea396b",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0c.txt"
+      ]
+    },
+    {
+      "name": "MCP05-E2-DELRESULTAT-1-20261204.md",
+      "sha256": "7c968845ed5345915ae2befb25b56aa9861d0f223927022049cf99e6f130fa4b",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-e2.txt"
+      ]
+    },
+    {
+      "name": "MCP05-E2-DELRESULTAT-2-20261204.md",
+      "sha256": "8cfd3c4d61c89207889191fbc6ef29c482ef282c803f2cdc7e07d96144b52633",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-e2.txt"
+      ]
+    },
+    {
+      "name": "MCP05-E2-DELRESULTAT-3-20261204.md",
+      "sha256": "2d37ac4b7120306acd1ae4584a56cd1d65c065966d55d7de25b8c0fb462ad262",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-e2.txt"
+      ]
+    },
+    {
+      "name": "MCP05-E2-DELRESULTAT-4-20261204.md",
+      "sha256": "cb711be758041b4493d432adaf66fd6e58a225d18c59fd67b68e89c05aabe0e9",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-e2.txt"
+      ]
+    },
+    {
+      "name": "MCP05-E2-DELRESULTAT-5-20261204.md",
+      "sha256": "b1f44f192948dab06f8b9c67a9ce8643215a2da33a9a6b6f9406b29f496086bc",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-e2.txt"
+      ]
+    },
+    {
+      "name": "MCP05-E2-DELRESULTAT-6-20261204.md",
+      "sha256": "893145a113f1300bfc846f94b390344aad116fa60572b2a3c7a27790767cd6d1",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-e2.txt"
+      ]
+    },
+    {
+      "name": "MCP05-E4-1-2-RAPPORT-20261204.md",
+      "sha256": "076f3f5a05246dc695996dc8b951c8e55bc85f4bae8238aac5a17a5d107d3884",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-e4.txt"
+      ]
+    },
+    {
+      "name": "MCP05-E4-IMPLKONTROLL-STATUS-20261204.md",
+      "sha256": "dd39d4635f529841485b044d614aa8771c079e5acca1e5dc8d0f809f2b550130",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-e4.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0-20261204.md",
+      "sha256": "29dfab6cf113e9067ebd32f86b2cba18de9555d01a2a4517f632ffdefe6a73c4",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0-FROZEN-20261204.md",
+      "sha256": "cd1d40699b8c9d6cca4114da804def9d973cf220b4c5957553d3106c2823fa12",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0-v2-20261204.md",
+      "sha256": "ec4d94201ec2d913c03337e4b43bfec2a6d67f9037bb7312c73881c5ed08c82a",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0-v3-20261204.md",
+      "sha256": "3546a6ec3e7cb7a2a6c187522037bea2ffccb28e8f7dc79964221a0fd0bbe684",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0-v4-20261204.md",
+      "sha256": "edc05633742040886de439aef9f6b427e166319c0da69996566f171b2fd764cf",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0-v5-20261204.md",
+      "sha256": "542129ee6507d436ed2960c4f915c394f7408b74bab0472ce9f83ef20c77c13f",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0-v6-20261204.md",
+      "sha256": "cd1d40699b8c9d6cca4114da804def9d973cf220b4c5957553d3106c2823fa12",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0b-ANBEFALING-20261204.md",
+      "sha256": "a5eb3e18758301c21401b086fb8b0fc38a641358334ce5358a6e1bb7099741bb",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0b.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0b-BESLUTNINGSGRUNNLAG-20261204.md",
+      "sha256": "c246d5e40b072585dbf7e7fc4e4f6cc1c8092194c196681470377df26fef8711",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0b.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0b-FROZEN-20261204.md",
+      "sha256": "94e10fe20529ab27c0407af0688eaf019fbf400093f3ba3eb5c059718b127fb7",
+      "status": "settled",
+      "declared_in": [
+        "SHA256SUMS-p0b.txt",
+        "SHA256SUMS-p0c.txt"
+      ],
+      "settled_by_memory_id": "mcp05-p0b-v6-20261204"
+    },
+    {
+      "name": "MCP05-P0b-RAPPORT-20261204.md",
+      "sha256": "d449d310107ba8cc80d66aed28a13868d10f02863067e5277548638e0fb9ef43",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0b.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0b-SPESIFIKASJON-20261204.md",
+      "sha256": "f82c03d1944552c527dcf47ca3bbb87bd7091a6f84c42126bf1eb8698a295699",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0b.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0b-v2-20261204.md",
+      "sha256": "67c7811f51508a740dad72765310fd243176d27cbb8c913787d317aa85838725",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0b.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0b-v3-20261204.md",
+      "sha256": "89539d244860c61b3593bafaf862808fb9c68bc3e0b7029ad811454cea9e4cfe",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0b.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0b-v4-20261204.md",
+      "sha256": "cc44c99cb1a2d17d0efb8bd47ba0030708ea30f805ae23e57ebef6f32c197a5e",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0b.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0b-v5-20261204.md",
+      "sha256": "64448eb6240d147e68e5ceb4f29d9251b83741af7f4fb41f839b34df784bfe06",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0b.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0b-v6-20261204.md",
+      "sha256": "71b09b1d795bbbea1828606f943e51da0b6dd6093baee182c188cc7ea270c80e",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0b.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0c-FORFATTERAVKLARING-20261204.md",
+      "sha256": "dd80d1fa086b93c0182eab4bfaa9c53a1e7eff75a2ac2a49acf484b36c531d9c",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-mcp05.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0c-FROZEN-20261204.md",
+      "sha256": "123454403ec095124e748cd4732b2fbbc46464b0e13839e885cacf587794a37c",
+      "status": "settled",
+      "declared_in": [
+        "SHA256SUMS-mcp05.txt"
+      ],
+      "settled_by_memory_id": "mcp05-p0c-closeout-20261204"
+    },
+    {
+      "name": "MCP05-P0c-KILDEHENVENDELSE-20261204.md",
+      "sha256": "240c2678469b117ae67cb9d1e1e1da7b762f3bccd96f01afb135919592a64625",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-mcp05.txt",
+        "SHA256SUMS-p0c.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0c-RAPPORT-1-20261204.md",
+      "sha256": "70d33e7a6dd57a9cdde68d20dffc2691a82433bbd13e86b07411bef4dc7d459f",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0c.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0c-RAPPORT-2-20261204.md",
+      "sha256": "5b9322ffe464a297adeaf003e3a756cd9383a4f99528d4e5c8c79287dee670fd",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0c.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0c-RAPPORT-3-20261204.md",
+      "sha256": "d197b633c45797c027ce3c357abbfc596a88bc66174e4f420dfd503df78a720d",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0c.txt"
+      ]
+    },
+    {
+      "name": "MCP05-P0c-SPESIFIKASJON-20261204.md",
+      "sha256": "22b8df5f0730833e71d531d0e5b2f0c0deb4d374d247fe584319fe0f6bfc78ed",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0b.txt",
+        "SHA256SUMS-p0c.txt"
+      ]
+    },
+    {
+      "name": "MCP05-spoersmaalsidentitet-FORSLAG-20261204.md",
+      "sha256": "94c65541a50afdb0c22bfa6f897698642f3fb2689e8f814c07825ff1bc22bce4",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-p0c.txt"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "MCP05-FORSKNINGSPLAN-20261204.md",
+      "verdict": "mismatch",
+      "reason": "file changed after the manifest was written",
+      "declared": {
+        "SHA256SUMS-mcp05.txt": "fdf5a08f080f3b6c0a8862bfb06d3af2f049687481ebe2840842637589435515"
+      },
+      "sha256_on_disk": "f24554ec65ebe8d35f37a33df84500bf50bffce6d4b039f637556a83ee1086e0"
+    },
+    {
+      "name": "MCP05-P0c-RAPPORT-4-20261204.md",
+      "verdict": "mismatch",
+      "reason": "file changed after the manifest was written",
+      "declared": {
+        "SHA256SUMS-p0c.txt": "3e11b97369f2606f14d22a4e7ae1361559c0e9aa840ee77b8925240184b23ff4"
+      },
+      "sha256_on_disk": "a19b5d4d3adf59cfae9f3e2aaf9efae742788293e85b16870206a8c8507e51ba"
+    }
+  ],
+  "unmanifested": [
+    "MCP05-E2-RAPPORT-20261204.md",
+    "MCP05-E2-e2_repro.out",
+    "MCP05-E2-e2_repro.py",
+    "MCP05-P0-ERRATA-20261204.md",
+    "MCP05-PREMISS-FROZEN-20261204.md",
+    "MCP05-RAPPORT-1-20261204.md",
+    "MCP05-RAPPORT-2-20261204.md",
+    "MCP05-RAPPORT-3-20261204.md",
+    "MCP05-RAPPORT-4-20261204.md",
+    "MCP05-RAPPORT-5-20261204.md"
+  ],
+  "notes": [
+    "Snapshot of hermes:/home/morten/hermes-filer taken 2026-12-04T20:26Z. The research session kept writing after it; later files (e.g. MCP05-E2-FROZEN-20261204.md) are not in this batch.",
+    "settled means only what the named working-memory entry records: P0b and P0c are closed and frozen as research steps. It is not a claim about EFC physics.",
+    "MCP05-P0c-FROZEN pins its basis MCP05-P0c-RAPPORT-4 at a19b5d4d..., which is the file on disk at the snapshot. That file is left out only because SHA256SUMS-p0c.txt (19:38) predates its last edit (19:41); it needs a fresh manifest from the research session to come in.",
+    "MCP05-P0b-FROZEN names its basis 'beslutningsgrunnlag (3050b1e7...)' in the header, a pre-correction version that is not in the source; its own hash table pins MCP05-P0b-BESLUTNINGSGRUNNLAG at c246d5e4..., which is in this batch.",
+    "MCP05-E2-DELRESULTAT-5 was marked partly withdrawn in the working memory after the snapshot (replaced by delresultat 6). It is forelopig here, like every file not named settled."
+  ],
+  "pointer_form": "EFC:<repository path>@<commit that added the file>"
+}

@@ -1,0 +1,128 @@
+========================================================================
+T2 — fire-noders orientert ring-CTMC, rater (1,1) mot (1.5,0.5)
+========================================================================
+
+--- rater medurs=1, moturs=1  [referanse: reversibel ring] ---
+  stasjonær pi = [Fraction(1, 4), Fraction(1, 4), Fraction(1, 4), Fraction(1, 4)]   uniform=True
+  escape-rate per node = 2 (skal vaere 2)
+  udempet kanttrafikk (sum begge retninger) per kant:
+    kant 0->1: 1/2
+    kant 1->2: 1/2
+    kant 2->3: 1/2
+    kant 3->0: 1/2
+  alle like: True  verdi=1/2
+    netto stroem kant 0->1: 0
+    netto stroem kant 1->2: 0
+    netto stroem kant 2->3: 0
+    netto stroem kant 3->0: 0
+  alle netto like: True  verdi=0
+  entropiproduksjon sigma = 0.00
+  lukket form (c-cc)ln(c/cc) = 0   avvik=0.00
+  syklusaffinitet per kant ln(c/cc) = 0  (N*kant = 0)
+
+--- rater medurs=3/2, moturs=1/2  [referanse: drevet ring] ---
+  stasjonær pi = [Fraction(1, 4), Fraction(1, 4), Fraction(1, 4), Fraction(1, 4)]   uniform=True
+  escape-rate per node = 2 (skal vaere 2)
+  udempet kanttrafikk (sum begge retninger) per kant:
+    kant 0->1: 1/2
+    kant 1->2: 1/2
+    kant 2->3: 1/2
+    kant 3->0: 1/2
+  alle like: True  verdi=1/2
+    netto stroem kant 0->1: 1/4
+    netto stroem kant 1->2: 1/4
+    netto stroem kant 2->3: 1/4
+    netto stroem kant 3->0: 1/4
+  alle netto like: True  verdi=1/4
+  entropiproduksjon sigma = 1.09861228866810969139524523692252570464749055782274945173468
+  lukket form (c-cc)ln(c/cc) = 1.09861228866810969139524523692252570464749055782274945173469   avvik=1E-59
+  ln 3 = 1.09861228866810969139524523692252570464749055782274945173469
+  syklusaffinitet per kant ln(c/cc) = 1.09861228866810969139524523692252570464749055782274945173469  (N*kant = 4.39444915467243876558098094769010281858996223129099780693876)
+
+KONTROLL T2:
+  samme stasjonærfordeling: True
+  samme kanttrafikk:        True
+  ulik netto stroem:        True   (0 mot 1/4)
+  ulik entropiproduksjon:   True   (0 mot ln3 = 1.09861228866810969139524523692252570464749055782274945173468)
+  dette er ULIKE generatorer (ulike lover). Det som vises er at
+  opphold + udempet trafikk ikke identifiserer sirkulasjon.
+
+========================================================================
+T3 — C4 mot fylt 2-celle: randinsidens, homologi, celleobservabel
+========================================================================
+B1 (C4), rader=hjørner, kolonner=kanter:
+    [-1, 0, 0, 1]
+    [1, -1, 0, 0]
+    [0, 1, -1, 0]
+    [0, 0, 1, -1]
+  B1 c for c=(1,1,1,1): [0, 0, 0, 0]  -> sykel i ker B1: True
+  rang B1 = 3  (ventet 3, sammenhengende)
+  dim ker B1 = 1  (ventet 1)
+  fylt celle: B2 = [1, 1, 1, 1], rang = 1
+  B1 B2 = [0, 0, 0, 0]  -> ∂∂=0: True
+  H1(C4) dim = 1;  H1(fylt) dim = 0
+  Euler: C4 = 4-4+0 = 0 ; fylt = 4-4+1 = 1
+  1-skjelettet er IDENTISK (samme hjørner, kanter, B1) — likevel ulik H1.
+  => b1/H1 er IKKE en funksjon av 1-skjelettet: celleobservabelen er ikke avledbar.
+
+  W_inc (5x3, frosset P4d.2c) mot B1 (4x4, geometrisk):
+    W_inc fortegn: alle >=0 = True; B1 har negative = True
+    W_inc form: 5x3; B1 form: 4x4
+    rader: W_inc = modellmønstre; B1 = geometriske hjørner. Ingen mapping gitt -> UNMAPPED
+
+  topologisk sykel mot dynamisk feedback:
+    j = 0*c: B1 j = [0, 0, 0, 0]  (nodalbalanse alene skiller ikke k=0 fra k!=0)
+    j = 1*c: B1 j = [0, 0, 0, 0]  (nodalbalanse alene skiller ikke k=0 fra k!=0)
+    j = 5*c: B1 j = [0, 0, 0, 0]  (nodalbalanse alene skiller ikke k=0 fra k!=0)
+    j = -3/7*c: B1 j = [0, 0, 0, 0]  (nodalbalanse alene skiller ikke k=0 fra k!=0)
+    gradientstroem j = B1^T phi: cirkulasjon c^T j = 0  (eksakt 0 for alle phi)
+
+  frosset lov: syklusaffinitet i koblingsmatrisen J_ij = p_i q_j W_ij / Phi
+    Phi = 5/6 (bare for normalisering; affiniteten er uavhengig av p,q,Phi)
+    4-sykel rader(0,1) kol(0,2): J_ij J_kl / (J_il J_kj) = 1
+    4-sykel rader(0,2) kol(1,2): J_ij J_kl / (J_il J_kj) = 1
+    4-sykel rader(0,4) kol(0,1): J_ij J_kl / (J_il J_kj) = 1
+    4-sykel rader(0,4) kol(0,2): J_ij J_kl / (J_il J_kj) = 1
+    4-sykel rader(0,4) kol(1,2): J_ij J_kl / (J_il J_kj) = 1
+    4-sykel rader(1,4) kol(0,2): J_ij J_kl / (J_il J_kj) = 1
+    4-sykel rader(2,4) kol(1,2): J_ij J_kl / (J_il J_kj) = 1
+    sykler i stoetten: 7, med affinitet != 1: 0
+    algebra: forholdet = (W_ij W_kl)/(W_il W_kj); p,q,Phi kansellerer eksakt.
+    0/1-W => alle fire faktorer = 1 => affinitet 0 (Kolmogorov) => ingen sirkulasjon.
+    merknad: koblingen er et maal paa de bipartite kantene (i,j); det finnes
+    ingen «omvendt kant» (j,i) i samme graf, saa parvis detaljbalanse er ikke
+    definert paa kantnivaa. Den meningsfulle invarianten er syklusaffiniteten,
+    og den er 0 for 0/1-W. Sirkulasjon krever enten kontinuerlig W med
+    multiplikativ ubalanse, eller en egen stroem-/ratelov — ingen av dem er frigitt.
+
+========================================================================
+T4 — to orienterte naboceller: B1 B2 = 0 og kansellering av felles rand
+========================================================================
+B1 (6 hjørner x 7 kanter):
+    0 [-1, 0, 0, 1, 0, 0, 0]
+    1 [1, -1, 0, 0, -1, 0, 0]
+    2 [0, 1, -1, 0, 0, 0, 1]
+    3 [0, 0, 1, -1, 0, 0, 0]
+    4 [0, 0, 0, 0, 1, -1, 0]
+    5 [0, 0, 0, 0, 0, 1, -1]
+  A = [1, 1, 1, 1, 0, 0, 0]
+  B = [0, -1, 0, 0, 1, 1, 1]
+  A+B = [1, 0, 1, 1, 1, 1, 1]
+  felles kant (indeks 1) kansellerer: True
+  B1 A = [0, 0, 0, 0, 0, 0]   -> 0: True
+  B1 B = [0, 0, 0, 0, 0, 0]   -> 0: True
+  B1 A+B = [0, 0, 0, 0, 0, 0]   -> 0: True
+  B1 B2 = 0: True
+  rang B1 = 5; dim ker B1 = 2; rang B2 = 2
+  H1 (to celler) = 0  -> 0: alle divergensfrie stroemmer er cellestroemmer
+  mutasjon (siste kant vendt): B1 A = [0, 0, 0, 0, 0, 0], B1 B = [0, 0, -2, 0, 0, 2]
+  mutasjonen FEILES av sjekken: True
+
+  vilkaarlige koeffisienter paa cellene gir fortsatt B1 B2 = 0?
+    lam=(Fraction(0, 1), Fraction(0, 1)): B1 v = [0, 0, 0, 0, 0, 0] -> 0: True
+    lam=(Fraction(7, 1), Fraction(-13, 5)): B1 v = [0, 0, 0, 0, 0, 0] -> 0: True
+    lam=(Fraction(1, 1), Fraction(1, 1)): B1 v = [0, 0, 0, 0, 0, 0] -> 0: True
+  => B1 B2 = 0 er en algebraisk identitet (∂∂=0), ikke en bevaringslov:
+     den sier ingenting om hvilke cellestrømmer som er fysisk tillatt, og
+     gir ingen autonom makrolov. Fysisk bevaring krever en stroem-/ratelov
+     som ikke er frigitt (E2/E3, P4d.3).

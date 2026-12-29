@@ -1,0 +1,55 @@
+N=15 centred  edge coex_eu=9.6090e-04 coex_mt=2.1409e-03 div=3.33 conv=True t=0.18s
+N=15 centred  face coex_eu=1.2359e-03 coex_mt=1.8910e-03 div=3.30 conv=True t=0.1s
+N=15 dipole   edge coex_eu=3.9023e-03 coex_mt=6.1964e-03 div=2.63 conv=True t=0.11s
+N=15 dipole   face coex_eu=4.1745e-03 coex_mt=5.2906e-03 div=2.62 conv=True t=0.1s
+N=21 centred  edge coex_eu=3.4767e-04 coex_mt=4.2114e-04 div=1.70 conv=True t=1.08s
+N=21 centred  face coex_eu=1.5127e-03 coex_mt=2.4837e-03 div=1.69 conv=True t=1.0s
+N=21 dipole   edge coex_eu=3.1537e-03 coex_mt=4.2537e-03 div=1.61 conv=True t=1.11s
+N=21 dipole   face coex_eu=3.5428e-03 coex_mt=5.0456e-03 div=1.64 conv=True t=1.04s
+N=31 centred  edge coex_eu=2.9817e-04 coex_mt=3.6804e-04 div=0.95 conv=True t=12.6s
+N=31 centred  face coex_eu=1.4453e-03 coex_mt=2.4304e-03 div=0.94 conv=True t=11.61s
+N=31 dipole   edge coex_eu=2.5033e-03 coex_mt=3.5936e-03 div=0.47 conv=True t=11.71s
+N=31 dipole   face coex_eu=2.9090e-03 coex_mt=4.3761e-03 div=0.47 conv=True t=12.01s
+{
+  "P3a_symmetric_goes_to_zero": {
+    "edge": {
+      "f_by_N": [
+        0.0009608967062783025,
+        0.00034766732845736836,
+        0.000298165744818335
+      ],
+      "monotone_decreasing": true,
+      "exponent_p": 1.509210710877598,
+      "fit_r2": 0.8189734741273283,
+      "verdict": "PASS"
+    },
+    "face": {
+      "f_by_N": [
+        0.0012359462544919708,
+        0.0015126930783213588,
+        0.0014452677252279056
+      ],
+      "monotone_decreasing": false,
+      "exponent_p": -0.19808276636031105,
+      "fit_r2": 0.5080296440092793,
+      "verdict": "FAIL"
+    }
+  },
+  "P3b_asymmetric_stable": {
+    "edge": {
+      "f_lowest_N": 0.0031536675622261257,
+      "f_highest_N": 0.0025033226943529385,
+      "rel_change": 0.20621858678538668,
+      "verdict": "PASS"
+    },
+    "face": {
+      "f_lowest_N": 0.0035427704567708718,
+      "f_highest_N": 0.002908995304784723,
+      "rel_change": 0.1788925248529412,
+      "verdict": "PASS"
+    }
+  },
+  "P3c_face_gt_edge": "PASS"
+}
+seconds 52.66
+5.29

@@ -1,0 +1,13 @@
+Woodbury vs dense Schur elimination, same system, same gauge pinning
+   n   K    max|dphi|    rel dphi     max|da|       e_wood      e_dense      |de|  bitwise phi  bitwise a
+  10   4    2.387e-15   2.427e-15   3.608e-16   0.05911391   0.05911391  1.17e-15        False      False
+  10   8    2.109e-15   2.145e-15   2.082e-16   0.05986428   0.05986428  1.09e-15        False      False
+  40   4    7.216e-14   7.202e-14   1.499e-14   0.03564531   0.03564531  1.22e-15        False      False
+  40  16    7.472e-14   7.455e-14   1.499e-14   0.03562881   0.03562881  1.32e-15        False      False
+
+worst relative |dphi| = 7.455e-14; worst |da| = 1.499e-14; worst |de_holdout| = 1.318e-15
+bit-identical in floating point on every row: False
+
+Reading: the two paths solve the same least-squares problem, and the
+agreement is at the level shown above.  The phrase 'bit-identical'
+in the earlier commit is downgraded to this measured number.

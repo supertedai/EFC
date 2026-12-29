@@ -299,6 +299,16 @@
         "wiki/**"
       ],
       "cadence": "per_change"
+    },
+    {
+      "id": "regnepool",
+      "kind": "dir",
+      "owner": "researcher",
+      "implementer": "researcher",
+      "coverage_glob": [
+        "regnepool/**"
+      ],
+      "cadence": "per_change"
     }
   ],
   "_unntak": [

@@ -17,6 +17,14 @@ from scipy.optimize import minimize
 # Constants
 G = 4.302e-6  # kpc (km/s)^2 / M_sun
 
+
+class NegativeVSquared(ValueError):
+    """v² = r·dΦ_eff/dr < 0: no circular orbit for these parameters."""
+
+
+class EntropyOutOfRange(ValueError):
+    """S(r) outside the defined domain [0, 1]."""
+
 def entropy_profile(r, S_c, S_inf, r_S):
     """
     S(r) = S_c + (S_inf - S_c) * [1 - exp(-r/r_S)]
@@ -67,6 +75,8 @@ def compute_phi_N(r, V_baryon):
     g_N = V_baryon**2 / r
     
     # Integrate relative to r_max: ΔΦ_N(r) = ∫[r to r_max] g_N(r') dr'
+    # OPEN (t_3ba9a04d): this sign is not settled by the sources — see
+    # docs/notes/efc_s_sign_draft_t_3ba9a04d.md. Unchanged in this draft.
     Delta_Phi_N = np.zeros_like(r)
     
     # Trapezoid rule integration from r_max downward
@@ -111,6 +121,13 @@ def velocity_efc_r(r, V_baryon, alpha, S_c, S_inf, r_S):
     
     # [L1] Entropy field and gradient
     S = entropy_profile(r, S_c, S_inf, r_S)
+    if np.any(~np.isfinite(S) | (S < 0) | (S > 1)):
+        # theory/formal/efc-r-model/minimal_spec.tex: S(x) ∈ [0,1].
+        # Rejected, not clipped (t_3ba9a04d).
+        raise EntropyOutOfRange(
+            f"S outside [0,1]: min {float(np.min(S)):.6g}, "
+            f"max {float(np.max(S)):.6g}"
+        )
     dS = dS_dr(r, S_c, S_inf, r_S)
     
     # [L1] GAUGE-INVARIANT: Relative potential
@@ -124,16 +141,30 @@ def velocity_efc_r(r, V_baryon, alpha, S_c, S_inf, r_S):
     
     # [L1] v²/r = dΦ_eff/dr => v² = r * dΦ_eff/dr
     v_squared = r * dPhi_eff_dr
-    v_squared = np.maximum(v_squared, 0)
+    # No clipping (t_3ba9a04d): v² < 0 means no circular orbit exists for
+    # these parameters. Clipping it to 0 turned that into a valid-looking
+    # v = 0 and hid it from the fit; it is now rejected.
+    if np.any(v_squared < 0):
+        raise NegativeVSquared(
+            f"v² < 0 at {int(np.sum(v_squared < 0))} radius/radii "
+            f"(min {float(np.min(v_squared)):.6g}); no circular orbit"
+        )
     
     return np.sqrt(v_squared)
 
 
 def chi_squared(params, r, V_obs, V_err, V_baryon):
-    """Chi-squared for fitting"""
+    """Chi-squared for fitting.
+
+    A parameter point with v² < 0 or S outside [0,1] is rejected (+inf),
+    not scored as v = 0 (t_3ba9a04d).
+    """
     alpha, S_c, S_inf, r_S = params
     
-    V_model = velocity_efc_r(r, V_baryon, alpha, S_c, S_inf, r_S)
+    try:
+        V_model = velocity_efc_r(r, V_baryon, alpha, S_c, S_inf, r_S)
+    except (NegativeVSquared, EntropyOutOfRange):
+        return np.inf
     
     return np.sum(((V_obs - V_model) / V_err)**2)
 

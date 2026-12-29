@@ -1,0 +1,844 @@
+{
+  "thresholds": {
+    "recon": 1e-09,
+    "orth": 1e-10,
+    "invariance": 1e-10,
+    "control": 1e-09
+  },
+  "complexes": {
+    "tree4": {
+      "n": [
+        4,
+        3,
+        0,
+        0
+      ],
+      "betti": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "betti_known": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "betti_ok": true,
+      "ranks": [
+        3,
+        0,
+        0
+      ],
+      "euler_cells": 1,
+      "euler_betti": 1,
+      "dd": {
+        "B1B2_maxabs": 0,
+        "B1B2_nnz": 0,
+        "B2B3_maxabs": 0,
+        "B2B3_nnz": 0
+      }
+    },
+    "ring4": {
+      "n": [
+        4,
+        4,
+        0,
+        0
+      ],
+      "betti": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "betti_known": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "betti_ok": true,
+      "ranks": [
+        3,
+        0,
+        0
+      ],
+      "euler_cells": 0,
+      "euler_betti": 0,
+      "dd": {
+        "B1B2_maxabs": 0,
+        "B1B2_nnz": 0,
+        "B2B3_maxabs": 0,
+        "B2B3_nnz": 0
+      }
+    },
+    "filled_c4": {
+      "n": [
+        4,
+        4,
+        1,
+        0
+      ],
+      "betti": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "betti_known": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "betti_ok": true,
+      "ranks": [
+        3,
+        1,
+        0
+      ],
+      "euler_cells": 1,
+      "euler_betti": 1,
+      "dd": {
+        "B1B2_maxabs": 0,
+        "B1B2_nnz": 0,
+        "B2B3_maxabs": 0,
+        "B2B3_nnz": 0
+      }
+    },
+    "two_cells": {
+      "n": [
+        6,
+        7,
+        2,
+        0
+      ],
+      "betti": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "betti_known": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "betti_ok": true,
+      "ranks": [
+        5,
+        2,
+        0
+      ],
+      "euler_cells": 1,
+      "euler_betti": 1,
+      "dd": {
+        "B1B2_maxabs": 0,
+        "B1B2_nnz": 0,
+        "B2B3_maxabs": 0,
+        "B2B3_nnz": 0
+      }
+    },
+    "grid_4x4_filled": {
+      "n": [
+        16,
+        24,
+        9,
+        0
+      ],
+      "betti": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "betti_known": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "betti_ok": true,
+      "ranks": [
+        15,
+        9,
+        0
+      ],
+      "euler_cells": 1,
+      "euler_betti": 1,
+      "dd": {
+        "B1B2_maxabs": 0,
+        "B1B2_nnz": 0,
+        "B2B3_maxabs": 0,
+        "B2B3_nnz": 0
+      }
+    },
+    "grid_4x4_hole": {
+      "n": [
+        16,
+        24,
+        8,
+        0
+      ],
+      "betti": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "betti_known": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "betti_ok": true,
+      "ranks": [
+        15,
+        8,
+        0
+      ],
+      "euler_cells": 0,
+      "euler_betti": 0,
+      "dd": {
+        "B1B2_maxabs": 0,
+        "B1B2_nnz": 0,
+        "B2B3_maxabs": 0,
+        "B2B3_nnz": 0
+      }
+    },
+    "torus_4x4": {
+      "n": [
+        16,
+        32,
+        16,
+        0
+      ],
+      "betti": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "betti_known": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "betti_ok": true,
+      "ranks": [
+        15,
+        15,
+        0
+      ],
+      "euler_cells": 0,
+      "euler_betti": 0,
+      "dd": {
+        "B1B2_maxabs": 0,
+        "B1B2_nnz": 0,
+        "B2B3_maxabs": 0,
+        "B2B3_nnz": 0
+      }
+    },
+    "box_4x4x4": {
+      "n": [
+        64,
+        144,
+        108,
+        27
+      ],
+      "betti": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "betti_known": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "betti_ok": true,
+      "ranks": [
+        63,
+        81,
+        27
+      ],
+      "euler_cells": 1,
+      "euler_betti": 1,
+      "dd": {
+        "B1B2_maxabs": 0,
+        "B1B2_nnz": 0,
+        "B2B3_maxabs": 0,
+        "B2B3_nnz": 0
+      }
+    },
+    "box_5x5x5_cavity": {
+      "n": [
+        125,
+        300,
+        240,
+        63
+      ],
+      "betti": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "betti_known": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "betti_ok": true,
+      "ranks": [
+        124,
+        176,
+        63
+      ],
+      "euler_cells": 2,
+      "euler_betti": 2,
+      "dd": {
+        "B1B2_maxabs": 0,
+        "B1B2_nnz": 0,
+        "B2B3_maxabs": 0,
+        "B2B3_nnz": 0
+      }
+    },
+    "box_21_struct": {
+      "n": [
+        9261,
+        26460,
+        25200,
+        8000
+      ],
+      "dd": {
+        "B1B2_maxabs": 0,
+        "B1B2_nnz": 0,
+        "B2B3_maxabs": 0,
+        "B2B3_nnz": 0
+      },
+      "betti_known": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "seconds": 1.9674046039581299
+    }
+  },
+  "tests": {
+    "A1_ddBoundary": {
+      "verdict": "ACCEPT",
+      "detail": "max|B1B2| og max|B2B3| = 0 i alle komplekser"
+    },
+    "A2_betti": {
+      "verdict": "ACCEPT",
+      "detail": "Betti fra GF(p)-rang mot kjent topologi"
+    },
+    "A3_euler": {
+      "verdict": "ACCEPT",
+      "detail": "sum(-1)^k n_k = sum(-1)^k beta_k"
+    },
+    "A1b_ddBoundary_21": {
+      "verdict": "ACCEPT",
+      "n": [
+        9261,
+        26460,
+        25200,
+        8000
+      ],
+      "seconds": 1.9674084186553955
+    },
+    "A4_reconstruction": {
+      "verdict": "ACCEPT",
+      "per_complex": {
+        "ring4": {
+          "recon_rel_residual": 0.0,
+          "orth_max": 1.0570114833731193e-15,
+          "orth_abs_max": 1.1221918773769469e-16,
+          "orth_degenerate": {
+            "grad.curl": true,
+            "grad.harm": false,
+            "curl.harm": true
+          },
+          "fraction": {
+            "grad": 0.9885986887819194,
+            "curl": 0.0,
+            "harm": 0.01140131121808098
+          },
+          "dim_harmonic_numeric": 1,
+          "beta1_known": 1,
+          "b1_harm_holds": true,
+          "b2t_harm_holds": true
+        },
+        "filled_c4": {
+          "recon_rel_residual": 1.0219916129020752e-16,
+          "orth_max": 0.891362713135174,
+          "orth_abs_max": 1.3717917817107876e-16,
+          "orth_degenerate": {
+            "grad.curl": false,
+            "grad.harm": true,
+            "curl.harm": true
+          },
+          "fraction": {
+            "grad": 0.9070532740035123,
+            "curl": 0.09294672599648796,
+            "harm": 2.611167142105462e-32
+          },
+          "dim_harmonic_numeric": 0,
+          "beta1_known": 0,
+          "b1_harm_holds": true,
+          "b2t_harm_holds": true
+        },
+        "two_cells": {
+          "recon_rel_residual": 8.957983975327232e-17,
+          "orth_max": 0.4364562753914328,
+          "orth_abs_max": 2.3585478007209016e-16,
+          "orth_degenerate": {
+            "grad.curl": false,
+            "grad.harm": true,
+            "curl.harm": true
+          },
+          "fraction": {
+            "grad": 0.46809427058780123,
+            "curl": 0.5319057294121993,
+            "harm": 5.490010971180764e-31
+          },
+          "dim_harmonic_numeric": 0,
+          "beta1_known": 0,
+          "b1_harm_holds": true,
+          "b2t_harm_holds": true
+        },
+        "grid_4x4_hole": {
+          "recon_rel_residual": 3.680617535688282e-17,
+          "orth_max": 7.004938543264568e-15,
+          "orth_abs_max": 1.1840697607425753e-16,
+          "orth_degenerate": {
+            "grad.curl": false,
+            "grad.harm": false,
+            "curl.harm": false
+          },
+          "fraction": {
+            "grad": 0.6683193136351602,
+            "curl": 0.3311093288598027,
+            "harm": 0.000571357505037555
+          },
+          "dim_harmonic_numeric": 1,
+          "beta1_known": 1,
+          "b1_harm_holds": true,
+          "b2t_harm_holds": true
+        },
+        "torus_4x4": {
+          "recon_rel_residual": 7.065019163953232e-17,
+          "orth_max": 2.6236795873792095e-16,
+          "orth_abs_max": 5.3689264509870976e-17,
+          "orth_degenerate": {
+            "grad.curl": false,
+            "grad.harm": false,
+            "curl.harm": false
+          },
+          "fraction": {
+            "grad": 0.3654560838500812,
+            "curl": 0.5199614618922566,
+            "harm": 0.1145824542576623
+          },
+          "dim_harmonic_numeric": 2,
+          "beta1_known": 2,
+          "b1_harm_holds": true,
+          "b2t_harm_holds": true
+        },
+        "box_4x4x4": {
+          "recon_rel_residual": 6.58827284930096e-17,
+          "orth_max": 0.06924681141465105,
+          "orth_abs_max": 1.5301027503394392e-16,
+          "orth_degenerate": {
+            "grad.curl": false,
+            "grad.harm": true,
+            "curl.harm": true
+          },
+          "fraction": {
+            "grad": 0.33631394430232775,
+            "curl": 0.6636860556976716,
+            "harm": 7.35663040526944e-30
+          },
+          "dim_harmonic_numeric": 0,
+          "beta1_known": 0,
+          "b1_harm_holds": true,
+          "b2t_harm_holds": true
+        },
+        "box_5x5x5_cavity": {
+          "recon_rel_residual": 8.739874313571908e-17,
+          "orth_max": 0.04591968220705282,
+          "orth_abs_max": 9.341488779146374e-17,
+          "orth_degenerate": {
+            "grad.curl": false,
+            "grad.harm": true,
+            "curl.harm": true
+          },
+          "fraction": {
+            "grad": 0.4844604328836244,
+            "curl": 0.5155395671163756,
+            "harm": 8.542325824393528e-30
+          },
+          "dim_harmonic_numeric": 0,
+          "beta1_known": 0,
+          "b1_harm_holds": true,
+          "b2t_harm_holds": true
+        }
+      }
+    },
+    "A5_orthogonality": {
+      "verdict": "ACCEPT",
+      "threshold": 1e-10
+    },
+    "A6_harmonic_dim": {
+      "verdict": "ACCEPT",
+      "detail": "rang(P_h) = beta1 i alle testkomplekser"
+    },
+    "A7_pure_gradient_null": {
+      "verdict": "ACCEPT",
+      "rows": {
+        "tree4": {
+          "fraction": {
+            "grad": 1.0000000000000002,
+            "curl": 0.0,
+            "harm": 5.176256358469569e-32
+          },
+          "ok": true
+        },
+        "ring4": {
+          "fraction": {
+            "grad": 0.9999999999999997,
+            "curl": 0.0,
+            "harm": 4.5830605082611256e-32
+          },
+          "ok": true
+        },
+        "filled_c4": {
+          "fraction": {
+            "grad": 1.0000000000000004,
+            "curl": 0.0,
+            "harm": 4.5757317806340944e-32
+          },
+          "ok": true
+        },
+        "grid_4x4_hole": {
+          "fraction": {
+            "grad": 1.0000000000000033,
+            "curl": 6.435255715354537e-34,
+            "harm": 2.1359492441996216e-29
+          },
+          "ok": true
+        },
+        "box_4x4x4": {
+          "fraction": {
+            "grad": 1.0,
+            "curl": 3.7915794247414444e-33,
+            "harm": 3.0396289947490977e-30
+          },
+          "ok": true
+        }
+      }
+    },
+    "A8_injected_circulation": {
+      "verdict": "REJECT",
+      "rows": {
+        "ring4": {
+          "fraction": {
+            "grad": 3.737437973795005e-32,
+            "curl": 0.0,
+            "harm": 0.9999999999999999
+          },
+          "divergence_max": 0.0,
+          "ok": true
+        },
+        "grid_4x4_hole": {
+          "fraction": {
+            "grad": 1.411215534130391e-31,
+            "curl": 0.33333333333333337,
+            "harm": 0.6666666666666666
+          },
+          "divergence_max": 0.0,
+          "ok": false
+        }
+      }
+    },
+    "A8b_cycle_vs_harmonic": {
+      "verdict": "M\u00c5LING",
+      "rows": {
+        "ring4": {
+          "harm_fraction": 0.9999999999999999,
+          "curl_fraction": 0.0,
+          "beta1": 1
+        },
+        "grid_4x4_hole": {
+          "harm_fraction": 0.6666666666666666,
+          "curl_fraction": 0.33333333333333337,
+          "beta1": 1
+        }
+      },
+      "note": "ker(div) = im(d1) + H: en divergensfri sykel er ikke automatisk harmonisk naar komplekset har 2-celler"
+    },
+    "A9_mixture": {
+      "verdict": "ACCEPT",
+      "rows": {
+        "ring4": {
+          "grad_rel_err": 2.412642363601769e-16,
+          "circ_rel_err": 7.322548090524295e-15,
+          "fraction": {
+            "grad": 0.9990409677112857,
+            "curl": 0.0,
+            "harm": 0.0009590322887147496
+          },
+          "ok": true
+        },
+        "grid_4x4_hole": {
+          "grad_rel_err": 2.1543834312089986e-15,
+          "circ_rel_err": 3.4328971164138894e-14,
+          "fraction": {
+            "grad": 0.9961293275626371,
+            "curl": 6.928611338809153e-33,
+            "harm": 0.0038706724373644506
+          },
+          "ok": true
+        }
+      }
+    },
+    "A10_representation_split": {
+      "verdict": "ACCEPT",
+      "ring4_fraction": {
+        "grad": 3.737437973795005e-32,
+        "curl": 0.0,
+        "harm": 0.9999999999999999
+      },
+      "filled_c4_fraction": {
+        "grad": 3.737437973795005e-32,
+        "curl": 0.9999999999999998,
+        "harm": 3.389636702121535e-32
+      },
+      "note": "samme kantvektor (1,1,1,1); ulik topologi gir ulik Hodge-klasse"
+    },
+    "A11_invariance": {
+      "verdict": "ACCEPT",
+      "rows": {
+        "ring4": [
+          {
+            "seed": 1,
+            "betti": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 1.3273292479203357e-16,
+            "ok": true
+          },
+          {
+            "seed": 2,
+            "betti": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 2.6546584958406713e-16,
+            "ok": true
+          },
+          {
+            "seed": 3,
+            "betti": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 1.3273292479203357e-16,
+            "ok": true
+          },
+          {
+            "seed": 4,
+            "betti": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 2.6546584958406713e-16,
+            "ok": true
+          },
+          {
+            "seed": 5,
+            "betti": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 2.6546584958406713e-16,
+            "ok": true
+          }
+        ],
+        "grid_4x4_hole": [
+          {
+            "seed": 1,
+            "betti": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 6.135762194928933e-16,
+            "ok": true
+          },
+          {
+            "seed": 2,
+            "betti": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 3.0678810974644664e-16,
+            "ok": true
+          },
+          {
+            "seed": 3,
+            "betti": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 1.2271524389857866e-15,
+            "ok": true
+          },
+          {
+            "seed": 4,
+            "betti": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 1.5339405487322332e-16,
+            "ok": true
+          },
+          {
+            "seed": 5,
+            "betti": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 9.2036432923934e-16,
+            "ok": true
+          }
+        ],
+        "box_5x5x5_cavity": [
+          {
+            "seed": 1,
+            "betti": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 7.038868713899982e-16,
+            "ok": true
+          },
+          {
+            "seed": 2,
+            "betti": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 7.206116748287823e-16,
+            "ok": true
+          },
+          {
+            "seed": 3,
+            "betti": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 3.0357912952526203e-16,
+            "ok": true
+          },
+          {
+            "seed": 4,
+            "betti": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 4.047721727003494e-16,
+            "ok": true
+          },
+          {
+            "seed": 5,
+            "betti": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "betti_equal": true,
+            "rel_norm_diff": 2.6712799334797245e-16,
+            "ok": true
+          }
+        ]
+      }
+    },
+    "A12_weighted_inner_product": {
+      "verdict": "M\u00c5LING",
+      "w": [
+        1.0,
+        2.0,
+        3.0,
+        4.0
+      ],
+      "fraction_w_weighted": {
+        "grad": 0.23199999999999985,
+        "curl": 0.0,
+        "harm": 0.768
+      },
+      "fraction_euclidean": {
+        "grad": 3.737437973795005e-32,
+        "curl": 0.0,
+        "harm": 0.9999999999999999
+      },
+      "recon_w": 0.0,
+      "orth_max_w": 1.5781085679460952e-16,
+      "note": "en ren sirkulasjon (B1 c = 0) faar en gradient-komponent != 0 naar indreproduktet er diag(w) med ikke-uniform w; det er en dokumentert representasjonsbeslutning, ikke en feil"
+    }
+  },
+  "seconds_total": 2.516244888305664
+}

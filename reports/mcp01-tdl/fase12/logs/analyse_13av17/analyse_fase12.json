@@ -1,0 +1,379 @@
+{
+  "prereg_sha256": "db21ee71f8342b39bcfaf78faf9ee53cd73e4bcde55e491a43b17d888f128578",
+  "analyse_sha256": "221f3fae747591274976aa5f880cdb2001fdb52f8485fc4d321d345df290a44c",
+  "pool_fluks12_sha256": "acb46b04e921cefcdc8a6b8f5c8192314283383172405c0b40dc3b411218bb26",
+  "styrke_mc_sha256": "431312947a1a345d466c7b6ee08a010e055307126cd85470d871808b75b65f59",
+  "indreprodukt_doemt": "euklidsk",
+  "armer": [
+    {
+      "arm": "centred edge",
+      "eps": 0.1503423709997416,
+      "eps_detalj": {
+        "21": {
+          "eps_tol": 0.00024273751770012252,
+          "eps_R": 0.1503423709997416,
+          "kilder": [
+            "/opt/agent-work/tdl12-eps/rader.jsonl:2",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:3",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:1",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:4"
+          ]
+        },
+        "31": {
+          "eps_tol": 0.00023859850126139426,
+          "eps_R": 0.017208662656666287,
+          "kilder": [
+            "/opt/agent-work/tdl12-eps/rader.jsonl:18",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:19",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:17",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:20"
+          ]
+        }
+      },
+      "f": {
+        "21": 0.005084327920961251,
+        "31": 0.004178763366794014,
+        "41": 0.004323245704236256,
+        "51": 0.004046385991118617,
+        "61": 0.004106347491140916
+      },
+      "converged": {
+        "21": true,
+        "31": true,
+        "41": true,
+        "51": true,
+        "61": true
+      },
+      "kilder": {
+        "21": "/opt/agent-work/tdl12-eps/rader.jsonl:2",
+        "31": "/opt/agent-work/tdl12-eps/rader.jsonl:18",
+        "41": "pool:4ee0dc02bf8c (4ee0dc02bf8c.json)",
+        "51": "pool:930db0d1bc2d (930db0d1bc2d.json)",
+        "61": "pool:42bc2db7ee64 (42bc2db7ee64.json)"
+      },
+      "f_metrisk_udoemt": {
+        "21": 0.012390216006452293,
+        "31": 0.010895491215250908,
+        "41": 0.011416215354996706,
+        "51": 0.011013772546611178,
+        "61": 0.011261530479113602
+      },
+      "dom": "KONSTANT",
+      "tilpasning": "fem",
+      "aarsak_per_tilpasning": {
+        "fem": "ok",
+        "dropp21": "ikke regnet"
+      },
+      "c_hat": 0.004133368187237498,
+      "sigma_c": 0.0004262310384517551,
+      "p_hat": 5.987230398833518,
+      "chi2": 0.10059918736334919,
+      "f_fineste": 0.004106347491140916,
+      "N_fineste": 61,
+      "c_max": 0.004985830264141009,
+      "c_max_over_f": 1.2141764122246108,
+      "presisjon_2sigma_over_f": 0.20759618584219242,
+      "negativ_grense": false,
+      "styrke": {
+        "celle": null,
+        "hvorfor": "utenfor tabellen (ε = 0.15, p̂ = 5.99)"
+      }
+    },
+    {
+      "arm": "centred face",
+      "eps": 0.15148725024418003,
+      "eps_detalj": {
+        "21": {
+          "eps_tol": 0.00024225545586522613,
+          "eps_R": 0.07777480453038337,
+          "kilder": [
+            "/opt/agent-work/tdl12-eps/rader.jsonl:6",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:7",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:5",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:8"
+          ]
+        },
+        "31": {
+          "eps_tol": 0.00023973643724860874,
+          "eps_R": 0.15148725024418003,
+          "kilder": [
+            "/opt/agent-work/tdl12-eps/rader.jsonl:22",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:23",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:21",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:24"
+          ]
+        }
+      },
+      "f": {
+        "21": 0.00013242296123872066,
+        "31": 8.358847868050745e-05,
+        "41": 6.098644434682221e-05,
+        "51": 4.524553936136044e-05,
+        "61": 3.814631023735249e-05
+      },
+      "converged": {
+        "21": true,
+        "31": true,
+        "41": true,
+        "51": true,
+        "61": true
+      },
+      "kilder": {
+        "21": "/opt/agent-work/tdl12-eps/rader.jsonl:6",
+        "31": "/opt/agent-work/tdl12-eps/rader.jsonl:22",
+        "41": "pool:9fbbdfb200ad (9fbbdfb200ad.json)",
+        "51": "pool:3a0a9f695afe (3a0a9f695afe.json)",
+        "61": "pool:7f2e6adda6da (7f2e6adda6da.json)"
+      },
+      "f_metrisk_udoemt": {
+        "21": 0.0002693896904428783,
+        "31": 0.00018996681758187695,
+        "41": 0.00013802901111548138,
+        "51": 0.00010577134967137969,
+        "61": 8.856181384664374e-05
+      },
+      "dom": "UAVKLART",
+      "tilpasning": "fem",
+      "aarsak_per_tilpasning": {
+        "fem": "ok",
+        "dropp21": "ikke regnet"
+      },
+      "c_hat": -7.192293156819516e-08,
+      "sigma_c": 5.583875838428435e-05,
+      "p_hat": 1.145059825233435,
+      "chi2": 0.04926919493094987,
+      "f_fineste": 3.814631023735249e-05,
+      "N_fineste": 61,
+      "c_max": 0.0001116055938370005,
+      "c_max_over_f": 2.9257244840345638,
+      "presisjon_2sigma_over_f": 2.927609933272529,
+      "negativ_grense": false,
+      "styrke": {
+        "celle": null,
+        "hvorfor": "utenfor tabellen (ε = 0.151, p̂ = 1.15)"
+      }
+    },
+    {
+      "arm": "dipole edge",
+      "eps": 0.07446318379034465,
+      "eps_detalj": {
+        "21": {
+          "eps_tol": 0.00017453987083010757,
+          "eps_R": 0.07446318379034465,
+          "kilder": [
+            "/opt/agent-work/tdl12-eps/rader.jsonl:10",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:11",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:9",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:12"
+          ]
+        },
+        "31": {
+          "eps_tol": 0.00016523623767000128,
+          "eps_R": 0.01466971703557726,
+          "kilder": [
+            "/opt/agent-work/tdl12-eps/rader.jsonl:26",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:27",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:25",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:28"
+          ]
+        }
+      },
+      "f": {
+        "21": 0.014688314263266777,
+        "31": 0.012822830346820413,
+        "41": 0.012276834859337171,
+        "51": 0.012075042805993141,
+        "61": 0.012206962872475025
+      },
+      "converged": {
+        "21": true,
+        "31": true,
+        "41": true,
+        "51": true,
+        "61": true
+      },
+      "kilder": {
+        "21": "/opt/agent-work/tdl12-eps/rader.jsonl:10",
+        "31": "/opt/agent-work/tdl12-eps/rader.jsonl:26",
+        "41": "pool:0f20abff0ed0 (0f20abff0ed0.json)",
+        "51": "pool:a15758f2e005 (a15758f2e005.json)",
+        "61": "pool:7d4fd6a254f1 (7d4fd6a254f1.json)"
+      },
+      "f_metrisk_udoemt": {
+        "21": 0.02784746137964611,
+        "31": 0.02515280448672952,
+        "41": 0.025026648555483533,
+        "51": 0.02465942558007239,
+        "61": 0.025164970554632293
+      },
+      "dom": "KONSTANT",
+      "tilpasning": "fem",
+      "aarsak_per_tilpasning": {
+        "fem": "ok",
+        "dropp21": "ikke regnet"
+      },
+      "c_hat": 0.012015350643057759,
+      "sigma_c": 0.0010770380911385817,
+      "p_hat": 3.1152970133382603,
+      "chi2": 0.02968853177991297,
+      "f_fineste": 0.012206962872475025,
+      "N_fineste": 61,
+      "c_max": 0.014169426825334923,
+      "c_max_over_f": 1.1607659475466232,
+      "presisjon_2sigma_over_f": 0.17646290930681052,
+      "negativ_grense": false,
+      "styrke": {
+        "celle": null,
+        "hvorfor": "utenfor tabellen (ε = 0.0745, p̂ = 3.12)"
+      }
+    },
+    {
+      "arm": "dipole face",
+      "eps": 0.03376903964604991,
+      "eps_detalj": {
+        "21": {
+          "eps_tol": 0.00022564159691797057,
+          "eps_R": 0.03376903964604991,
+          "kilder": [
+            "/opt/agent-work/tdl12-eps/rader.jsonl:14",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:15",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:13",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:16"
+          ]
+        },
+        "31": {
+          "eps_tol": 0.0002632405247568685,
+          "eps_R": 0.028517207981103763,
+          "kilder": [
+            "/opt/agent-work/tdl12-eps/rader.jsonl:30",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:31",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:29",
+            "/opt/agent-work/tdl12-eps/rader.jsonl:32"
+          ]
+        }
+      },
+      "f": {
+        "21": 0.005337796203204848,
+        "31": 0.005067947159322128,
+        "41": 0.005046155782575279,
+        "51": 0.0050117115741268314,
+        "61": 0.005021663395873066
+      },
+      "converged": {
+        "21": true,
+        "31": true,
+        "41": true,
+        "51": true,
+        "61": true
+      },
+      "kilder": {
+        "21": "/opt/agent-work/tdl12-eps/rader.jsonl:14",
+        "31": "/opt/agent-work/tdl12-eps/rader.jsonl:30",
+        "41": "pool:f7733ab4e02d (f7733ab4e02d.json)",
+        "51": "pool:673ca7923adc (673ca7923adc.json)",
+        "61": "pool:327c805c6799 (327c805c6799.json)"
+      },
+      "f_metrisk_udoemt": {
+        "21": 0.00749406227911209,
+        "31": 0.0072648233345470326,
+        "41": 0.007293899770624668,
+        "51": 0.007279871601406529,
+        "61": 0.007329911007072698
+      },
+      "dom": "KONSTANT",
+      "tilpasning": "fem",
+      "aarsak_per_tilpasning": {
+        "fem": "ok",
+        "dropp21": "ikke regnet"
+      },
+      "c_hat": 0.005017123610881005,
+      "sigma_c": 0.00014191667697371695,
+      "p_hat": 4.354225632805951,
+      "chi2": 0.011311805269374689,
+      "f_fineste": 0.005021663395873066,
+      "N_fineste": 61,
+      "c_max": 0.005300956964828438,
+      "c_max_over_f": 1.0556177399673787,
+      "presisjon_2sigma_over_f": 0.05652178005015142,
+      "negativ_grense": false,
+      "styrke": {
+        "celle": null,
+        "hvorfor": "utenfor tabellen (ε = 0.0338, p̂ = 4.35)"
+      }
+    }
+  ],
+  "prediksjoner": {
+    "Q1": {
+      "prediksjon": "Centred, begge operatorer: ikke KONSTANT",
+      "utfall": "falsifisert",
+      "per_arm": {
+        "centred edge": {
+          "utfall": "falsifisert",
+          "grunn": "KONSTANT"
+        },
+        "centred face": {
+          "utfall": "ikke testet",
+          "grunn": "UAVKLART med 2σ_c/f = 2.928 ≥ 0.25 (§4.2-vakten)"
+        }
+      }
+    },
+    "Q2": {
+      "prediksjon": "Dipole, begge operatorer: ikke NULL-FORENLIG",
+      "utfall": "ikke lest (kontrollen feilet, §4.1)",
+      "per_arm": {
+        "dipole edge": {
+          "utfall": "ikke lest (kontrollen feilet, §4.1)",
+          "grunn": "KONSTANT; en centred-arm er KONSTANT"
+        },
+        "dipole face": {
+          "utfall": "ikke lest (kontrollen feilet, §4.1)",
+          "grunn": "KONSTANT; en centred-arm er KONSTANT"
+        }
+      }
+    },
+    "Q3": {
+      "prediksjon": "Ingen arm trenger DROPP-21 eller får MODELLBRUDD (forutsetning)",
+      "utfall": "bekreftet",
+      "per_arm": {
+        "centred edge": {
+          "utfall": "bekreftet",
+          "grunn": "KONSTANT fra fem"
+        },
+        "centred face": {
+          "utfall": "bekreftet",
+          "grunn": "UAVKLART fra fem"
+        },
+        "dipole edge": {
+          "utfall": "bekreftet",
+          "grunn": "KONSTANT fra fem"
+        },
+        "dipole face": {
+          "utfall": "bekreftet",
+          "grunn": "KONSTANT fra fem"
+        }
+      }
+    }
+  },
+  "moenster": {
+    "kontroll": "FEILET",
+    "lesning": "En centred-arm er KONSTANT. Begge hypotesene sier c = 0 der, så instrumentet eller premisset er galt, og dipole-dommene leses ikke som funn (§4.1).",
+    "per_arm": {}
+  },
+  "boks": {
+    "centred edge": {},
+    "centred face": {},
+    "dipole edge": {},
+    "dipole face": {
+      "51": 0.0019572251283798137
+    }
+  },
+  "boks_kilder": {
+    "centred edge": {},
+    "centred face": {},
+    "dipole edge": {},
+    "dipole face": {
+      "51": "pool:5d8c926c707a (5d8c926c707a.json)"
+    }
+  },
+  "antall_rader": 45
+}

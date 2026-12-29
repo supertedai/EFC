@@ -24,6 +24,7 @@ lost its teeth reports it instead of being green out of nothing.
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -69,7 +70,7 @@ def _fiendtlig_miljo(tmp_path: Path) -> dict[str, str]:
                    env={**os.environ, "HOME": str(tmp_path)})
     gitconfig = tmp_path / "gitconfig"
     gitconfig.write_text("[commit]\n\tgpgsign = true\n"
-                         "[diff]\n\texternal = /bin/true\n", encoding="utf-8")
+                         f"[diff]\n\texternal = {shutil.which('true') or '/bin/true'}\n", encoding="utf-8")
     miljo = {k: v for k, v in os.environ.items()
              if k not in ("GIT_DIR", "GIT_WORK_TREE", "GIT_CONFIG_GLOBAL",
                           "GIT_CONFIG", "GIT_CONFIG_SYSTEM")}

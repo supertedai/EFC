@@ -112,6 +112,15 @@ ATLAS_EIDE: tuple[str, ...] = (
     # The runtime arbiter verdict, written by the settlement path into the
     # bank; no engine emits it, so the atlas carries it alone (like /settlement).
     "/settlement_result",
+    # ADR-134 step 1 (Hetzner repo): the typed chain steps. A curated claim
+    # about the node (which step is assumed, under which structure), not
+    # something an engine derives from its parameters, so the atlas owns the
+    # whole list. No engine emits it today. A step may now NAME an engine
+    # (status "drevet", 2026-12-27): who owns such a step was the new decision,
+    # and it was taken the way this row assumed -- the atlas keeps ownership and
+    # tests/test_kjedeledd_drevet.py checks the binding, so the row stands. An
+    # engine EMITTING the list would still be a different change.
+    "/measure/kjedeledd",
 )
 
 #: Paths where the engine may emit a SUBSET of the atlas's list.
@@ -235,10 +244,10 @@ FORMAT: dict[str, Any] = dict(indent=2, ensure_ascii=False)
 # tests/test_motor_traaden.py.
 MOTOR_MONSTER = re.compile(r"^[a-z0-9][a-z0-9_]*$")
 
-#: Nodes naming an engine that answers a DIFFERENT node than themselves. The
-#: relation is "computed by", not "is": the engine issues its own node, and
-#: these nodes carry that engine. Each value is (the engine's node, the
-#: reason). The test pins the declaration — a new node cannot slip in unseen.
+#: Nodes that share a module with an engine node. Each value gives the
+#: engine node and the reason for this association. Only a reviewed COMPUTED_BY
+#: relation with its own executable check specifies a physical calculation.
+#: Sharing a module never transfers a verdict or licenses a fit.
 #:
 #: t_c015b6ee named the relation and normalised THE FORM; it did not settle
 #: whether each link holds physically. One is flagged uncertain below, and the
@@ -262,13 +271,9 @@ MOTOR_DELT: dict[str, tuple[str, str]] = {
     "h2o.droplet": (
         "efc.water_phase_engine",
         "phase node under h2o.triple_point; inherits the boundaries"),
-    "efc.lag_s": (
-        "efc.rotation_engine",
-        "the structure layer (halos, rotation curves) — the rotation engine "
-        "computes it"),
     "efc.lag_d": (
         "efc.efc_background_engine",
-        "the dynamics layer (expansion, g+) — the background engine computes it"),
+        "expansion history H(z) only — see the scoped COMPUTED_BY relation"),
     "efc.lag_c0": (
         "efc.klima_engine",
         "UNCERTAIN: the bank named the climate engine when THE FORM was "

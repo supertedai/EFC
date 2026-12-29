@@ -1,0 +1,147 @@
+{
+  "_om": "The gate behind status 'drevet'. The atlas carries no drevet step today, so the node sweep has nothing to iterate from the real file; the FIRST run of this declaration had seven of twelve survive for exactly that reason, every one of them in sweep code the real file never reached. The sweep now takes an injected node list and the synthetic tests exercise it. Kept here as the record of why those tests exist.",
+  "tester": [
+    "tests/test_kjedeledd_drevet.py"
+  ],
+  "mutasjoner": [
+    {
+      "navn": "a missing method reads as bound",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    if kall is None:\n        raise Ubundet(f\"{klasse} has no attribute {metode!r}\")",
+      "til": "    if False:\n        raise Ubundet(f\"{klasse} has no attribute {metode!r}\")"
+    },
+    {
+      "navn": "a non-callable attribute reads as a method",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    if not callable(kall):",
+      "til": "    if False and not callable(kall):"
+    },
+    {
+      "navn": "the engine the bridge registered is no longer cross-checked",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "        if bro is not None and (bro[0], bro[1]) != (modul, klasse):",
+      "til": "        if False and bro is not None and (bro[0], bro[1]) != (modul, klasse):"
+    },
+    {
+      "navn": "a module that is not in the repo is imported anyway",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    if not (ROT / modul).is_file():",
+      "til": "    if False and not (ROT / modul).is_file():"
+    },
+    {
+      "navn": "the address shape is no longer checked",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    if motor.count(\":\") != 1:",
+      "til": "    if motor.count(\":\") != 2:"
+    },
+    {
+      "navn": "an import or constructor failure is swallowed as bound",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "        raise Ubundet(f\"{modul}:{klasse} could not be instantiated: {e!r}\") from e",
+      "til": "        return lambda *a, **k: None"
+    },
+    {
+      "navn": "a drevet step with no binding passes the sweep",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "            feil.append(f\"{nid}: status 'drevet' without motor/metode\")",
+      "til": "            pass"
+    },
+    {
+      "navn": "the sweep stops seeing drevet steps at all",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "            if isinstance(s, dict) and s.get(\"status\") == \"drevet\":",
+      "til": "            if isinstance(s, dict) and s.get(\"status\") == \"drevet-ikke\":"
+    },
+    {
+      "navn": "a missing atlas file reads as nothing to check",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    if not ATLAS.is_file():\n        raise Umaalt(f\"{_vist(ATLAS)} is missing -- the sweep cannot run\")",
+      "til": "    if not ATLAS.is_file():\n        return []"
+    },
+    {
+      "navn": "a leftover binding under another status stops being a finding",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "        and s.get(\"status\") != \"drevet\"\n        and (\"motor\" in s or \"metode\" in s)",
+      "til": "        and s.get(\"status\") != \"drevet\"\n        and (\"motor\" in s and \"metode\" in s and False)"
+    },
+    {
+      "navn": "a node list that is empty reads as a measured zero",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    if not noder:\n        raise Umaalt(f\"{_vist(ATLAS)} has no nodes -- the sweep cannot run\")",
+      "til": "    if not noder:\n        return []"
+    },
+    {
+      "navn": "the real-file sweep is handed an empty list instead",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    feil, sveipet = bindingsfeil()",
+      "til": "    feil, sveipet = bindingsfeil([])"
+    },
+    {
+      "navn": "the leftover-binding sweep is handed an empty list instead",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    funn, sveipet = udeklarerte_bindinger()",
+      "til": "    funn, sveipet = udeklarerte_bindinger([])"
+    },
+    {
+      "navn": "an injected empty list falls through to the real atlas",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    if kilde is not None:\n        return kilde",
+      "til": "    if kilde:\n        return kilde"
+    },
+    {
+      "navn": "the real-file sweep is handed fabricated nodes of the same size",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    feil, sveipet = bindingsfeil()\n    assert sveipet == atlas_ider(), (",
+      "til": "    feil, sveipet = bindingsfeil([{\"id\": \"x\"}] * 128)\n    assert sveipet == atlas_ider(), ("
+    },
+    {
+      "navn": "the uncovered-set report always comes back empty",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "             if \"motor\" in s and nid not in _broer()], _ider(noder))",
+      "til": "             if \"motor\" in s and False], _ider(noder))"
+    },
+    {
+      "navn": "the uncovered-set report sweeps nothing",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    return ([f\"{nid} (names {s['motor']})\" for nid, s in _steg(noder)",
+      "til": "    return ([f\"{nid} (names {s['motor']})\" for nid, s in _steg([])"
+    },
+    {
+      "navn": "the uncovered-set report names every step, covered or not",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "             if \"motor\" in s and nid not in _broer()], _ider(noder))",
+      "til": "             if \"motor\" in s or nid not in _broer()], _ider(noder))"
+    },
+    {
+      "navn": "the uncovered set is printed, so -q swallows it",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "        warnings.warn(",
+      "til": "        print("
+    },
+    {
+      "navn": "a clean sweep warns anyway, so the signal means nothing",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    if funn:\n        warnings.warn(",
+      "til": "    if True:\n        warnings.warn("
+    },
+    {
+      "navn": "the report claims the atlas regardless of what it swept",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "             if \"motor\" in s and nid not in _broer()], _ider(noder))",
+      "til": "             if \"motor\" in s and nid not in _broer()], atlas_ider())"
+    },
+    {
+      "navn": "the uncovered set is surfaced from an empty list at the call site",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    meld_utenfor(funn)",
+      "til": "    meld_utenfor([])"
+    },
+    {
+      "navn": "an address that leaves the repo is followed",
+      "fil": "tests/test_kjedeledd_drevet.py",
+      "fra": "    if \"..\" in motor.split(\":\", 1)[0].split(\"/\"):",
+      "til": "    if False and \"..\" in motor.split(\":\", 1)[0].split(\"/\"):"
+    }
+  ],
+  "_utenfor": "Removed rather than killed, and the reason is the same for each: they mutate an ASSERTION inside the gate, which can only be killed by an assertion one level out. (a) The enum assertion in test_the_schema_actually_allows_drevet. (b) Relaxing the `sveipet == atlas_ider()` assertion itself. (c) Relaxing the module-level `(_FRA, _TIL) == (\"fra\", \"til\")` assert that pins the schema's field order -- the guard itself is measured (reordering the schema's properties in a copy aborts collection with the field names printed), but the assert cannot be killed from inside the file it lives in. Round 1 of review corrected an earlier wording of this note for over-reaching, and round 2 corrected the replacement: the claim that returning the swept COUNT made 'being handed anything else go red' was false -- a review handed the sweep 128 fabricated nodes and the count matched. The sweeps now return the swept node IDs, which padding cannot forge, and that route is declared above. Declared and surviving, stated rather than hidden: `meld_utenfor(funn)` -> `meld_utenfor([])` at the real-file call site. It is the same call-site substitution as the two above, one level out on the reporting path, and it cannot be killed from inside this file -- the real atlas has no uncovered step today, so there is no finding for the call site to drop. It is declared anyway, so the next reader sees it instead of discovering it. The same holds for handing a sweep a list of fabricated nodes bearing the atlas's real ids: ids cannot be forged by PADDING, which is what the count version let through, but they can be written out by hand -- and that reads as a forgery in a diff. Reachable from no schema-valid atlas, so not declared: flipping `not motor or not metode` to `and` -- half a binding is rejected by the schema's dependentRequired before the gate sees it. NOT covered by this declaration at all: tests/test_mutasjonsregister.py. Over two sets that reconcile, swapping the two directions or emptying one of them is invisible to mutation by construction. Both directions were instead measured red against a known-positive -- a declaration dropped into the directory without a row, and a row naming no file. Do not read this file's kill count as covering that one."
+}

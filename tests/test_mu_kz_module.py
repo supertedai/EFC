@@ -174,9 +174,8 @@ def test_k_rho_grenseoppforsel():
     assert k_rho(PARAMS, 0.4) > 0
 
 
-def test_eps_er_dimensjonslose_skalering():
-    """Dimensionlessness verification: eps_F scales as 1/k^2 and R as 1/k^4
-    — the ratios are exact, as the documentation claims."""
+def test_eps_wavenumber_scaling():
+    """At fixed units eps_F scales as 1/k^2 and R as 1/k^4."""
     a = 0.7
     F_bar = 1.0 + PARAMS["alpha"] * PARAMS["phi_bar"]
     K_bar = PARAMS["K0"] / (1 - PARAMS["rho_bar"] / PARAMS["rho_crit"])

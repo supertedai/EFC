@@ -1,0 +1,58 @@
+{
+  "schema": "efc-deliverable-ingest/1",
+  "tool_version": "1.0.0",
+  "series": "MCP-01",
+  "batch": "out",
+  "card": "t_ae885840",
+  "ingested_at": "2026-12-08T21:48:26Z",
+  "source": {
+    "host": "hermes",
+    "path": "/opt/hermes-tavle/kanban/workspaces/t_ae885840/out"
+  },
+  "manifests": [
+    {
+      "name": "SHA256SUMS-out.txt",
+      "sha256": "8c2a53c41968fe1338747310d44e68110326987e5af4fed991cfae73efd3c708"
+    }
+  ],
+  "files": [
+    {
+      "name": "f1a.json",
+      "sha256": "69b7042d86bb3ffb1cd8b9e2420fb135b5612118ab1aa690e97b226073f993b1",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-out.txt"
+      ]
+    },
+    {
+      "name": "f1b.json",
+      "sha256": "12db23598c396521d006cd221114ab619c38043e71d274751bda197ef16d5a5d",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-out.txt"
+      ]
+    },
+    {
+      "name": "f1c.json",
+      "sha256": "fcf7b2331edd87ffc049e18dfd10431cff26a0ebd5760f620c2581396572301d",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-out.txt"
+      ]
+    },
+    {
+      "name": "f1d.json",
+      "sha256": "84c79849547034049eca434846be864440c623a913315e57c61441bf453a59bf",
+      "status": "forelopig",
+      "declared_in": [
+        "SHA256SUMS-out.txt"
+      ]
+    }
+  ],
+  "excluded": [],
+  "unmanifested": [],
+  "notes": [
+    "Manifests here are not files from the source: the ingester built them in sha256sum form from the worker's MANIFEST.json (its deliverables list), which is the verbatim source of every hash."
+  ],
+  "pointer_form": "EFC:<repository path>@<commit that added the file>"
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import copy
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -19,6 +20,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import validate_risk_register as vr  # noqa: E402
 from _gitmiljo import rent_gitmiljo  # noqa: E402
+
+#: A command that succeeds and prints nothing. `/bin/true` does not exist on
+#: macOS (it is /usr/bin/true), and then the canary died before the gate was
+#: measured: git could not exec the external diff.
+SANN = shutil.which("true") or "/bin/true"
 
 EIERREGISTER = {
     "owners": ["orchestrator", "researcher", "faber", "menneske"],
@@ -249,10 +255,10 @@ def test_gaten_kan_ikke_blindes_av_lokal_git_konfigurasjon(tmp_path, monkeypatch
 
     # --- Channel 1: diff.external (GIT_EXTERNAL_DIFF) + textconv. ---
     forgiftet = tmp_path / "forgiftet-gitconfig"
-    forgiftet.write_text("[diff]\n\texternal = /bin/true\n"
-                         "[diff \"jsonl\"]\n\ttextconv = /bin/true\n", encoding="utf-8")
+    forgiftet.write_text(f"[diff]\n\texternal = {SANN}\n"
+                         f"[diff \"jsonl\"]\n\ttextconv = {SANN}\n", encoding="utf-8")
     kanar = {**miljo, "GIT_CONFIG_GLOBAL": str(forgiftet),
-             "GIT_EXTERNAL_DIFF": "/bin/true"}
+             "GIT_EXTERNAL_DIFF": SANN}
     raa = subprocess.run(["git", "diff", "-U0", base, "--",
                           "governance/risiko/risiko-register.jsonl"],
                          cwd=tmp_path, env=kanar, capture_output=True, text=True, check=True)
@@ -261,7 +267,7 @@ def test_gaten_kan_ikke_blindes_av_lokal_git_konfigurasjon(tmp_path, monkeypatch
         "the canary is not blind — then this probe measures nothing"
 
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(forgiftet))
-    monkeypatch.setenv("GIT_EXTERNAL_DIFF", "/bin/true")
+    monkeypatch.setenv("GIT_EXTERNAL_DIFF", SANN)
     feil = vr.append_only(base, tmp_path)
     assert [f["type"] for f in feil] == ["not_append_only"], feil
 

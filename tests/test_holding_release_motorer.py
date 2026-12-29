@@ -164,6 +164,7 @@ JORDSKJELV_PARAMS = {
     "lade_rate": 1.0e4,          # Pa/year — stress accumulation
     "terskel": 3.0e6,            # Pa — stress drop at release
     "areal": 1.0e8,              # m^2 — rupture area
+    "slip_m": 0.25,             # m — independent synthetic mean slip
 }
 
 
@@ -177,9 +178,8 @@ def test_jordskjelv_gjentakelsestid():
 def test_jordskjelv_moment_og_magnitude():
     e = JordskjelvEngine()
     m0 = e.seismisk_moment(JORDSKJELV_PARAMS)
-    # M0 = mu * A * D with D = terskel / mu
-    forventet = (JORDSKJELV_PARAMS["skjaermodul"] * JORDSKJELV_PARAMS["areal"]
-                 * (JORDSKJELV_PARAMS["terskel"] / JORDSKJELV_PARAMS["skjaermodul"]))
+    # 30 GPa * 100 km^2 * 25 cm, converted to N m.
+    forventet = 7.5e17
     assert np.isclose(m0, forventet)
     # Mw = (2/3)(log10 M0 - 9.1)
     mw = e.magnitude(JORDSKJELV_PARAMS)

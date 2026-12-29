@@ -1,0 +1,97 @@
+{
+  "tester": [
+    "tests/test_kleiber_engine.py"
+  ],
+  "mutasjoner": [
+    {
+      "navn": "the exponent gate is bypassed — an unsupported exponent yields numbers",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "            if x.ndim != 1 or not self.exponent_supported(params_dict):",
+      "til": "            if x.ndim != 1 or not self.validate_params(params_dict):"
+    },
+    {
+      "navn": "the exponent window becomes exclusive at the lower end",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "        return bool(params_dict[\"exponent_min\"] <= b <= params_dict[\"exponent_max\"])",
+      "til": "        return bool(params_dict[\"exponent_min\"] < b <= params_dict[\"exponent_max\"])"
+    },
+    {
+      "navn": "the mass window clamps instead of refusing",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "            ok = self.in_domain(params_dict, x)",
+      "til": "            ok = np.isfinite(x) & (x > 0)"
+    },
+    {
+      "navn": "the upper mass bound becomes exclusive",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "(m <= params_dict[\"mass_max_kg\"])",
+      "til": "(m < params_dict[\"mass_max_kg\"])"
+    },
+    {
+      "navn": "the lower mass bound becomes exclusive",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "            return (m >= params_dict[\"mass_min_kg\"]) & (m <= params_dict[\"mass_max_kg\"])",
+      "til": "            return (m > params_dict[\"mass_min_kg\"]) & (m <= params_dict[\"mass_max_kg\"])"
+    },
+    {
+      "navn": "a zero normalization is accepted",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "                params_dict[\"normalization_w_per_kg_exp\"] > 0",
+      "til": "                params_dict[\"normalization_w_per_kg_exp\"] >= 0"
+    },
+    {
+      "navn": "a reversed mass window is accepted",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "                and 0 < params_dict[\"mass_min_kg\"] <= params_dict[\"mass_max_kg\"]",
+      "til": "                and 0 < params_dict[\"mass_min_kg\"]"
+    },
+    {
+      "navn": "a reversed exponent window is accepted",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "                and params_dict[\"exponent_min\"] <= params_dict[\"exponent_max\"]",
+      "til": "                and True"
+    },
+    {
+      "navn": "the Kleiber normalization uses the wrong energy unit",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "KLEIBER_NORMALIZATION_W = 70.0 * 4184.0 / 86400.0",
+      "til": "KLEIBER_NORMALIZATION_W = 70.0 * 4186.0 / 86400.0"
+    },
+    {
+      "navn": "the quarter-power exponent is changed",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "QUARTER_POWER_EXPONENT = 0.75",
+      "til": "QUARTER_POWER_EXPONENT = 0.76"
+    },
+    {
+      "navn": "the power law becomes multiplication",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "                * x[ok] ** params_dict[\"scaling_exponent\"]",
+      "til": "                * x[ok] * params_dict[\"scaling_exponent\"]"
+    },
+    {
+      "navn": "the mass-specific rate stops dividing by mass",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "            return rate / x",
+      "til": "            return rate / 1.0"
+    },
+    {
+      "navn": "two-dimensional coordinates are accepted",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "            if x.ndim != 1 or not self.exponent_supported(params_dict):",
+      "til": "            if x.ndim > 9 or not self.exponent_supported(params_dict):"
+    },
+    {
+      "navn": "compute mutates its input array",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "        x = np.asarray(coordinates, dtype=float)\n        out = np.full(x.shape, np.nan)",
+      "til": "        x = np.asarray(coordinates, dtype=float)\n        x *= 1.0000001\n        out = np.full(x.shape, np.nan)"
+    },
+    {
+      "navn": "the exponent window becomes exclusive at the upper end",
+      "fil": "efc_inference/engine/kleiber.py",
+      "fra": "        return bool(params_dict[\"exponent_min\"] <= b <= params_dict[\"exponent_max\"])",
+      "til": "        return bool(params_dict[\"exponent_min\"] <= b < params_dict[\"exponent_max\"])"
+    }
+  ]
+}

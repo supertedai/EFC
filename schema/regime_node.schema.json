@@ -68,7 +68,10 @@
     "relations": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/RegimeRelation"
+        "oneOf": [
+          {"$ref": "#/$defs/RegimeRelation"},
+          {"$ref": "#/$defs/CalculationRelation"}
+        ]
       }
     }
   },
@@ -153,6 +156,85 @@
               },
               "minItems": 1,
               "description": "Proxychain: the ordered chain of proxies from the target to what is actually read out. Each link is a proxy with its own regime."
+            },
+            "kjedeledd": {
+              "type": "array",
+              "description": "ADR-134 step 1 (Hetzner repo): the proxy chain as TYPED steps, beside the free-text proxy_chain, which stays as it is. Each step says what is derived from what, by which operator, under which extra structure, and how far it is carried. A step with no structure chosen (empty 'struktur') is not one step but a family of them: the T1 review (2026-12-06) showed that the differentiation P -> (E_f, S) is not fixed until a metric or volume form is chosen. Owned by the atlas: a curated claim about the node, never derived from engine parameters. A step may NAME an engine (status 'drevet' with 'motor' and 'metode'), which a gate then checks; naming is not deriving, and the step itself is still written by hand. The schema claims no physics; the steps are Morten's.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "fra",
+                  "til",
+                  "operator",
+                  "struktur",
+                  "status",
+                  "kilde"
+                ],
+                "properties": {
+                  "fra": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The quantity the step starts from, e.g. 'P'."
+                  },
+                  "til": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "description": "The quantities the step yields, e.g. ['E_f', 'S']."
+                  },
+                  "operator": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The operation that carries fra to til, e.g. 'differensiering'."
+                  },
+                  "struktur": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": "The extra structure the step needs (e.g. 'metrikk', 'volumform'). Empty = not chosen: then the step is a family, not one step."
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "antatt",
+                      "drevet",
+                      "foreslått"
+                    ],
+                    "description": "antatt: assumed, no engine computes it. drevet: an engine computes it — the step MUST then carry 'motor' and 'metode', and tests/test_kjedeledd_drevet.py imports the engine and looks the method up, so the binding is checked rather than asserted. That was the open question the earlier wording named ('a hand-written drevet would claim an engine binding nothing checks'); Morten decided 2026-12-27 ('A, med port') that the atlas keeps ownership and a gate carries the binding. foreslått: a candidate from a pool job awaiting Morten's choice. The ADR's fourth value, målt (measured against data), is STILL REJECTED: a gate can show that a method exists and that the atlas registered the same engine, but nothing here reads data or compares a number to one, so 'målt' would be the same unchecked claim one level further out."
+                  },
+                  "kilde": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The node id the step is taken from or anchored in."
+                  },
+                  "motor": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_./-]+\\.py:[A-Za-z_][A-Za-z0-9_]*$",
+                    "description": "Only with status 'drevet': the engine class as '<module path>.py:<ClassName>', e.g. 'efc_inference/engine/rotation.py:EFCRotation'. Spelled out rather than derived from stipulasjoner.motor, which is a short label ('rotation') and not an address. When the node is registered in efc_bro_synk.BROER, the gate requires this to be the SAME module and class the bridge registered."
+                  },
+                  "metode": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                    "description": "Only with status 'drevet': the callable on that class which carries 'fra' to 'til', e.g. 'efc_r_velocity'. The gate asserts it exists and is callable. It does NOT assert that the method computes what the step says — that stays Morten's claim."
+                  }
+                },
+                "dependentRequired": {
+                  "motor": [
+                    "metode",
+                    "status"
+                  ],
+                  "metode": [
+                    "motor",
+                    "status"
+                  ]
+                }
+              }
             },
             "placement": {
               "type": "string",
@@ -1110,6 +1192,142 @@
         },
         "fullstendig": {
           "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CalculationRelation": {
+      "type": "object",
+      "required": [
+        "subject",
+        "predicate",
+        "object",
+        "calculation"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "predicate": {
+          "const": "COMPUTED_BY",
+          "description": "A claim points to the engine calculating a scoped observable. No causal inference, execution or empirical support follows from this link."
+        },
+        "object": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "calculation": {
+          "type": "object",
+          "required": [
+            "observable",
+            "unit",
+            "regime",
+            "source",
+            "check",
+            "limits",
+            "transfers_evidence"
+          ],
+          "properties": {
+            "observable": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "unit": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "regime": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^efc_inference/engine/[a-z0-9_]+\\.py#[a-zA-Z0-9_]+\\.compute$"
+            },
+            "check": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "limits": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "transfers_evidence": {
+              "const": false
+            },
+            "sensitivity": {
+              "type": "object",
+              "required": [
+                "input",
+                "output",
+                "derivative",
+                "unit",
+                "assumptions",
+                "source"
+              ],
+              "properties": {
+                "input": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "output": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "derivative": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "unit": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "assumptions": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "source": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "additionalProperties": false
+            },
+            "unresolved": {
+              "type": "object",
+              "required": [
+                "hypothesis",
+                "status",
+                "parameters",
+                "reason"
+              ],
+              "properties": {
+                "hypothesis": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "status": {
+                  "const": "unspecified"
+                },
+                "parameters": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "reason": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false

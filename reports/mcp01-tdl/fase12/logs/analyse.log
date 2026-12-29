@@ -1,0 +1,53 @@
+2026-12-11T13:37:00Z jobber 5 {'4ee0dc02bf8c': ('kule', 41, 'centred', 'edge'), '9fbbdfb200ad': ('kule', 41, 'centred', 'face'), '0f20abff0ed0': ('kule', 41, 'dipole', 'edge'), 'f7733ab4e02d': ('kule', 41, 'dipole', 'face'), '930db0d1bc2d': ('kule', 51, 'centred', 'edge')}
+2026-12-11T15:00:24Z jobber 17 {'4ee0dc02bf8c': ('kule', 41, 'centred', 'edge'), '9fbbdfb200ad': ('kule', 41, 'centred', 'face'), '0f20abff0ed0': ('kule', 41, 'dipole', 'edge'), 'f7733ab4e02d': ('kule', 41, 'dipole', 'face'), '930db0d1bc2d': ('kule', 51, 'centred', 'edge'), '3a0a9f695afe': ('kule', 51, 'centred', 'face'), 'a15758f2e005': ('kule', 51, 'dipole', 'edge'), '673ca7923adc': ('kule', 51, 'dipole', 'face'), '42bc2db7ee64': ('kule', 61, 'centred', 'edge'), '7f2e6adda6da': ('kule', 61, 'centred', 'face'), '7d4fd6a254f1': ('kule', 61, 'dipole', 'edge'), '327c805c6799': ('kule', 61, 'dipole', 'face'), '8fe0e2bd91b1': ('boks', 61, 'centred', 'edge'), 'fc8a0a42d4a9': ('boks', 61, 'centred', 'face'), '682e86260ad9': ('boks', 61, 'dipole', 'edge'), '532ace2d4d27': ('boks', 61, 'dipole', 'face'), '5d8c926c707a': ('boks', 51, 'dipole', 'face')}
+2026-12-11T15:00:25Z 4ee0dc02bf8c ('kule', 41, 'centred', 'edge') OK
+2026-12-11T15:00:25Z 9fbbdfb200ad ('kule', 41, 'centred', 'face') OK
+2026-12-11T15:00:25Z 0f20abff0ed0 ('kule', 41, 'dipole', 'edge') OK
+2026-12-11T15:00:25Z f7733ab4e02d ('kule', 41, 'dipole', 'face') OK
+2026-12-11T15:00:25Z 930db0d1bc2d ('kule', 51, 'centred', 'edge') OK
+2026-12-11T15:00:25Z 3a0a9f695afe ('kule', 51, 'centred', 'face') OK
+2026-12-11T15:00:25Z a15758f2e005 ('kule', 51, 'dipole', 'edge') OK
+2026-12-11T15:00:25Z 673ca7923adc ('kule', 51, 'dipole', 'face') OK
+2026-12-11T15:00:25Z 42bc2db7ee64 ('kule', 61, 'centred', 'edge') OK
+2026-12-11T15:00:26Z 7f2e6adda6da ('kule', 61, 'centred', 'face') OK
+2026-12-11T15:00:26Z 7d4fd6a254f1 ('kule', 61, 'dipole', 'edge') OK
+2026-12-11T15:00:26Z 327c805c6799 ('kule', 61, 'dipole', 'face') OK
+2026-12-11T16:30:26Z 8fe0e2bd91b1 ('boks', 61, 'centred', 'edge') FEILET exit=124 feil=tidsavbrudd etter 6600 s
+2026-12-11T16:30:30Z ny bestilling (§6) ('boks', 61, 'centred', 'edge') ['bestilt: dcd3e848af0b  (tdl12_fluks, bestilt av morten/default)'] 
+2026-12-11T16:30:30Z fc8a0a42d4a9 ('boks', 61, 'centred', 'face') FEILET exit=124 feil=tidsavbrudd etter 6600 s
+2026-12-11T16:30:34Z ny bestilling (§6) ('boks', 61, 'centred', 'face') ['bestilt: 6ccb013d4c50  (tdl12_fluks, bestilt av morten/default)'] 
+2026-12-11T16:40:34Z 682e86260ad9 ('boks', 61, 'dipole', 'edge') FEILET exit=124 feil=tidsavbrudd etter 6600 s
+2026-12-11T16:40:36Z ny bestilling (§6) ('boks', 61, 'dipole', 'edge') ['bestilt: 5310ebc4f383  (tdl12_fluks, bestilt av morten/default)'] 
+2026-12-11T16:50:36Z 532ace2d4d27 ('boks', 61, 'dipole', 'face') FEILET exit=124 feil=tidsavbrudd etter 6600 s
+2026-12-11T16:50:41Z ny bestilling (§6) ('boks', 61, 'dipole', 'face') ['bestilt: 6a1076416a52  (tdl12_fluks, bestilt av morten/default)'] 
+2026-12-11T16:55:41Z 5d8c926c707a ('boks', 51, 'dipole', 'face') OK
+2026-12-11T18:30:42Z dcd3e848af0b ('boks', 61, 'centred', 'edge') FEILET exit=124 feil=tidsavbrudd etter 6600 s
+2026-12-11T18:35:42Z 6ccb013d4c50 ('boks', 61, 'centred', 'face') FEILET exit=124 feil=tidsavbrudd etter 6600 s
+2026-12-11T18:40:42Z 5310ebc4f383 ('boks', 61, 'dipole', 'edge') FEILET exit=124 feil=tidsavbrudd etter 6600 s
+2026-12-11T18:45:42Z 6a1076416a52 ('boks', 61, 'dipole', 'face') FEILET exit=124 feil=tidsavbrudd etter 6600 s
+2026-12-11T18:45:42Z ferdige 13 mangler [('boks', 61, 'centred', 'edge'), ('boks', 61, 'centred', 'face'), ('boks', 61, 'dipole', 'edge'), ('boks', 61, 'dipole', 'face')] n61-flagg []
+2026-12-11T18:45:45Z SLUTT FERDIG exit=0, 13 av 17 pool-rader, mangler [('boks', 61, 'centred', 'edge'), ('boks', 61, 'centred', 'face'), ('boks', 61, 'dipole', 'edge'), ('boks', 61, 'dipole', 'face')]
+2026-12-12T05:19:54Z jobber 21 {'4ee0dc02bf8c': ('kule', 41, 'centred', 'edge'), '9fbbdfb200ad': ('kule', 41, 'centred', 'face'), '0f20abff0ed0': ('kule', 41, 'dipole', 'edge'), 'f7733ab4e02d': ('kule', 41, 'dipole', 'face'), '930db0d1bc2d': ('kule', 51, 'centred', 'edge'), '3a0a9f695afe': ('kule', 51, 'centred', 'face'), 'a15758f2e005': ('kule', 51, 'dipole', 'edge'), '673ca7923adc': ('kule', 51, 'dipole', 'face'), '42bc2db7ee64': ('kule', 61, 'centred', 'edge'), '7f2e6adda6da': ('kule', 61, 'centred', 'face'), '7d4fd6a254f1': ('kule', 61, 'dipole', 'edge'), '327c805c6799': ('kule', 61, 'dipole', 'face'), '8fe0e2bd91b1': ('boks', 61, 'centred', 'edge'), 'fc8a0a42d4a9': ('boks', 61, 'centred', 'face'), '682e86260ad9': ('boks', 61, 'dipole', 'edge'), '532ace2d4d27': ('boks', 61, 'dipole', 'face'), '5d8c926c707a': ('boks', 51, 'dipole', 'face'), 'a51d29f17b7b': ('boks', 61, 'centred', 'edge'), 'a39e762b29e0': ('boks', 61, 'centred', 'face'), 'e97f78765cd5': ('boks', 61, 'dipole', 'edge'), '178c02e9ec6c': ('boks', 61, 'dipole', 'face')}
+2026-12-12T05:19:54Z 4ee0dc02bf8c ('kule', 41, 'centred', 'edge') OK
+2026-12-12T05:19:54Z 9fbbdfb200ad ('kule', 41, 'centred', 'face') OK
+2026-12-12T05:19:54Z 0f20abff0ed0 ('kule', 41, 'dipole', 'edge') OK
+2026-12-12T05:19:54Z f7733ab4e02d ('kule', 41, 'dipole', 'face') OK
+2026-12-12T05:19:55Z 930db0d1bc2d ('kule', 51, 'centred', 'edge') OK
+2026-12-12T05:19:55Z 3a0a9f695afe ('kule', 51, 'centred', 'face') OK
+2026-12-12T05:19:55Z a15758f2e005 ('kule', 51, 'dipole', 'edge') OK
+2026-12-12T05:19:55Z 673ca7923adc ('kule', 51, 'dipole', 'face') OK
+2026-12-12T05:19:55Z 42bc2db7ee64 ('kule', 61, 'centred', 'edge') OK
+2026-12-12T05:19:55Z 7f2e6adda6da ('kule', 61, 'centred', 'face') OK
+2026-12-12T05:19:55Z 7d4fd6a254f1 ('kule', 61, 'dipole', 'edge') OK
+2026-12-12T05:19:55Z 327c805c6799 ('kule', 61, 'dipole', 'face') OK
+2026-12-12T05:19:55Z 8fe0e2bd91b1 ('boks', 61, 'centred', 'edge') FEILET exit=124 feil=tidsavbrudd etter 6600 s
+2026-12-12T05:19:56Z fc8a0a42d4a9 ('boks', 61, 'centred', 'face') FEILET exit=124 feil=tidsavbrudd etter 6600 s
+2026-12-12T05:19:56Z 682e86260ad9 ('boks', 61, 'dipole', 'edge') FEILET exit=124 feil=tidsavbrudd etter 6600 s
+2026-12-12T05:19:56Z 532ace2d4d27 ('boks', 61, 'dipole', 'face') FEILET exit=124 feil=tidsavbrudd etter 6600 s
+2026-12-12T05:19:56Z 5d8c926c707a ('boks', 51, 'dipole', 'face') OK
+2026-12-12T07:49:56Z a51d29f17b7b ('boks', 61, 'centred', 'edge') OK
+2026-12-12T08:09:56Z 178c02e9ec6c ('boks', 61, 'dipole', 'face') OK
+2026-12-12T08:19:57Z a39e762b29e0 ('boks', 61, 'centred', 'face') OK
+2026-12-12T09:49:57Z e97f78765cd5 ('boks', 61, 'dipole', 'edge') FEILET exit=124 feil=tidsavbrudd etter 14400 s
+2026-12-12T09:49:57Z ferdige 16 mangler [('boks', 61, 'dipole', 'edge')] n61-flagg []
+2026-12-12T09:50:00Z SLUTT FERDIG exit=0, 16 av 17 pool-rader, mangler [('boks', 61, 'dipole', 'edge')]

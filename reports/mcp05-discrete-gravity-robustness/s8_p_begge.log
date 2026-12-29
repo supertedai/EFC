@@ -1,0 +1,43 @@
+normalized h=0.25    M= 0.4225 r_t=0.7619 r_t6=1.3560 res=9.2e-10 conv=True it=13 0.1s
+normalized h=0.25    M= 0.6350 r_t=0.9446 r_t6=1.6777 res=1.1e-10 conv=True it=14 0.1s
+normalized h=0.25    M= 0.9544 r_t=1.1665 r_t6=2.0616 res=6.9e-10 conv=True it=12 0.1s
+normalized h=0.25    M= 1.4344 r_t=1.4205 r_t6=2.5274 res=5.0e-10 conv=True it=12 0.1s
+normalized h=0.25    M= 2.1558 r_t=1.7569 r_t6=nan res=2.3e-10 conv=True it=11 0.1s
+normalized h=0.25    M= 3.2400 r_t=2.1364 r_t6=nan res=6.5e-10 conv=True it=8 0.1s
+  -> normalized_h0.25: p = 0.5059  SE = 0.0037  scatter = 0.0063  n = 6
+normalized h=0.125   M= 0.4225 r_t=0.7706 r_t6=1.3702 res=1.5e-10 conv=True it=13 1.6s
+normalized h=0.125   M= 0.6350 r_t=0.9389 r_t6=1.6798 res=2.2e-10 conv=True it=13 1.6s
+normalized h=0.125   M= 0.9544 r_t=1.1548 r_t6=2.0595 res=1.5e-10 conv=True it=12 1.4s
+normalized h=0.125   M= 1.4344 r_t=1.4217 r_t6=2.5236 res=5.5e-10 conv=True it=12 1.4s
+normalized h=0.125   M= 2.1558 r_t=1.7426 r_t6=nan res=8.0e-10 conv=True it=9 1.1s
+normalized h=0.125   M= 3.2400 r_t=2.1372 r_t6=nan res=7.2e-10 conv=True it=7 0.9s
+  -> normalized_h0.125: p = 0.5023  SE = 0.0016  scatter = 0.0028  n = 6
+normalized h=0.0625  M= 0.4225 r_t=0.7717 r_t6=1.3713 res=8.3e-10 conv=True it=12 24.3s
+normalized h=0.0625  M= 0.6350 r_t=0.9443 r_t6=1.6812 res=5.8e-10 conv=True it=12 23.9s
+normalized h=0.0625  M= 0.9544 r_t=1.1582 r_t6=2.0610 res=8.1e-10 conv=True it=10 18.7s
+normalized h=0.0625  M= 1.4344 r_t=1.4224 r_t6=2.5205 res=7.5e-10 conv=True it=11 21.2s
+normalized h=0.0625  M= 2.1558 r_t=1.7421 r_t6=nan res=5.8e-10 conv=True it=8 15.7s
+normalized h=0.0625  M= 3.2400 r_t=2.1361 r_t6=nan res=1.8e-10 conv=True it=7 13.6s
+  -> normalized_h0.0625: p = 0.5002  SE = 0.0005  scatter = 0.0009  n = 6
+published  h=0.25    M= 0.4225 r_t=0.8792 r_t6=1.6025 res=9.8e-10 conv=True it=19 0.2s
+published  h=0.25    M= 0.6350 r_t=1.0717 r_t6=1.9480 res=4.1e-10 conv=True it=16 0.1s
+published  h=0.25    M= 0.9544 r_t=1.2888 r_t6=2.3753 res=3.5e-10 conv=True it=14 0.1s
+published  h=0.25    M= 1.4344 r_t=1.5779 r_t6=2.7385 res=5.8e-10 conv=True it=13 0.1s
+published  h=0.25    M= 2.1558 r_t=1.9568 r_t6=nan res=9.3e-11 conv=True it=16 0.1s
+published  h=0.25    M= 3.2400 r_t=2.3690 r_t6=nan res=1.0e-10 conv=True it=14 0.1s
+  -> published_h0.25: p = 0.4884  SE = 0.0050  scatter = 0.0084  n = 6
+published  h=0.125   M= 0.4225 r_t=0.8645 r_t6=1.6018 res=3.1e-10 conv=True it=19 2.0s
+published  h=0.125   M= 0.6350 r_t=1.0602 r_t6=1.9549 res=9.5e-11 conv=True it=16 1.7s
+published  h=0.125   M= 0.9544 r_t=1.2989 r_t6=2.3683 res=3.2e-10 conv=True it=13 1.4s
+published  h=0.125   M= 1.4344 r_t=1.5917 r_t6=2.7586 res=1.2e-10 conv=True it=13 1.3s
+published  h=0.125   M= 2.1558 r_t=1.9442 r_t6=nan res=5.0e-11 conv=True it=16 1.6s
+published  h=0.125   M= 3.2400 r_t=2.3718 r_t6=nan res=7.5e-10 conv=True it=12 1.2s
+  -> published_h0.125: p = 0.4957  SE = 0.0013  scatter = 0.0022  n = 6
+published  h=0.0625  M= 0.4225 r_t=0.8681 r_t6=1.6076 res=5.3e-10 conv=True it=18 26.5s
+published  h=0.0625  M= 0.6350 r_t=1.0604 r_t6=1.9575 res=6.9e-10 conv=True it=15 20.7s
+published  h=0.0625  M= 0.9544 r_t=1.3003 r_t6=2.3682 res=9.2e-10 conv=True it=13 18.4s
+published  h=0.0625  M= 1.4344 r_t=1.5923 r_t6=2.7547 res=6.9e-10 conv=True it=11 16.4s
+published  h=0.0625  M= 2.1558 r_t=1.9439 r_t6=nan res=8.0e-10 conv=True it=14 27.0s
+published  h=0.0625  M= 3.2400 r_t=2.3690 r_t6=nan res=1.6e-10 conv=True it=13 23.0s
+  -> published_h0.0625: p = 0.4937  SE = 0.0012  scatter = 0.0021  n = 6
+-> results_s8_p_begge.json

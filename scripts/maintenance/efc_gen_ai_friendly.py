@@ -143,8 +143,25 @@ def index_schema(title: str, rel_schema_path: str) -> dict:
     }
 
 
-def write_if_absent(path: str, content: str) -> bool:
+def _case_variant_exists(path: str) -> bool:
+    """True if `path`, or a sibling whose name differs only in case, exists.
+
+    slugify() lowercases, so in EFC-R-SPARC/ it asks for efc-r-sparc.jsonld
+    while EFC-R-SPARC.jsonld is the file. On macOS os.path.exists says yes;
+    on Linux (CI) it says no, and the generator once wrote a second, poorer
+    file beside the first (kanban t_e505c64c). Ask the same question on both.
+    """
     if os.path.exists(path):
+        return True
+    d, name = os.path.split(path)
+    try:
+        return any(n.lower() == name.lower() for n in os.listdir(d or "."))
+    except FileNotFoundError:
+        return False
+
+
+def write_if_absent(path: str, content: str) -> bool:
+    if _case_variant_exists(path):
         return False
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as fh:

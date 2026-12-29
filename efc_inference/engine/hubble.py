@@ -77,19 +77,24 @@ class EFCHubble(EFCEngine):
         Returns:
             (N,) array of H(z) in km/s/Mpc
         """
-        if not self.validate_params(params_dict):
-            return np.full_like(coordinates, np.nan, dtype=float)
-
+        # The atlas contract for this engine is the past, expanding branch.
+        z = np.asarray(coordinates, dtype=float)
+        result = np.full_like(z, np.nan)
+        if not self.validate_params(params_dict) or params_dict["H0"] <= 0:
+            return result
         H0 = params_dict["H0"]
-
-        # Scale factor from redshift
-        a = 1.0 / (1.0 + coordinates)
+        valid = np.isfinite(z) & (z >= 0.)
+        if not valid.any():
+            return result
+        a = 1.0 / (1.0 + z[valid])
 
         # E^2(a) from cosmology model
         E2 = self.cosmology.e_squared(a, params_dict)
 
         # Guard: E^2 must be positive for physical H(z)
-        result = np.where(E2 > 0, H0 * np.sqrt(E2), np.nan)
+        with np.errstate(invalid="ignore"):
+            result[valid] = np.where(E2 > 0, H0 * np.sqrt(E2), np.nan)
+        result[~np.isfinite(result)] = np.nan
 
         return result
 
