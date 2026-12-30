@@ -58,6 +58,12 @@ def test_watched_list_is_the_one_in_the_workflow_and_not_empty():
         assert sti in stier, f"{sti} is not watched — a change to it skips the check of itself"
 
 
+def test_operator_registry_change_runs_schema_checks():
+    registry = "scripts/maintenance/operator_id_prosedyre.py"
+    run, _ = mod.decide("pull_request", [registry], _watched())
+    assert run is True
+
+
 def test_a_change_outside_the_watched_list_skips():
     run, _ = mod.decide("pull_request", ["README.md", "docs/public/x.html"], _watched())
     assert run is False
