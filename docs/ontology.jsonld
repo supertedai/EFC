@@ -1342,6 +1342,16 @@
       "inDocuments": 1
     },
     {
+      "@id": "efc:alias",
+      "@type": "rdf:Property",
+      "label": "alias",
+      "isDefinedBy": "https://supertedai.github.io/EFC/ontology",
+      "usedAsClass": 0,
+      "usedAsProperty": 20,
+      "usedAsValue": 0,
+      "inDocuments": 1
+    },
+    {
       "@id": "efc:alternativer",
       "@type": "rdf:Property",
       "label": "alternativer",

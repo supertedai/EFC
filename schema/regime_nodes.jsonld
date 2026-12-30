@@ -2278,6 +2278,9 @@
     },
     {
       "id": "obs.bao",
+      "alias": [
+        "BAO_scale"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "BAO — the standard ruler",
@@ -2436,6 +2439,9 @@
     },
     {
       "id": "obs.cmb_tt",
+      "alias": [
+        "CMB_acoustic_peaks"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "CMB TT/EE/TE acoustic peaks",
@@ -2557,6 +2563,9 @@
     },
     {
       "id": "obs.cmb_lensing",
+      "alias": [
+        "CMB_lensing"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "CMB Lensing Reconstruction",
@@ -2671,6 +2680,9 @@
     },
     {
       "id": "obs.bbn",
+      "alias": [
+        "BBN_abundances"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "BBN light elements",
@@ -2784,6 +2796,9 @@
     },
     {
       "id": "obs.fsigma8",
+      "alias": [
+        "sigma8_growth"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "f-sigma-8(z) linear growth",
@@ -2926,6 +2941,9 @@
     },
     {
       "id": "obs.s8",
+      "alias": [
+        "S8_tension"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "S8-tension",
@@ -3040,6 +3058,9 @@
     },
     {
       "id": "obs.eg",
+      "alias": [
+        "EG_statistic"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "E_G gravitational-slip statistics",
@@ -3153,6 +3174,9 @@
     },
     {
       "id": "obs.isw",
+      "alias": [
+        "ISW_cross_correlation"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "ISW cross-correlation",
@@ -3265,6 +3289,9 @@
     },
     {
       "id": "obs.ksz",
+      "alias": [
+        "kSZ_velocity"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "kSZ peculiar velocities",
@@ -3378,6 +3405,9 @@
     },
     {
       "id": "obs.cluster_mass",
+      "alias": [
+        "cluster_scaling"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "cluster-mass scaling",
@@ -3493,6 +3523,9 @@
     },
     {
       "id": "obs.cluster_hmf",
+      "alias": [
+        "halo_mass_function"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "cluster-halo mass density N(M,z)",
@@ -3607,6 +3640,9 @@
     },
     {
       "id": "obs.rar",
+      "alias": [
+        "RAR"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "Radial Acceleration Relation",
@@ -3735,6 +3771,9 @@
     },
     {
       "id": "obs.bullet",
+      "alias": [
+        "bullet_dkappa"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "the Bullet cluster delta-kappa",
@@ -3847,6 +3886,9 @@
     },
     {
       "id": "obs.satellites",
+      "alias": [
+        "missing_satellites"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "missing satellites / TBTF / core-cusp",
@@ -3961,6 +4003,9 @@
     },
     {
       "id": "obs.jwst_ems",
+      "alias": [
+        "early_structure_JWST"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "early massive structure (JWST z>10)",
@@ -4074,6 +4119,9 @@
     },
     {
       "id": "obs.gw_ct",
+      "alias": [
+        "gravitational_wave_speed"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "Gravitational-wave speed c_T",
@@ -4186,6 +4234,9 @@
     },
     {
       "id": "obs.pta_gwb",
+      "alias": [
+        "PTA_gwb"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "PTA gravitational-wave background",
@@ -4298,6 +4349,9 @@
     },
     {
       "id": "obs.h0_tension",
+      "alias": [
+        "H0_tension"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "Hubble-tension H0",
@@ -4605,6 +4659,9 @@
     },
     {
       "id": "obs.w0wa",
+      "alias": [
+        "w0wa_preference"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "w0-wa dynamical dark energy",
@@ -4719,6 +4776,9 @@
     },
     {
       "id": "obs.cc",
+      "alias": [
+        "vacuum_energy_problem"
+      ],
       "decision_rule_id": "",
       "regime": {
         "name": "cosmological constant / vacuum energy",

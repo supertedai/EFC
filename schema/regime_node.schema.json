@@ -106,6 +106,16 @@
           "pattern": "^(|[0-9a-f]{64})$",
           "description": "The decision-rule identifier (S3, 2026-12-28): how this node's result becomes evidence. A 64-hex sha256 is a bro to the locked PREREG that pre-registers the node's decision rule; an explicit empty string declares that NO pre-registered decision rule is registered for this node. The empty value is a declaration about THIS field — never a null-interpretation that the decision rule was produced post hoc, and a prediction.sealing_sha256 is never silently assumed to be a decision-rule bro. Mandatory on every atlas node (enforced by the decision_rule_id guard, not by JSON-Schema `required`: the same RegimeNode definition also validates engine `regime_node()` self-descriptions, which are partial and outside the register scope)."
         },
+        "alias": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The id-bro to the phenomenon surface (S6, 2026-12-28): the phenomenon ids (docs/validation-ledger/data/atlas.json → phenomena) this node OBSERVES. A REFERENCE, not an identity — the node is the observation of the named phenomenon, never the phenomenon itself. Optional: a node with no phenomenon counterpart carries none. Only the correspondence the node's own observable text states is bridged; several phenomena a single node cannot carry (e.g. H0_background / H0_ratio / H0_structure, which decompose the H0 tension into channels that no single observation node reads) stay unmapped rather than forced onto one alias."
+        },
         "regime": {
           "type": "object",
           "required": [
