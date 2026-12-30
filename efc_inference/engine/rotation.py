@@ -148,10 +148,13 @@ class EFCRotation(EFCEngine):
         if np.any((speed2 == 0) & (gradient < 0)):
             raise ValueError("No real circular velocity for a negative effective gradient")
         if not np.isfinite(speed2).all() or np.any(speed2 < 0):
-            raise ValueError("No finite real circular velocity for the supplied profiles")
-        small = speed2 < np.finfo(float).tiny
+            # A positive product of finite factors may overflow even when
+            # its square root fits. Keep rejecting invalid gradients.
+            if not np.isfinite(gradient).all() or np.any(gradient < 0):
+                raise ValueError("No finite real circular velocity for the supplied profiles")
+        split = (speed2 < np.finfo(float).tiny) | np.isposinf(speed2)
         speed = np.sqrt(speed2)
-        speed[small] = np.sqrt(r[small]) * np.sqrt(gradient[small])
+        speed[split] = np.sqrt(r[split]) * np.sqrt(gradient[split])
         return speed
 
     # ------------------------------------------------------------------

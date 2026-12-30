@@ -248,3 +248,16 @@ def test_active_fixed_unit_derivative_does_not_silently_become_source_free():
     from efc_inference.engine.mu_kz import gamma_prime_rho
 
     assert gamma_prime_rho(dict(gamma0=1.e308, rho_crit=1.e308), 5.e307) == pytest.approx(4/9)
+
+
+def test_overflow_in_squared_speed_can_still_give_finite_speed():
+    # At alpha=0 the speed is sqrt(radius * gradient). Only the second
+    # square overflows. Neither that nor a bad neighbour may mask a sign.
+    large = dict(ROT, r_kpc=[1., 1.e200], phi_n=[-1., 0.],
+                 potential_reference=1.e200, dphi_n_dr=[4., 1.e200],
+                 r_S=1.e200, alpha=0.)
+    result = api.calculate(request_for("efc_r_velocity", large))
+    assert result["value"] == pytest.approx([2., 1.e200], rel=1.e-14)
+    for invalid in ([4., -1.e200], [-4., 1.e200]):
+        with pytest.raises(ValueError, match="real circular"):
+            api.calculate(request_for("efc_r_velocity", dict(large, dphi_n_dr=invalid)))
